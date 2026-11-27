@@ -254,6 +254,113 @@ describe('TradePublishPage', () => {
     expect(images).toHaveAccessibleDescription('One https link per line, up to 4');
   });
 
+  it('keeps the variant note, price and contact field names to their titles (CH-250 §2-15)', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('极光骑士')).toBeInTheDocument();
+
+    const variant = screen.getByRole('textbox', { name: '版本备注（可选）' });
+    expect(variant).toHaveAttribute('id', 'trade-variant-note');
+    expect(variant).toHaveAttribute('aria-describedby', 'trade-variant-note-count');
+    const count = document.getElementById('trade-variant-note-count');
+    expect(count).toHaveTextContent('0/40');
+    expect(count).toHaveAttribute('aria-live', 'off');
+    expect(count).toHaveClass('block', 'text-right', 'text-xs', 'text-muted');
+    expect(count?.closest('label')).toBeNull();
+    expect(variant.closest('label')).toBeNull();
+    expect(variant).toHaveAccessibleName('版本备注（可选）');
+    expect(variant).toHaveAccessibleDescription('0/40');
+    const variantTitle = screen.getByText('版本备注（可选）').closest('label');
+    expect(variantTitle).toHaveAttribute('for', 'trade-variant-note');
+    expect(variantTitle?.textContent).toBe('版本备注（可选）');
+    await user.click(screen.getByText('版本备注（可选）'));
+    expect(variant).toHaveFocus();
+
+    await user.type(variant, 'foil');
+    expect(count).toHaveTextContent('4/40');
+    expect(variant).toHaveAccessibleName('版本备注（可选）');
+    expect(variant).toHaveAccessibleDescription('4/40');
+
+    const price = screen.getByRole('textbox', { name: '价格（可空）' });
+    expect(price).toHaveAttribute('id', 'trade-price');
+    expect(price).not.toHaveAttribute('aria-describedby');
+    expect(price.closest('label')).toBeNull();
+    const priceTitle = screen.getByText('价格（可空）').closest('label');
+    expect(priceTitle).toHaveAttribute('for', 'trade-price');
+    expect(priceTitle?.textContent).toBe('价格（可空）');
+    await user.click(screen.getByText('价格（可空）'));
+    expect(price).toHaveFocus();
+
+    const contact = screen.getByRole('textbox', { name: '联系方式（微信 / QQ / 邮箱…）' });
+    expect(contact).toHaveAttribute('id', 'trade-contact');
+    expect(contact.closest('label')).toBeNull();
+    const contactTitle = screen.getByText('联系方式（微信 / QQ / 邮箱…）').closest('label');
+    expect(contactTitle).toHaveAttribute('for', 'trade-contact');
+    expect(contactTitle?.textContent).toBe('联系方式（微信 / QQ / 邮箱…）');
+
+    fireEvent.change(price, { target: { value: 'abc' } });
+    await user.type(contact, 'wechat');
+    await user.click(screen.getByRole('button', { name: '发布意向' }));
+    const priceError = await screen.findByText('请输入 0 到 9,999,999,999.99 之间的价格');
+    expect(priceError).toHaveAttribute('id', 'trade-price-error');
+    expect(priceError).toHaveClass('text-xs', 'text-danger');
+    expect(priceError.closest('label')).toBeNull();
+    expect(price).toHaveAttribute('aria-invalid', 'true');
+    expect(price).toHaveAttribute('aria-describedby', 'trade-price-error');
+    expect(price).toHaveAccessibleName('价格（可空）');
+    expect(price).toHaveAccessibleDescription('请输入 0 到 9,999,999,999.99 之间的价格');
+
+    await user.clear(contact);
+    await user.click(screen.getByRole('button', { name: '发布意向' }));
+    const contactError = await screen.findByText('联系方式需要 2–200 个字');
+    expect(contactError).toHaveAttribute('id', 'trade-contact-error');
+    expect(contactError).toHaveClass('text-xs', 'text-danger');
+    expect(contactError.closest('label')).toBeNull();
+    expect(contact).toHaveAttribute('aria-invalid', 'true');
+    expect(contact).toHaveAttribute('aria-describedby', 'trade-contact-error');
+    expect(contact).toHaveAccessibleName('联系方式（微信 / QQ / 邮箱…）');
+    expect(contact).toHaveAccessibleDescription('联系方式需要 2–200 个字');
+  });
+
+  it('keeps the English titles of the variant note, price and contact fields free of the count and errors (CH-250 §2-15)', async () => {
+    const user = userEvent.setup();
+    rootStore.locale.setLocale('en-US');
+    render(
+      <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('极光骑士')).toBeInTheDocument();
+
+    const variant = screen.getByRole('textbox', { name: 'Edition note (optional)' });
+    expect(variant).toHaveAttribute('id', 'trade-variant-note');
+    const count = document.getElementById('trade-variant-note-count');
+    expect(count).toHaveAttribute('aria-live', 'off');
+    expect(variant).toHaveAccessibleName('Edition note (optional)');
+    expect(variant).toHaveAccessibleDescription('0/40');
+    expect(count?.closest('label')).toBeNull();
+
+    const price = screen.getByRole('textbox', { name: 'Price (optional)' });
+    const contact = screen.getByRole('textbox', { name: 'Contact info (WeChat / QQ / email…)' });
+    fireEvent.change(price, { target: { value: 'abc' } });
+    await user.click(screen.getByRole('button', { name: 'Post listing' }));
+    const priceError = await screen.findByText('Enter a price between 0 and 9,999,999,999.99');
+    expect(priceError).toHaveAttribute('id', 'trade-price-error');
+    expect(priceError.closest('label')).toBeNull();
+    expect(price).toHaveAccessibleName('Price (optional)');
+    expect(price).toHaveAccessibleDescription('Enter a price between 0 and 9,999,999,999.99');
+
+    const contactError = await screen.findByText('Contact must be 2–200 characters');
+    expect(contactError).toHaveAttribute('id', 'trade-contact-error');
+    expect(contactError.closest('label')).toBeNull();
+    expect(contact).toHaveAccessibleName('Contact info (WeChat / QQ / email…)');
+    expect(contact).toHaveAccessibleDescription('Contact must be 2–200 characters');
+  });
+
   it('focuses the contact field when the card is already selected', async () => {
     const user = userEvent.setup();
     render(

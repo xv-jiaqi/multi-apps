@@ -407,26 +407,37 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     ]}
                   />
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.variantNote')}
-                  </span>
+                <div className="space-y-1">
+                  <label htmlFor="trade-variant-note">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.variantNote')}
+                    </span>
+                  </label>
                   <Input
+                    id="trade-variant-note"
                     value={variantNote}
                     onChange={(event) => setVariantNote(event.target.value)}
                     maxLength={40}
                     placeholder={tt('trade.publish.variantNotePlaceholder')}
+                    aria-describedby="trade-variant-note-count"
                   />
-                  <span className="block text-right text-xs text-muted" aria-live="off">
+                  <span
+                    id="trade-variant-note-count"
+                    className="block text-right text-xs text-muted"
+                    aria-live="off"
+                  >
                     {variantNote.length}/40
                   </span>
-                </label>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
-                  <label className="block space-y-1">
-                    <span className="text-xs font-medium text-neutral-600">
-                      {tt('trade.publish.price')}
-                    </span>
+                  <div className="space-y-1">
+                    <label htmlFor="trade-price">
+                      <span className="text-xs font-medium text-neutral-600">
+                        {tt('trade.publish.price')}
+                      </span>
+                    </label>
                     <Input
+                      id="trade-price"
                       ref={priceRef}
                       inputMode="decimal"
                       value={price}
@@ -439,7 +450,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         {fieldErrors.price}
                       </p>
                     ) : null}
-                  </label>
+                  </div>
                   <SelectField
                     ref={currencyRef}
                     label={tt('trade.publish.currency')}
@@ -497,11 +508,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     </div>
                   ) : null}
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.contact')}
-                  </span>
+                <div className="space-y-1">
+                  <label htmlFor="trade-contact">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.contact')}
+                    </span>
+                  </label>
                   <Input
+                    id="trade-contact"
                     ref={contactRef}
                     value={contact}
                     onChange={(event) => setContact(event.target.value)}
@@ -513,7 +527,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       {fieldErrors.contact}
                     </p>
                   ) : null}
-                </label>
+                </div>
                 <div className="space-y-1">
                   <label className="block space-y-1">
                     <span className="text-xs font-medium text-neutral-600">
