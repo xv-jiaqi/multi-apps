@@ -40,6 +40,7 @@ const api = vi.hoisted(() => ({
   listForCard: vi.fn(),
   listReplies: vi.fn(),
   reportCreate: vi.fn(),
+  listingsByCard: vi.fn(),
 }));
 vi.mock('../lib/trpc', () => ({
   trpc: {
@@ -51,6 +52,7 @@ vi.mock('../lib/trpc', () => ({
     },
     reports: { create: { mutate: api.reportCreate } },
     cards: { bySlug: { query: api.cardBySlug } },
+    listings: { byCard: { query: api.listingsByCard } },
   },
 }));
 
@@ -184,6 +186,7 @@ beforeEach(() => {
   api.listReplies.mockResolvedValue({ items: extraReplies, nextCursor: null });
   api.commentDelete.mockResolvedValue({ ok: true });
   api.reportCreate.mockResolvedValue({ ok: true });
+  api.listingsByCard.mockResolvedValue([]);
   taro.getEnv.mockReturnValue('WEB');
   taro.showActionSheet.mockImplementation(
     async (opts?: { success?: (r: { tapIndex: number }) => void }) => {
