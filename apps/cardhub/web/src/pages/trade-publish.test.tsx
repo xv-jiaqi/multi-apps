@@ -195,6 +195,65 @@ describe('TradePublishPage', () => {
     );
   });
 
+  it('keeps the image link field name to its title and moves hint, error and preview out of the label (CH-250 §2-14)', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('极光骑士')).toBeInTheDocument();
+
+    const images = screen.getByRole('textbox', { name: '实物图链接（可选）' });
+    expect(images).toHaveAttribute('id', 'trade-image-urls');
+    expect(images).toHaveAttribute('aria-describedby', 'trade-images-hint trade-images-error');
+    expect(images).toHaveAccessibleDescription('每行一个 https 链接，最多 4 张');
+    // The title is the only label; hint (and later error and preview) sit outside it.
+    const title = screen.getByText('实物图链接（可选）').closest('label');
+    expect(title).toHaveAttribute('for', 'trade-image-urls');
+    expect(title?.textContent).toBe('实物图链接（可选）');
+    expect(document.getElementById('trade-images-hint')).toHaveClass('text-xs', 'text-muted');
+    expect(images.closest('label')).toBeNull();
+
+    // Clicking the title still focuses the field.
+    await user.click(screen.getByText('实物图链接（可选）'));
+    expect(images).toHaveFocus();
+
+    // Error state: the over-long link is reported through aria-describedby, not the name.
+    fireEvent.change(images, {
+      target: { value: `https://example.com/${'a'.repeat(2048)}` },
+    });
+    await user.type(screen.getByRole('textbox', { name: /联系方式/ }), 'wechat');
+    await user.click(screen.getByRole('button', { name: '发布意向' }));
+    const error = await screen.findByText(/2048/);
+    expect(error).toHaveAttribute('id', 'trade-images-error');
+    expect(error.closest('label')).toBeNull();
+    expect(images).toHaveAttribute('aria-invalid', 'true');
+    expect(images).toHaveAccessibleName('实物图链接（可选）');
+    expect(images.getAttribute('aria-describedby')).toBe('trade-images-hint trade-images-error');
+    const description = images.getAttribute('aria-describedby')?.split(' ') ?? [];
+    expect(description.map((id) => document.getElementById(id)?.textContent)).toEqual([
+      '每行一个 https 链接，最多 4 张',
+      error.textContent,
+    ]);
+  });
+
+  it('keeps the image link name free of the preview text and shows the English title only', async () => {
+    const user = userEvent.setup();
+    rootStore.locale.setLocale('en-US');
+    render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    const images = screen.getByRole('textbox', { name: /Photo links/i });
+    await user.type(images, 'https://example.com/a.png');
+    expect(screen.getByText('Photo preview')).toBeInTheDocument();
+    expect(images.closest('label')).toBeNull();
+    expect(images).toHaveAccessibleName('Photo links (optional)');
+    expect(images).toHaveAccessibleDescription('One https link per line, up to 4');
+  });
+
   it('focuses the contact field when the card is already selected', async () => {
     const user = userEvent.setup();
     render(

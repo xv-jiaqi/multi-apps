@@ -451,11 +451,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     options={TRADE_CURRENCY_VALUES.map((value) => ({ value, label: value }))}
                   />
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.imageUrls')}
-                  </span>
+                <div className="space-y-1">
+                  <label htmlFor="trade-image-urls">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.imageUrls')}
+                    </span>
+                  </label>
                   <textarea
+                    id="trade-image-urls"
                     ref={imageRef}
                     value={imageUrlsRaw}
                     onChange={(event) => setImageUrlsRaw(event.target.value)}
@@ -493,7 +496,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </ul>
                     </div>
                   ) : null}
-                </label>
+                </div>
                 <label className="block space-y-1">
                   <span className="text-xs font-medium text-neutral-600">
                     {tt('trade.publish.contact')}
