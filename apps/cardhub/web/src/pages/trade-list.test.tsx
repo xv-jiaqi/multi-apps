@@ -134,7 +134,7 @@ function SearchProbe() {
 }
 
 function renderTrade(search = '') {
-  render(
+  return render(
     <MemoryRouter initialEntries={[`/trade${search}`]}>
       <Routes>
         <Route
@@ -666,6 +666,26 @@ describe('TradeListPage contact and login return path (CH-250)', () => {
     renderTrade();
     expect(screen.getByText('-')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '登录后查看联系方式' })).not.toBeInTheDocument();
+  });
+
+  it('renders no note row, label or second login link when note is null or blank (CH-250 §2-12)', () => {
+    for (const note of [null, '', '   ', '\n\t ']) {
+      listHarness.items = [{ ...listingWithPhoto([]), contact: null, note }];
+      const view = renderTrade();
+      expect(screen.queryByText('备注')).not.toBeInTheDocument();
+      expect(view.container.querySelectorAll('dt')).toHaveLength(1);
+      expect(view.container.querySelectorAll('dd')).toHaveLength(1);
+      expect(screen.getAllByRole('link', { name: '登录后查看联系方式' })).toHaveLength(1);
+      view.unmount();
+    }
+  });
+
+  it('shows the note row with its label and line breaks when the note has text', () => {
+    listHarness.items = [{ ...listingWithPhoto([]), note: '  第一行\n第二行  ' }];
+    const view = renderTrade();
+    expect(screen.getByText('备注')).toBeInTheDocument();
+    const body = view.container.querySelector('dd.whitespace-pre-wrap');
+    expect(body?.textContent).toBe('  第一行\n第二行  ');
   });
 
   it('keeps the current filters on the login-to-publish return path', async () => {

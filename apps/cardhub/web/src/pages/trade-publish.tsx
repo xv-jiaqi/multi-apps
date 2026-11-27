@@ -511,18 +511,24 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     </p>
                   ) : null}
                 </label>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.note')}
-                  </span>
-                  <textarea
-                    value={note}
-                    onChange={(event) => setNote(event.target.value)}
-                    rows={3}
-                    maxLength={500}
-                    className="w-full resize-y rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line"
-                  />
-                </label>
+                <div className="space-y-1">
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.note')}
+                    </span>
+                    <textarea
+                      value={note}
+                      onChange={(event) => setNote(event.target.value)}
+                      rows={3}
+                      maxLength={500}
+                      aria-describedby="trade-note-hint"
+                      className="w-full resize-y rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line"
+                    />
+                  </label>
+                  <p id="trade-note-hint" className="text-xs text-muted">
+                    {tt('trade.publish.noteHint')}
+                  </p>
+                </div>
                 {formError ? (
                   <p
                     role="alert"

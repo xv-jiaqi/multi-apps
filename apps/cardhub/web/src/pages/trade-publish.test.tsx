@@ -167,6 +167,34 @@ describe('TradePublishPage', () => {
     expect(document.getElementById('trade-card')).toHaveFocus();
   });
 
+  it('describes the note field with the contact hint in both languages (CH-250 §2-13)', () => {
+    render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    const note = screen.getByRole('textbox', { name: '备注（可选，最多 500 字）' });
+    expect(note).toHaveAccessibleDescription('联系方式请填在「联系方式」栏');
+    const hint = document.getElementById('trade-note-hint');
+    expect(hint).toHaveClass('text-xs', 'text-muted');
+    expect(note.getAttribute('aria-describedby')).toBe('trade-note-hint');
+    // Outside the <label>, so the field's name stays the label text.
+    expect(note.closest('label')).not.toContainElement(hint);
+    expect(note).toHaveAccessibleName('备注（可选，最多 500 字）');
+  });
+
+  it('shows the English note hint', () => {
+    rootStore.locale.setLocale('en-US');
+    render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('textbox', { name: /^Notes/ })).toHaveAccessibleDescription(
+      'Put contact details in the Contact info field',
+    );
+  });
+
   it('focuses the contact field when the card is already selected', async () => {
     const user = userEvent.setup();
     render(
