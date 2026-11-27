@@ -12,6 +12,7 @@ import {
   optionalDeleteReason,
 } from '@repo/shared';
 import { normalizeDeleteReason, writeContentDelete } from '../audit/content-delete';
+import type { TrpcContext } from '../../trpc/context';
 import { TrpcBase } from '../../trpc/trpc-base';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
@@ -38,6 +39,16 @@ type ListingCardSummary = {
 };
 
 /**
+ * `contact` and `note` are community-only fields (CH-250 D1, CH-252): the
+ * caller must be signed in and not banned. Anonymous callers, an invalid token
+ * and banned accounts all get `null` for both, because sellers put contact
+ * details in the note too.
+ */
+export function canReadListingPrivateFields(user: TrpcContext['user']): boolean {
+  return user !== null && user.bannedAt === null;
+}
+
+/**
  * Decimal -> string keeps tRPC's inferred type stable (tRPC 11 serialises
  * Decimal to string already, but typing the conversion explicitly
  * means the client never has to disambiguate `string | Decimal`).
@@ -45,7 +56,7 @@ type ListingCardSummary = {
 function mapListing(
   row: ListingWithUser,
   cardsBySlug: Map<string, ListingCardSummary>,
-  revealContact: boolean,
+  revealPrivate: boolean,
 ) {
   return {
     id: row.id,
@@ -55,8 +66,8 @@ function mapListing(
     price: row.price === null ? null : row.price.toFixed(2),
     currency: row.currency,
     imageUrls: row.imageUrls,
-    contact: revealContact ? row.contact : null,
-    note: row.note,
+    contact: revealPrivate ? row.contact : null,
+    note: revealPrivate ? row.note : null,
     condition: row.condition,
     language: row.language,
     variantNote: row.variantNote,
@@ -72,14 +83,15 @@ function mapListing(
  * `listings.mine` row. Same shape as `mapListing`; the author's own RISKY
  * listing keeps only the status: checked text (contact, note, variant note)
  * and image URLs are withheld. Public `list` / `byCard` may return
- * `contact: null` for anonymous callers; the author's own withheld row
+ * `contact: null` and `note: null` for anonymous or banned callers (a banned
+ * author gets the same on their own visible rows); the author's own withheld row
  * still uses '' so "我的意向" does not show a sign-in link. Returns
  * an empty array for a row the viewer may not see (fail-closed; the query
  * already filters on the author, so this is a second line of defence).
  */
 function mapOwnListing(
   row: ListingWithUser,
-  visibility: { viewerId: string; surface: ContentSurface },
+  visibility: { viewerId: string; surface: ContentSurface; revealPrivate: boolean },
   cardsBySlug: Map<string, ListingCardSummary>,
 ) {
   const view = resolveSafetyView({
@@ -93,7 +105,7 @@ function mapOwnListing(
   if (view.kind === 'visible') {
     return [
       {
-        ...mapListing(row, cardsBySlug, true),
+        ...mapListing(row, cardsBySlug, visibility.revealPrivate),
         safetyStatus: authorSafetyStatus(view.safetyStatus),
       },
     ];
@@ -227,7 +239,7 @@ export class ListingsRouter {
         );
         return {
           items: sliced.map((row: ListingWithUser) =>
-            mapListing(row, cardsBySlug, Boolean(ctx.user)),
+            mapListing(row, cardsBySlug, canReadListingPrivateFields(ctx.user)),
           ),
           nextCursor: hasMore ? sliced[sliced.length - 1]!.id : null,
         };
@@ -265,7 +277,7 @@ export class ListingsRouter {
             items.map((row) => row.cardSlug),
           );
           return items.map((row: ListingWithUser) =>
-            mapListing(row, cardsBySlug, Boolean(ctx.user)),
+            mapListing(row, cardsBySlug, canReadListingPrivateFields(ctx.user)),
           );
         }),
 
@@ -286,7 +298,11 @@ export class ListingsRouter {
           prisma,
           sliced.map((row) => row.cardSlug),
         );
-        const visibility = { viewerId: ctx.user.sub, surface };
+        const visibility = {
+          viewerId: ctx.user.sub,
+          surface,
+          revealPrivate: canReadListingPrivateFields(ctx.user),
+        };
         return {
           items: sliced.flatMap((row: ListingWithUser) =>
             mapOwnListing(row, visibility, cardsBySlug),
@@ -344,7 +360,7 @@ export class ListingsRouter {
           scene: 4,
         });
         const cardsBySlug = await loadListingCards(prisma, [created.cardSlug]);
-        return mapListing(created, cardsBySlug, true);
+        return mapListing(created, cardsBySlug, canReadListingPrivateFields(ctx.user));
       }),
 
       close: t.authedProcedure

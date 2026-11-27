@@ -4,8 +4,10 @@ import { createApp } from '../src/bootstrap/create-app';
 import { PrismaService } from '../src/modules/prisma/prisma.service';
 
 /**
- * CH-250: anonymous callers must not receive listing contact text on any
- * public path. Signed-in callers receive the original string.
+ * CH-250 / CH-252: anonymous callers and banned accounts must receive neither
+ * the listing contact nor the note on any procedure that returns listings
+ * (list, byCard, mine, publish). Signed-in, non-banned callers receive both
+ * original strings.
  */
 
 let sequence = 0;
@@ -47,6 +49,9 @@ describe('listing contact visibility (CH-250)', () => {
   let prisma: PrismaService;
   let ownerToken = '';
   let viewerToken = '';
+  let bannedToken = '';
+  let bannedOwnerToken = '';
+  let bannedOwnerListingId = '';
   let cardSlug = '';
   let listingId = '';
   const contactMarker = `wx-ch250-secret-${Date.now().toString(36)}`;
@@ -61,6 +66,10 @@ describe('listing contact visibility (CH-250)', () => {
     const viewer = nextIdentity('view');
     ownerToken = (await register(owner)).token;
     viewerToken = (await register(viewer)).token;
+    const banned = await register(nextIdentity('ban'));
+    bannedToken = banned.token;
+    const bannedOwner = await register(nextIdentity('bano'));
+    bannedOwnerToken = bannedOwner.token;
 
     const suffix = `${Date.now().toString(36)}${sequence.toString(36)}`;
     const seriesSlug = `ch250-series-${suffix}`.slice(0, 64);
@@ -89,7 +98,34 @@ describe('listing contact visibility (CH-250)', () => {
     const created = resultData(published.body);
     if (!isRecord(created)) throw new Error('expected a published listing');
     expect(created.contact).toBe(contactMarker);
+    expect(created.note).toBe(noteMarker);
     listingId = expectString(created.id);
+
+    // A listing that its own author wrote before being banned.
+    const bannedOwnerPublished = await post(
+      'listings.publish',
+      {
+        cardSlug,
+        kind: 'BUY',
+        currency: 'CNY',
+        contact: `${contactMarker}-banned-owner`,
+        note: `${noteMarker}-banned-owner`,
+        imageUrls: [],
+      },
+      bannedOwnerToken,
+      '203.0.113.21',
+    );
+    expect(bannedOwnerPublished.status).toBe(200);
+    const bannedOwnerCreated = resultData(bannedOwnerPublished.body);
+    if (!isRecord(bannedOwnerCreated)) throw new Error('expected a published listing');
+    bannedOwnerListingId = expectString(bannedOwnerCreated.id);
+
+    // Context loads bannedAt from the database on every request, so a ban
+    // takes effect on tokens that were issued before it.
+    await prisma.user.updateMany({
+      where: { id: { in: [banned.id, bannedOwner.id] } },
+      data: { bannedAt: new Date() },
+    });
   });
 
   afterAll(async () => {
@@ -133,6 +169,7 @@ describe('listing contact visibility (CH-250)', () => {
   function expectNoContactLeak(body: unknown) {
     const serialized = JSON.stringify(body);
     expect(serialized).not.toContain(contactMarker);
+    expect(serialized).not.toContain(noteMarker);
   }
 
   async function expectAnonymousRedaction(path: string, body: unknown, token: string | null) {
@@ -143,7 +180,7 @@ describe('listing contact visibility (CH-250)', () => {
     const match = items.find((item) => item.id === listingId);
     expect(match).toBeDefined();
     expect(match?.contact).toBeNull();
-    expect(match?.note).toBe(noteMarker);
+    expect(match?.note).toBeNull();
     return match;
   }
 
@@ -167,6 +204,7 @@ describe('listing contact visibility (CH-250)', () => {
     expect(listed.status).toBe(200);
     const listItem = listingItems(listed.body).find((item) => item.id === listingId);
     expect(listItem?.contact).toBe(contactMarker);
+    expect(listItem?.note).toBe(noteMarker);
 
     const byCard = await query(
       'listings.byCard',
@@ -177,6 +215,7 @@ describe('listing contact visibility (CH-250)', () => {
     expect(byCard.status).toBe(200);
     const cardItem = listingItems(byCard.body).find((item) => item.id === listingId);
     expect(cardItem?.contact).toBe(contactMarker);
+    expect(cardItem?.note).toBe(noteMarker);
   });
 
   it('still returns the original contact on mine for the owner', async () => {
@@ -184,6 +223,52 @@ describe('listing contact visibility (CH-250)', () => {
     expect(mine.status).toBe(200);
     const item = listingItems(mine.body).find((row) => row.id === listingId);
     expect(item?.contact).toBe(contactMarker);
+    expect(item?.note).toBe(noteMarker);
+  });
+
+  it('returns contact: null and note: null on list and byCard for a banned account', async () => {
+    await expectAnonymousRedaction('listings.list', { limit: 20, cardSlug }, bannedToken);
+    await expectAnonymousRedaction('listings.byCard', { cardSlug, limit: 5 }, bannedToken);
+  });
+
+  it('returns contact: null and note: null on mine for a banned owner', async () => {
+    const response = await query('listings.mine', { limit: 20 }, bannedOwnerToken, '203.0.113.38');
+    expect(response.status).toBe(200);
+    expect(JSON.stringify(response.body)).not.toContain(contactMarker);
+    expect(JSON.stringify(response.body)).not.toContain(noteMarker);
+    const item = listingItems(response.body).find((row) => row.id === bannedOwnerListingId);
+    expect(item).toBeDefined();
+    expect(item?.contact).toBeNull();
+    expect(item?.note).toBeNull();
+  });
+
+  it('hides every seller contact and note from a banned account on list', async () => {
+    const response = await query(
+      'listings.list',
+      { limit: 20, cardSlug },
+      bannedOwnerToken,
+      '203.0.113.39',
+    );
+    expect(response.status).toBe(200);
+    expect(JSON.stringify(response.body)).not.toContain(contactMarker);
+    expect(JSON.stringify(response.body)).not.toContain(noteMarker);
+    const items = listingItems(response.body);
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      expect(item.contact).toBeNull();
+      expect(item.note).toBeNull();
+    }
+  });
+
+  it('does not let a banned account publish, and the rejection carries no listing text', async () => {
+    const response = await post(
+      'listings.publish',
+      { cardSlug, kind: 'SELL', currency: 'CNY', contact: 'x-banned-publish', imageUrls: [] },
+      bannedToken,
+      '203.0.113.40',
+    );
+    expect(response.status).toBe(403);
+    expect(JSON.stringify(response.body)).not.toContain(contactMarker);
   });
 
   it('rejects listings.mine without a session and does not leak contact', async () => {
@@ -231,6 +316,31 @@ describe('listing contact visibility (CH-250)', () => {
       const items = listingItems(entry);
       const match = items.find((item) => item.id === listingId);
       expect(match?.contact).toBeNull();
+    }
+  });
+
+  it('does not leak contact or note on a batched GET for a banned account', async () => {
+    const batched = await request(app.getHttpServer())
+      .get('/trpc/listings.list,listings.byCard,listings.mine')
+      .query({
+        batch: '1',
+        input: JSON.stringify({
+          0: { limit: 20, cardSlug },
+          1: { cardSlug, limit: 5 },
+          2: { limit: 20 },
+        }),
+      })
+      .set('Authorization', `Bearer ${bannedOwnerToken}`)
+      .set('X-Forwarded-For', '203.0.113.41');
+    expect(batched.status).toBe(200);
+    expectNoContactLeak(batched.body);
+    if (!Array.isArray(batched.body)) throw new Error('expected a batch body');
+    expect(batched.body).toHaveLength(3);
+    for (const entry of batched.body) {
+      for (const item of listingItems(entry)) {
+        expect(item.contact).toBeNull();
+        expect(item.note).toBeNull();
+      }
     }
   });
 });
