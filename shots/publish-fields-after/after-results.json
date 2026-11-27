@@ -1,0 +1,1054 @@
+[
+ {
+  "file": "after-publish-fields-default_1440_zh.png",
+  "state": "default",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "titleClickFocus": {
+   "variant": "trade-variant-note",
+   "price": "trade-price",
+   "contact": "trade-contact"
+  },
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-default_1440_en.png",
+  "state": "default",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "titleClickFocus": {
+   "variant": "trade-variant-note",
+   "price": "trade-price",
+   "contact": "trade-contact"
+  },
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-default_375_zh.png",
+  "state": "default",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "titleClickFocus": {
+   "variant": "trade-variant-note",
+   "price": "trade-price",
+   "contact": "trade-contact"
+  },
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-default_375_en.png",
+  "state": "default",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "titleClickFocus": {
+   "variant": "trade-variant-note",
+   "price": "trade-price",
+   "contact": "trade-contact"
+  },
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-price-error_1440_zh.png",
+  "state": "price-error",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": "trade-price-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-price-error",
+       "text": "请输入 0 到 9,999,999,999.99 之间的价格",
+       "inLabel": false
+      }
+     ]
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "请输入 0 到 9,999,999,999.99 之间的价格"
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": "请输入 0 到 9,999,999,999.99 之间的价格"
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-price-error_1440_en.png",
+  "state": "price-error",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": "trade-price-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-price-error",
+       "text": "Enter a price between 0 and 9,999,999,999.99",
+       "inLabel": false
+      }
+     ]
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "Enter a price between 0 and 9,999,999,999.99"
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": "Enter a price between 0 and 9,999,999,999.99"
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-price-error_375_zh.png",
+  "state": "price-error",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": "trade-price-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-price-error",
+       "text": "请输入 0 到 9,999,999,999.99 之间的价格",
+       "inLabel": false
+      }
+     ]
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "请输入 0 到 9,999,999,999.99 之间的价格"
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": "请输入 0 到 9,999,999,999.99 之间的价格"
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-price-error_375_en.png",
+  "state": "price-error",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": "trade-price-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-price-error",
+       "text": "Enter a price between 0 and 9,999,999,999.99",
+       "inLabel": false
+      }
+     ]
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "Enter a price between 0 and 9,999,999,999.99"
+   },
+   "contactErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": "Enter a price between 0 and 9,999,999,999.99"
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": null
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-contact-error_1440_zh.png",
+  "state": "contact-error",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": "trade-contact-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-contact-error",
+       "text": "联系方式需要 2–200 个字",
+       "inLabel": false
+      }
+     ]
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "联系方式需要 2–200 个字"
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": "联系方式需要 2–200 个字"
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-contact-error_1440_en.png",
+  "state": "contact-error",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": "trade-contact-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-contact-error",
+       "text": "Contact must be 2–200 characters",
+       "inLabel": false
+      }
+     ]
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "Contact must be 2–200 characters"
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": "Contact must be 2–200 characters"
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-contact-error_375_zh.png",
+  "state": "contact-error",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "版本备注（可选）",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "价格（可空）",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "联系方式（微信 / QQ / 邮箱…）",
+     "labelFor": "trade-contact",
+     "describedby": "trade-contact-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-contact-error",
+       "text": "联系方式需要 2–200 个字",
+       "inLabel": false
+      }
+     ]
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "联系方式需要 2–200 个字"
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "版本备注（可选）",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "价格（可空）",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "联系方式（微信 / QQ / 邮箱…）",
+     "desc": "联系方式需要 2–200 个字"
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-fields-contact-error_375_en.png",
+  "state": "contact-error",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "fields": {
+    "variant": {
+     "id": "trade-variant-note",
+     "inLabel": false,
+     "labelText": "Edition note (optional)",
+     "labelFor": "trade-variant-note",
+     "describedby": "trade-variant-note-count",
+     "invalid": null,
+     "desc": [
+      {
+       "id": "trade-variant-note-count",
+       "text": "0/40",
+       "inLabel": false
+      }
+     ]
+    },
+    "price": {
+     "id": "trade-price",
+     "inLabel": false,
+     "labelText": "Price (optional)",
+     "labelFor": "trade-price",
+     "describedby": null,
+     "invalid": "false",
+     "desc": []
+    },
+    "contact": {
+     "id": "trade-contact",
+     "inLabel": false,
+     "labelText": "Contact info (WeChat / QQ / email…)",
+     "labelFor": "trade-contact",
+     "describedby": "trade-contact-error",
+     "invalid": "true",
+     "desc": [
+      {
+       "id": "trade-contact-error",
+       "text": "Contact must be 2–200 characters",
+       "inLabel": false
+      }
+     ]
+    }
+   },
+   "count": {
+    "exists": true,
+    "id": "trade-variant-note-count",
+    "text": "0/40",
+    "live": "off",
+    "inLabel": false
+   },
+   "priceErr": {
+    "exists": false,
+    "inLabel": false,
+    "text": null
+   },
+   "contactErr": {
+    "exists": true,
+    "inLabel": false,
+    "text": "Contact must be 2–200 characters"
+   }
+  },
+  "ax": {
+   "variant": [
+    {
+     "name": "Edition note (optional)",
+     "desc": "0/40"
+    }
+   ],
+   "price": [
+    {
+     "name": "Price (optional)",
+     "desc": null
+    }
+   ],
+   "contact": [
+    {
+     "name": "Contact info (WeChat / QQ / email…)",
+     "desc": "Contact must be 2–200 characters"
+    }
+   ]
+  },
+  "overflow": true,
+  "axe": []
+ }
+]
