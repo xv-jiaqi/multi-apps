@@ -1,0 +1,238 @@
+[
+ {
+  "file": "after-publish-images-default_1440_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "titleClickFocus": "trade-image-urls",
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-default_1440_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "titleClickFocus": "trade-image-urls",
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-default_375_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "titleClickFocus": "trade-image-urls",
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-default_375_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "titleClickFocus": "trade-image-urls",
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-preview_1440_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-preview_1440_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-preview_375_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-preview_375_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4"
+   ],
+   "invalid": "false"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-error_1440_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张",
+    "图片链接最长 2048 个字符"
+   ],
+   "invalid": "true"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-error_1440_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4",
+    "Image links can be at most 2048 characters"
+   ],
+   "invalid": "true"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-error_375_zh.png",
+  "axName": [
+   "实物图链接（可选）"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "实物图链接（可选）",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "每行一个 https 链接，最多 4 张",
+    "图片链接最长 2048 个字符"
+   ],
+   "invalid": "true"
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-images-error_375_en.png",
+  "axName": [
+   "Photo links (optional)"
+  ],
+  "dom": {
+   "id": "trade-image-urls",
+   "labelText": "Photo links (optional)",
+   "inLabel": false,
+   "hintInLabel": false,
+   "errInLabel": false,
+   "desc": [
+    "One https link per line, up to 4",
+    "Image links can be at most 2048 characters"
+   ],
+   "invalid": "true"
+  },
+  "overflow": true,
+  "axe": []
+ }
+]
