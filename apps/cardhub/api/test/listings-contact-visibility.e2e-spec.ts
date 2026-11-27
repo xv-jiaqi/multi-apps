@@ -343,4 +343,51 @@ describe('listing contact visibility (CH-250)', () => {
       }
     }
   });
+
+  it('hides contact and note on mine only while the owner is banned (CH-252 v1.4)', async () => {
+    const owner = await register(nextIdentity('flip'));
+    const flipContact = `${contactMarker}-flip`;
+    const flipNote = `${noteMarker}-flip`;
+    const published = await post(
+      'listings.publish',
+      {
+        cardSlug,
+        kind: 'SELL',
+        currency: 'CNY',
+        contact: flipContact,
+        note: flipNote,
+        imageUrls: [],
+      },
+      owner.token,
+      '203.0.113.42',
+    );
+    expect(published.status).toBe(200);
+    const created = resultData(published.body);
+    if (!isRecord(created)) throw new Error('expected a published listing');
+    const flipId = expectString(created.id);
+
+    async function mineRow(ip: string) {
+      const response = await query('listings.mine', { limit: 20 }, owner.token, ip);
+      expect(response.status).toBe(200);
+      const row = listingItems(response.body).find((item) => item.id === flipId);
+      expect(row).toBeDefined();
+      return { row, text: JSON.stringify(response.body) };
+    }
+
+    const before = await mineRow('203.0.113.43');
+    expect(before.row?.contact).toBe(flipContact);
+    expect(before.row?.note).toBe(flipNote);
+
+    await prisma.user.update({ where: { id: owner.id }, data: { bannedAt: new Date() } });
+    const banned = await mineRow('203.0.113.44');
+    expect(banned.row?.contact).toBeNull();
+    expect(banned.row?.note).toBeNull();
+    expect(banned.text).not.toContain(flipContact);
+    expect(banned.text).not.toContain(flipNote);
+
+    await prisma.user.update({ where: { id: owner.id }, data: { bannedAt: null } });
+    const after = await mineRow('203.0.113.45');
+    expect(after.row?.contact).toBe(flipContact);
+    expect(after.row?.note).toBe(flipNote);
+  });
 });
