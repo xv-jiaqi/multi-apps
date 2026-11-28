@@ -306,7 +306,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                   }))}
                 />
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-neutral-600">
+                  <label
+                    id="trade-card-label"
+                    htmlFor="trade-card"
+                    className="text-xs font-medium text-neutral-600"
+                  >
                     {tt('trade.publish.card')}
                   </label>
                   {prefillQuery.isLoading && !selectedCard ? (
@@ -318,7 +322,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </div>
                     </div>
                   ) : selectedCard && !changingCard ? (
-                    <div className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3">
+                    <div
+                      className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
+                      role="group"
+                      aria-labelledby="trade-card-label"
+                    >
                       <CardThumb
                         src={selectedCard.imageUrl}
                         slug={selectedCard.slug}

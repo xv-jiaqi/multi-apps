@@ -361,6 +361,77 @@ describe('TradePublishPage', () => {
     expect(contact).toHaveAccessibleDescription('Contact must be 2–200 characters');
   });
 
+  it('names the card picker from its title in search and error states (CH-250 §2-16)', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+
+    const card = screen.getByRole('combobox', { name: '卡牌' });
+    expect(card).toHaveAttribute('id', 'trade-card');
+    expect(card).toHaveAccessibleName('卡牌');
+    const title = document.getElementById('trade-card-label');
+    expect(title).toHaveAttribute('for', 'trade-card');
+    expect(title?.textContent).toBe('卡牌');
+    await user.click(title!);
+    expect(card).toHaveFocus();
+
+    await user.click(screen.getByRole('button', { name: '发布意向' }));
+    const error = await screen.findByText('请选择一张卡牌');
+    expect(error).toHaveAttribute('id', 'trade-card-error');
+    expect(card).toHaveAttribute('aria-invalid', 'true');
+    expect(card).toHaveAttribute('aria-describedby', 'trade-card-error');
+    expect(card).toHaveAccessibleName('卡牌');
+    expect(card).toHaveAccessibleDescription('请选择一张卡牌');
+    expect(card).toHaveFocus();
+  });
+
+  it('names the selected-card group after the title and keeps Change inside it (CH-250 §2-16)', async () => {
+    render(
+      <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('极光骑士')).toBeInTheDocument();
+
+    const group = screen.getByRole('group', { name: '卡牌' });
+    expect(group).toHaveAttribute('aria-labelledby', 'trade-card-label');
+    const change = screen.getByRole('button', { name: '更换' });
+    expect(group).toContainElement(change);
+    expect(screen.queryByRole('combobox', { name: '卡牌' })).not.toBeInTheDocument();
+  });
+
+  it('uses the English card title for the search box and the selected group (CH-250 §2-16)', async () => {
+    const user = userEvent.setup();
+    rootStore.locale.setLocale('en-US');
+    const search = render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    const card = screen.getByRole('combobox', { name: 'Card' });
+    expect(card).toHaveAttribute('id', 'trade-card');
+    expect(card).toHaveAccessibleName('Card');
+    await user.click(screen.getByText('Card'));
+    expect(card).toHaveFocus();
+    await user.click(screen.getByRole('button', { name: 'Post listing' }));
+    expect(await screen.findByText('Pick a card')).toBeInTheDocument();
+    expect(card).toHaveAccessibleName('Card');
+    expect(card).toHaveAccessibleDescription('Pick a card');
+    search.unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('极光骑士')).toBeInTheDocument();
+    const group = screen.getByRole('group', { name: 'Card' });
+    expect(group).toContainElement(screen.getByRole('button', { name: 'Change' }));
+  });
+
   it('focuses the contact field when the card is already selected', async () => {
     const user = userEvent.setup();
     render(
