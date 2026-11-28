@@ -1,0 +1,2190 @@
+[
+ {
+  "file": "after-publish-card-search_1440_zh.png",
+  "state": "search",
+  "w": 1440,
+  "lang": "zh",
+  "titleClickFocus": "trade-card",
+  "ax": {
+   "combos": [
+    {
+     "name": "卡牌",
+     "desc": null,
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "卡牌",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 93,
+         "idref": "trade-card-label",
+         "text": "卡牌"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": null,
+     "invalid": "false",
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-search_1440_en.png",
+  "state": "search",
+  "w": 1440,
+  "lang": "en",
+  "titleClickFocus": "trade-card",
+  "ax": {
+   "combos": [
+    {
+     "name": "Card",
+     "desc": null,
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "Card",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 93,
+         "idref": "trade-card-label",
+         "text": "Card"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": null,
+     "invalid": "false",
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-search_375_zh.png",
+  "state": "search",
+  "w": 375,
+  "lang": "zh",
+  "titleClickFocus": "trade-card",
+  "ax": {
+   "combos": [
+    {
+     "name": "卡牌",
+     "desc": null,
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "卡牌",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 93,
+         "idref": "trade-card-label",
+         "text": "卡牌"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": null,
+     "invalid": "false",
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-search_375_en.png",
+  "state": "search",
+  "w": 375,
+  "lang": "en",
+  "titleClickFocus": "trade-card",
+  "ax": {
+   "combos": [
+    {
+     "name": "Card",
+     "desc": null,
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "Card",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 93,
+         "idref": "trade-card-label",
+         "text": "Card"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": null,
+     "invalid": "false",
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-selected_1440_zh.png",
+  "state": "selected",
+  "w": 1440,
+  "lang": "zh",
+  "tabbedToChange": true,
+  "ax": {
+   "combos": [],
+   "groups": [
+    {
+     "name": "卡牌",
+     "role": "group"
+    }
+   ],
+   "focused": {
+    "role": "button",
+    "name": "更换",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "button",
+      "name": "更换",
+      "ignored": false
+     },
+     {
+      "role": "group",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": false,
+     "id": null,
+     "name": null,
+     "describedby": null,
+     "invalid": null,
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": true,
+     "labelledby": "trade-card-label",
+     "text": "极光骑士 Aurora Knight\n\n启程 Starter\n\n更换"
+    },
+    "activeId": "BUTTON/更换"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-selected_1440_en.png",
+  "state": "selected",
+  "w": 1440,
+  "lang": "en",
+  "tabbedToChange": true,
+  "ax": {
+   "combos": [],
+   "groups": [
+    {
+     "name": "Card",
+     "role": "group"
+    }
+   ],
+   "focused": {
+    "role": "button",
+    "name": "Change",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "button",
+      "name": "Change",
+      "ignored": false
+     },
+     {
+      "role": "group",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": false,
+     "id": null,
+     "name": null,
+     "describedby": null,
+     "invalid": null,
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": true,
+     "labelledby": "trade-card-label",
+     "text": "极光骑士 Aurora Knight\n\n启程 Starter\n\nChange"
+    },
+    "activeId": "BUTTON/Change"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-selected_375_zh.png",
+  "state": "selected",
+  "w": 375,
+  "lang": "zh",
+  "tabbedToChange": true,
+  "ax": {
+   "combos": [],
+   "groups": [
+    {
+     "name": "卡牌",
+     "role": "group"
+    }
+   ],
+   "focused": {
+    "role": "button",
+    "name": "更换",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "button",
+      "name": "更换",
+      "ignored": false
+     },
+     {
+      "role": "group",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": false,
+     "id": null,
+     "name": null,
+     "describedby": null,
+     "invalid": null,
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": true,
+     "labelledby": "trade-card-label",
+     "text": "极光骑士 Aurora Knight\n\n启程 Starter\n\n更换"
+    },
+    "activeId": "BUTTON/更换"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-selected_375_en.png",
+  "state": "selected",
+  "w": 375,
+  "lang": "en",
+  "tabbedToChange": true,
+  "ax": {
+   "combos": [],
+   "groups": [
+    {
+     "name": "Card",
+     "role": "group"
+    }
+   ],
+   "focused": {
+    "role": "button",
+    "name": "Change",
+    "desc": null,
+    "ancestors": [
+     {
+      "role": "button",
+      "name": "Change",
+      "ignored": false
+     },
+     {
+      "role": "group",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "false"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": false,
+     "id": null,
+     "name": null,
+     "describedby": null,
+     "invalid": null,
+     "inLabel": false
+    },
+    "error": {
+     "exists": false,
+     "id": null,
+     "text": null,
+     "inLabel": false
+    },
+    "group": {
+     "exists": true,
+     "labelledby": "trade-card-label",
+     "text": "极光骑士 Aurora Knight\n\n启程 Starter\n\nChange"
+    },
+    "activeId": "BUTTON/Change"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-error_1440_zh.png",
+  "state": "error",
+  "w": 1440,
+  "lang": "zh",
+  "ax": {
+   "combos": [
+    {
+     "name": "卡牌",
+     "desc": "请选择一张卡牌",
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "卡牌",
+    "desc": "请选择一张卡牌",
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "true"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "describedby",
+      "value": {
+       "type": "idrefList",
+       "value": "trade-card-error",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 106,
+         "idref": "trade-card-error"
+        }
+       ]
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 98,
+         "idref": "trade-card-label",
+         "text": "卡牌"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": "trade-card-error",
+     "invalid": "true",
+     "inLabel": false
+    },
+    "error": {
+     "exists": true,
+     "id": "trade-card-error",
+     "text": "请选择一张卡牌",
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-error_1440_en.png",
+  "state": "error",
+  "w": 1440,
+  "lang": "en",
+  "ax": {
+   "combos": [
+    {
+     "name": "Card",
+     "desc": "Pick a card",
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "Card",
+    "desc": "Pick a card",
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "true"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "describedby",
+      "value": {
+       "type": "idrefList",
+       "value": "trade-card-error",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 106,
+         "idref": "trade-card-error"
+        }
+       ]
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 98,
+         "idref": "trade-card-label",
+         "text": "Card"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": "trade-card-error",
+     "invalid": "true",
+     "inLabel": false
+    },
+    "error": {
+     "exists": true,
+     "id": "trade-card-error",
+     "text": "Pick a card",
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-error_375_zh.png",
+  "state": "error",
+  "w": 375,
+  "lang": "zh",
+  "ax": {
+   "combos": [
+    {
+     "name": "卡牌",
+     "desc": "请选择一张卡牌",
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "卡牌",
+    "desc": "请选择一张卡牌",
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "卡牌",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "发布交易意向 · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "true"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "describedby",
+      "value": {
+       "type": "idrefList",
+       "value": "trade-card-error",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 103,
+         "idref": "trade-card-error"
+        }
+       ]
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 96,
+         "idref": "trade-card-label",
+         "text": "卡牌"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "卡牌"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": "trade-card-error",
+     "invalid": "true",
+     "inLabel": false
+    },
+    "error": {
+     "exists": true,
+     "id": "trade-card-error",
+     "text": "请选择一张卡牌",
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ },
+ {
+  "file": "after-publish-card-error_375_en.png",
+  "state": "error",
+  "w": 375,
+  "lang": "en",
+  "ax": {
+   "combos": [
+    {
+     "name": "Card",
+     "desc": "Pick a card",
+     "role": "combobox"
+    }
+   ],
+   "groups": [],
+   "focused": {
+    "role": "combobox",
+    "name": "Card",
+    "desc": "Pick a card",
+    "ancestors": [
+     {
+      "role": "combobox",
+      "name": "Card",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "form",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "main",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "generic",
+      "name": "",
+      "ignored": false
+     },
+     {
+      "role": "none",
+      "name": "",
+      "ignored": true
+     },
+     {
+      "role": "RootWebArea",
+      "name": "Publish a listing · Cardhub",
+      "ignored": false
+     }
+    ],
+    "rawProps": [
+     {
+      "name": "invalid",
+      "value": {
+       "type": "token",
+       "value": "true"
+      }
+     },
+     {
+      "name": "focusable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "focused",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "editable",
+      "value": {
+       "type": "token",
+       "value": "plaintext"
+      }
+     },
+     {
+      "name": "settable",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": true
+      }
+     },
+     {
+      "name": "autocomplete",
+      "value": {
+       "type": "token",
+       "value": "list"
+      }
+     },
+     {
+      "name": "hasPopup",
+      "value": {
+       "type": "token",
+       "value": "listbox"
+      }
+     },
+     {
+      "name": "required",
+      "value": {
+       "type": "boolean",
+       "value": false
+      }
+     },
+     {
+      "name": "expanded",
+      "value": {
+       "type": "booleanOrUndefined",
+       "value": false
+      }
+     },
+     {
+      "name": "describedby",
+      "value": {
+       "type": "idrefList",
+       "value": "trade-card-error",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 115,
+         "idref": "trade-card-error"
+        }
+       ]
+      }
+     },
+     {
+      "name": "labelledby",
+      "value": {
+       "type": "nodeList",
+       "relatedNodes": [
+        {
+         "backendDOMNodeId": 108,
+         "idref": "trade-card-label",
+         "text": "Card"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "dom": {
+    "label": {
+     "exists": true,
+     "id": "trade-card-label",
+     "htmlFor": "trade-card",
+     "text": "Card"
+    },
+    "input": {
+     "exists": true,
+     "id": "trade-card",
+     "name": null,
+     "describedby": "trade-card-error",
+     "invalid": "true",
+     "inLabel": false
+    },
+    "error": {
+     "exists": true,
+     "id": "trade-card-error",
+     "text": "Pick a card",
+     "inLabel": false
+    },
+    "group": {
+     "exists": false,
+     "labelledby": null,
+     "text": null
+    },
+    "activeId": "trade-card"
+   }
+  },
+  "overflow": true,
+  "axe": []
+ }
+]
