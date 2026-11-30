@@ -43,7 +43,7 @@
     "@nestjs/throttler": "^6.7.1",
     "@prisma/client": "^6.19.3",
     "@repo/shared": "workspace:*",
-    "@sentry/node": "^10.51.0",
+    "@sentry/node": "^11.19.0",
     "@trpc/server": "^11.28.0",
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
