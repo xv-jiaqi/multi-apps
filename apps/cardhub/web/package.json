@@ -22,7 +22,7 @@
     "@repo/stores": "workspace:*",
     "@repo/trpc-contract": "workspace:*",
     "@repo/ui-web": "workspace:*",
-    "@sentry/react": "^10.51.0",
+    "@sentry/react": "^11.19.0",
     "@tanstack/react-query": "^5.107.1",
     "@trpc/client": "^11.28.0",
     "@trpc/react-query": "^11.28.0",
