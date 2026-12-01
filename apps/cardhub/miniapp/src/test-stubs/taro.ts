@@ -19,6 +19,7 @@ const Taro = {
   useLaunch: (_cb: () => void) => undefined,
   useDidShow: (_cb: () => void) => undefined,
   showToast: noop,
+  showActionSheet: noop,
   setNavigationBarTitle: noop,
   navigateTo: noop,
   redirectTo: noop,
