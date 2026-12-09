@@ -933,3 +933,45 @@ describe('delete success and 404 restore focus off the dying thread', () => {
     });
   });
 });
+
+describe('blocked copy on card comment and report (CH-253 §11)', () => {
+  const newCopy = '内容未通过审核，没有发布。修改内容后可以重新提交。';
+  const blocked = () =>
+    trpcErr({ code: 'BAD_REQUEST', httpStatus: 400, appCode: 'CONTENT_BLOCKED' });
+
+  it('shows the shared blocked copy when a card comment is blocked', async () => {
+    const { container } = await mountList();
+    api.commentCreate.mockRejectedValueOnce(blocked());
+    const textarea = container.querySelector(
+      '.comment-form textarea, textarea',
+    ) as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: '好卡' } });
+    const submit = textarea
+      .closest('form, .comment-form')
+      ?.querySelector('button.primary-button') as HTMLButtonElement;
+    await act(async () => {
+      submit.click();
+    });
+    await waitFor(() =>
+      expect(container.querySelector('.comment-form__error')?.textContent).toBe(newCopy),
+    );
+    expect(container.querySelector('.comment-form__error')?.getAttribute('role')).toBe('alert');
+  });
+
+  it('shows the shared blocked copy when a report is blocked', async () => {
+    const { container } = await mountList();
+    api.reportCreate.mockRejectedValueOnce(blocked());
+    act(() => {
+      (container.querySelector('.report-entry__trigger') as HTMLElement).click();
+    });
+    await waitFor(() => expect(container.querySelector('.report-entry__form')).not.toBeNull());
+    const submit = container.querySelector(
+      '.report-entry__form button.primary-button',
+    ) as HTMLButtonElement;
+    await act(async () => {
+      submit.click();
+    });
+    await waitFor(() => expect(container.textContent).toContain(newCopy));
+    expect(container.textContent).not.toContain('请修改后再试');
+  });
+});

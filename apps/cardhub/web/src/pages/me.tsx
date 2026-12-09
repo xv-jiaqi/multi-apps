@@ -16,6 +16,7 @@ import { Breadcrumbs } from '../components/breadcrumbs';
 import { PageMeta } from '../components/page-meta';
 import { CardThumb } from '../components/card-thumb';
 import { ListingCloseControl } from '../components/listing-close-control';
+import { ReviewTag } from '../components/review-tag';
 import { SignOutAllDialog } from '../components/sign-out-all-dialog';
 import { trpc } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
@@ -95,6 +96,20 @@ function ErrorState({
       <button type="button" className="ml-2 font-medium underline" onClick={onRetry}>
         {retryLabel}
       </button>
+    </div>
+  );
+}
+
+/**
+ * CH-253 §10-2: an author's REVIEW topic gets the tag right after the title
+ * link, outside it. Other rows keep the bare link (no wrapper, same layout).
+ */
+function TopicTitleRow({ review, children }: { review: boolean; children: ReactNode }) {
+  if (!review) return children;
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {children}
+      <ReviewTag />
     </div>
   );
 }
@@ -639,12 +654,14 @@ export const MePage = observer(function MePage() {
                     }}
                     className="py-3 first:pt-0 last:pb-0 focus:outline-none"
                   >
-                    <Link
-                      to={`/forum/${topic.slug}`}
-                      className="block text-sm font-semibold text-neutral-900 hover:underline wrap-anywhere"
-                    >
-                      {topic.title}
-                    </Link>
+                    <TopicTitleRow review={topic.safetyStatus === 'review'}>
+                      <Link
+                        to={`/forum/${topic.slug}`}
+                        className="block min-w-0 text-sm font-semibold text-neutral-900 hover:underline wrap-anywhere"
+                      >
+                        {topic.title}
+                      </Link>
+                    </TopicTitleRow>
                     <p className="mt-1 text-xs text-neutral-600">
                       {tt('forum.list.replyCount', { count: topic.replyCount })} ·{' '}
                       <time dateTime={topic.createdAt} className="whitespace-nowrap">

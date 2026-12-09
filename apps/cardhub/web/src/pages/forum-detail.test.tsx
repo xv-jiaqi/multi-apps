@@ -62,6 +62,7 @@ const topicState: {
         replyCount: number;
         replies: ReplyFixture[];
         replyNextCursor: string | null;
+        safetyStatus?: 'pass' | 'review' | 'unchecked' | 'blocked';
       }
     | undefined;
 } = {
@@ -1109,5 +1110,143 @@ describe('ForumDetailPage CH-223 images', () => {
     expect(roots).toHaveLength(2);
     for (const root of roots) expectSampleFDom(root);
     expect(roots[1]!.closest('li, article')).not.toBeNull();
+  });
+});
+
+describe('ForumDetailPage author safety status (CH-253)', () => {
+  const blockedTitle = '内容未通过审核，没有发布。';
+
+  function makeBlocked() {
+    if (!topicState.data) throw new Error('fixture missing');
+    // Title and body would never arrive for a blocked topic; a non-empty
+    // value proves the page does not read them.
+    topicState.data = {
+      ...topicState.data,
+      safetyStatus: 'blocked',
+      title: 'LEAK-TITLE',
+      body: 'LEAK-BODY',
+      replies: [],
+      replyCount: 0,
+      replyNextCursor: null,
+    };
+  }
+
+  it('renders the blocked notice for the author instead of the topic (253-1, 253-2)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    rootStore.session.signIn('jwt.token', { id: 'author-1', username: 'author' });
+    makeBlocked();
+    renderPage('/forum/test-topic#reply-2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5');
+
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent(blockedTitle);
+    expect(headings[0]?.closest('[role="alert"]')).not.toBeNull();
+    const crumbs = within(screen.getByRole('navigation', { name: '面包屑导航' })).getAllByRole(
+      'listitem',
+    );
+    expect(crumbs.map((item) => item.textContent?.replace('/', '').trim())).toEqual([
+      '首页',
+      '社区论坛',
+      '未发布的话题',
+    ]);
+    expect(screen.getByText('未发布的话题')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByText('只有你能看到这条提示。改写内容后，可以发布新话题。')).toHaveClass(
+      'text-muted',
+    );
+    expect(screen.getByRole('link', { name: '发布新话题' })).toHaveAttribute('href', '/forum/new');
+    expect(document.title).toBe('未发布的话题 · Cardhub');
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+
+    const text = document.body.textContent ?? '';
+    expect(text).not.toContain('LEAK-TITLE');
+    expect(text).not.toContain('LEAK-BODY');
+    expect(screen.queryByLabelText('撰写回帖')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /举报|删除|置顶/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /编辑/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('没能直接跳到这条回复，它在下面的评论里。')).not.toBeInTheDocument();
+  });
+
+  it('uses the English copy', () => {
+    rootStore.locale.setLocale('en-US');
+    rootStore.session.signIn('jwt.token', { id: 'author-1', username: 'author' });
+    makeBlocked();
+    renderPage();
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      "This didn't pass review and wasn't published.",
+    );
+    expect(screen.getByRole('link', { name: 'New topic' })).toBeInTheDocument();
+    expect(document.title).toBe('Unpublished topic · Cardhub');
+    rootStore.locale.setLocale('zh-CN');
+  });
+
+  it('drops the new-topic button for a banned author (253-2)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    rootStore.session.signIn('jwt.token', {
+      id: 'author-1',
+      username: 'author',
+      bannedAt: '2026-12-01T00:00:00.000Z',
+    });
+    makeBlocked();
+    renderPage();
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(blockedTitle);
+    expect(screen.queryByRole('link', { name: '发布新话题' })).not.toBeInTheDocument();
+  });
+
+  it('keeps the normal page and no tag for a pass topic', () => {
+    rootStore.locale.setLocale('zh-CN');
+    renderPage();
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Test topic');
+    expect(screen.queryByText(blockedTitle)).not.toBeInTheDocument();
+    expect(screen.queryByText('审核中')).not.toBeInTheDocument();
+  });
+
+  it('keeps the not-found state when the API answers NOT_FOUND (253-3)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    topicState.isError = true;
+    topicState.error = { message: '话题不存在', data: { code: 'NOT_FOUND' } };
+    topicState.data = undefined;
+    renderPage();
+
+    expect(screen.getByText('内容不存在')).toBeInTheDocument();
+    expect(screen.queryByText(blockedTitle)).not.toBeInTheDocument();
+  });
+
+  it('tags an author review topic next to the only h1 (253-11, 253-12)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    rootStore.session.signIn('jwt.token', { id: 'author-1', username: 'author' });
+    if (!topicState.data) throw new Error('fixture missing');
+    topicState.data = { ...topicState.data, safetyStatus: 'review' };
+    renderPage();
+
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]?.textContent).toBe('Test topic');
+    const tag = screen.getByText('审核中');
+    expect(headings[0]?.contains(tag)).toBe(false);
+    expect(tag.parentElement).toBe(headings[0]?.parentElement);
+  });
+
+  it('shows the new blocked copy when a reply is blocked and keeps the text (253-15)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    rootStore.session.signIn('jwt.token', { id: 'user-current', username: 'alice' });
+    createReplyMutate.mockImplementation((_input, handlers) => {
+      handlers.onError?.({
+        message: '内容未通过审核，请修改后再试',
+        data: { code: 'BAD_REQUEST', appCode: 'CONTENT_BLOCKED' },
+      });
+    });
+    const user = userEvent.setup({ delay: null });
+    renderPage();
+
+    await user.type(screen.getByLabelText('撰写回帖'), 'blocked reply text');
+    await user.click(postReplyButton());
+
+    const alert = await screen.findByText('内容未通过审核，没有发布。修改内容后可以重新提交。');
+    expect(alert.closest('[role="alert"]')).not.toBeNull();
+    expect(screen.queryByText(/请修改后再试/)).not.toBeInTheDocument();
+    expect(screen.getByLabelText('撰写回帖')).toHaveValue('blocked reply text');
   });
 });

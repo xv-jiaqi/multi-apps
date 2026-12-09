@@ -127,7 +127,7 @@ export default observer(function ForumDetailPage() {
         mutationErrorMessage({
           locale: locale.locale,
           error,
-          copy: { [APP_ERROR_CODES.CONTENT_BLOCKED]: tt('content.blocked') },
+          copy: { [APP_ERROR_CODES.CONTENT_BLOCKED]: tt('error.app.CONTENT_BLOCKED') },
         }),
       );
     } finally {

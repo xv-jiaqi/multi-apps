@@ -306,15 +306,25 @@ describe('author-only safety view', () => {
       ['explicit web', { surface: 'web' }],
       ['default web', {}],
     ] as const)(
-      'keeps the author RISKY topic NOT_FOUND on web (%s)',
+      'gives the author of a RISKY topic only the blocked status on web (%s)',
       async (_label, extraInput) => {
         const mine = await query(
           'forum.topics.bySlug',
           { slug: topics.risky, ...extraInput },
           { token: author.token },
         );
-        expect(mine.status).toBe(404);
-        expect(errorCode(mine.body)).toBe('NOT_FOUND');
+        expect(mine.status).toBe(200);
+        const data = resultData(mine.body);
+        if (!isRecord(data)) throw new Error('expected a topic');
+        expect(data.safetyStatus).toBe('blocked');
+        expect(data.slug).toBe(topics.risky);
+        expect(data.title).toBe('');
+        expect(data.excerpt).toBe('');
+        expect(data.body).toBe('');
+        expect(data.replies).toEqual([]);
+        expect(data.replyNextCursor).toBeNull();
+        expect(data.replyCount).toBe(0);
+        expect(typeof data.editableUntil).toBe('string');
         expectNoRiskyText(mine.body);
       },
     );

@@ -133,18 +133,28 @@ describe('resolveSafetyView', () => {
     }
   });
 
-  it('hides the author RISKY rows on web', () => {
-    for (const scope of scopes) {
-      expect(
-        resolveSafetyView({
-          scope,
-          surface: 'web',
-          status: 'RISKY',
-          authorId: 'u1',
-          viewerId: 'u1',
-        }),
-      ).toEqual({ kind: 'hidden' });
-    }
+  it('gives the author the blocked status for RISKY rows on the web public scope', () => {
+    expect(
+      resolveSafetyView({
+        scope: 'public',
+        surface: 'web',
+        status: 'RISKY',
+        authorId: 'u1',
+        viewerId: 'u1',
+      }),
+    ).toEqual({ kind: 'blocked' });
+  });
+
+  it('keeps the author RISKY rows out of the web owner scope ("my" lists)', () => {
+    expect(
+      resolveSafetyView({
+        scope: 'owner',
+        surface: 'web',
+        status: 'RISKY',
+        authorId: 'u1',
+        viewerId: 'u1',
+      }),
+    ).toEqual({ kind: 'hidden' });
   });
 
   it('shows every non-RISKY row to its author on the owner scope', () => {

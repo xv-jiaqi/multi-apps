@@ -26,6 +26,8 @@ import { useAppMutationError } from '../lib/app-mutation-error';
 import { BannedNotice } from '../components/banned-notice';
 import { HashTargetNotice } from '../components/hash-target-notice';
 import { ForumSessionNotice, useForumSessionNoticeHere } from '../components/forum-session-notice';
+import { BlockedTopicNotice } from '../components/blocked-topic-notice';
+import { ReviewTag } from '../components/review-tag';
 import { discardForumDraft, saveReplyDraft, peekReplyDraft } from '../lib/forum-draft';
 import { isSessionInvalidError, subscribeSessionExpired } from '../lib/session-expiry';
 import {
@@ -715,6 +717,14 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
   }
 
   const topic = topicQuery.data;
+  // CH-253 §2-4: the API sends 'blocked' only to the author; no title or body.
+  if (topic.safetyStatus === 'blocked') {
+    return (
+      <PageShell>
+        <BlockedTopicNotice showSessionNotice />
+      </PageShell>
+    );
+  }
   const isOwner = session.user?.id === topic.author.id;
   const canDeleteTopic = isOwner || session.isAdmin;
   const editableUntilTime = new Date(topic.editableUntil).toLocaleTimeString(locale.locale, {
@@ -816,6 +826,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                       >
                         {topic.title}
                       </h1>
+                      {topic.safetyStatus === 'review' ? <ReviewTag /> : null}
                     </div>
                     {confirmingDelete?.kind !== 'topic' ? (
                       <div className="flex items-center gap-2">

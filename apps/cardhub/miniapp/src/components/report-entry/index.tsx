@@ -215,7 +215,7 @@ export function ReportEntry({ targetType, targetId, onSuccess }: ReportEntryProp
       const app = codes.appCode ?? codes.code;
       const text =
         app === 'CONTENT_BLOCKED' || app === APP_ERROR_CODES.CONTENT_BLOCKED
-          ? tt('content.blocked')
+          ? tt('error.app.CONTENT_BLOCKED')
           : app === APP_ERROR_CODES.TOO_MANY_REQUESTS
             ? tt('error.app.TOO_MANY_REQUESTS')
             : tt('report.submitFailed');

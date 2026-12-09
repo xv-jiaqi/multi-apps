@@ -8,6 +8,7 @@ import { Breadcrumbs } from '../components/breadcrumbs';
 import { PageMeta } from '../components/page-meta';
 import { TopicForm, type RestoredTopicDraft, type TopicFormValues } from '../components/topic-form';
 import { BannedNotice } from '../components/banned-notice';
+import { BlockedTopicNotice } from '../components/blocked-topic-notice';
 import { useStores } from '../stores/root-store';
 import { useAppMutationError } from '../lib/app-mutation-error';
 import { discardForumDraft, peekTopicDraft, saveTopicDraft } from '../lib/forum-draft';
@@ -74,6 +75,12 @@ export const ForumEditPage = observer(function ForumEditPage() {
       // §7-7: not an expired session, so the text is still in the form.
       if (!isSessionInvalidError(err)) discardEditDraft();
       if (err.data?.appCode === APP_ERROR_CODES.USER_BANNED) {
+        const message = presentError(err);
+        if (message) setError(message);
+        return;
+      }
+      // CH-253 §11-5: a blocked submit keeps the form text; say so, not "save failed".
+      if (err.data?.appCode === APP_ERROR_CODES.CONTENT_BLOCKED) {
         const message = presentError(err);
         if (message) setError(message);
         return;
@@ -195,6 +202,15 @@ export const ForumEditPage = observer(function ForumEditPage() {
           <div className="h-10 w-1/3 animate-pulse motion-reduce:animate-none rounded-md bg-neutral-200" />
           <div className="h-64 animate-pulse motion-reduce:animate-none rounded-md bg-neutral-200" />
         </div>
+      </PageShell>
+    );
+  }
+
+  // CH-253 §2-5: no form, and never reads topic.title.
+  if (topic?.safetyStatus === 'blocked') {
+    return (
+      <PageShell>
+        <BlockedTopicNotice />
       </PageShell>
     );
   }

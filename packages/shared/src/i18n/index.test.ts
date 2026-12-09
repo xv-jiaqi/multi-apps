@@ -270,3 +270,27 @@ describe('other count copy', () => {
     }
   });
 });
+
+describe('CH-253 content safety copy', () => {
+  it('uses one blocked-submit sentence that tells the author the next step (§11-2)', () => {
+    expect(appErrorMessage('zh-CN', 'CONTENT_BLOCKED')).toBe(
+      '内容未通过审核，没有发布。修改内容后可以重新提交。',
+    );
+    expect(appErrorMessage('en-US', 'CONTENT_BLOCKED')).toBe(
+      "This didn't pass review and wasn't published. Edit your text and submit again.",
+    );
+  });
+
+  it('keeps content.blocked and adds the blocked topic notice keys (§5)', () => {
+    expect(t('zh-CN', 'content.blocked')).toBe('内容未通过审核，没有发布。');
+    expect(t('en-US', 'content.blocked')).toBe("This didn't pass review and wasn't published.");
+    expect(t('zh-CN', 'forum.blocked.hint')).toBe(
+      '只有你能看到这条提示。改写内容后，可以发布新话题。',
+    );
+    expect(t('en-US', 'forum.blocked.hint')).toBe(
+      'Only you can see this. Rewrite your text and post a new topic.',
+    );
+    expect(t('zh-CN', 'forum.blocked.crumb')).toBe('未发布的话题');
+    expect(t('en-US', 'forum.blocked.crumb')).toBe('Unpublished topic');
+  });
+});
