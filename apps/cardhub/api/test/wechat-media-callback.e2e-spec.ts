@@ -10,7 +10,12 @@ import { Logger, type INestApplication } from '@nestjs/common';
 import * as Sentry from '@sentry/node';
 import request from 'supertest';
 import { createApp } from '../src/bootstrap/create-app';
-import { wechatSignature } from '../src/modules/content-security/content-security.callback.controller';
+import type Redis from 'ioredis';
+import {
+  callbackReplayKey,
+  wechatSignature,
+} from '../src/modules/content-security/content-security.callback.controller';
+import { REDIS_CLIENT } from '../src/modules/redis/redis.service';
 import { ContentSecurityService } from '../src/modules/content-security/content-security.service';
 import type { WechatSecCheckClient } from '../src/modules/content-security/wechat-sec-check.client';
 import { readContentSecurityEnv } from '../src/config/content-security-env';
@@ -393,6 +398,60 @@ describe('WeChat media-check callback (CH-254 AC8-10)', () => {
       expect(replay.body).toEqual({ ok: true });
       expect(await checkResult(traceId)).toBe('pending');
       expect(await topicStatus(topicId)).toBe('REVIEW');
+    });
+
+    it('processes one of two concurrent requests that share a signature but carry different trace ids', async () => {
+      const traceA = `tr-race-a-${RUN}`;
+      const traceB = `tr-race-b-${RUN}`;
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId: traceA }],
+      });
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId: traceB }],
+      });
+      const query = signedQuery();
+      const [a, b] = await Promise.all([
+        request(app.getHttpServer()).post(PATH).query(query).send(wechatPush(traceA, 'pass')),
+        request(app.getHttpServer()).post(PATH).query(query).send(wechatPush(traceB, 'pass')),
+      ]);
+      expect([a.status, b.status]).toEqual([200, 200]);
+      const results = [await checkResult(traceA), await checkResult(traceB)];
+      expect(results.filter((result) => result === 'pass')).toHaveLength(1);
+      expect(results.filter((result) => result === 'pending')).toHaveLength(1);
+    });
+
+    it('keeps the claim for 600 s after success and releases it after a 5xx', async () => {
+      const redis = app.get<Redis>(REDIS_CLIENT);
+      const traceId = `tr-claim-${RUN}`;
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId }],
+      });
+      const failing = jest
+        .spyOn(app.get(ContentSecurityService), 'handleMediaCallback')
+        .mockRejectedValueOnce(new Error('database is down'));
+      const query = signedQuery();
+      const keyOf = () => callbackReplayKey({ ...query, signature: query.signature });
+      const failed = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(traceId, 'pass'));
+      failing.mockRestore();
+      expect(failed.status).toBe(500);
+      expect(await redis.exists(keyOf())).toBe(0);
+      expect(await checkResult(traceId)).toBe('pending');
+
+      const retry = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(traceId, 'pass'));
+      expect(retry.status).toBe(200);
+      expect(await checkResult(traceId)).toBe('pass');
+      const ttl = await redis.ttl(keyOf());
+      expect(ttl).toBeGreaterThan(590);
+      expect(ttl).toBeLessThanOrEqual(600);
     });
 
     it('does not burn the nonce when processing fails, so WeChat can retry', async () => {

@@ -193,7 +193,10 @@ export class ContentSecurityCallbackController {
     }
     // Only signed requests carry a nonce. The header path is dev/staging only.
     const replayKey = auth.via === 'signature' ? auth.replayKey : null;
-    if (replayKey && (await this.replaySeen(replayKey))) return { ok: true };
+    // Claim before processing: SET NX is atomic, so two requests that share
+    // one signature (with different bodies) cannot both run. A failure below
+    // releases the claim so WeChat's retry is processed.
+    if (replayKey && !(await this.claim(replayKey))) return { ok: true };
     const { trace_id: traceId, errcode, result } = parsed.data;
     try {
       if ((errcode ?? 0) !== 0 || !result) {
@@ -202,36 +205,48 @@ export class ContentSecurityCallbackController {
         await this.contentSecurity.handleMediaCallback({ traceId, suggest: result.suggest });
       }
     } catch (error) {
+      if (replayKey) await this.release(replayKey);
       if (error instanceof TRPCError && error.code === 'NOT_FOUND') {
         throw new NotFoundException();
       }
       throw error;
     }
-    // Remembered only after processing succeeded, so a failed attempt can be
-    // retried by WeChat. Two copies racing between check and set both run;
-    // handleMediaCallback only moves a row out of pending once.
-    if (replayKey) await this.rememberReplay(replayKey);
     return { ok: true };
   }
 
-  /** Fails closed: without Redis a replay cannot be told apart, so answer 503. */
-  private async replaySeen(key: string): Promise<boolean> {
+  /**
+   * True when this request now owns the key. Fails closed: without Redis a
+   * replay cannot be told apart, so answer 503 before processing anything.
+   */
+  private async claim(key: string): Promise<boolean> {
     try {
-      return (await this.redis.exists(key)) === 1;
+      const claimed = await this.redis.set(
+        key,
+        'processing',
+        'EX',
+        CALLBACK_REPLAY_TTL_SECONDS,
+        'NX',
+      );
+      return claimed === 'OK';
     } catch {
-      throw this.redisUnavailable('exists');
+      throw this.redisUnavailable('claim');
     }
   }
 
-  private async rememberReplay(key: string): Promise<void> {
+  /** Best effort: if Redis fails here the key expires after 600 s on its own. */
+  private async release(key: string): Promise<void> {
     try {
-      await this.redis.set(key, '1', 'EX', CALLBACK_REPLAY_TTL_SECONDS, 'NX');
+      await this.redis.del(key);
     } catch {
-      throw this.redisUnavailable('set');
+      this.logger.warn(
+        `wechat callback claim not released ${JSON.stringify({
+          event: 'wechat_callback_claim_not_released',
+        })}`,
+      );
     }
   }
 
-  private redisUnavailable(op: 'exists' | 'set'): ServiceUnavailableException {
+  private redisUnavailable(op: 'claim'): ServiceUnavailableException {
     this.logger.warn(
       `wechat callback replay store unavailable ${JSON.stringify({
         event: 'wechat_callback_replay_store_unavailable',

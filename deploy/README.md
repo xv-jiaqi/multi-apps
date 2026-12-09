@@ -1177,11 +1177,14 @@ is a test path accepted only when `NODE_ENV` is not production or
 `ENV_NAME=staging`.
 
 A signed request whose `timestamp` is more than 300 s from the server clock
-gets 401 (`stale_timestamp`), so keep the API host on NTP. After a push is
-processed, the API stores `cardhub:wxcb:v1:<sha1(signature+timestamp+nonce)>`
-in Redis with `SET NX EX 600`; the same signed request again gets 200 and is
-not processed. If Redis is unreachable the callback gets 503 (fail closed) and
-WeChat retries later. Both the API request log and the Caddy access log
+gets 401 (`stale_timestamp`), so keep the API host on NTP. Before a push is
+processed, the API claims `cardhub:wxcb:v1:<sha1(signature+timestamp+nonce)>`
+in Redis with `SET key processing EX 600 NX` (atomic); a request that does
+not get the claim answers 200 and is not processed, even with another
+`trace_id`. A failed attempt (404, 5xx) deletes the claim so WeChat's retry is
+processed. If Redis is unreachable the callback gets 503 (fail closed) and
+WeChat retries later. Sentry events carry the request path without the query
+string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
 `timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
 Caddy part, revert the four `request>uri regexp` lines for those keys and run
