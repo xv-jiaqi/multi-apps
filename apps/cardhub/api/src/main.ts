@@ -3,16 +3,10 @@ import 'reflect-metadata';
 // to trace. Keeping the side-effect import on top guarantees the global hub is
 // ready by the time NestFactory.create runs.
 import * as Sentry from '@sentry/node';
+import { sentryInitOptions } from './common/sentry-options';
 
 if (process.env.SENTRY_DSN) {
-  Sentry.init({
-    dsn: process.env.SENTRY_DSN,
-    environment: process.env.SENTRY_ENVIRONMENT || process.env.NODE_ENV || 'development',
-    release: process.env.GIT_SHA?.trim() || undefined,
-    // Keep traces sampling conservative for the MVP — bump once paid tier
-    // is in place.
-    tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
-  });
+  Sentry.init(sentryInitOptions(process.env));
 }
 
 // Before routers and env schemas. Object schemas call `new Function` unless jitless is already set.
