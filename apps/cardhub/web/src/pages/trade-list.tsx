@@ -690,7 +690,7 @@ export const TradeListPage = observer(function TradeListPage() {
                                 </span>
                               )}
                             </dd>
-                            {listing.note ? (
+                            {listing.note?.trim() ? (
                               <>
                                 <dt className="text-xs uppercase tracking-widest text-muted">
                                   {tt('trade.list.note')}

@@ -306,7 +306,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                   }))}
                 />
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-neutral-600">
+                  <label
+                    id="trade-card-label"
+                    htmlFor="trade-card"
+                    className="text-xs font-medium text-neutral-600"
+                  >
                     {tt('trade.publish.card')}
                   </label>
                   {prefillQuery.isLoading && !selectedCard ? (
@@ -318,7 +322,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </div>
                     </div>
                   ) : selectedCard && !changingCard ? (
-                    <div className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3">
+                    <div
+                      className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
+                      role="group"
+                      aria-labelledby="trade-card-label"
+                    >
                       <CardThumb
                         src={selectedCard.imageUrl}
                         slug={selectedCard.slug}
@@ -407,26 +415,37 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     ]}
                   />
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.variantNote')}
-                  </span>
+                <div className="space-y-1">
+                  <label htmlFor="trade-variant-note">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.variantNote')}
+                    </span>
+                  </label>
                   <Input
+                    id="trade-variant-note"
                     value={variantNote}
                     onChange={(event) => setVariantNote(event.target.value)}
                     maxLength={40}
                     placeholder={tt('trade.publish.variantNotePlaceholder')}
+                    aria-describedby="trade-variant-note-count"
                   />
-                  <span className="block text-right text-xs text-muted" aria-live="off">
+                  <span
+                    id="trade-variant-note-count"
+                    className="block text-right text-xs text-muted"
+                    aria-live="off"
+                  >
                     {variantNote.length}/40
                   </span>
-                </label>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-[1fr_8rem]">
-                  <label className="block space-y-1">
-                    <span className="text-xs font-medium text-neutral-600">
-                      {tt('trade.publish.price')}
-                    </span>
+                  <div className="space-y-1">
+                    <label htmlFor="trade-price">
+                      <span className="text-xs font-medium text-neutral-600">
+                        {tt('trade.publish.price')}
+                      </span>
+                    </label>
                     <Input
+                      id="trade-price"
                       ref={priceRef}
                       inputMode="decimal"
                       value={price}
@@ -439,7 +458,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         {fieldErrors.price}
                       </p>
                     ) : null}
-                  </label>
+                  </div>
                   <SelectField
                     ref={currencyRef}
                     label={tt('trade.publish.currency')}
@@ -451,11 +470,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     options={TRADE_CURRENCY_VALUES.map((value) => ({ value, label: value }))}
                   />
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.imageUrls')}
-                  </span>
+                <div className="space-y-1">
+                  <label htmlFor="trade-image-urls">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.imageUrls')}
+                    </span>
+                  </label>
                   <textarea
+                    id="trade-image-urls"
                     ref={imageRef}
                     value={imageUrlsRaw}
                     onChange={(event) => setImageUrlsRaw(event.target.value)}
@@ -493,12 +515,15 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </ul>
                     </div>
                   ) : null}
-                </label>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.contact')}
-                  </span>
+                </div>
+                <div className="space-y-1">
+                  <label htmlFor="trade-contact">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.contact')}
+                    </span>
+                  </label>
                   <Input
+                    id="trade-contact"
                     ref={contactRef}
                     value={contact}
                     onChange={(event) => setContact(event.target.value)}
@@ -510,19 +535,25 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       {fieldErrors.contact}
                     </p>
                   ) : null}
-                </label>
-                <label className="block space-y-1">
-                  <span className="text-xs font-medium text-neutral-600">
-                    {tt('trade.publish.note')}
-                  </span>
-                  <textarea
-                    value={note}
-                    onChange={(event) => setNote(event.target.value)}
-                    rows={3}
-                    maxLength={500}
-                    className="w-full resize-y rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line"
-                  />
-                </label>
+                </div>
+                <div className="space-y-1">
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-neutral-600">
+                      {tt('trade.publish.note')}
+                    </span>
+                    <textarea
+                      value={note}
+                      onChange={(event) => setNote(event.target.value)}
+                      rows={3}
+                      maxLength={500}
+                      aria-describedby="trade-note-hint"
+                      className="w-full resize-y rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line"
+                    />
+                  </label>
+                  <p id="trade-note-hint" className="text-xs text-muted">
+                    {tt('trade.publish.noteHint')}
+                  </p>
+                </div>
                 {formError ? (
                   <p
                     role="alert"
