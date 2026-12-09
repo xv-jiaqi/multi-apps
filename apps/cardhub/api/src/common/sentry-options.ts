@@ -1,5 +1,7 @@
 import * as Sentry from '@sentry/node';
-import type { Breadcrumb, NodeOptions } from '@sentry/node';
+import type { Breadcrumb, ErrorEvent, NodeOptions } from '@sentry/node';
+
+type TransactionEvent = Parameters<NonNullable<NodeOptions['beforeSendTransaction']>>[0];
 
 /**
  * WeChat puts the AppSecret (`/cgi-bin/token?secret=`) and the access_token
@@ -30,6 +32,56 @@ export function scrubWechatBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
   return { ...breadcrumb, data: { ...rest, url: url.toString() } };
 }
 
+function withoutQuery(url: string): string {
+  const end = url.search(/[?#]/);
+  return end < 0 ? url : url.slice(0, end);
+}
+
+const QUERY_ATTRIBUTES: ReadonlySet<string> = new Set([
+  'url.query',
+  'url.fragment',
+  'http.query',
+  'http.fragment',
+  'query_string',
+]);
+const URL_ATTRIBUTES: ReadonlySet<string> = new Set(['url.full', 'http.url', 'url']);
+
+/** Edits span attributes in place: the event is ours until it is sent. */
+function scrubAttributes(data: Record<string, unknown> | undefined): void {
+  if (!data) return;
+  for (const [key, value] of Object.entries(data)) {
+    if (QUERY_ATTRIBUTES.has(key)) delete data[key];
+    else if (URL_ATTRIBUTES.has(key) && typeof value === 'string') data[key] = withoutQuery(value);
+  }
+}
+
+/**
+ * The HTTP server integration copies the request's URL and query string onto
+ * every event captured while it is served. For the WeChat callback that is
+ * the signed query (replayable for 300 s); for a tRPC GET it is `?input=`.
+ * Neither is wanted in Sentry (CH-254 re-review).
+ */
+function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
+  const request = event.request;
+  if (!request) return event;
+  const { query_string: _dropped, ...rest } = request;
+  return {
+    ...event,
+    request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
+  };
+}
+
+export function scrubErrorEvent(event: ErrorEvent): ErrorEvent {
+  return scrubRequest(event);
+}
+
+export function scrubTransactionEvent(event: TransactionEvent): TransactionEvent {
+  const scrubbed = scrubRequest(event);
+  scrubAttributes(scrubbed.contexts?.trace?.data);
+  for (const span of scrubbed.spans ?? []) scrubAttributes(span.data);
+  return scrubbed;
+}
+
 export function sentryInitOptions(env: Readonly<Record<string, string | undefined>>): NodeOptions {
   return {
     dsn: env.SENTRY_DSN,
@@ -42,5 +94,7 @@ export function sentryInitOptions(env: Readonly<Record<string, string | undefine
     // breadcrumb for calls to the WeChat API.
     integrations: [Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: isWechatApiUrl })],
     beforeBreadcrumb: scrubWechatBreadcrumb,
+    beforeSend: scrubErrorEvent,
+    beforeSendTransaction: scrubTransactionEvent,
   };
 }

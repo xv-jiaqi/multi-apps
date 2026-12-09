@@ -1,5 +1,10 @@
 import * as Sentry from '@sentry/node';
-import { isWechatApiUrl, scrubWechatBreadcrumb, sentryInitOptions } from './sentry-options';
+import {
+  isWechatApiUrl,
+  scrubTransactionEvent,
+  scrubWechatBreadcrumb,
+  sentryInitOptions,
+} from './sentry-options';
 
 const SECRET = 'APPSECRET_LEAK_254';
 const TOKEN = 'ACCESS_TOKEN_LEAK_254';
@@ -36,6 +41,37 @@ describe('scrubWechatBreadcrumb', () => {
   it('keeps other breadcrumbs as they are', () => {
     const crumb = fetchBreadcrumb('https://cdn.example/a.png?size=2');
     expect(scrubWechatBreadcrumb(crumb)).toEqual(crumb);
+  });
+});
+
+describe('scrubTransactionEvent', () => {
+  it('drops the query from the request, the root span and child spans', () => {
+    const event = {
+      type: 'transaction' as const,
+      request: {
+        url: 'http://api.test/internal/wechat/media-check?nonce=N1',
+        query_string: 'nonce=N1',
+      },
+      contexts: {
+        trace: {
+          trace_id: 'a'.repeat(32),
+          span_id: 'b'.repeat(16),
+          data: { 'url.full': 'http://api.test/x?nonce=N2', 'url.query': '?nonce=N2', keep: 1 },
+        },
+      },
+      spans: [
+        {
+          span_id: 'c'.repeat(16),
+          trace_id: 'a'.repeat(32),
+          start_timestamp: 1,
+          data: { 'http.query': '?nonce=N3', 'http.url': 'http://api.test/y?nonce=N3' },
+        },
+      ],
+    };
+    const sent = JSON.stringify(scrubTransactionEvent(event));
+    expect(sent).not.toMatch(/N[123]/);
+    expect(sent).toContain('http://api.test/x');
+    expect(sent).toContain('"keep":1');
   });
 });
 
