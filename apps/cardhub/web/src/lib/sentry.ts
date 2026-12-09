@@ -1,4 +1,4 @@
-import type * as SentryReact from '@sentry/react';
+import type * as SentryClientModule from './sentry-client';
 
 /**
  * CH-255 B: @sentry/react (about 175 KB raw) is no longer in the entry chunk.
@@ -8,7 +8,7 @@ import type * as SentryReact from '@sentry/react';
  * `init`, so AC7-18/AC8-6 still see an envelope within a second.
  */
 /** The two calls the app makes; the real module satisfies it. */
-type SentryClient = Pick<typeof SentryReact, 'init' | 'captureException'>;
+type SentryClient = typeof SentryClientModule;
 export type SentryLoader = () => Promise<SentryClient>;
 
 type PendingCapture = {
@@ -30,7 +30,7 @@ type SentryState =
 
 let state: SentryState = { kind: 'idle' };
 let pending: PendingCapture[] = [];
-let loader: SentryLoader = () => import('@sentry/react');
+let loader: SentryLoader = () => import('./sentry-client');
 let removeGlobalListeners: (() => void) | null = null;
 
 function nonEmpty(value: string | undefined): string | undefined {
@@ -168,5 +168,5 @@ export function resetSentryForTests({ load }: { load?: SentryLoader } = {}): voi
   removeGlobalListeners = null;
   state = { kind: 'idle' };
   pending = [];
-  loader = load ?? (() => import('@sentry/react'));
+  loader = load ?? (() => import('./sentry-client'));
 }
