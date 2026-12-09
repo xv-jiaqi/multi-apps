@@ -11,6 +11,7 @@ import {
 } from '../../config/content-security-env';
 import { PrismaService } from '../prisma/prisma.service';
 import { contentBlockedError } from './content-blocked';
+import { mergeSafetyStatus } from './visibility';
 import {
   excerptOf,
   extractHttpsImageUrls,
@@ -37,6 +38,12 @@ export const TEXT_CHECK_BUDGET_MS = 5_000;
 
 /** One submit plus one retry per image (CH-254). */
 const MEDIA_SUBMIT_ATTEMPTS = 2;
+
+/**
+ * Total wait for every image submit of one write, retries included. Images
+ * not submitted in time are marked submit-failed with reason `timeout`.
+ */
+export const MEDIA_SUBMIT_BUDGET_MS = 5_000;
 
 type CheckFailureStage = 'text' | 'media_submit';
 
@@ -199,6 +206,8 @@ export class ContentSecurityService {
     targetType: ContentSafetyTargetType;
     targetId: string;
     scene: MsgSecCheckScene;
+    /** Status the row had before this write (edits); RISKY/REVIEW is never lowered here. */
+    previousStatus?: ContentSafetyStatus;
   }): Promise<void> {
     const env = this.requireNonProductionSwitch(this.env());
     const actor = await this.prisma.user.findUnique({
@@ -226,9 +235,8 @@ export class ContentSecurityService {
     }
 
     const openid = args.decision.openid;
-    // Write every image as pending before any WeChat call. If a later
-    // submit fails, the row stays pending so a pass on the other images
-    // cannot aggregate to PASS (AC 248-4).
+    // Write every image as pending before any WeChat call, so a callback
+    // that lands mid-loop still sees the images not submitted yet (AC 248-4).
     const pendingIds: Array<{ id: string; mediaUrl: string }> = [];
     for (const mediaUrl of args.decision.pendingMedia) {
       const created = await this.writeCheck({
@@ -244,29 +252,40 @@ export class ContentSecurityService {
       });
       pendingIds.push({ id: created.id, mediaUrl });
     }
-    let anySubmitFailed = false;
-    for (const pending of pendingIds) {
-      const submitted = await this.submitMediaWithRetry({
-        env,
-        openid,
-        scene: args.scene,
-        mediaUrl: pending.mediaUrl,
-      });
-      if (!submitted.ok) {
-        // The row stays pending without a trace id, which aggregates as
-        // unchecked. The post is already saved, so this must not throw.
-        anySubmitFailed = true;
-        this.reportCheckFailure({ stage: 'media_submit', scene: args.scene, failure: submitted });
-        continue;
+    const budget = new AbortController();
+    const timer = setTimeout(() => budget.abort(), MEDIA_SUBMIT_BUDGET_MS);
+    try {
+      for (const pending of pendingIds) {
+        const submitted = await this.submitMediaWithRetry({
+          env,
+          openid,
+          scene: args.scene,
+          mediaUrl: pending.mediaUrl,
+          signal: budget.signal,
+        });
+        if (!submitted.ok) {
+          // Marked explicitly: an empty traceId alone also means "not
+          // submitted yet". The post is already saved, so this must not throw.
+          await this.prisma.contentSafetyCheck.update({
+            where: { id: pending.id },
+            data: { submitFailedAt: new Date(this.now()) },
+          });
+          this.reportCheckFailure({ stage: 'media_submit', scene: args.scene, failure: submitted });
+          continue;
+        }
+        await this.prisma.contentSafetyCheck.update({
+          where: { id: pending.id },
+          data: { traceId: submitted.traceId },
+        });
       }
-      await this.prisma.contentSafetyCheck.update({
-        where: { id: pending.id },
-        data: { traceId: submitted.traceId },
-      });
+    } finally {
+      clearTimeout(timer);
     }
-    if (anySubmitFailed) {
-      await this.recomputeTargetStatus({ targetType: args.targetType, targetId: args.targetId });
-    }
+    await this.recomputeTargetStatus({
+      targetType: args.targetType,
+      targetId: args.targetId,
+      previousStatus: args.previousStatus,
+    });
   }
 
   async handleMediaCallback(input: { traceId: string; suggest: TextSuggest }): Promise<void> {
@@ -291,7 +310,17 @@ export class ContentSecurityService {
    * WeChat pushed a media result it marks as invalid (`errcode` ≠ 0, e.g.
    * -1008 download failed). The row stays pending; log and report only.
    */
-  reportMediaResultFailure(input: { traceId: string; errcode: number | null }): void {
+  async reportMediaResultFailure(input: {
+    traceId: string;
+    errcode: number | null;
+  }): Promise<void> {
+    const check = await this.prisma.contentSafetyCheck.findUnique({
+      where: { traceId: input.traceId },
+      select: { kind: true },
+    });
+    if (!check || check.kind !== 'IMAGE') {
+      throw new TRPCError({ code: 'NOT_FOUND', message: '媒体检查记录不存在' });
+    }
     this.safeLog('warn', 'wechat media result failed', {
       event: 'wechat_media_result_failed',
       traceId: input.traceId,
@@ -498,9 +527,11 @@ export class ContentSecurityService {
     openid: string;
     scene: MsgSecCheckScene;
     mediaUrl: string;
+    signal: AbortSignal;
   }): Promise<MediaCheckSubmitResult> {
-    let submitted: MediaCheckSubmitResult = { ok: false, reason: 'http', errcode: null };
+    let submitted: MediaCheckSubmitResult = { ok: false, reason: 'timeout', errcode: null };
     for (let attempt = 0; attempt < MEDIA_SUBMIT_ATTEMPTS; attempt += 1) {
+      if (args.signal.aborted) return { ok: false, reason: 'timeout', errcode: null };
       submitted = await this.submitMedia(args);
       if (submitted.ok) return submitted;
     }
@@ -512,6 +543,7 @@ export class ContentSecurityService {
     openid: string;
     scene: MsgSecCheckScene;
     mediaUrl: string;
+    signal: AbortSignal;
   }): Promise<MediaCheckSubmitResult> {
     if (args.env.testFault === 'media_submit_failed') {
       return { ok: false, reason: 'errcode', errcode: -1 };
@@ -525,6 +557,7 @@ export class ContentSecurityService {
       scene: args.scene,
       mediaUrl: args.mediaUrl,
       mediaType: 2,
+      signal: args.signal,
     });
   }
 
@@ -560,12 +593,13 @@ export class ContentSecurityService {
   private async recomputeTargetStatus(args: {
     targetType: string;
     targetId: string;
+    previousStatus?: ContentSafetyStatus;
   }): Promise<void> {
     const checks = await this.prisma.contentSafetyCheck.findMany({
       where: { targetType: args.targetType, targetId: args.targetId },
-      select: { kind: true, result: true, traceId: true },
+      select: { kind: true, result: true, traceId: true, submitFailedAt: true },
     });
-    const next = aggregateTargetStatus(checks);
+    const next = mergeSafetyStatus(args.previousStatus, aggregateTargetStatus(checks));
     await this.updateTargetStatus(args.targetType, args.targetId, next);
   }
 
@@ -597,24 +631,44 @@ export class ContentSecurityService {
   }
 }
 
+type CheckRow = {
+  kind: ContentSafetyKind;
+  result: string;
+  traceId?: string | null;
+  submitFailedAt?: Date | null;
+};
+
+/** Where one check row stands. Only IMAGE rows can wait on WeChat. */
+export type CheckRowState =
+  | { state: 'decided'; result: string }
+  | { state: 'awaiting_submit' }
+  | { state: 'awaiting_callback'; traceId: string }
+  | { state: 'submit_failed' };
+
+export function checkRowState(row: CheckRow): CheckRowState {
+  if (row.result !== 'pending') return { state: 'decided', result: row.result };
+  if (row.submitFailedAt) return { state: 'submit_failed' };
+  if (row.traceId) return { state: 'awaiting_callback', traceId: row.traceId };
+  return { state: 'awaiting_submit' };
+}
+
 /**
- * Strictest first: risky, then a decided review. An IMAGE row still
- * `pending` without a trace id never reached WeChat (submit failed); it makes
- * the whole target unchecked even while other images wait for their callback
- * (CH-248 merge rule 3, CH-254 AC8-9). Otherwise a pending image keeps it in
- * review, and any unchecked row keeps it unchecked.
+ * Strictest first: risky, then review. An image still waiting (to be
+ * submitted, or for its callback) keeps the target in review, ahead of a
+ * failed submit: a failure must not lower REVIEW (CH-254 review). Once
+ * nothing waits, a failed submit or an unchecked row makes it unchecked
+ * (CH-248 merge rule 3, CH-254 AC8-9).
  */
-export function aggregateTargetStatus(
-  checks: readonly { kind: ContentSafetyKind; result: string; traceId?: string | null }[],
-): ContentSafetyStatus {
-  const results = checks.map((check) => check.result);
-  const submitFailed = checks.some(
-    (check) => check.kind === 'IMAGE' && check.result === 'pending' && !check.traceId,
-  );
-  if (results.includes('risky')) return 'RISKY';
-  if (results.includes('review')) return 'REVIEW';
-  if (submitFailed) return 'UNCHECKED';
-  if (results.includes('pending')) return 'REVIEW';
-  if (results.includes('unchecked')) return 'UNCHECKED';
+export function aggregateTargetStatus(checks: readonly CheckRow[]): ContentSafetyStatus {
+  const states = checks.map(checkRowState);
+  const decided = (result: string) =>
+    states.some((row) => row.state === 'decided' && row.result === result);
+  if (decided('risky')) return 'RISKY';
+  if (decided('review')) return 'REVIEW';
+  if (states.some((row) => row.state === 'awaiting_submit' || row.state === 'awaiting_callback')) {
+    return 'REVIEW';
+  }
+  if (states.some((row) => row.state === 'submit_failed')) return 'UNCHECKED';
+  if (decided('unchecked')) return 'UNCHECKED';
   return 'PASS';
 }

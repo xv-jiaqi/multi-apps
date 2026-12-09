@@ -1,4 +1,5 @@
 import { contentSecurityEnvError, readContentSecurityEnv } from './content-security-env';
+import { validateEnv } from './env.validation';
 
 describe('readContentSecurityEnv', () => {
   it('treats empty credentials and empty test switch as unconfigured', () => {
@@ -134,5 +135,30 @@ describe('contentSecurityEnvError with ENV_NAME whitelist', () => {
         errorFor({ NODE_ENV: nodeEnv, ENV_NAME: 'prod', CONTENT_SECURITY_TEST_RESULT: 'risky' }),
       ).toBeUndefined();
     }
+  });
+});
+
+describe('injected faults only take effect on staging (CH-254 review ruling)', () => {
+  const FAULTS = ['text_timeout', 'text_errcode', 'media_submit_failed'] as const;
+  const PROD_ENV = {
+    NODE_ENV: 'production',
+    JWT_SECRET: 'a-production-secret-that-is-long-enough-254',
+    DATABASE_URL: 'postgresql://cardhub@127.0.0.1:5432/cardhub',
+    PUBLIC_WEB_ORIGIN: 'https://card-hub.app',
+    CORS_ORIGIN: 'https://card-hub.app',
+  };
+
+  it.each(
+    FAULTS.flatMap((fault) => ['prod', '', 'production', 'Staging'].map((name) => [fault, name])),
+  )('refuses %s at startup when NODE_ENV=production and ENV_NAME=%j', (fault, envName) => {
+    expect(() =>
+      validateEnv({ ...PROD_ENV, ENV_NAME: envName, CONTENT_SECURITY_TEST_RESULT: fault }),
+    ).toThrow('CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production');
+  });
+
+  it.each(FAULTS)('accepts %s on staging', (fault) => {
+    expect(() =>
+      validateEnv({ ...PROD_ENV, ENV_NAME: 'staging', CONTENT_SECURITY_TEST_RESULT: fault }),
+    ).not.toThrow();
   });
 });

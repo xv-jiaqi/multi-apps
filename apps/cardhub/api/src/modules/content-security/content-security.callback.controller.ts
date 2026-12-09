@@ -7,18 +7,22 @@ import {
   Header,
   Headers,
   HttpCode,
+  Inject,
   Logger,
   NotFoundException,
   Post,
   Query,
   Req,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
 import { TRPCError } from '@trpc/server';
 import type { Request } from 'express';
+import type Redis from 'ioredis';
 import { z } from 'zod';
 import { readContentSecurityEnv, type ContentSecurityEnv } from '../../config/content-security-env';
+import { REDIS_CLIENT } from '../redis/redis.service';
 import { ContentSecurityService } from './content-security.service';
 
 /**
@@ -50,12 +54,37 @@ export type CallbackAuthFailure =
   | 'token_unset'
   | 'missing_signature'
   | 'bad_signature'
+  | 'stale_timestamp'
   | 'header_not_allowed'
   | 'bad_header_token';
 
 export type CallbackAuth =
-  | { ok: true; via: 'signature' | 'header' }
+  | { ok: true; via: 'signature'; replayKey: string }
+  | { ok: true; via: 'header' }
   | { ok: false; reason: CallbackAuthFailure };
+
+/** A signed request older or newer than this is refused (CH-254 review). */
+export const CALLBACK_MAX_SKEW_SECONDS = 300;
+
+/** How long a processed signed request is remembered; covers the whole skew window. */
+export const CALLBACK_REPLAY_TTL_SECONDS = 600;
+
+const CALLBACK_REPLAY_PREFIX = 'cardhub:wxcb:v1:';
+
+type SignedQuery = z.infer<typeof signatureQuerySchema>;
+
+/** Redis key for one signed request. The signature is lowercased first. */
+export function callbackReplayKey(query: SignedQuery): string {
+  const digest = createHash('sha1')
+    .update(query.signature.toLowerCase() + query.timestamp + query.nonce)
+    .digest('hex');
+  return CALLBACK_REPLAY_PREFIX + digest;
+}
+
+function timestampFresh(timestamp: string, nowMs: number): boolean {
+  if (!/^[0-9]{1,12}$/.test(timestamp)) return false;
+  return Math.abs(nowMs / 1000 - Number(timestamp)) <= CALLBACK_MAX_SKEW_SECONDS;
+}
 
 type CallbackAuthEnv = Pick<ContentSecurityEnv, 'callbackToken' | 'nodeEnv' | 'envName'>;
 
@@ -82,32 +111,38 @@ function hasSignatureParams(query: unknown): boolean {
   return 'signature' in query || 'timestamp' in query || 'nonce' in query;
 }
 
-function signatureMatches(token: string, query: unknown): boolean {
-  const parsed = signatureQuerySchema.safeParse(query);
-  if (!parsed.success) return false;
+function authorizeSignature(args: { token: string; query: unknown; nowMs: number }): CallbackAuth {
+  const parsed = signatureQuerySchema.safeParse(args.query);
+  if (!parsed.success) return { ok: false, reason: 'bad_signature' };
   const expected = wechatSignature({
-    token,
+    token: args.token,
     timestamp: parsed.data.timestamp,
     nonce: parsed.data.nonce,
   });
-  return sameSecret(expected, parsed.data.signature.toLowerCase());
+  if (!sameSecret(expected, parsed.data.signature.toLowerCase())) {
+    return { ok: false, reason: 'bad_signature' };
+  }
+  if (!timestampFresh(parsed.data.timestamp, args.nowMs)) {
+    return { ok: false, reason: 'stale_timestamp' };
+  }
+  return { ok: true, via: 'signature', replayKey: callbackReplayKey(parsed.data) };
 }
 
 /**
  * Signature first: WeChat sends `signature`, `timestamp` and `nonce` as
  * query parameters and no custom header. An empty token authorizes nothing.
+ * A signed timestamp more than 300 s from `nowMs` is refused.
  */
 export function authorizeCallback(args: {
   env: CallbackAuthEnv;
   query: unknown;
+  nowMs: number;
   headerToken: string | undefined;
 }): CallbackAuth {
   const token = args.env.callbackToken;
   if (!token) return { ok: false, reason: 'token_unset' };
   if (hasSignatureParams(args.query)) {
-    return signatureMatches(token, args.query)
-      ? { ok: true, via: 'signature' }
-      : { ok: false, reason: 'bad_signature' };
+    return authorizeSignature({ token, query: args.query, nowMs: args.nowMs });
   }
   if (args.headerToken === undefined || args.headerToken === '') {
     return { ok: false, reason: 'missing_signature' };
@@ -123,14 +158,17 @@ export function authorizeCallback(args: {
 export class ContentSecurityCallbackController {
   private readonly logger = new Logger(ContentSecurityCallbackController.name);
 
-  constructor(private readonly contentSecurity: ContentSecurityService) {}
+  constructor(
+    private readonly contentSecurity: ContentSecurityService,
+    @Inject(REDIS_CLIENT) private readonly redis: Redis,
+  ) {}
 
   /** WeChat's server URL verification: echo `echostr` for a correct signature. */
   @Get('media-check')
   @Header('Content-Type', 'text/plain; charset=utf-8')
   handshake(@Query() query: unknown, @Req() req: Request): string {
     const env = readContentSecurityEnv();
-    const auth = authorizeCallback({ env, query, headerToken: undefined });
+    const auth = authorizeCallback({ env, query, nowMs: Date.now(), headerToken: undefined });
     const parsed = handshakeQuerySchema.safeParse(query);
     if (!auth.ok || auth.via !== 'signature' || !parsed.success) {
       this.reject({ req, reason: auth.ok ? 'missing_signature' : auth.reason });
@@ -147,26 +185,60 @@ export class ContentSecurityCallbackController {
     @Req() req: Request,
   ) {
     const env = readContentSecurityEnv();
-    const auth = authorizeCallback({ env, query, headerToken });
+    const auth = authorizeCallback({ env, query, nowMs: Date.now(), headerToken });
     if (!auth.ok) this.reject({ req, reason: auth.reason });
     const parsed = callbackBodySchema.safeParse(body);
     if (!parsed.success) {
       throw new BadRequestException();
     }
+    // Only signed requests carry a nonce. The header path is dev/staging only.
+    const replayKey = auth.via === 'signature' ? auth.replayKey : null;
+    if (replayKey && (await this.replaySeen(replayKey))) return { ok: true };
     const { trace_id: traceId, errcode, result } = parsed.data;
-    if ((errcode ?? 0) !== 0 || !result) {
-      this.contentSecurity.reportMediaResultFailure({ traceId, errcode: errcode ?? null });
-      return { ok: true };
-    }
     try {
-      await this.contentSecurity.handleMediaCallback({ traceId, suggest: result.suggest });
+      if ((errcode ?? 0) !== 0 || !result) {
+        await this.contentSecurity.reportMediaResultFailure({ traceId, errcode: errcode ?? null });
+      } else {
+        await this.contentSecurity.handleMediaCallback({ traceId, suggest: result.suggest });
+      }
     } catch (error) {
       if (error instanceof TRPCError && error.code === 'NOT_FOUND') {
         throw new NotFoundException();
       }
       throw error;
     }
+    // Remembered only after processing succeeded, so a failed attempt can be
+    // retried by WeChat. Two copies racing between check and set both run;
+    // handleMediaCallback only moves a row out of pending once.
+    if (replayKey) await this.rememberReplay(replayKey);
     return { ok: true };
+  }
+
+  /** Fails closed: without Redis a replay cannot be told apart, so answer 503. */
+  private async replaySeen(key: string): Promise<boolean> {
+    try {
+      return (await this.redis.exists(key)) === 1;
+    } catch {
+      throw this.redisUnavailable('exists');
+    }
+  }
+
+  private async rememberReplay(key: string): Promise<void> {
+    try {
+      await this.redis.set(key, '1', 'EX', CALLBACK_REPLAY_TTL_SECONDS, 'NX');
+    } catch {
+      throw this.redisUnavailable('set');
+    }
+  }
+
+  private redisUnavailable(op: 'exists' | 'set'): ServiceUnavailableException {
+    this.logger.warn(
+      `wechat callback replay store unavailable ${JSON.stringify({
+        event: 'wechat_callback_replay_store_unavailable',
+        op,
+      })}`,
+    );
+    return new ServiceUnavailableException();
   }
 
   /** One log line per rejected callback: source IP and reason, never the body. */

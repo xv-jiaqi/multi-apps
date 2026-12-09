@@ -238,8 +238,9 @@ model Comment {
 
 model Topic {
   id        String    @id @default(uuid())
-  // slug = slugify(title) + "-" + 6-char nanoid suffix to keep the URL stable
-  // even if the author edits the title within the 5-minute window.
+  // New slugs (CH-254): topicSlug() = "topic-" + 10 random [a-z0-9], nothing
+  // from the title, so edits never change the URL. Older rows keep their old
+  // slugify(title) + suffix shape.
   slug      String    @unique
   title     String
   body      String
@@ -441,6 +442,9 @@ model ContentSafetyCheck {
   traceId       String?           @unique
   createdAt     DateTime          @default(now())
   decidedAt     DateTime?
+  // IMAGE only: mediaCheckAsync submit failed after its retry (CH-254). The
+  // row stays result = 'pending' without a traceId.
+  submitFailedAt DateTime?
 
   actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
 

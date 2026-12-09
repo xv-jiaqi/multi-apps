@@ -27,8 +27,8 @@ const PATH = '/internal/wechat/media-check';
 const BODY_MARKER = 'CALLBACK_BODY_MARKER_254';
 const RUN = Date.now().toString(36);
 
-function signedQuery(token = TOKEN) {
-  const timestamp = String(Math.floor(Date.now() / 1000));
+function signedQuery(token = TOKEN, skewSeconds = 0) {
+  const timestamp = String(Math.floor(Date.now() / 1000) + skewSeconds);
   const nonce = String(Math.floor(Math.random() * 1e9));
   return { signature: wechatSignature({ token, timestamp, nonce }), timestamp, nonce };
 }
@@ -342,6 +342,125 @@ describe('WeChat media-check callback (CH-254 AC8-10)', () => {
     });
   });
 
+  describe('replay protection (CH-254 review #3)', () => {
+    it('rejects a signature whose timestamp is more than 300 s off, on POST and GET', async () => {
+      const traceId = `tr-stale-${RUN}`;
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId }],
+      });
+      for (const skew of [-301, 301]) {
+        const post = await request(app.getHttpServer())
+          .post(PATH)
+          .query(signedQuery(TOKEN, skew))
+          .send(wechatPush(traceId, 'pass'));
+        expect(post.status).toBe(401);
+        const get = await request(app.getHttpServer())
+          .get(PATH)
+          .query({ ...signedQuery(TOKEN, skew), echostr: 'echo-stale' });
+        expect(get.status).toBe(401);
+        expect(get.text).not.toContain('echo-stale');
+      }
+      expect(await checkResult(traceId)).toBe('pending');
+      expect(warnings().filter((line) => line.reason === 'stale_timestamp')).toHaveLength(4);
+    });
+
+    it('answers 200 to a replayed signed request without processing it again', async () => {
+      const traceId = `tr-replay-${RUN}`;
+      const topicId = await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId }],
+      });
+      const query = signedQuery();
+      const first = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(traceId, 'pass'));
+      expect(first.status).toBe(200);
+      expect(await checkResult(traceId)).toBe('pass');
+
+      // Put the row back so a second processing would be visible.
+      await prisma.contentSafetyCheck.update({
+        where: { traceId },
+        data: { result: 'pending', decidedAt: null },
+      });
+      await prisma.topic.update({ where: { id: topicId }, data: { safetyStatus: 'REVIEW' } });
+      const replay = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(traceId, 'pass'));
+      expect(replay.status).toBe(200);
+      expect(replay.body).toEqual({ ok: true });
+      expect(await checkResult(traceId)).toBe('pending');
+      expect(await topicStatus(topicId)).toBe('REVIEW');
+    });
+
+    it('does not burn the nonce when processing fails, so WeChat can retry', async () => {
+      const query = signedQuery();
+      const missing = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(`tr-not-yet-${RUN}`, 'pass'));
+      expect(missing.status).toBe(404);
+      const traceId = `tr-not-yet-${RUN}`;
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId }],
+      });
+      const retry = await request(app.getHttpServer())
+        .post(PATH)
+        .query(query)
+        .send(wechatPush(traceId, 'pass'));
+      expect(retry.status).toBe(200);
+      expect(await checkResult(traceId)).toBe('pass');
+    });
+
+    it('answers 404 to a failed result for an unknown trace id and reports nothing', async () => {
+      const response = await request(app.getHttpServer())
+        .post(PATH)
+        .query(signedQuery())
+        .send({
+          ...wechatPush(`tr-unknown-1008-${RUN}`, 'pass'),
+          errcode: -1008,
+          result: undefined,
+        });
+      expect(response.status).toBe(404);
+      expect(Sentry.captureMessage).not.toHaveBeenCalled();
+      expect(warnings().filter((line) => line.event === 'wechat_media_result_failed')).toHaveLength(
+        0,
+      );
+    });
+
+    it('fails closed with 503 when Redis is down, without touching the row', async () => {
+      const traceId = `tr-redis-down-${RUN}`;
+      await topicWithChecks({
+        status: 'REVIEW',
+        checks: [{ kind: 'IMAGE', result: 'pending', traceId }],
+      });
+      const previousHost = process.env.REDIS_HOST;
+      const previousPort = process.env.REDIS_PORT;
+      process.env.REDIS_HOST = '127.0.0.1';
+      process.env.REDIS_PORT = '6390';
+      let deadApp: INestApplication | undefined;
+      try {
+        deadApp = await createApp();
+        await deadApp.init();
+        const response = await request(deadApp.getHttpServer())
+          .post(PATH)
+          .query(signedQuery())
+          .send(wechatPush(traceId, 'pass'));
+        expect(response.status).toBe(503);
+        expect(await checkResult(traceId)).toBe('pending');
+      } finally {
+        await deadApp?.close();
+        if (previousHost === undefined) delete process.env.REDIS_HOST;
+        else process.env.REDIS_HOST = previousHost;
+        if (previousPort === undefined) delete process.env.REDIS_PORT;
+        else process.env.REDIS_PORT = previousPort;
+      }
+    });
+  });
+
   describe('parser errors', () => {
     it('answers 413 to an oversized body without echoing it', async () => {
       const response = await request(app.getHttpServer())
@@ -414,7 +533,7 @@ describe('media submit failure through topics.create (CH-254 AC8-9, database sta
     await app?.close();
   });
 
-  it('keeps a topic with 1 of 3 failed image submits unchecked and hidden on miniapp', async () => {
+  it('holds a topic with 1 of 3 failed submits in review, then unchecked once the others pass', async () => {
     const submits: string[] = [];
     const wechat: WechatSecCheckClient = {
       msgSecCheck: async () => ({ ok: true, suggest: 'pass' }),
@@ -454,18 +573,28 @@ describe('media submit failure through topics.create (CH-254 AC8-9, database sta
     if (typeof slug !== 'string') throw new Error('expected a slug');
 
     const topic = await prisma.topic.findUniqueOrThrow({ where: { slug } });
-    expect(topic.safetyStatus).toBe('UNCHECKED');
+    // a and c still wait for their callback, which outranks b's failure.
+    expect(topic.safetyStatus).toBe('REVIEW');
     const images = await prisma.contentSafetyCheck.findMany({
       where: { targetType: 'TOPIC', targetId: topic.id, kind: 'IMAGE' },
       orderBy: { mediaUrl: 'asc' },
     });
-    expect(images.map((row) => [row.result, row.traceId !== null])).toEqual([
-      ['pending', true],
-      ['pending', false],
-      ['pending', true],
+    expect(
+      images.map((row) => [row.result, row.traceId !== null, row.submitFailedAt !== null]),
+    ).toEqual([
+      ['pending', true, false],
+      ['pending', false, true],
+      ['pending', true, false],
     ]);
     expect(submits.filter((url) => url.endsWith('b.png'))).toHaveLength(2);
     expect(jest.mocked(Sentry.captureMessage)).toHaveBeenCalledTimes(1);
+
+    const service = app.get(ContentSecurityService);
+    await service.handleMediaCallback({ traceId: `tr-${RUN}-a`, suggest: 'pass' });
+    await service.handleMediaCallback({ traceId: `tr-${RUN}-c`, suggest: 'pass' });
+    expect((await prisma.topic.findUniqueOrThrow({ where: { slug } })).safetyStatus).toBe(
+      'UNCHECKED',
+    );
 
     const miniapp = await request(app.getHttpServer())
       .get(`/trpc/forum.topics.bySlug?input=${encodeURIComponent(JSON.stringify({ slug }))}`)

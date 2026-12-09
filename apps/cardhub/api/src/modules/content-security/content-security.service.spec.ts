@@ -9,7 +9,11 @@ jest.mock('@sentry/node', () => {
 import * as Sentry from '@sentry/node';
 import { APP_ERROR_CODES } from '@repo/shared';
 import type { PrismaService } from '../prisma/prisma.service';
-import { ContentSecurityService, aggregateTargetStatus } from './content-security.service';
+import {
+  ContentSecurityService,
+  MEDIA_SUBMIT_BUDGET_MS,
+  aggregateTargetStatus,
+} from './content-security.service';
 import type { ContentSecurityEnv } from '../../config/content-security-env';
 import type { WechatSecCheckClient } from './wechat-sec-check.client';
 
@@ -98,6 +102,7 @@ function makeStatefulService(args: { env: ContentSecurityEnv; wechat?: WechatSec
     traceId?: string | null;
     mediaUrl?: string | null;
     decidedAt?: Date | null;
+    submitFailedAt?: Date | null;
   };
   const checks: CheckRow[] = [];
   let listingStatus: string | undefined;
@@ -387,12 +392,20 @@ describe('ContentSecurityService.finalizeWrite and media callback', () => {
     });
     expect(decision.safetyStatus).toBe('REVIEW');
 
+    contentSafetyCheckFindMany.mockResolvedValueOnce([
+      { kind: 'TEXT', result: 'pass', traceId: null, submitFailedAt: null },
+      { kind: 'IMAGE', result: 'pending', traceId: 'tr-x', submitFailedAt: null },
+    ]);
     await service.finalizeWrite({
       decision,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-1',
       scene: 4,
+    });
+    expect(listingUpdate).toHaveBeenLastCalledWith({
+      where: { id: 'listing-1' },
+      data: { safetyStatus: 'REVIEW' },
     });
     const mediaLog = contentSafetyCheckCreate.mock.calls.find(
       (call) => call[0]?.data?.kind === 'IMAGE',
@@ -696,6 +709,7 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
     const image = checks.find((row) => row.kind === 'IMAGE');
     expect(image).toMatchObject({ result: 'pending' });
     expect(image?.traceId ?? null).toBeNull();
+    expect(image?.submitFailedAt).toBeInstanceOf(Date);
     expect(listingStatus()).toBe('UNCHECKED');
     const failures = logs.filter((log) => log.event === FAILURE_EVENT);
     expect(failures).toHaveLength(1);
@@ -727,7 +741,8 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
       ],
       targetId: 'listing-f3',
     });
-    expect(listingStatus()).toBe('UNCHECKED');
+    // a and c are still waiting for their callback, which outranks b's failure.
+    expect(listingStatus()).toBe('REVIEW');
     expect(captureMessage()).toHaveBeenCalledTimes(1);
 
     await service.handleMediaCallback({ traceId: 'tr-a', suggest: 'pass' });
@@ -749,7 +764,8 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
     });
     await writeListing({ service, images: ['https://cdn.example/a.png'], targetId: 'listing-f4' });
     expect(checks.find((row) => row.kind === 'IMAGE')?.traceId).toBe('tr-retry');
-    expect(listingStatus()).toBeUndefined();
+    expect(checks.find((row) => row.kind === 'IMAGE')?.submitFailedAt ?? null).toBeNull();
+    expect(listingStatus()).toBe('REVIEW');
     expect(captureMessage()).not.toHaveBeenCalled();
   });
 
@@ -766,6 +782,162 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
   });
 });
 
+describe('media submit failures must not lower REVIEW (CH-254 review #1)', () => {
+  function deferred<T>() {
+    let resolve: (value: T) => void = () => undefined;
+    const promise = new Promise<T>((done) => {
+      resolve = done;
+    });
+    return { promise, resolve };
+  }
+
+  it('scenario A: an edit adds an image that fails while an earlier image awaits its callback', async () => {
+    const wechat: WechatSecCheckClient = {
+      msgSecCheck: jest.fn(),
+      mediaCheckAsync: jest.fn(async ({ mediaUrl }: { mediaUrl: string }) =>
+        mediaUrl.endsWith('b.png')
+          ? { ok: false as const, reason: 'http' as const, errcode: null }
+          : { ok: true as const, traceId: `tr-a-${Math.random()}` },
+      ),
+    };
+    const { service, listingStatus } = makeStatefulService({
+      env: credentialEnv({ testResult: 'pass' }),
+      wechat,
+    });
+    const first = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['v1'],
+      imageUrls: ['https://cdn.example/a.png'],
+      targetType: 'LISTING',
+    });
+    await service.finalizeWrite({
+      decision: first,
+      actorId: 'u-alice',
+      targetType: 'LISTING',
+      targetId: 'listing-edit',
+      scene: 3,
+    });
+    expect(listingStatus()).toBe('REVIEW');
+
+    const edit = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['v2'],
+      imageUrls: ['https://cdn.example/a.png', 'https://cdn.example/b.png'],
+      targetType: 'LISTING',
+    });
+    await service.finalizeWrite({
+      decision: edit,
+      actorId: 'u-alice',
+      targetType: 'LISTING',
+      targetId: 'listing-edit',
+      scene: 3,
+      previousStatus: 'REVIEW',
+    });
+    expect(listingStatus()).toBe('REVIEW');
+  });
+
+  it('scenario B: a callback that lands while another image is still being submitted', async () => {
+    const slowB = deferred<{ ok: true; traceId: string }>();
+    let statusDuringSubmit: string | undefined;
+    const wechat: WechatSecCheckClient = {
+      msgSecCheck: jest.fn(),
+      mediaCheckAsync: jest.fn(async ({ mediaUrl }: { mediaUrl: string }) => {
+        if (mediaUrl.endsWith('a.png')) return { ok: true as const, traceId: 'tr-race-a' };
+        await state.service.handleMediaCallback({ traceId: 'tr-race-a', suggest: 'pass' });
+        statusDuringSubmit = state.listingStatus();
+        return slowB.promise;
+      }),
+    };
+    const state = makeStatefulService({ env: credentialEnv({ testResult: 'pass' }), wechat });
+    const service = state.service;
+    const decision = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['race'],
+      imageUrls: ['https://cdn.example/a.png', 'https://cdn.example/b.png'],
+      targetType: 'LISTING',
+    });
+    const finalize = service.finalizeWrite({
+      decision,
+      actorId: 'u-alice',
+      targetType: 'LISTING',
+      targetId: 'listing-race',
+      scene: 3,
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    slowB.resolve({ ok: true, traceId: 'tr-race-b' });
+    await finalize;
+    expect(statusDuringSubmit).toBe('REVIEW');
+    expect(state.listingStatus()).toBe('REVIEW');
+    await service.handleMediaCallback({ traceId: 'tr-race-b', suggest: 'pass' });
+    expect(state.listingStatus()).toBe('PASS');
+  });
+
+  it('keeps RISKY after an edit whose new image fails', async () => {
+    const wechat: WechatSecCheckClient = {
+      msgSecCheck: jest.fn(),
+      mediaCheckAsync: jest.fn().mockResolvedValue({ ok: false, reason: 'http', errcode: null }),
+    };
+    const { service, checks, listingStatus } = makeStatefulService({
+      env: credentialEnv({ testResult: 'pass' }),
+      wechat,
+    });
+    checks.push({
+      id: 'old-risky',
+      kind: 'IMAGE',
+      result: 'risky',
+      targetType: 'LISTING',
+      targetId: 'listing-risky',
+      traceId: 'tr-old',
+    });
+    const decision = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['edit'],
+      imageUrls: ['https://cdn.example/b.png'],
+      targetType: 'LISTING',
+    });
+    await service.finalizeWrite({
+      decision,
+      actorId: 'u-alice',
+      targetType: 'LISTING',
+      targetId: 'listing-risky',
+      scene: 3,
+      previousStatus: 'RISKY',
+    });
+    expect(listingStatus()).toBe('RISKY');
+  });
+
+  it('keeps a previous REVIEW even when no row backs it', async () => {
+    const wechat: WechatSecCheckClient = {
+      msgSecCheck: jest.fn(),
+      mediaCheckAsync: jest.fn().mockResolvedValue({ ok: false, reason: 'http', errcode: null }),
+    };
+    const { service, listingStatus } = makeStatefulService({
+      env: credentialEnv({ testResult: 'pass' }),
+      wechat,
+    });
+    const decision = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['edit'],
+      imageUrls: ['https://cdn.example/b.png'],
+      targetType: 'LISTING',
+    });
+    await service.finalizeWrite({
+      decision,
+      actorId: 'u-alice',
+      targetType: 'LISTING',
+      targetId: 'listing-held',
+      scene: 3,
+      previousStatus: 'REVIEW',
+    });
+    expect(listingStatus()).toBe('REVIEW');
+  });
+});
+
 describe('aggregateTargetStatus', () => {
   it('stays in review while any image is pending', () => {
     expect(
@@ -776,21 +948,39 @@ describe('aggregateTargetStatus', () => {
     ).toBe('REVIEW');
   });
 
-  it('treats an image whose submit failed (pending, no trace id) as unchecked', () => {
+  it('treats an image marked submit-failed as unchecked once nothing awaits a callback', () => {
     expect(
       aggregateTargetStatus([
-        { kind: 'TEXT', result: 'pass', traceId: null },
-        { kind: 'IMAGE', result: 'pass', traceId: 'tr-a' },
-        { kind: 'IMAGE', result: 'pending', traceId: null },
+        { kind: 'TEXT', result: 'pass', traceId: null, submitFailedAt: null },
+        { kind: 'IMAGE', result: 'pass', traceId: 'tr-a', submitFailedAt: null },
+        { kind: 'IMAGE', result: 'pending', traceId: null, submitFailedAt: new Date() },
       ]),
     ).toBe('UNCHECKED');
+  });
+
+  it('keeps review while an image awaits its callback, even next to a failed submit', () => {
+    expect(
+      aggregateTargetStatus([
+        { kind: 'IMAGE', result: 'pending', traceId: 'tr-a', submitFailedAt: null },
+        { kind: 'IMAGE', result: 'pending', traceId: null, submitFailedAt: new Date() },
+      ]),
+    ).toBe('REVIEW');
+  });
+
+  it('keeps review for an image not submitted yet (no trace id, no failure mark)', () => {
+    expect(
+      aggregateTargetStatus([
+        { kind: 'IMAGE', result: 'pass', traceId: 'tr-a', submitFailedAt: null },
+        { kind: 'IMAGE', result: 'pending', traceId: null, submitFailedAt: null },
+      ]),
+    ).toBe('REVIEW');
   });
 
   it('keeps review ahead of a failed submit', () => {
     expect(
       aggregateTargetStatus([
-        { kind: 'TEXT', result: 'review', traceId: null },
-        { kind: 'IMAGE', result: 'pending', traceId: null },
+        { kind: 'TEXT', result: 'review', traceId: null, submitFailedAt: null },
+        { kind: 'IMAGE', result: 'pending', traceId: null, submitFailedAt: new Date() },
       ]),
     ).toBe('REVIEW');
   });
@@ -973,5 +1163,95 @@ describe('ContentSecurityService.recordMiniappVisit', () => {
     });
     expect(calls).toBe(0);
     expect(prisma.user.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('ContentSecurityService fault switch outside staging (CH-254 review ruling)', () => {
+  it.each(['text_timeout', 'text_errcode', 'media_submit_failed'] as const)(
+    'refuses %s with PRECONDITION_FAILED on a production config and never calls WeChat',
+    async (fault) => {
+      const wechat: WechatSecCheckClient = {
+        msgSecCheck: jest.fn(),
+        mediaCheckAsync: jest.fn(),
+      };
+      const { service } = makeService({
+        env: credentialEnv({ nodeEnv: 'production', envName: 'prod', testFault: fault }),
+        wechat,
+      });
+      await expect(
+        service.evaluateWrite({
+          actorId: 'u-alice',
+          scene: 3,
+          texts: ['hello'],
+          imageUrls: ['https://cdn.example/a.png'],
+          targetType: 'LISTING',
+        }),
+      ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' });
+      expect(wechat.msgSecCheck).not.toHaveBeenCalled();
+      expect(wechat.mediaCheckAsync).not.toHaveBeenCalled();
+    },
+  );
+});
+
+describe('media submit total budget (CH-254 review)', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('gives up on every image once the budget is spent, instead of 10 s per attempt', async () => {
+    jest.useFakeTimers();
+    captureMessage().mockClear();
+    const signals: AbortSignal[] = [];
+    const wechat: WechatSecCheckClient = {
+      msgSecCheck: jest.fn(),
+      mediaCheckAsync: jest.fn(
+        ({ signal }: { signal?: AbortSignal }) =>
+          new Promise((resolve) => {
+            if (signal) signals.push(signal);
+            signal?.addEventListener('abort', () =>
+              resolve({ ok: false, reason: 'timeout', errcode: null }),
+            );
+          }),
+      ),
+    };
+    const { service, checks, listingStatus } = makeStatefulService({
+      env: credentialEnv({ testResult: 'pass' }),
+      wechat,
+    });
+    const decision = await service.evaluateWrite({
+      actorId: 'u-alice',
+      scene: 3,
+      texts: ['three'],
+      imageUrls: [
+        'https://cdn.example/a.png',
+        'https://cdn.example/b.png',
+        'https://cdn.example/c.png',
+      ],
+      targetType: 'LISTING',
+    });
+    let settled = false;
+    const finalize = service
+      .finalizeWrite({
+        decision,
+        actorId: 'u-alice',
+        targetType: 'LISTING',
+        targetId: 'listing-budget',
+        scene: 3,
+      })
+      .then(() => {
+        settled = true;
+      });
+    await jest.advanceTimersByTimeAsync(MEDIA_SUBMIT_BUDGET_MS - 1);
+    expect(settled).toBe(false);
+    await jest.advanceTimersByTimeAsync(1);
+    await finalize;
+    expect(wechat.mediaCheckAsync).toHaveBeenCalledTimes(1);
+    expect(signals).toHaveLength(1);
+    const images = checks.filter((row) => row.kind === 'IMAGE');
+    expect(images).toHaveLength(3);
+    expect(images.every((row) => row.submitFailedAt instanceof Date)).toBe(true);
+    expect(listingStatus()).toBe('UNCHECKED');
+    const mediaReports = captureMessage().mock.calls.filter((call: unknown[]) =>
+      JSON.stringify(call[1]).includes('"stage":"media_submit"'),
+    );
+    expect(mediaReports).toHaveLength(3);
   });
 });

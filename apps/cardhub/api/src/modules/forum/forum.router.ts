@@ -319,6 +319,7 @@ export class ForumRouter {
           targetType: 'TOPIC',
           targetId: updated.id,
           scene: 3,
+          previousStatus: existing.safetyStatus,
         });
         // A RISKY / REVIEW topic is not public: an edit must not @ anyone.
         if (contentPublicForNotify(updated.safetyStatus)) {

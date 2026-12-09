@@ -30,6 +30,8 @@ export interface WechatSecCheckClient {
     scene: MsgSecCheckScene;
     mediaUrl: string;
     mediaType: 1 | 2;
+    /** Aborts the token fetch and the submit; an abort reads as `timeout`. */
+    signal?: AbortSignal;
   }): Promise<MediaCheckSubmitResult>;
 }
 
@@ -136,9 +138,11 @@ export class WechatApiSecCheckClient implements WechatSecCheckClient {
     scene: MsgSecCheckScene;
     mediaUrl: string;
     mediaType: 1 | 2;
+    signal?: AbortSignal;
   }): Promise<MediaCheckSubmitResult> {
     const posted = await this.postWithToken({
       path: '/wxa/media_check_async',
+      signal: input.signal,
       body: {
         openid: input.openid,
         scene: input.scene,
