@@ -12,6 +12,7 @@ import type { AppRouter } from '@repo/trpc-contract';
 import { bindNotificationQueryClient, unbindNotificationQueryClient } from './notification-cache';
 import { noteTrpcFailure, noteTrpcQueryFailure } from './session-expiry';
 import { cardhubTrpcUrl } from './trpc-url';
+import { createEarlyAwareFetch } from './early-fetch';
 import { rootStore } from '../stores/root-store';
 
 export const trpc = createTRPCReact<AppRouter>();
@@ -113,6 +114,13 @@ export function TrpcProvider({ children }: PropsWithChildren) {
       links: [
         httpBatchLink({
           url: TRPC_URL,
+          // CH-255 A: the series page's first batch may already be in flight
+          // from /assets/early-start-*.js; reuse it instead of sending it twice.
+          fetch: createEarlyAwareFetch({
+            store: () => window.__CARDHUB_EARLY__,
+            fetch: (input, init) => globalThis.fetch(input, init),
+            now: () => performance.now(),
+          }),
           // Read token lazily on every request so MobX-driven sign-in /
           // sign-out flows pick up the new value without recreating the
           // tRPC client.
