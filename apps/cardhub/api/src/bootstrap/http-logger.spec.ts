@@ -203,6 +203,34 @@ describe('http logger', () => {
     expect(serialized).toContain('[Redacted]');
   });
 
+  it('redacts the WeChat callback signature, nonce, timestamp and echostr (CH-254)', async () => {
+    const stream = new PassThrough();
+    const lines = listen(stream);
+    const middleware = pinoHttp(createHttpLoggerOptions(), stream);
+    const app = express();
+    app.use(middleware);
+    app.get('/internal/wechat/media-check', (_req, res) => {
+      res.status(204).end();
+    });
+
+    const response = await request(app).get(
+      '/internal/wechat/media-check?signature=LEAK_WX_SIG&timestamp=LEAK_WX_TS&nonce=LEAK_WX_NONCE&echostr=LEAK_WX_ECHO&Signature=LEAK_WX_UPPER&keep=KEEP_WX',
+    );
+    expect(response.status).toBe(204);
+
+    const serialized = lines.join('\n');
+    for (const leak of [
+      'LEAK_WX_SIG',
+      'LEAK_WX_TS',
+      'LEAK_WX_NONCE',
+      'LEAK_WX_ECHO',
+      'LEAK_WX_UPPER',
+    ]) {
+      expect(serialized).not.toContain(leak);
+    }
+    expect(serialized).toContain('KEEP_WX');
+  });
+
   it('redacts unpaired brackets and a value whose key fails to decode', async () => {
     const stream = new PassThrough();
     const lines = listen(stream);

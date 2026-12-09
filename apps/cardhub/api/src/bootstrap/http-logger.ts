@@ -13,7 +13,11 @@ const logLevelSchema = z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace
 
 const SECRET_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'proxy-authorization']);
 
-/** tRPC puts the procedure payload in `input`. The other names are credential query params. */
+/**
+ * tRPC puts the procedure payload in `input`. The other names are credential
+ * query params; signature, timestamp, nonce and echostr come from the WeChat
+ * callback (CH-254) and would let a log reader replay a signed request.
+ */
 const REDACTED_QUERY_KEYS = new Set([
   'input',
   'token',
@@ -22,6 +26,10 @@ const REDACTED_QUERY_KEYS = new Set([
   'refresh_token',
   'id_token',
   'reset_token',
+  'signature',
+  'timestamp',
+  'nonce',
+  'echostr',
 ]);
 
 const REQUEST_LOG_FIELDS: readonly string[] = [
