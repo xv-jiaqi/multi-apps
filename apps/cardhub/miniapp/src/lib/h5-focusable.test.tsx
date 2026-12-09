@@ -136,4 +136,38 @@ describe('H5 focusable controls (CH-301 §5)', () => {
     fireEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it('does not fire on Enter or Space while disabled or aria-disabled (CH-251 AC 251-1)', () => {
+    const onClick = vi.fn();
+    const view = render(
+      <>
+        <FocusableButton disabled onClick={onClick}>
+          提交
+        </FocusableButton>
+        <FocusableButton aria-disabled={true} onClick={onClick}>
+          删除
+        </FocusableButton>
+      </>,
+    );
+    for (const button of Array.from(view.container.querySelectorAll('button'))) {
+      expect(button.tabIndex).toBe(-1);
+      fireEvent.keyDown(button, { key: 'Enter' });
+      fireEvent.keyDown(button, { key: ' ' });
+    }
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('does not navigate on Enter or Space while a Link is disabled', () => {
+    const view = render(
+      <Link to="/pages/forum/new/index" disabled>
+        发帖
+      </Link>,
+    );
+    const link = view.container.querySelector('a') as HTMLAnchorElement;
+    expect(link.tabIndex).toBe(-1);
+    fireEvent.keyDown(link, { key: 'Enter' });
+    fireEvent.keyDown(link, { key: ' ' });
+    fireEvent.click(link);
+    expect(taro.navigateTo).not.toHaveBeenCalled();
+  });
 });

@@ -46,6 +46,39 @@ export default [
     },
   },
   {
+    // CH-251：Taro H5 把 Button 渲染成 taro-button-core、View 渲染成 taro-view-core，默认 tabindex=-1，
+    // 键盘按不到。可点的控件一律走 @repo/ui-mini 的 FocusableButton / PrimaryButton / Link。
+    files: ['apps/cardhub/miniapp/src/**/*.{ts,tsx}'],
+    ignores: [
+      'apps/cardhub/miniapp/src/**/*.test.{ts,tsx}',
+      'apps/cardhub/miniapp/src/test-stubs/**',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@tarojs/components',
+              importNames: ['Button', 'Navigator'],
+              message:
+                'H5 下 Button / Navigator 不能 Tab 聚焦，改用 @repo/ui-mini 的 FocusableButton 或 Link。',
+            },
+          ],
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'JSXOpeningElement[name.name=/^(View|Text|Image|ScrollView)$/] > JSXAttribute[name.name=/^on(Click|Tap)$/]',
+          message:
+            'H5 下 View / Text / Image 加 onClick 不能 Tab 聚焦也没有键盘触发，改用 @repo/ui-mini 的 FocusableButton 或 Link。',
+        },
+      ],
+    },
+  },
+  {
     files: ['apps/agent-hub/web/src/**/*.{ts,tsx}'],
     ignores: ['apps/agent-hub/web/src/components/hub-dialog.tsx'],
     rules: {

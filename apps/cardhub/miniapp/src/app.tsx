@@ -3,6 +3,8 @@ import { reaction } from 'mobx';
 import Taro from '@tarojs/taro';
 import { rootStore, StoreProvider } from './stores/root-store';
 import { applyTabBarLabels } from './lib/apply-tab-bar-labels';
+import { isWebEnv } from './lib/env';
+import { bindHtmlLang } from './lib/html-lang';
 import './app.scss';
 
 /**
@@ -11,14 +13,21 @@ import './app.scss';
  * placement matters: `App` is rendered *outside* every page's lifecycle in
  * the Taro runtime, so the provider persists across page transitions.
  *
- * There is no autorun-to-<html lang> sync here (as opposed to web) because
- * miniapp runtimes have no `<html>` element. Pages read `locale.locale`
- * directly via MobX observer. Tab labels are native, so they follow the
- * locale through `Taro.setTabBarItem`.
+ * <html lang> follows the locale on H5 only (CH-251): miniapp runtimes have
+ * no real `<html>` element. Pages read `locale.locale` directly via MobX
+ * observer. Tab labels are native, so they follow the locale through
+ * `Taro.setTabBarItem`.
  */
 function App({ children }: PropsWithChildren) {
   useEffect(
     () => reaction(() => rootStore.locale.locale, applyTabBarLabels, { fireImmediately: true }),
+    [],
+  );
+  useEffect(
+    () =>
+      isWebEnv() && typeof document !== 'undefined'
+        ? bindHtmlLang({ locale: rootStore.locale, root: document.documentElement })
+        : undefined,
     [],
   );
   Taro.useDidShow(applyTabBarLabels);

@@ -1,7 +1,10 @@
 /**
  * DOM stand-ins for `@tarojs/components`, for page-level tests under jsdom.
- * Button renders a native <button>, so Enter / Space activate it the way a
- * browser (and Taro H5) does. Input / Textarea report `e.detail.value`.
+ * Button renders what Taro H5 renders: a `taro-button-core` custom element with
+ * tabindex -1 and no key handling, so a page that uses it directly is not
+ * Tab-reachable and Enter / Space do nothing (CH-251). Use FocusableButton
+ * from @repo/ui-mini to get a real <button>. Input / Textarea report
+ * `e.detail.value`.
  */
 import { createElement, type ReactNode } from 'react';
 
@@ -60,7 +63,12 @@ export function Image(props: AnyProps) {
   return createElement('img', { ...domProps(props), src: props.src, alt: '' });
 }
 export function Button(props: AnyProps) {
-  return createElement('button', { type: 'button', ...domProps(props) }, props.children);
+  const { className, ...rest } = domProps(props);
+  return createElement(
+    'taro-button-core',
+    { ...rest, class: className, tabindex: -1 },
+    props.children,
+  );
 }
 function field(tag: 'input' | 'textarea') {
   return function Field(props: AnyProps) {
