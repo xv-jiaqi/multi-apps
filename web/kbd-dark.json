@@ -1,0 +1,70 @@
+{
+ "tabSequence": [
+  "A|#main|跳到主内容",
+  "A|/|CCardhub",
+  "A|/|首页",
+  "A|/categories|分类",
+  "A|/series|系列",
+  "A|/calendar|发售日历",
+  "A|/forum|论坛",
+  "A|/trade|交易",
+  "INPUT||",
+  "BUTTON||EN",
+  "A|/notifications|",
+  "BUTTON||a",
+  "BUTTON||退出登录",
+  "A|/|首页",
+  "A|/forum|社区论坛",
+  "A|/forum/new|发布新话题"
+ ],
+ "focusStyle": {
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "outline": "none",
+  "h": 40
+ },
+ "afterEnter": "/forum/new",
+ "b-review-detail-light": {
+  "colors": {
+   "tag": {
+    "fg": "oklch(0.439 0 none)",
+    "bg": "oklch(0.97 0 none)"
+   },
+   "alert": null,
+   "dark": null
+  },
+  "axe": []
+ },
+ "b-review-detail-dark": {
+  "colors": {
+   "tag": {
+    "fg": "rgb(184, 184, 184)",
+    "bg": "rgb(31, 31, 31)"
+   },
+   "alert": null,
+   "dark": true
+  },
+  "axe": []
+ },
+ "a-blocked-detail-light": {
+  "colors": {
+   "tag": null,
+   "alert": {
+    "fg": "oklch(0.505 0.213 27.518)",
+    "bg": "oklch(0.971 0.013 17.38)"
+   },
+   "dark": null
+  },
+  "axe": []
+ },
+ "a-blocked-detail-dark": {
+  "colors": {
+   "tag": null,
+   "alert": {
+    "fg": "oklch(0.704 0.191 22.216)",
+    "bg": "rgb(42, 16, 16)"
+   },
+   "dark": true
+  },
+  "axe": []
+ }
+}

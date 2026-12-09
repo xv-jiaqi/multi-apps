@@ -1,0 +1,582 @@
+[
+ {
+  "file": "forum-new-blocked_1440_zh.png",
+  "name": "forum-new-blocked",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "新话题：测试拦截文案",
+   "这段正文会被判成 risky，提交后表单内容应当保留。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.topics.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-new-blocked_1440_en.png",
+  "name": "forum-new-blocked",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "新话题：测试拦截文案",
+   "这段正文会被判成 risky，提交后表单内容应当保留。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.topics.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-new-blocked_375_zh.png",
+  "name": "forum-new-blocked",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "新话题：测试拦截文案",
+   "这段正文会被判成 risky，提交后表单内容应当保留。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.topics.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-new-blocked_375_en.png",
+  "name": "forum-new-blocked",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "新话题：测试拦截文案",
+   "这段正文会被判成 risky，提交后表单内容应当保留。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.topics.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-reply-blocked_1440_zh.png",
+  "name": "forum-reply-blocked",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条回帖会被判成 risky，文字仍在。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.replies.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-reply-blocked_1440_en.png",
+  "name": "forum-reply-blocked",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条回帖会被判成 risky，文字仍在。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.replies.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-reply-blocked_375_zh.png",
+  "name": "forum-reply-blocked",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条回帖会被判成 risky，文字仍在。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.replies.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-reply-blocked_375_en.png",
+  "name": "forum-reply-blocked",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条回帖会被判成 risky，文字仍在。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST forum.replies.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "card-comment-blocked_1440_zh.png",
+  "name": "card-comment-blocked",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条评论会被判成 risky。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST comments.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "card-comment-blocked_1440_en.png",
+  "name": "card-comment-blocked",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条评论会被判成 risky。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST comments.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "card-comment-blocked_375_zh.png",
+  "name": "card-comment-blocked",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条评论会被判成 risky。"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST comments.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "card-comment-blocked_375_en.png",
+  "name": "card-comment-blocked",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "这条评论会被判成 risky。"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST comments.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "report-blocked_1440_zh.png",
+  "name": "report-blocked",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST reports.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "report-blocked_1440_en.png",
+  "name": "report-blocked",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST reports.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "report-blocked_375_zh.png",
+  "name": "report-blocked",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST reports.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "report-blocked_375_en.png",
+  "name": "report-blocked",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST reports.create"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "trade-publish-blocked_1440_zh.png",
+  "name": "trade-publish-blocked",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "wx: alice"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "trade-publish-blocked_1440_en.png",
+  "name": "trade-publish-blocked",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "wx: alice"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "trade-publish-blocked_375_zh.png",
+  "name": "trade-publish-blocked",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。修改内容后可以重新提交。"
+  ],
+  "blockedBox": [],
+  "fields": [
+   "wx: alice"
+  ],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "trade-publish-blocked_375_en.png",
+  "name": "trade-publish-blocked",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published. Edit your text and submit again."
+  ],
+  "blockedBox": [],
+  "fields": [
+   "wx: alice"
+  ],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic_1440_zh.png",
+  "name": "author-blocked-topic",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。"
+  ],
+  "blockedBox": [
+   "内容未通过审核，没有发布。|role=alert"
+  ],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic_1440_en.png",
+  "name": "author-blocked-topic",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published."
+  ],
+  "blockedBox": [
+   "This didn't pass review and wasn't published.|role=alert"
+  ],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic_375_zh.png",
+  "name": "author-blocked-topic",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [
+   "内容未通过审核，没有发布。"
+  ],
+  "blockedBox": [
+   "内容未通过审核，没有发布。|role=alert"
+  ],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic_375_en.png",
+  "name": "author-blocked-topic",
+  "w": 375,
+  "lang": "en",
+  "alerts": [
+   "This didn't pass review and wasn't published."
+  ],
+  "blockedBox": [
+   "This didn't pass review and wasn't published.|role=alert"
+  ],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic-loading_1440_zh.png",
+  "name": "author-blocked-topic-loading",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic-loading_1440_en.png",
+  "name": "author-blocked-topic-loading",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic-loading_375_zh.png",
+  "name": "author-blocked-topic-loading",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "author-blocked-topic-loading_375_en.png",
+  "name": "author-blocked-topic-loading",
+  "w": 375,
+  "lang": "en",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-list-empty_1440_zh.png",
+  "name": "forum-list-empty",
+  "w": 1440,
+  "lang": "zh",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-list-empty_1440_en.png",
+  "name": "forum-list-empty",
+  "w": 1440,
+  "lang": "en",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-list-empty_375_zh.png",
+  "name": "forum-list-empty",
+  "w": 375,
+  "lang": "zh",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "zh-CN",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ },
+ {
+  "file": "forum-list-empty_375_en.png",
+  "name": "forum-list-empty",
+  "w": 375,
+  "lang": "en",
+  "alerts": [],
+  "blockedBox": [],
+  "fields": [],
+  "htmlLang": "en-US",
+  "scroll_ok": true,
+  "writes": [],
+  "unmocked": [],
+  "axe": []
+ }
+]
