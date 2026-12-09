@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
+import { earlyStartPlugin } from './vite-plugins/early-start.js';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -36,6 +37,8 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // CH-255 A: start route chunks and the series batch before the entry runs.
+    earlyStartPlugin(),
     enableVisualizer
       ? visualizer({
           filename: 'dist/stats.html',
