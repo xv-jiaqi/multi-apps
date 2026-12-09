@@ -1,31 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
-import * as Sentry from '@sentry/react';
 import { appRoutes } from './app';
 import { ErrorBoundary } from './components/error-boundary';
-import {
-  captureSentryException,
-  readSentryDsn,
-  readSentryEnvironment,
-  readSentryRelease,
-} from './lib/sentry';
+import { captureSentryException, startSentry } from './lib/sentry';
 import { listenForCrossTabSessionChanges } from './lib/session-cross-tab';
 import { TrpcProvider } from './lib/trpc';
 import './styles/globals.css';
 
-// Initialise Sentry as early as possible so error reporting has a real client.
-// When the runtime and build-time DSNs are unset, Sentry stays inert.
-const sentryDsn = readSentryDsn();
-
-if (sentryDsn) {
-  Sentry.init({
-    dsn: sentryDsn,
-    environment: readSentryEnvironment(),
-    release: readSentryRelease(),
-    tracesSampleRate: Number(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
-  });
-}
+// Sentry loads in its own chunk when the page is idle or at the first error;
+// errors before that are queued (CH-255 B). No DSN: nothing loads.
+void startSentry();
 
 listenForCrossTabSessionChanges();
 

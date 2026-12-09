@@ -1,4 +1,37 @@
-import * as Sentry from '@sentry/react';
+import type * as SentryReact from '@sentry/react';
+
+/**
+ * CH-255 B: @sentry/react (about 175 KB raw) is no longer in the entry chunk.
+ * `startSentry` loads it in its own chunk once the page is idle (or at the
+ * first error, whichever comes first). Errors before that are kept in a short
+ * queue, including uncaught errors and rejections, and sent right after
+ * `init`, so AC7-18/AC8-6 still see an envelope within a second.
+ */
+/** The two calls the app makes; the real module satisfies it. */
+type SentryClient = Pick<typeof SentryReact, 'init' | 'captureException'>;
+export type SentryLoader = () => Promise<SentryClient>;
+
+type PendingCapture = {
+  error: unknown;
+  extra?: Record<string, unknown>;
+  tags?: Record<string, string>;
+};
+
+/** Enough for a burst of boot errors; later ones are dropped, not kept forever. */
+export const SENTRY_PENDING_MAX = 20;
+/** requestIdleCallback timeout: load Sentry within this even on a busy page. */
+export const SENTRY_IDLE_TIMEOUT_MS = 2_000;
+
+type SentryState =
+  | { kind: 'idle' }
+  | { kind: 'loading'; promise: Promise<void> }
+  | { kind: 'ready'; sentry: SentryClient }
+  | { kind: 'failed' };
+
+let state: SentryState = { kind: 'idle' };
+let pending: PendingCapture[] = [];
+let loader: SentryLoader = () => import('@sentry/react');
+let removeGlobalListeners: (() => void) | null = null;
 
 function nonEmpty(value: string | undefined): string | undefined {
   return value?.trim() || undefined;
@@ -25,18 +58,115 @@ export function readSentryRelease(): string | undefined {
   return nonEmpty(runtimeConfig?.GIT_SHA);
 }
 
+function send(sentry: SentryClient, capture: PendingCapture): void {
+  const { error, extra, tags } = capture;
+  if (extra || tags) {
+    sentry.captureException(error, {
+      ...(extra ? { extra } : {}),
+      ...(tags ? { tags } : {}),
+    });
+    return;
+  }
+  sentry.captureException(error);
+}
+
+function ensureSentryLoaded(): Promise<void> {
+  if (state.kind === 'loading') return state.promise;
+  if (state.kind !== 'idle') return Promise.resolve();
+  const dsn = readSentryDsn();
+  if (!dsn) return Promise.resolve();
+  const promise = loader().then(
+    (sentry) => {
+      sentry.init({
+        dsn,
+        environment: readSentryEnvironment(),
+        release: readSentryRelease(),
+        tracesSampleRate: Number(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
+      });
+      // Sentry's own global handlers take over from here.
+      removeGlobalListeners?.();
+      removeGlobalListeners = null;
+      state = { kind: 'ready', sentry };
+      const queued = pending;
+      pending = [];
+      queued.forEach((capture) => send(sentry, capture));
+    },
+    () => {
+      // The chunk failed (offline, blocked): drop the queue, keep the page.
+      removeGlobalListeners?.();
+      removeGlobalListeners = null;
+      state = { kind: 'failed' };
+      pending = [];
+    },
+  );
+  state = { kind: 'loading', promise };
+  return promise;
+}
+
+function enqueue(capture: PendingCapture): void {
+  if (pending.length < SENTRY_PENDING_MAX) pending.push(capture);
+  void ensureSentryLoaded();
+}
+
+/**
+ * Called once from main.tsx. With no DSN it does nothing. Otherwise it records
+ * uncaught errors until Sentry is in, and loads Sentry when the page is idle.
+ */
+export function startSentry({ win = window }: { win?: Window } = {}): Promise<void> {
+  if (!readSentryDsn() || state.kind !== 'idle') return Promise.resolve();
+  const onError = (event: ErrorEvent) => {
+    enqueue({ error: event.error ?? new Error(event.message) });
+  };
+  const onRejection = (event: PromiseRejectionEvent) => {
+    enqueue({ error: event.reason });
+  };
+  win.addEventListener('error', onError);
+  win.addEventListener('unhandledrejection', onRejection);
+  removeGlobalListeners = () => {
+    win.removeEventListener('error', onError);
+    win.removeEventListener('unhandledrejection', onRejection);
+  };
+  return new Promise((resolve) => {
+    const run = () => {
+      void ensureSentryLoaded().then(resolve);
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(run, { timeout: SENTRY_IDLE_TIMEOUT_MS });
+    } else {
+      win.setTimeout(run, 0);
+    }
+  });
+}
+
 export function captureSentryException(
   error: unknown,
   extra?: Record<string, unknown>,
   tags?: Record<string, string>,
 ): void {
   if (!readSentryDsn()) return;
-  if (extra || tags) {
-    Sentry.captureException(error, {
-      ...(extra ? { extra } : {}),
-      ...(tags ? { tags } : {}),
-    });
+  const capture: PendingCapture = {
+    error,
+    ...(extra ? { extra } : {}),
+    ...(tags ? { tags } : {}),
+  };
+  if (state.kind === 'ready') {
+    send(state.sentry, capture);
     return;
   }
-  Sentry.captureException(error);
+  if (state.kind === 'failed') return;
+  enqueue(capture);
+}
+
+/** Resolves once a load that is under way has finished (tests, flush on demand). */
+export function sentryReady(): Promise<void> {
+  return state.kind === 'loading' ? state.promise : Promise.resolve();
+}
+
+/** Test seam: fresh state and an injectable loader. */
+export function resetSentryForTests({ load }: { load?: SentryLoader } = {}): void {
+  removeGlobalListeners?.();
+  removeGlobalListeners = null;
+  state = { kind: 'idle' };
+  pending = [];
+  loader = load ?? (() => import('@sentry/react'));
 }
