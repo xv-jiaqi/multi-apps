@@ -6,6 +6,11 @@ export function bindNotificationQueryClient(next: QueryClient): void {
   client = next;
 }
 
+/** Release `previous` only if it is still the bound client (a newer mount may have replaced it). */
+export function unbindNotificationQueryClient(previous: QueryClient): void {
+  if (client === previous) client = null;
+}
+
 export function clearNotificationCache(): void {
   client?.removeQueries({
     predicate: (query) => {

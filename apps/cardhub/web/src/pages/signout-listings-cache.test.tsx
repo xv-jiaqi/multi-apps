@@ -213,4 +213,58 @@ describe('sign-out listings cache (CH-250 §2-2)', () => {
     );
     stop();
   });
+
+  it('clears a cached contact in this tab when another tab runs localStorage.clear()', async () => {
+    mockListingsApi();
+    const stop = listenForCrossTabSessionChanges();
+    rootStore.session.signIn('token', { id: 'user', username: 'ada', role: 'user' });
+    renderApp('/trade');
+    expect(await screen.findByText(CONTACT, { exact: false })).toBeInTheDocument();
+
+    // clear() fires one storage event with key, oldValue and newValue all null.
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: null,
+        oldValue: null,
+        newValue: null,
+        storageArea: window.localStorage,
+      }),
+    );
+
+    expect(rootStore.session.isAuthenticated).toBe(false);
+    expect(await screen.findByRole('link', { name: '登录后查看联系方式' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.queryByText(CONTACT, { exact: false })).not.toBeInTheDocument(),
+    );
+    stop();
+  });
+
+  it('ignores a removal of an unrelated key and a clear of sessionStorage', async () => {
+    mockListingsApi();
+    const stop = listenForCrossTabSessionChanges();
+    rootStore.session.signIn('token', { id: 'user', username: 'ada', role: 'user' });
+    renderApp('/trade');
+    expect(await screen.findByText(CONTACT, { exact: false })).toBeInTheDocument();
+
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: 'cardhub:locale',
+        oldValue: 'zh-CN',
+        newValue: null,
+        storageArea: window.localStorage,
+      }),
+    );
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: null,
+        oldValue: null,
+        newValue: null,
+        storageArea: window.sessionStorage,
+      }),
+    );
+
+    expect(rootStore.session.isAuthenticated).toBe(true);
+    expect(screen.getByText(CONTACT, { exact: false })).toBeInTheDocument();
+    stop();
+  });
 });

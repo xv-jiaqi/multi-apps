@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   MutationCache,
   QueryCache,
@@ -9,7 +9,7 @@ import {
 } from '@tanstack/react-query';
 import { createTRPCReact, httpBatchLink } from '@trpc/react-query';
 import type { AppRouter } from '@repo/trpc-contract';
-import { bindNotificationQueryClient } from './notification-cache';
+import { bindNotificationQueryClient, unbindNotificationQueryClient } from './notification-cache';
 import { noteTrpcFailure, noteTrpcQueryFailure } from './session-expiry';
 import { cardhubTrpcUrl } from './trpc-url';
 import { rootStore } from '../stores/root-store';
@@ -93,10 +93,20 @@ export function TrpcProvider({ children }: PropsWithChildren) {
         },
       },
     });
-    activeQueryClient = client;
-    bindNotificationQueryClient(client);
     return client;
   });
+
+  // Register in an effect, not in the useState initializer: StrictMode runs the
+  // initializer twice and keeps one result, so registering there can point
+  // sign-out and session-expiry cache clearing at the discarded client.
+  useEffect(() => {
+    activeQueryClient = queryClient;
+    bindNotificationQueryClient(queryClient);
+    return () => {
+      if (activeQueryClient === queryClient) activeQueryClient = null;
+      unbindNotificationQueryClient(queryClient);
+    };
+  }, [queryClient]);
 
   const [trpcClient] = useState(() =>
     trpc.createClient({
