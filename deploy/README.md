@@ -1176,6 +1176,17 @@ With the token empty every callback gets 401. The `x-callback-token` header
 is a test path accepted only when `NODE_ENV` is not production or
 `ENV_NAME=staging`.
 
+A signed request whose `timestamp` is more than 300 s from the server clock
+gets 401 (`stale_timestamp`), so keep the API host on NTP. After a push is
+processed, the API stores `cardhub:wxcb:v1:<sha1(signature+timestamp+nonce)>`
+in Redis with `SET NX EX 600`; the same signed request again gets 200 and is
+not processed. If Redis is unreachable the callback gets 503 (fail closed) and
+WeChat retries later. Both the API request log and the Caddy access log
+(`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
+`timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
+Caddy part, revert the four `request>uri regexp` lines for those keys and run
+`deploy/edge/apply-edge-config.sh`; the API keeps working either way.
+
 ### Off-site OSS copy (required)
 
 After a local dump is finalized and before local retention pruning, the backup
