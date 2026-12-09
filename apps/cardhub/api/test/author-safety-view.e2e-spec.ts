@@ -46,7 +46,7 @@ function errorCode(body: unknown): unknown {
   return body.error.data.code;
 }
 
-// Markers are CJK so `slugify` (ASCII only) cannot copy them into a slug.
+// Markers are CJK, and fixture slugs are set by hand, so no slug can contain them.
 const RISKY_TITLE = '拦截标题原文甲';
 const RISKY_BODY = '拦截正文原文乙';
 const RISKY_REPLY = '拦截回帖原文丙';
@@ -328,6 +328,26 @@ describe('author-only safety view', () => {
         expectNoRiskyText(mine.body);
       },
     );
+
+    it('gives the author of a RISKY topic only the blocked status with the miniapp header', async () => {
+      const mine = await query(
+        'forum.topics.bySlug',
+        { slug: topics.risky },
+        { token: author.token, surfaceHeader: 'miniapp' },
+      );
+      expect(mine.status).toBe(200);
+      const data = resultData(mine.body);
+      if (!isRecord(data)) throw new Error('expected a topic');
+      expect(data.safetyStatus).toBe('blocked');
+      expect(data.slug).toBe(topics.risky);
+      expect(data.title).toBe('');
+      expect(data.excerpt).toBe('');
+      expect(data.body).toBe('');
+      expect(data.replies).toEqual([]);
+      expect(data.replyNextCursor).toBeNull();
+      expect(data.replyCount).toBe(0);
+      expectNoRiskyText(mine.body);
+    });
 
     it.each(['web', 'miniapp'] as const)(
       'keeps a RISKY topic NOT_FOUND for other users and anonymous callers (%s)',
