@@ -16,6 +16,8 @@ function envString(value: unknown): string {
 
 export interface ContentSecurityEnv {
   nodeEnv: string;
+  /** Deploy environment name (e.g. `staging`, `prod`). Only `staging` may use the test switch in production. */
+  envName: string;
   appId: string;
   appSecret: string;
   callbackToken: string;
@@ -35,6 +37,7 @@ export function readContentSecurityEnv(
   const appSecret = envString(source.WECHAT_APP_SECRET);
   return {
     nodeEnv: envString(source.NODE_ENV),
+    envName: typeof source.ENV_NAME === 'string' ? source.ENV_NAME : '',
     appId,
     appSecret,
     callbackToken: envString(source.WECHAT_MEDIA_CHECK_CALLBACK_TOKEN),
@@ -44,7 +47,12 @@ export function readContentSecurityEnv(
 }
 
 export function contentSecurityEnvError(config: ContentSecurityEnv): string | undefined {
-  if (config.nodeEnv === 'production' && config.testResult !== null) {
+  // Whitelist: staging opts in. Every other ENV_NAME (empty, `prod`, anything else) fails closed.
+  if (
+    config.nodeEnv === 'production' &&
+    config.testResult !== null &&
+    config.envName !== 'staging'
+  ) {
     return 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';
   }
   return undefined;

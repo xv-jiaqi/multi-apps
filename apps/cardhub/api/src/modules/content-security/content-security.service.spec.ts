@@ -9,6 +9,7 @@ const NOW = Date.parse('2026-11-18T05:00:00.000Z');
 function env(overrides: Partial<ContentSecurityEnv> = {}): ContentSecurityEnv {
   return {
     nodeEnv: 'test',
+    envName: '',
     appId: '',
     appSecret: '',
     callbackToken: '',

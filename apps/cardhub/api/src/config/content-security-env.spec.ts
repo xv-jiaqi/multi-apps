@@ -41,3 +41,66 @@ describe('readContentSecurityEnv', () => {
     );
   });
 });
+
+describe('contentSecurityEnvError with ENV_NAME whitelist', () => {
+  const PROD_ERROR = 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';
+
+  function errorFor(source: Record<string, unknown>): string | undefined {
+    return contentSecurityEnvError(readContentSecurityEnv(source));
+  }
+
+  it('allows the test switch when NODE_ENV=production and ENV_NAME=staging', () => {
+    expect(
+      errorFor({
+        NODE_ENV: 'production',
+        ENV_NAME: 'staging',
+        CONTENT_SECURITY_TEST_RESULT: 'risky',
+      }),
+    ).toBeUndefined();
+  });
+
+  it('rejects the test switch when NODE_ENV=production and ENV_NAME=prod', () => {
+    expect(
+      errorFor({ NODE_ENV: 'production', ENV_NAME: 'prod', CONTENT_SECURITY_TEST_RESULT: 'risky' }),
+    ).toBe(PROD_ERROR);
+  });
+
+  it('rejects the test switch when NODE_ENV=production and ENV_NAME is empty', () => {
+    expect(
+      errorFor({ NODE_ENV: 'production', ENV_NAME: '', CONTENT_SECURITY_TEST_RESULT: 'risky' }),
+    ).toBe(PROD_ERROR);
+    expect(errorFor({ NODE_ENV: 'production', CONTENT_SECURITY_TEST_RESULT: 'risky' })).toBe(
+      PROD_ERROR,
+    );
+  });
+
+  it('rejects the test switch when NODE_ENV=production and ENV_NAME is any other value', () => {
+    for (const envName of ['production', 'Staging', 'staging ', 'preview']) {
+      expect(
+        errorFor({
+          NODE_ENV: 'production',
+          ENV_NAME: envName,
+          CONTENT_SECURITY_TEST_RESULT: 'risky',
+        }),
+      ).toBe(PROD_ERROR);
+    }
+  });
+
+  it('starts normally in prod when the test switch is not set', () => {
+    expect(errorFor({ NODE_ENV: 'production', ENV_NAME: 'prod' })).toBeUndefined();
+  });
+
+  it('treats an empty-string test switch from compose as unset', () => {
+    expect(
+      errorFor({ NODE_ENV: 'production', ENV_NAME: 'prod', CONTENT_SECURITY_TEST_RESULT: '' }),
+    ).toBeUndefined();
+  });
+
+  it('keeps allowing the test switch outside NODE_ENV=production regardless of ENV_NAME', () => {
+    for (const nodeEnv of ['development', 'test', '']) {
+      expect(
+        errorFor({ NODE_ENV: nodeEnv, ENV_NAME: 'prod', CONTENT_SECURITY_TEST_RESULT: 'risky' }),
+      ).toBeUndefined();
+    }
+  });
+});
