@@ -1,5 +1,6 @@
 import {
   type SentryLoader,
+  SENTRY_LOAD_DELAY_MS,
   SENTRY_PENDING_MAX,
   captureSentryException,
   resetSentryForTests,
@@ -34,6 +35,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   resetSentryForTests();
   delete window.__CARDHUB_CONFIG__;
   vi.unstubAllGlobals();
@@ -49,13 +51,19 @@ describe('Sentry loaded off the entry chunk', () => {
     expect(sentry.load).not.toHaveBeenCalled();
   });
 
-  it('loads when idle, then inits with the runtime config', async () => {
+  it('waits for the delay after load, then loads and inits with the runtime config', async () => {
+    vi.useFakeTimers();
     const sentry = fakeSentry();
     resetSentryForTests({ load: sentry.load });
     const started = startSentry();
+    expect(document.readyState).toBe('complete');
+    await vi.advanceTimersByTimeAsync(SENTRY_LOAD_DELAY_MS - 1);
+    expect(sentry.load).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(sentry.load).toHaveBeenCalledTimes(1);
     sentry.finish();
     await started;
-    expect(sentry.load).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
     expect(sentry.init).toHaveBeenCalledWith(
       expect.objectContaining({ dsn: 'https://public@example.invalid/1', release: 'abc123' }),
     );
@@ -86,8 +94,8 @@ describe('Sentry loaded off the entry chunk', () => {
   it('keeps uncaught errors and rejections raised before Sentry loaded', async () => {
     const sentry = fakeSentry();
     resetSentryForTests({ load: sentry.load });
-    vi.stubGlobal('requestIdleCallback', () => 0);
     void startSentry();
+    expect(sentry.load).not.toHaveBeenCalled();
     const thrown = new Error('uncaught at boot');
     window.dispatchEvent(new ErrorEvent('error', { error: thrown, message: thrown.message }));
     const reason = new Error('rejected at boot');

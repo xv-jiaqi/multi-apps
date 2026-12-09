@@ -1,13 +1,13 @@
 import type * as SentryClientModule from './sentry-client';
 
 /**
- * CH-255 B: @sentry/react (about 175 KB raw) is no longer in the entry chunk.
- * `startSentry` loads it in its own chunk once the page is idle (or at the
- * first error, whichever comes first). Errors before that are kept in a short
- * queue, including uncaught errors and rejections, and sent right after
+ * CH-255 B: @sentry/react (about 27 KB gzip with the exports the app uses) is
+ * no longer in the entry chunk. `startSentry` loads it in its own chunk
+ * SENTRY_LOAD_DELAY_MS after the window load event, when the page is idle, or
+ * at the first error, whichever comes first. Errors before that are kept in a
+ * short queue, including uncaught errors and rejections, and sent right after
  * `init`, so AC7-18/AC8-6 still see an envelope within a second.
  */
-/** The two calls the app makes; the real module satisfies it. */
 type SentryClient = typeof SentryClientModule;
 export type SentryLoader = () => Promise<SentryClient>;
 
@@ -19,7 +19,14 @@ type PendingCapture = {
 
 /** Enough for a burst of boot errors; later ones are dropped, not kept forever. */
 export const SENTRY_PENDING_MAX = 20;
-/** requestIdleCallback timeout: load Sentry within this even on a busy page. */
+/**
+ * Wait this long after the window load event before fetching Sentry. The route
+ * chunk and the first data request are still in flight at load on a phone; a
+ * 27 KB chunk fetched then competes with them for bandwidth and pushes LCP out
+ * (measured in CH-255 B). An error skips the wait.
+ */
+export const SENTRY_LOAD_DELAY_MS = 3_000;
+/** requestIdleCallback timeout: after the delay, load within this even on a busy page. */
 export const SENTRY_IDLE_TIMEOUT_MS = 2_000;
 
 type SentryState =
@@ -130,11 +137,18 @@ export function startSentry({ win = window }: { win?: Window } = {}): Promise<vo
     const run = () => {
       void ensureSentryLoaded().then(resolve);
     };
-    if (typeof win.requestIdleCallback === 'function') {
-      win.requestIdleCallback(run, { timeout: SENTRY_IDLE_TIMEOUT_MS });
-    } else {
-      win.setTimeout(run, 0);
-    }
+    const whenIdle = () => {
+      if (typeof win.requestIdleCallback === 'function') {
+        win.requestIdleCallback(run, { timeout: SENTRY_IDLE_TIMEOUT_MS });
+      } else {
+        run();
+      }
+    };
+    const afterDelay = () => {
+      win.setTimeout(whenIdle, SENTRY_LOAD_DELAY_MS);
+    };
+    if (win.document.readyState === 'complete') afterDelay();
+    else win.addEventListener('load', afterDelay, { once: true });
   });
 }
 
