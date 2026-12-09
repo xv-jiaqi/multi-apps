@@ -171,17 +171,17 @@ Token：JWT（HS256，`JWT_EXPIRES_IN` 默认 7 天），无 refresh token。载
 
 Desktop / iOS / Android 加载的是同一份 Web 产物，所以功能与 Web 一致；差异只在发布状态。小程序是用 Taro 重写的 UI，功能需要逐页补齐。
 
-| 功能            | Web        | Desktop（Tauri）                      | iOS / Android（Tauri）                                               | 小程序 / H5（Taro）            |
-| --------------- | ---------- | ------------------------------------- | -------------------------------------------------------------------- | ------------------------------ |
-| 系列 / 卡牌浏览 | ✅         | ✅                                    | ✅                                                                   | ✅                             |
-| 搜索            | ✅         | ✅                                    | ✅                                                                   | ✅                             |
-| 登录 / 注册     | ✅         | ✅                                    | ✅                                                                   | ✅                             |
-| 卡牌评论        | ✅         | ✅                                    | ✅                                                                   | 🟡 无举报入口                  |
-| 论坛            | ✅         | ✅                                    | ✅                                                                   | ❌（CH-301）                   |
-| 交易信息板      | ✅         | ✅                                    | ✅                                                                   | ❌（CH-301）                   |
-| 举报 / 举报队列 | ✅         | ✅                                    | ✅                                                                   | ❌（CH-301）                   |
-| 内容管理后台    | ✅         | ✅                                    | ✅                                                                   | ❌                             |
-| 发布状态        | 生产已上线 | `release-native.yml` 手动出包，未签名 | iOS 需本机 `ios:init` 生成工程；Android 未初始化；均未上架（CH-304） | 未申请 AppID、未上线（CH-302） |
+| 功能            | Web        | Desktop（Tauri）                      | iOS / Android（Tauri）                                               | 小程序 / H5（Taro）                           |
+| --------------- | ---------- | ------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| 系列 / 卡牌浏览 | ✅         | ✅                                    | ✅                                                                   | ✅                                            |
+| 搜索            | ✅         | ✅                                    | ✅                                                                   | ✅                                            |
+| 登录 / 注册     | ✅         | ✅                                    | ✅                                                                   | ✅                                            |
+| 卡牌评论        | ✅         | ✅                                    | ✅                                                                   | 🟡 无举报入口                                 |
+| 论坛            | ✅         | ✅                                    | ✅                                                                   | ❌（CH-301）                                  |
+| 交易信息板      | ✅         | ✅                                    | ✅                                                                   | 🟡 列表 / 发布 / 卡牌页意向；无关闭与我的意向 |
+| 举报 / 举报队列 | ✅         | ✅                                    | ✅                                                                   | ❌（CH-301）                                  |
+| 内容管理后台    | ✅         | ✅                                    | ✅                                                                   | ❌                                            |
+| 发布状态        | 生产已上线 | `release-native.yml` 手动出包，未签名 | iOS 需本机 `ios:init` 生成工程；Android 未初始化；均未上架（CH-304） | 未申请 AppID、未上线（CH-302）                |
 
 ## 5. tRPC 接口清单
 
@@ -470,9 +470,9 @@ erDiagram
 
 ### 7.2 小程序 / H5
 
-注册在 `apps/cardhub/miniapp/src/app.config.ts`（页面与 tabBar 常量在 `src/lib/tab-bar.ts`）：首页、论坛列表、我的、系列列表、系列详情、卡牌详情（含评论）、搜索、登录、注册、论坛详情、论坛发帖，共 11 页。每个页面目录都有 `index.tsx`、`index.config.ts`、`index.scss`（单测 `tab-bar.test.ts` 检查）。
+注册在 `apps/cardhub/miniapp/src/app.config.ts`（页面与 tabBar 常量在 `src/lib/tab-bar.ts`）：首页、论坛列表、我的、系列列表、系列详情、卡牌详情（含评论）、搜索、登录、注册、论坛详情、论坛发帖、交易列表、交易发布，共 13 页。每个页面目录都有 `index.tsx`、`index.config.ts`、`index.scss`（单测 `tab-bar.test.ts` 检查）。
 
-- tabBar（CH-301 §1）：目前三项「首页 / 论坛 / 我的」，交易一项随交易 PR 插在论坛和我的之间。栏底 `$color-white`，未选 `$color-neutral-600`，选中 `$color-brand-600`，81px 双态图标在 `src/assets/tab/`。文字按语言用 `Taro.setTabBarItem` 换成 `tab.*`。tab 页之间 `switchTab`，面包屑回首页或论坛列表也用 `switchTab`。论坛发帖、话题详情走 `navigateTo`；发布成功 `redirectTo` 详情，避免把表单留在栈里。
+- tabBar（CH-301 §1）：四项「首页 / 论坛 / 交易 / 我的」。栏底 `$color-white`，未选 `$color-neutral-600`，选中 `$color-brand-600`，81px 双态图标在 `src/assets/tab/`。文字按语言用 `Taro.setTabBarItem` 换成 `tab.*`。tab 页之间 `switchTab`，面包屑回首页或论坛列表也用 `switchTab`。论坛发帖、话题详情走 `navigateTo`；发布成功 `redirectTo` 详情，避免把表单留在栈里。
 - 「我的」：只放登录态。已登录显示用户名与「退出登录」，未登录显示「登录」「注册」。首页不再有账号区。登录、注册成功后 `navigateBack`，已在栈底则 `switchTab` 回首页；登录与注册页互相跳转用 `redirectTo`，不压栈。
 - 图片（CH-301 §5）：`ArtworkMini` 用 Taro `Image`，经 `resolveArtwork` 只认 `https://`，其余与 `binderror` 回退 `gradientFor(slug)`，加载中底色 `$color-neutral-100`。卡牌详情大图 63:88 `aspectFit`，其余卡图 63:88 `aspectFill`，系列封面与首页精选 2:1 `aspectFill`。首页精选、系列列表、系列详情头图都是「图在上、字在下」，色带上不放字。
 - 错误态（CH-301 §6）：块级失败用 `ErrorBoxMini`（固定 i18n 标题 + 「重试」，进行中「重试中…」，点击区 ≥ 88rpx），`NOT_FOUND` 用 `state.notFound`。页面不展示 `e.message`、状态码或 zod 原文（单测 `no-raw-error-text.test.ts`）。首页统计只在 `series.list` 成功后渲染，不回退「—」。卡牌评论加载失败走红框，不落入空态。
@@ -481,8 +481,8 @@ erDiagram
 - 卡牌评论可删除（作者和管理员，删除前页内确认；有回复时用 `comment.confirmDeleteWithReplies`）。写操作后 `load({ fresh: true })` 刷新列表；删除成功后若刷新失败，已删那条从本地列表移掉，其余条目保留，只用 Toast（`comment.deletedRefreshFailed`，H5 `role=status`，3000ms，滚动时若顶部会挡住提交按钮或计数则改到视口底部）提示，不切到整块红框，也不再同时出绿条。评论列表刷新后重置已加载的回复页、游标和请求序号，以服务端预览和游标为准。删除失败时收起确认条，焦点回到「删除」，红框紧挨该评论（`card.detail.commentDeleteFailed`，FORBIDDEN 用 `commentDeleteForbidden`）。从登录页返回时 `useDidShow` 也会 `load({ fresh: true })` 重拉评论。
 - 卡牌评论回复超过预览条数时用 `comments.listReplies`（`surface: 'miniapp'`，每页 20）底部按钮翻页；加载中 `aria-disabled`，同一次点击不会发出多个相同 cursor 的请求。
 - 他人卡牌评论（含回复）有可复用的举报入口 `ReportEntry`：原生 `showActionSheet` 五个理由加取消，选完在本页打开底部表单（原因只读）后 `reports.create`；H5 不用 ActionSheet，点「举报」直接打开本页表单，原因用 `radiogroup` 单选。补充说明标签与 Textarea 关联（`aria-labelledby`）。计数按预设原因 + 换行 + 补充的总长，上限 500。失败除限流与内容拦截外用 `report.submitFailed`。自己的内容没有入口。论坛话题/回帖、交易挂牌的入口等对应页面合入后再接。
-
-小程序的 tRPC client 只在 `apps/cardhub/miniapp/src/lib/trpc-client.ts` 构建，每个请求都带请求头 `x-cardhub-surface: miniapp`。api 取显式 `input.surface` 和这个请求头里更严的一个：任一方是 `miniapp` 就按 `miniapp`；请求头存在但值不是 `web` / `miniapp`（含空串、大小写不符、重复）也按 `miniapp`；两者都没有时仍是 `web`。所以公开读接口在小程序上只返回已过检内容和作者自己的 `review`，漏传或写错 `surface` 都不会放宽到 Web 规则。`src/lib/trpc-client.test.ts` 拦截 fetch 断言请求头，并检查 `src` 里只有 `trpc-client.ts` 构建 client、只有 `trpc.ts` 的 fetch 适配调用 `Taro.request`（不许绕过 client 直接请求）。`notifications.list` 的摘要和链接、`users.me` 的计数也按同一个 surface 判断（见接口表）。
+- 交易（CH-301 §3 / §5 v1.9）：本 PR 增加 `pages/trade/list` 与 `pages/trade/publish` 两页，并在 tabBar「我的」前加入「交易」（论坛 PR 合入后顺序为 首页 / 论坛 / 交易 / 我的）。列表只展示 `OPEN` 意向，列表项即详情（不做详情页），字段顺序：类型；卡名（或已下架）与「审核中」标签；系列；品相 · 语言 · 版本备注；价格或面议；缩略图；实物图；联系方式；备注。全部折行不截断，备注保留换行。页内筛选「全部 / 出 / 求」三个按钮等高顶对齐（去掉相邻 `margin-top`），选中 `aria-pressed`。读接口 `listings.list` / `listings.byCard` 入参带 `surface: 'miniapp'`。发布页有选填多行备注（`trade.publish.note`，最多 500 字，超长映射字段下文案），框下提示 `trade.publish.noteHint`（H5 textarea `aria-describedby` 指向提示）；列表项 `note` 为 null 或 trim 后为空时整行连同标签不渲染，不放占位，不加第二个登录链接；联系方式下不放 `trade.publish.contactHintSignedIn`。`contact === null` 时 `trade.list.contactSignIn` 是可点登录 Link（品牌色 28rpx、底 `$color-neutral-100`、点击区 ≥88rpx）。发布一律 `switchTab` 回交易列表；`pass` 时 Toast `trade.publish.success`，非 `pass` 时 Toast `content.submittedForReview`（H5 `role=status`，约 3000ms）。返回列表保留已加载条目和滚动位置，只在本人刚发布成功、登录状态变化或切筛选时回第 1 页并作废旧请求。未登录从卡牌详情「发布意向」始终 `navigateTo` 发布页，发布页未登录再 `navigateTo` 登录一次，登录后可回到发布页继续。接口已有 `Listing.note` / `listingPublishInput.note`，本 PR 未改 Prisma/tRPC。「加载更多」用请求序号防重，加载中禁用。`content.blocked` 用 v1.4 文案，表单内容保留。卡牌详情「该卡交易意向」最多 5 条 OPEN，失败走红框，不落入空态。H5 上本期触及的按钮与 Link 可 Tab 聚焦（与论坛 PR 同一套 `FocusableButton` / `Link`）。服务端对未登录或封禁用户把 note 置 null 属 CH-252，本 PR 只做前端容错。不做关闭意向、我的意向、相册上传、交易详情页。
+  小程序的 tRPC client 只在 `apps/cardhub/miniapp/src/lib/trpc-client.ts` 构建，每个请求都带请求头 `x-cardhub-surface: miniapp`。api 取显式 `input.surface` 和这个请求头里更严的一个：任一方是 `miniapp` 就按 `miniapp`；请求头存在但值不是 `web` / `miniapp`（含空串、大小写不符、重复）也按 `miniapp`；两者都没有时仍是 `web`。所以公开读接口在小程序上只返回已过检内容和作者自己的 `review`，漏传或写错 `surface` 都不会放宽到 Web 规则。`src/lib/trpc-client.test.ts` 拦截 fetch 断言请求头，并检查 `src` 里只有 `trpc-client.ts` 构建 client、只有 `trpc.ts` 的 fetch 适配调用 `Taro.request`（不许绕过 client 直接请求）。`notifications.list` 的摘要和链接、`users.me` 的计数也按同一个 surface 判断（见接口表）。
 
 ## 8. 校验规则与限额
 
