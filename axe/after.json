@@ -1,0 +1,4585 @@
+{
+  "dist": "/workspace/xiangzi-notes/ch251-h5-after",
+  "pages": {
+    "forum-list-375-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".forum-page__body > taro-view-core:nth-child(1)",
+            ".forum-page__title",
+            ".forum-card.h5-focusable-link[role=\"link\"]:nth-child(1)"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|首页|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "首页",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|发布新话题|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "发布新话题",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|天穹黎明开荒讨论摘要 0bob · 2026/11/20 1|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|话题 1摘要 1bob · 2026/11/20 16:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|话题 2摘要 2bob · 2026/11/20 16:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|加载更多|h5-focusable forum-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "加载更多",
+          "cls": "h5-focusable forum-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|论坛|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|我的|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "发布新话题",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/1",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 1摘要 1bob · 2026/11/20",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 2摘要 2bob · 2026/11/20",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "加载更多",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布新话题",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布新话题",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 421,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        }
+      ]
+    },
+    "forum-list-375-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".forum-page__body > taro-view-core:nth-child(1)",
+            ".forum-page__title",
+            ".forum-card.h5-focusable-link[role=\"link\"]:nth-child(1)"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|Home|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "Home",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|New topic|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "New topic",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|天穹黎明开荒讨论摘要 0bob · 11/20/2026, |h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|话题 1摘要 1bob · 11/20/2026, 4:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|话题 2摘要 2bob · 11/20/2026, 4:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|Load more|h5-focusable forum-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "Load more",
+          "cls": "h5-focusable forum-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|Forum|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|Me|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "New topic",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 1摘要 1bob · 11/20/2026",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 2摘要 2bob · 11/20/2026",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Load more",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "New topic",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 2,
+          "name": "New topic",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 418,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        }
+      ]
+    },
+    "forum-list-1440-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".forum-page__body > taro-view-core:nth-child(1)",
+            ".forum-page__title",
+            ".forum-card.h5-focusable-link[role=\"link\"]:nth-child(1)"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|首页|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "首页",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|发布新话题|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "发布新话题",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|天穹黎明开荒讨论摘要 0bob · 2026/11/20 1|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|话题 1摘要 1bob · 2026/11/20 16:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|话题 2摘要 2bob · 2026/11/20 16:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|加载更多|h5-focusable forum-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "加载更多",
+          "cls": "h5-focusable forum-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|论坛|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|我的|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "发布新话题",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/1",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 1摘要 1bob · 2026/11/20",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 2摘要 2bob · 2026/11/20",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "加载更多",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布新话题",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布新话题",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 2026/11/20 1",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 2026/11/20 16:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 420,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        }
+      ]
+    },
+    "forum-list-1440-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".forum-page__body > taro-view-core:nth-child(1)",
+            ".forum-page__title",
+            ".forum-card.h5-focusable-link[role=\"link\"]:nth-child(1)"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|Home|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "Home",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|New topic|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "New topic",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|天穹黎明开荒讨论摘要 0bob · 11/20/2026, |h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|话题 1摘要 1bob · 11/20/2026, 4:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|话题 2摘要 2bob · 11/20/2026, 4:00|h5-focusable-link forum-card",
+          "tag": "a",
+          "role": "link",
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "cls": "h5-focusable-link forum-card",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|Load more|h5-focusable forum-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "Load more",
+          "cls": "h5-focusable forum-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|Forum|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|Me|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "New topic",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 1摘要 1bob · 11/20/2026",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "话题 2摘要 2bob · 11/20/2026",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Load more",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "New topic",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 2,
+          "name": "New topic",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 198,
+          "to": "#/pages/forum/new/index"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 3,
+          "name": "天穹黎明开荒讨论摘要 0bob · 11/20/2026, ",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-0"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 4,
+          "name": "话题 1摘要 1bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/forum/detail/index?slug=topic-1"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 5,
+          "name": "话题 2摘要 2bob · 11/20/2026, 4:00",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 36,
+          "to": "#/pages/forum/detail/index?slug=topic-2"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 192,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 417,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/forum/list/index"
+        }
+      ]
+    },
+    "me-out-375-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "taro-text-core",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|登录|h5-focusable me-page__button me-page__button--prim",
+          "tag": "button",
+          "role": null,
+          "name": "登录",
+          "cls": "h5-focusable me-page__button me-page__button--prim",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|注册|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "注册",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "a|我的|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "登录",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "注册",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "登录",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 1,
+          "name": "登录",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 2,
+          "name": "注册",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 2,
+          "name": "注册",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 3,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 3,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 269,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 421,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-out-375-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "taro-text-core",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|Sign in|h5-focusable me-page__button me-page__button--prim",
+          "tag": "button",
+          "role": null,
+          "name": "Sign in",
+          "cls": "h5-focusable me-page__button me-page__button--prim",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|Sign up|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "Sign up",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "a|Me|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "Sign in",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Sign up",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Sign in",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 1,
+          "name": "Sign in",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 2,
+          "name": "Sign up",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 2,
+          "name": "Sign up",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 3,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 3,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 418,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-out-1440-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "taro-text-core",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|登录|h5-focusable me-page__button me-page__button--prim",
+          "tag": "button",
+          "role": null,
+          "name": "登录",
+          "cls": "h5-focusable me-page__button me-page__button--prim",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|注册|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "注册",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "a|我的|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "登录",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "注册",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "登录",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 1,
+          "name": "登录",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 2,
+          "name": "注册",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 2,
+          "name": "注册",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 3,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 3,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 420,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-out-1440-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 2,
+          "sample": [
+            "taro-text-core",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|Sign in|h5-focusable me-page__button me-page__button--prim",
+          "tag": "button",
+          "role": null,
+          "name": "Sign in",
+          "cls": "h5-focusable me-page__button me-page__button--prim",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|Sign up|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "Sign up",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "a|Me|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "Sign in",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Sign up",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Sign in",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 1,
+          "name": "Sign in",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 152,
+          "to": "#/pages/auth/login/index"
+        },
+        {
+          "stop": 2,
+          "name": "Sign up",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 2,
+          "name": "Sign up",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 177,
+          "to": "#/pages/auth/register/index"
+        },
+        {
+          "stop": 3,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 3,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 417,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 6,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-in-375-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "sample": [
+            ".me-page__title",
+            ".me-page__user",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|退出登录|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "退出登录",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|我的|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "退出登录",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "退出登录",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 1,
+          "name": "退出登录",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 2,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 3,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 269,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 421,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-in-375-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "sample": [
+            ".me-page__title",
+            ".me-page__user",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|Sign out|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "Sign out",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|Me|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "Sign out",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Sign out",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 1,
+          "name": "Sign out",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 2,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 3,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 421,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-in-1440-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "sample": [
+            ".me-page__title",
+            ".me-page__user",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|退出登录|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "退出登录",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|交易|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|我的|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "退出登录",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "退出登录",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 1,
+          "name": "退出登录",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 2,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 3,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 269,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 420,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "me-in-1440-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 3,
+          "sample": [
+            ".me-page__title",
+            ".me-page__user",
+            "taro-tabbar"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "button|Sign out|h5-focusable me-page__button me-page__button--seco",
+          "tag": "button",
+          "role": null,
+          "name": "Sign out",
+          "cls": "h5-focusable me-page__button me-page__button--seco",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "a|Trade|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "a|Me|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "button",
+          "name": "Sign out",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Sign out",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 1,
+          "name": "Sign out",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 9,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 2,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 3,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 269,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 4,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 420,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 5,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/me/index"
+        }
+      ]
+    },
+    "trade-list-375-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".trade-page__body > taro-view-core:nth-child(1)",
+            ".trade-page__title",
+            ".trade-page__disclaimer"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|首页|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "首页",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|发布意向|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "发布意向",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "button|全部|h5-focusable trade-filters__chip trade-filters__ch",
+          "tag": "button",
+          "role": null,
+          "name": "全部",
+          "cls": "h5-focusable trade-filters__chip trade-filters__ch",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "button|出|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "出",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "button|求|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "求",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|加载更多|h5-focusable trade-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "加载更多",
+          "cls": "h5-focusable trade-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|交易|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|我的|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "发布意向",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "全部",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "出",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "求",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "加载更多",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布意向",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布意向",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 3,
+          "name": "全部",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "全部",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "出",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "出",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "求",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "求",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 313,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        }
+      ]
+    },
+    "trade-list-375-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".trade-page__body > taro-view-core:nth-child(1)",
+            ".trade-page__title",
+            ".trade-page__disclaimer"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|Home|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "Home",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|Post listing|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "Post listing",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "button|All|h5-focusable trade-filters__chip trade-filters__ch",
+          "tag": "button",
+          "role": null,
+          "name": "All",
+          "cls": "h5-focusable trade-filters__chip trade-filters__ch",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "button|Sell|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "Sell",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "button|Buy|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "Buy",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|Load more|h5-focusable trade-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "Load more",
+          "cls": "h5-focusable trade-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|Trade|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|Me|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Post listing",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "All",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Sell",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Buy",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Load more",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "Post listing",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 2,
+          "name": "Post listing",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 3,
+          "name": "All",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "All",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Sell",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Sell",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Buy",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Buy",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 310,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 266,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 71,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        }
+      ]
+    },
+    "trade-list-1440-zh-CN": {
+      "htmlLang": "zh-CN",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".trade-page__body > taro-view-core:nth-child(1)",
+            ".trade-page__title",
+            ".trade-page__disclaimer"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|首页|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "首页",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|发布意向|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "发布意向",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "button|全部|h5-focusable trade-filters__chip trade-filters__ch",
+          "tag": "button",
+          "role": null,
+          "name": "全部",
+          "cls": "h5-focusable trade-filters__chip trade-filters__ch",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "button|出|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "出",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "button|求|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "求",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|加载更多|h5-focusable trade-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "加载更多",
+          "cls": "h5-focusable trade-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|首页|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "首页",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|论坛|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "论坛",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|交易|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "交易",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|我的|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "我的",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "发布意向",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "全部",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "出",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "求",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "加载更多",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "首页",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "论坛",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "交易",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "我的",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布意向",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 2,
+          "name": "发布意向",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 3,
+          "name": "全部",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "全部",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "出",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "出",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "求",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "求",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "加载更多",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 283,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "首页",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 270,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "论坛",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "交易",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 72,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "我的",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        }
+      ]
+    },
+    "trade-list-1440-en-US": {
+      "htmlLang": "en-US",
+      "viewport": "width=device-width,initial-scale=1",
+      "exists": true,
+      "axe": [
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": 6,
+          "sample": [
+            ".trade-page__body > taro-view-core:nth-child(1)",
+            ".trade-page__title",
+            ".trade-page__disclaimer"
+          ]
+        }
+      ],
+      "tabStops": [
+        {
+          "i": 1,
+          "sig": "a|Home|h5-focusable-link",
+          "tag": "a",
+          "role": "link",
+          "name": "Home",
+          "cls": "h5-focusable-link",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 2,
+          "sig": "button|Post listing|h5-focusable primary-button",
+          "tag": "button",
+          "role": null,
+          "name": "Post listing",
+          "cls": "h5-focusable primary-button",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 3,
+          "sig": "button|All|h5-focusable trade-filters__chip trade-filters__ch",
+          "tag": "button",
+          "role": null,
+          "name": "All",
+          "cls": "h5-focusable trade-filters__chip trade-filters__ch",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 4,
+          "sig": "button|Sell|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "Sell",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 5,
+          "sig": "button|Buy|h5-focusable trade-filters__chip",
+          "tag": "button",
+          "role": null,
+          "name": "Buy",
+          "cls": "h5-focusable trade-filters__chip",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 6,
+          "sig": "button|Load more|h5-focusable trade-page__more",
+          "tag": "button",
+          "role": null,
+          "name": "Load more",
+          "cls": "h5-focusable trade-page__more",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 7,
+          "sig": "a|Home|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Home",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 8,
+          "sig": "a|Forum|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Forum",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 9,
+          "sig": "a|Trade|weui-tabbar__item weui-bar__item_on",
+          "tag": "a",
+          "role": null,
+          "name": "Trade",
+          "cls": "weui-tabbar__item weui-bar__item_on",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        },
+        {
+          "i": 10,
+          "sig": "a|Me|weui-tabbar__item",
+          "tag": "a",
+          "role": null,
+          "name": "Me",
+          "cls": "weui-tabbar__item",
+          "focusVisible": true,
+          "outline": "auto 1px",
+          "boxShadow": ""
+        }
+      ],
+      "candidates": [
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Post listing",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "All",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Sell",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Buy",
+          "tabIndex": 0
+        },
+        {
+          "tag": "button",
+          "name": "Load more",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Home",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Forum",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Trade",
+          "tabIndex": 0
+        },
+        {
+          "tag": "a",
+          "name": "Me",
+          "tabIndex": 0
+        }
+      ],
+      "activation": [
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 294,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 1,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 282,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 2,
+          "name": "Post listing",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 563,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 2,
+          "name": "Post listing",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": true,
+          "domMutations": 561,
+          "to": "#/pages/trade/publish/index"
+        },
+        {
+          "stop": 3,
+          "name": "All",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 3,
+          "name": "All",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 0,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Sell",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 4,
+          "name": "Sell",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Buy",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 5,
+          "name": "Buy",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 309,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 6,
+          "name": "Load more",
+          "tag": "button",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 362,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 283,
+          "to": "#/pages/index/index"
+        },
+        {
+          "stop": 7,
+          "name": "Home",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 270,
+          "to": "#/pages/forum/list/index"
+        },
+        {
+          "stop": 8,
+          "name": "Forum",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 9,
+          "name": "Trade",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Enter",
+          "hashChanged": true,
+          "domMutations": 72,
+          "to": "#/pages/me/index"
+        },
+        {
+          "stop": 10,
+          "name": "Me",
+          "tag": "a",
+          "key": "Space",
+          "hashChanged": false,
+          "domMutations": 1,
+          "to": "#/pages/trade/list/index"
+        }
+      ]
+    }
+  }
+}
