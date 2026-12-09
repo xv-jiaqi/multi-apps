@@ -49,10 +49,6 @@ services:
       # Empty CATALOG_CACHE_HEADER keeps X-Cache off. Staging sets it to true.
       ENV_NAME: ${ENV_NAME:-}
       CATALOG_CACHE_HEADER: ${CATALOG_CACHE_HEADER:-}
-      # Content-security test switch (pass | review | risky). Only honoured when
-      # ENV_NAME=staging; with NODE_ENV=production and any other ENV_NAME the API
-      # refuses to start.
-      CONTENT_SECURITY_TEST_RESULT: ${CONTENT_SECURITY_TEST_RESULT:-}
       # Upload presign credentials (CH-245). Empty keeps the procedure on
       # UPLOADS_NOT_CONFIGURED. Not the backup offsite.env keys.
       OSS_ENDPOINT: ${OSS_ENDPOINT:-}
@@ -71,8 +67,9 @@ services:
       SMTP_FROM: ${SMTP_FROM:-}
       # WeChat content security and mini-program login (CH-248 / CH-249).
       # Empty keeps writes unchecked and recordMiniappVisit on
-      # MINIAPP_NOT_CONFIGURED. CONTENT_SECURITY_TEST_RESULT must stay
-      # unset when NODE_ENV=production.
+      # MINIAPP_NOT_CONFIGURED. CONTENT_SECURITY_TEST_RESULT is only honoured when
+      # ENV_NAME=staging; with NODE_ENV=production and any other ENV_NAME the API
+      # refuses to start.
       WECHAT_APP_ID: ${WECHAT_APP_ID:-}
       WECHAT_APP_SECRET: ${WECHAT_APP_SECRET:-}
       WECHAT_MEDIA_CHECK_CALLBACK_TOKEN: ${WECHAT_MEDIA_CHECK_CALLBACK_TOKEN:-}
