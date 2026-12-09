@@ -11,6 +11,9 @@
 # GET / must carry the API preconnect Link, a Content-Security-Policy,
 # and Cache-Control: no-cache. The hashed asset must be immutable and
 # must not have a Link header (only location / includes the preconnect).
+# Every inline <script> in GET / must have its sha256 in the CSP script-src,
+# and script-src must not allow 'unsafe-inline' (CH-255 A early-start). The
+# <meta name="cardhub-trpc-url"> in GET / must equal TRPC_URL in /config.js.
 # GET /config.js must be 200, Cache-Control: no-store, and must not have
 # a Link header (the preconnect include is only on location /).
 # GET <hashed-asset>.map must be 404. When WEB_CONTAINER is set, the
@@ -132,6 +135,8 @@ fi
 
 python3 - "${tmpdir}/index.html" "${tmpdir}/asset.body" "${tmpdir}/index.headers" \
   "${tmpdir}/asset.headers" "$asset" "${tmpdir}/config.headers" "${tmpdir}/config.body" <<'PY'
+import base64
+import hashlib
 import pathlib
 import re
 import sys
@@ -253,6 +258,36 @@ else:
             f"Content-Security-Policy connect-src ({connect})"
         )
 
+# CH-255 A: the inline early-start script runs only if CSP lists its hash.
+SCRIPT_RE = re.compile(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", re.I)
+html_text = index.decode("utf-8", errors="replace")
+script_src = csp_sources(csp, "script-src") if csp else []
+if any(source.lower() == "'unsafe-inline'" for source in script_src):
+    errors.append("GET / Content-Security-Policy script-src must not allow 'unsafe-inline'")
+inline_hashes = []
+for attrs, text in SCRIPT_RE.findall(html_text):
+    if re.search(r"\bsrc\s*=", attrs, re.I):
+        continue
+    digest = base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
+    source = f"'sha256-{digest}'"
+    inline_hashes.append(source)
+    if csp and source not in script_src:
+        errors.append(
+            f"GET / inline <script> hash {source} is not in Content-Security-Policy "
+            f"script-src ({' '.join(script_src) or '(none)'})"
+        )
+
+meta_match = re.search(r'<meta name="cardhub-trpc-url" content="([^"]*)"', html_text)
+config_trpc = re.search(rb'TRPC_URL: "([^"]*)"', config_body)
+meta_trpc = meta_match.group(1) if meta_match else None
+if meta_trpc is None:
+    errors.append('GET / has no <meta name="cardhub-trpc-url"> for the inline early-start script')
+elif config_trpc is None or meta_trpc != config_trpc.group(1).decode("utf-8", errors="replace"):
+    shown = config_trpc.group(1).decode("utf-8", errors="replace") if config_trpc else "(missing)"
+    errors.append(
+        f"GET / cardhub-trpc-url meta ({meta_trpc or '(empty)'}) does not match /config.js TRPC_URL ({shown})"
+    )
+
 index_cc = first(index_headers, "cache-control")
 if not has_cache_token(index_cc, "no-cache"):
     shown = index_cc or "(missing)"
@@ -295,6 +330,8 @@ print(f"web image checks passed / {asset_url}")
 print(f"  GET / Link: {link_shown}")
 print(f"  GET / Content-Security-Policy: {csp}")
 print(f"  GET / Cache-Control: {index_cc}")
+print(f"  GET / inline scripts in script-src: {len(inline_hashes)} ({' '.join(inline_hashes) or 'none'})")
+print(f"  GET / cardhub-trpc-url meta: {meta_trpc}")
 print(f"  GET {asset_url} Cache-Control: {asset_cc}")
 print(f"  GET {asset_url} has no Link header")
 print(f"  GET /config.js Cache-Control: {config_cc}")

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,12 +7,33 @@ import { fileURLToPath } from 'node:url';
 const webRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const scriptPath = path.join(webRoot, 'docker-entrypoint.d', '10-cardhub-runtime-config.sh');
 
-function runScript(trpcUrl: string, extraEnv: Record<string, string | undefined> = {}) {
+// Same shape as the built index.html and dist/csp-script-hashes.txt (CH-255 A).
+const META_PLACEHOLDER = '<meta name="cardhub-trpc-url" content="" />';
+const INDEX_HTML = `<!doctype html>\n<html><head>\n    ${META_PLACEHOLDER}\n    <script>early()</script>\n</head></html>\n`;
+const HASH_A = "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='";
+const HASH_B = "'sha256-LCa0a2j/xo/5m0U8HTBBNBNCLXBkg7+g+YpeiGJm564='";
+
+type Fixture = {
+  /** index.html content; null leaves the file out. */
+  index?: string | null;
+  /** csp-script-hashes.txt content; null leaves the file out. */
+  hashes?: string | null;
+};
+
+function runScript(
+  trpcUrl: string,
+  extraEnv: Record<string, string | undefined> = {},
+  { index = INDEX_HTML, hashes = `${HASH_A}\n` }: Fixture = {},
+) {
   const dir = mkdtempSync(path.join(tmpdir(), 'cardhub-runtime-config-'));
   const configPath = path.join(dir, 'config.js');
   const headersPath = path.join(dir, 'security-headers.inc');
   const preconnectPath = path.join(dir, 'api-preconnect.inc');
   const robotsPath = path.join(dir, 'robots.txt');
+  const indexPath = path.join(dir, 'index.html');
+  const hashesPath = path.join(dir, 'csp-script-hashes.txt');
+  if (index !== null) writeFileSync(indexPath, index);
+  if (hashes !== null) writeFileSync(hashesPath, hashes);
   try {
     execFileSync('sh', [scriptPath], {
       env: {
@@ -20,6 +41,8 @@ function runScript(trpcUrl: string, extraEnv: Record<string, string | undefined>
         CARDHUB_CONFIG_FILE: configPath,
         CARDHUB_SECURITY_HEADERS_FILE: headersPath,
         CARDHUB_ROBOTS_FILE: robotsPath,
+        CARDHUB_INDEX_FILE: indexPath,
+        CARDHUB_CSP_SCRIPT_HASHES_FILE: hashesPath,
         TRPC_URL: trpcUrl,
         SENTRY_DSN: '',
         SENTRY_ENVIRONMENT: '',
@@ -36,6 +59,7 @@ function runScript(trpcUrl: string, extraEnv: Record<string, string | undefined>
       headers: readFileSync(headersPath, 'utf8'),
       preconnect: readFileSync(preconnectPath, 'utf8'),
       robots: existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : undefined,
+      index: readFileSync(indexPath, 'utf8'),
     };
   } catch (error) {
     return {
@@ -132,11 +156,17 @@ describe('runtime config entrypoint', () => {
   it('exits when the nginx header file cannot be written', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'cardhub-runtime-config-'));
     const configPath = path.join(dir, 'config.js');
+    const indexPath = path.join(dir, 'index.html');
+    const hashesPath = path.join(dir, 'csp-script-hashes.txt');
+    writeFileSync(indexPath, INDEX_HTML);
+    writeFileSync(hashesPath, HASH_A);
     try {
       execFileSync('sh', [scriptPath], {
         env: {
           ...process.env,
           CARDHUB_CONFIG_FILE: configPath,
+          CARDHUB_INDEX_FILE: indexPath,
+          CARDHUB_CSP_SCRIPT_HASHES_FILE: hashesPath,
           CARDHUB_SECURITY_HEADERS_FILE: '',
           TRPC_URL: 'https://api.card-hub.app/trpc',
           SENTRY_DSN: '',
@@ -252,5 +282,97 @@ describe('runtime config entrypoint', () => {
     expect(result).toMatchObject({
       stderr: expect.stringContaining('PUBLIC_WEB_ORIGIN'),
     });
+  });
+});
+
+describe('runtime config entrypoint: inline early-start (CH-255 A)', () => {
+  function scriptSrc(headers: string): string {
+    return /script-src ([^;]*);/.exec(headers)?.[1] ?? '';
+  }
+
+  it('adds the build-time hashes to script-src and never unsafe-inline', () => {
+    const result = runScript(
+      'https://api.card-hub.app/trpc',
+      {},
+      {
+        hashes: `${HASH_A} ${HASH_B}\n`,
+      },
+    );
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(scriptSrc(result.headers)).toBe(`'self' ${HASH_A} ${HASH_B}`);
+    expect(scriptSrc(result.headers)).not.toContain('unsafe');
+  });
+
+  it('refuses to start without the hashes file', () => {
+    const result = runScript('https://api.card-hub.app/trpc', {}, { hashes: null });
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.stderr).toContain('csp-script-hashes.txt is missing or empty');
+  });
+
+  it.each([
+    ["'unsafe-inline'"],
+    ["'sha256-short='"],
+    ["'nonce-abc'"],
+    ["'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' https://evil.example"],
+  ])('refuses a hashes file with anything but sha256 sources: %s', (hashes) => {
+    const result = runScript('https://api.card-hub.app/trpc', {}, { hashes });
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.stderr).toContain('has an invalid CSP hash source');
+  });
+
+  it('fills the cardhub-trpc-url meta with TRPC_URL and leaves the inline script as built', () => {
+    const result = runScript('https://api-staging.card-hub.app/trpc');
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.index).toBe(
+      INDEX_HTML.replace(
+        META_PLACEHOLDER,
+        '<meta name="cardhub-trpc-url" content="https://api-staging.card-hub.app/trpc" />',
+      ),
+    );
+  });
+
+  it('rewrites an already filled meta on restart instead of failing', () => {
+    const first = runScript('https://api-staging.card-hub.app/trpc');
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+
+    const second = runScript('https://api.card-hub.app/trpc', {}, { index: first.index });
+
+    expect(second.ok).toBe(true);
+    if (!second.ok) return;
+    expect(second.index).toContain(
+      '<meta name="cardhub-trpc-url" content="https://api.card-hub.app/trpc" />',
+    );
+    expect(second.index.match(/cardhub-trpc-url/g)).toHaveLength(1);
+  });
+
+  it('leaves the meta empty when TRPC_URL is not a plain URL', () => {
+    const result = runScript('https://api$host.example/trpc');
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.index).toContain(META_PLACEHOLDER);
+  });
+
+  it('refuses to start when index.html has no meta placeholder', () => {
+    const result = runScript(
+      'https://api.card-hub.app/trpc',
+      {},
+      {
+        index: '<!doctype html><script>early()</script>',
+      },
+    );
+
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.stderr).toContain('exactly one <meta name="cardhub-trpc-url"> placeholder');
   });
 });

@@ -12,17 +12,33 @@ start_server() {
   port_file="${work}/port"
   rm -f "$port_file"
   python3 - "$mode" "$port_file" <<'PY' &
+import base64
+import hashlib
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 mode, port_file = sys.argv[1:3]
+INLINE = "window.__early = 1;"
+INLINE_HASH = "'sha256-" + base64.b64encode(hashlib.sha256(INLINE.encode()).digest()).decode() + "'"
+META_URL = "http://127.0.0.1:4000/trpc"
+if mode == "meta-mismatch":
+    META_URL = "https://api.card-hub.app/trpc"
+meta = b"" if mode == "no-meta" else (
+    b'<meta name="cardhub-trpc-url" content="' + META_URL.encode() + b'" />'
+)
 index = (
-    b"<!doctype html><script src=\"/src/main.tsx\"></script>"
+    b"<!doctype html>" + meta + b"<script>" + INLINE.encode() + b"</script>"
+    b"<script src=\"/src/main.tsx\"></script>"
     b"<script src=\"/assets/index-Ab12cd.js\"></script>"
 )
 asset = b"console.log('cardhub');"
+SCRIPT_SRC = "'self' " + INLINE_HASH
+if mode == "inline-unhashed":
+    SCRIPT_SRC = "'self'"
+elif mode == "unsafe-inline":
+    SCRIPT_SRC = "'self' 'unsafe-inline' " + INLINE_HASH
 INDEX_CSP = (
-    "default-src 'self'; frame-ancestors 'none'; script-src 'self'; "
+    "default-src 'self'; frame-ancestors 'none'; script-src " + SCRIPT_SRC + "; "
     "connect-src 'self' http://127.0.0.1:4000"
 )
 INDEX_LINK = "<http://127.0.0.1:4000>; rel=preconnect; crossorigin"
@@ -168,6 +184,8 @@ for needle in \
   "GET / Link: <http://127.0.0.1:4000>; rel=preconnect; crossorigin" \
   "GET / Content-Security-Policy:" \
   "GET / Cache-Control: no-cache" \
+  "GET / inline scripts in script-src: 1 ('sha256-" \
+  "GET / cardhub-trpc-url meta: http://127.0.0.1:4000/trpc" \
   "GET /assets/index-Ab12cd.js Cache-Control: public, max-age=31536000, immutable" \
   "GET /assets/index-Ab12cd.js has no Link header" \
   "GET /config.js Cache-Control: no-store" \
@@ -198,6 +216,10 @@ expect_fail no-config "GET /config.js failed"
 expect_fail config-cached "GET /config.js Cache-Control is no-cache, expected no-store"
 expect_fail config-link "GET /config.js must not have a Link header"
 expect_fail map-200 "GET /assets/index-Ab12cd.js.map returned 200, expected 404"
+expect_fail inline-unhashed "is not in Content-Security-Policy script-src"
+expect_fail unsafe-inline "must not allow 'unsafe-inline'"
+expect_fail no-meta "has no <meta name=\"cardhub-trpc-url\">"
+expect_fail meta-mismatch "does not match /config.js TRPC_URL"
 
 set +e
 BOOT_TIMEOUT=2 WEB_BASE_URL="http://127.0.0.1:1" bash "$script" >"${work}/out" 2>"${work}/err"
