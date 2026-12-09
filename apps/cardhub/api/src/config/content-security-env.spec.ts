@@ -1,4 +1,5 @@
 import { contentSecurityEnvError, readContentSecurityEnv } from './content-security-env';
+import { validateEnv } from './env.validation';
 
 describe('readContentSecurityEnv', () => {
   it('treats empty credentials and empty test switch as unconfigured', () => {
@@ -24,8 +25,40 @@ describe('readContentSecurityEnv', () => {
 
   it('rejects an unknown test-switch value', () => {
     expect(() => readContentSecurityEnv({ CONTENT_SECURITY_TEST_RESULT: 'block' })).toThrow(
-      'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky',
+      'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky, ' +
+        'text_timeout, text_errcode, media_submit_failed',
     );
+  });
+
+  it.each([
+    { value: 'text_timeout', testResult: null, testFault: 'text_timeout' },
+    { value: 'TEXT_ERRCODE', testResult: null, testFault: 'text_errcode' },
+    { value: 'media_submit_failed', testResult: 'pass', testFault: 'media_submit_failed' },
+    { value: 'review', testResult: 'review', testFault: null },
+  ])('reads $value as testResult $testResult and testFault $testFault', (row) => {
+    const env = readContentSecurityEnv({
+      NODE_ENV: 'test',
+      CONTENT_SECURITY_TEST_RESULT: row.value,
+    });
+    expect(env.testResult).toBe(row.testResult);
+    expect(env.testFault).toBe(row.testFault);
+  });
+
+  it('fails closed for an injected fault in production outside staging', () => {
+    const prod = readContentSecurityEnv({
+      NODE_ENV: 'production',
+      ENV_NAME: 'prod',
+      CONTENT_SECURITY_TEST_RESULT: 'text_timeout',
+    });
+    expect(contentSecurityEnvError(prod)).toBe(
+      'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production',
+    );
+    const staging = readContentSecurityEnv({
+      NODE_ENV: 'production',
+      ENV_NAME: 'staging',
+      CONTENT_SECURITY_TEST_RESULT: 'text_timeout',
+    });
+    expect(contentSecurityEnvError(staging)).toBeUndefined();
   });
 
   it('flags a test switch in production so startup can fail closed', () => {
@@ -102,5 +135,30 @@ describe('contentSecurityEnvError with ENV_NAME whitelist', () => {
         errorFor({ NODE_ENV: nodeEnv, ENV_NAME: 'prod', CONTENT_SECURITY_TEST_RESULT: 'risky' }),
       ).toBeUndefined();
     }
+  });
+});
+
+describe('injected faults only take effect on staging (CH-254 review ruling)', () => {
+  const FAULTS = ['text_timeout', 'text_errcode', 'media_submit_failed'] as const;
+  const PROD_ENV = {
+    NODE_ENV: 'production',
+    JWT_SECRET: 'a-production-secret-that-is-long-enough-254',
+    DATABASE_URL: 'postgresql://cardhub@127.0.0.1:5432/cardhub',
+    PUBLIC_WEB_ORIGIN: 'https://card-hub.app',
+    CORS_ORIGIN: 'https://card-hub.app',
+  };
+
+  it.each(
+    FAULTS.flatMap((fault) => ['prod', '', 'production', 'Staging'].map((name) => [fault, name])),
+  )('refuses %s at startup when NODE_ENV=production and ENV_NAME=%j', (fault, envName) => {
+    expect(() =>
+      validateEnv({ ...PROD_ENV, ENV_NAME: envName, CONTENT_SECURITY_TEST_RESULT: fault }),
+    ).toThrow('CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production');
+  });
+
+  it.each(FAULTS)('accepts %s on staging', (fault) => {
+    expect(() =>
+      validateEnv({ ...PROD_ENV, ENV_NAME: 'staging', CONTENT_SECURITY_TEST_RESULT: fault }),
+    ).not.toThrow();
   });
 });

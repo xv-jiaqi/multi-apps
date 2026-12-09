@@ -16,6 +16,7 @@ export function stubContentSecurity(
     evaluateWrite: jest.fn().mockResolvedValue(defaultDecision),
     finalizeWrite: jest.fn().mockResolvedValue(undefined),
     handleMediaCallback: jest.fn().mockResolvedValue(undefined),
+    reportMediaResultFailure: jest.fn(),
     recordMiniappVisit: jest.fn().mockResolvedValue(undefined),
     useTestHooks: jest.fn(),
     ...overrides,

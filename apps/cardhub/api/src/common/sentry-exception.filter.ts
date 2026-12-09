@@ -69,6 +69,16 @@ function isJsonSyntaxLeak(exception: unknown): boolean {
   return JSON_SYNTAX_LEAK_MARKERS.some((marker) => text.includes(marker));
 }
 
+/**
+ * The query string is never part of the tag: it carries the WeChat callback's
+ * signed parameters and the `?input=` payload of tRPC GETs (CH-254).
+ */
+function pathWithoutQuery(originalUrl: string | undefined): string {
+  if (typeof originalUrl !== 'string') return 'unknown';
+  const end = originalUrl.search(/[?#]/);
+  return end < 0 ? originalUrl : originalUrl.slice(0, end);
+}
+
 @Catch()
 export class SentryExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(SentryExceptionFilter.name);
@@ -104,7 +114,7 @@ export class SentryExceptionFilter implements ExceptionFilter {
       }
       const requestId = requestIdFrom(request);
       const tags: Record<string, string> = {
-        path: request?.originalUrl ?? 'unknown',
+        path: pathWithoutQuery(request?.originalUrl),
         method: request?.method ?? 'unknown',
       };
       if (requestId) tags.request_id = requestId;

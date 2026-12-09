@@ -7,22 +7,14 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Options } from 'pino-http';
 import { requestIdFrom, requestIdSchema, resolveRequestId } from './request-id';
+import { REDACTED_QUERY_KEYS } from '../common/redacted-query-keys';
 import { bindRequestScope } from './request-scope';
 
 const logLevelSchema = z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']);
 
 const SECRET_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'proxy-authorization']);
 
-/** tRPC puts the procedure payload in `input`. The other names are credential query params. */
-const REDACTED_QUERY_KEYS = new Set([
-  'input',
-  'token',
-  'code',
-  'access_token',
-  'refresh_token',
-  'id_token',
-  'reset_token',
-]);
+const REDACTED_QUERY_KEY_SET: ReadonlySet<string> = new Set(REDACTED_QUERY_KEYS);
 
 const REQUEST_LOG_FIELDS: readonly string[] = [
   'id',
@@ -80,7 +72,7 @@ function decodeQueryKeyLoose(value: string): string {
  */
 function isRedactedQueryKey(key: string): boolean {
   const name = decodeQueryKey(key).toLowerCase();
-  for (const secret of REDACTED_QUERY_KEYS) {
+  for (const secret of REDACTED_QUERY_KEY_SET) {
     if (name === secret) return true;
     if (name.length > secret.length && name.startsWith(secret)) {
       const next = name[secret.length];

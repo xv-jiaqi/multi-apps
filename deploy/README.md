@@ -1164,6 +1164,31 @@ never used as identity). Only the openid from `code2Session` is stored on
 explicitly and does not write. The response is `{ ok: true }` only;
 `session_key` is not stored or logged. `CONTENT_SECURITY_TEST_RESULT`
 is staging/dev only and must stay unset when `NODE_ENV=production`.
+Besides `pass`, `review` and `risky` it accepts `text_timeout`,
+`text_errcode` and `media_submit_failed` to inject a failure (CH-254).
+
+`WECHAT_MEDIA_CHECK_CALLBACK_TOKEN` is the Token entered in the mini-program
+console's message push settings (plaintext mode, JSON format; 3-32 letters or
+digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
+URL; the API checks `signature = sha1(sorted token, timestamp, nonce)` and
+echoes `echostr`. Each media-check push (`POST`) is verified the same way.
+With the token empty every callback gets 401. The `x-callback-token` header
+is a test path accepted only when `NODE_ENV` is not production or
+`ENV_NAME=staging`.
+
+A signed request whose `timestamp` is more than 300 s from the server clock
+gets 401 (`stale_timestamp`), so keep the API host on NTP. Before a push is
+processed, the API claims `cardhub:wxcb:v1:<sha1(signature+timestamp+nonce)>`
+in Redis with `SET key processing EX 600 NX` (atomic); a request that does
+not get the claim answers 200 and is not processed, even with another
+`trace_id`. A failed attempt (404, 5xx) deletes the claim so WeChat's retry is
+processed. If Redis is unreachable the callback gets 503 (fail closed) and
+WeChat retries later. Sentry events carry the request path without the query
+string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
+(`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
+`timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
+Caddy part, revert the four `request>uri regexp` lines for those keys and run
+`deploy/edge/apply-edge-config.sh`; the API keeps working either way.
 
 ### Off-site OSS copy (required)
 

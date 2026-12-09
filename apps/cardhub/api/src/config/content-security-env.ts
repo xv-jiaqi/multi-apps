@@ -3,12 +3,31 @@ import { z } from 'zod';
 export const CONTENT_SECURITY_TEST_RESULTS = ['pass', 'review', 'risky'] as const;
 export type ContentSecurityTestResult = (typeof CONTENT_SECURITY_TEST_RESULTS)[number];
 
-const testResultSchema = z.preprocess((value) => {
-  if (value === undefined || value === null) return null;
-  if (typeof value !== 'string') return value;
-  const trimmed = value.trim().toLowerCase();
-  return trimmed === '' ? null : trimmed;
-}, z.enum(CONTENT_SECURITY_TEST_RESULTS).nullable());
+/**
+ * Failures the same switch can inject on dev/staging (CH-254 AC8-11), so the
+ * degraded paths can be exercised without real WeChat credentials.
+ * `media_submit_failed` passes the text and fails every media submit.
+ */
+export const CONTENT_SECURITY_TEST_FAULTS = [
+  'text_timeout',
+  'text_errcode',
+  'media_submit_failed',
+] as const;
+export type ContentSecurityTestFault = (typeof CONTENT_SECURITY_TEST_FAULTS)[number];
+
+const testSwitchSchema = z.preprocess(
+  (value) => {
+    if (value === undefined || value === null) return null;
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim().toLowerCase();
+    return trimmed === '' ? null : trimmed;
+  },
+  z.enum([...CONTENT_SECURITY_TEST_RESULTS, ...CONTENT_SECURITY_TEST_FAULTS]).nullable(),
+);
+
+function isTestResult(value: string): value is ContentSecurityTestResult {
+  return CONTENT_SECURITY_TEST_RESULTS.some((result) => result === value);
+}
 
 function envString(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
@@ -22,16 +41,32 @@ export interface ContentSecurityEnv {
   appSecret: string;
   callbackToken: string;
   testResult: ContentSecurityTestResult | null;
+  /** Injected failure; `media_submit_failed` also sets `testResult` to `pass`. */
+  testFault: ContentSecurityTestFault | null;
   credentialsConfigured: boolean;
 }
 
 export function readContentSecurityEnv(
   source: Record<string, unknown> = process.env,
 ): ContentSecurityEnv {
-  const parsedTest = testResultSchema.safeParse(source.CONTENT_SECURITY_TEST_RESULT);
+  const parsedTest = testSwitchSchema.safeParse(source.CONTENT_SECURITY_TEST_RESULT);
   if (!parsedTest.success) {
-    throw new Error('CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky');
+    throw new Error(
+      'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky, ' +
+        'text_timeout, text_errcode, media_submit_failed',
+    );
   }
+  const testSwitch = parsedTest.data;
+  const testResult: ContentSecurityTestResult | null =
+    testSwitch === null
+      ? null
+      : isTestResult(testSwitch)
+        ? testSwitch
+        : testSwitch === 'media_submit_failed'
+          ? 'pass'
+          : null;
+  const testFault: ContentSecurityTestFault | null =
+    testSwitch === null || isTestResult(testSwitch) ? null : testSwitch;
 
   const appId = envString(source.WECHAT_APP_ID);
   const appSecret = envString(source.WECHAT_APP_SECRET);
@@ -41,7 +76,8 @@ export function readContentSecurityEnv(
     appId,
     appSecret,
     callbackToken: envString(source.WECHAT_MEDIA_CHECK_CALLBACK_TOKEN),
-    testResult: parsedTest.data,
+    testResult,
+    testFault,
     credentialsConfigured: appId.length > 0 && appSecret.length > 0,
   };
 }
@@ -50,7 +86,7 @@ export function contentSecurityEnvError(config: ContentSecurityEnv): string | un
   // Whitelist: staging opts in. Every other ENV_NAME (empty, `prod`, anything else) fails closed.
   if (
     config.nodeEnv === 'production' &&
-    config.testResult !== null &&
+    (config.testResult !== null || config.testFault !== null) &&
     config.envName !== 'staging'
   ) {
     return 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';

@@ -42,8 +42,9 @@ function mapMyTopic(topic: MyTopicRow, visibility: OwnerVisibility) {
   if (view.kind === 'hidden') return [];
   const base = {
     id: topic.id,
-    // The slug still routes the author to the blocked detail view. It holds
-    // only the ASCII part of the title (see `slugify`).
+    // The slug still routes the author to the blocked detail view. Slugs made
+    // since CH-254 carry nothing from the title (see `topicSlug`); older ones
+    // may hold the title's ASCII part.
     slug: topic.slug,
     createdAt: topic.createdAt.toISOString(),
   };

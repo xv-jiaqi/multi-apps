@@ -113,6 +113,30 @@ else
   ok "regexp matches any case and a once-encoded key"
 fi
 
+# CH-254: the WeChat callback's signed query must not reach the access log.
+if python3 - "${caddyfile}" <<'PY'
+import sys
+text = open(sys.argv[1]).read()
+def enc(ch):
+    if ch == "_":
+        return "(?:_|%5f)"
+    return "(?:%s|%%%x|%%%x)" % (ch, ord(ch), ord(ch.upper()))
+missing = []
+for key in ("signature", "timestamp", "nonce", "echostr"):
+    rx = ('request>uri regexp "(?i)([?&])(' + "".join(enc(c) for c in key)
+          + '(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"')
+    if rx not in text:
+        missing.append(key)
+if missing:
+    print("missing " + ",".join(missing), file=sys.stderr)
+    sys.exit(1)
+PY
+then
+  ok "WeChat callback signature, timestamp, nonce and echostr are redacted"
+else
+  bad "Caddyfile does not redact the WeChat callback signature, timestamp, nonce and echostr"
+fi
+
 if grep -q 'request>body\|request>headers>.*body' "${caddyfile}"; then
   bad "Caddyfile logs a request body field"
 else
@@ -400,6 +424,8 @@ EOF
   # `&` splits the query before `]` closes, so the value on `b]` stays.
   curl -g -sS -o /dev/null \
     "http://127.0.0.1:${caddy_port}/trpc/gap/amp?token[a&b]=GAPAMP&keep=1"
+  curl -g -sS -o /dev/null \
+    "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&keep=1"
   sleep 0.3
   if [ ! -s "${work}/access.log" ]; then
     bad "live access log was not written"
@@ -635,6 +661,11 @@ expect_exact(
     "token%5B%E0%A4%A%5D=REDACTED&%E0%A4%A=1&token=REDACTED",
 )
 expect_exact("/trpc/gap/amp", "token[a=REDACTED&b]=GAPAMP&keep=1")
+expect_case(
+    "/internal/wechat/media-check",
+    ["signature=REDACTED", "timestamp=REDACTED", "nonce=REDACTED", "echostr=REDACTED", "keep=1"],
+    ["LEAKWXSIG", "LEAKWXTS", "LEAKWXNONCE", "LEAKWXECHO", "LEAKWXUPPER", "LEAKWXENC"],
+)
 frag = one("/trpc/frag")
 if frag is None:
     problems.append("missing fragment request")

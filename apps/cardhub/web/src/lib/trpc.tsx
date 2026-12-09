@@ -114,8 +114,8 @@ export function TrpcProvider({ children }: PropsWithChildren) {
       links: [
         httpBatchLink({
           url: TRPC_URL,
-          // CH-255 A: the series page's first batch may already be in flight
-          // from /assets/early-start-*.js; reuse it instead of sending it twice.
+          // CH-255 A: the series page's first batch may already be in flight;
+          // reuse it instead of sending it twice.
           fetch: createEarlyAwareFetch({
             store: () => window.__CARDHUB_EARLY__,
             fetch: (input, init) => globalThis.fetch(input, init),

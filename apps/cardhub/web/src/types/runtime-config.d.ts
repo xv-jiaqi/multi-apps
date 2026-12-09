@@ -8,7 +8,7 @@ declare global {
       SENTRY_ENVIRONMENT?: string;
       GIT_SHA?: string;
     };
-    /** CH-255 A: requests started by /assets/early-start-*.js before the entry ran. */
+    /** CH-255 A: requests started before the entry ran. */
     __CARDHUB_EARLY__?: EarlyStore;
   }
 }

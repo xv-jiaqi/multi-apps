@@ -7,6 +7,8 @@
 # process lines on stderr and does not also copy access lines there.
 # Credential headers are deleted. Request bodies are not logged.
 # Query keys match apps/cardhub/api http-logger.ts REDACTED_QUERY_KEYS.
+# signature, timestamp, nonce and echostr are the WeChat callback's signed
+# query (CH-254): a logged copy could be replayed within the 300 s window.
 # Caddy's query filter looks keys up case-sensitively (url.Values), so
 # TOKEN and %54OKEN (decoded to TOKEN) would be logged raw. These regexps
 # use (?i) plus the percent-encoded byte of each character, so any case
@@ -49,6 +51,10 @@
 			request>uri regexp "(?i)([?&])((?:i|%69|%49)(?:d|%64|%44)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 			request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 			request>uri regexp "(?i)([?&])((?:c|%63|%43)(?:o|%6f|%4f)(?:d|%64|%44)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+			request>uri regexp "(?i)([?&])((?:s|%73|%53)(?:i|%69|%49)(?:g|%67|%47)(?:n|%6e|%4e)(?:a|%61|%41)(?:t|%74|%54)(?:u|%75|%55)(?:r|%72|%52)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+			request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:i|%69|%49)(?:m|%6d|%4d)(?:e|%65|%45)(?:s|%73|%53)(?:t|%74|%54)(?:a|%61|%41)(?:m|%6d|%4d)(?:p|%70|%50)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+			request>uri regexp "(?i)([?&])((?:n|%6e|%4e)(?:o|%6f|%4f)(?:n|%6e|%4e)(?:c|%63|%43)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+			request>uri regexp "(?i)([?&])((?:e|%65|%45)(?:c|%63|%43)(?:h|%68|%48)(?:o|%6f|%4f)(?:s|%73|%53)(?:t|%74|%54)(?:r|%72|%52)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 			request>uri regexp "&{2,}" "&"
 			request>uri regexp "[?]&+" "?"
 			request>uri regexp "([^?&])[?&]$" "$1"

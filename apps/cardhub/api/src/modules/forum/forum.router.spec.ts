@@ -1,8 +1,14 @@
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 import { TrpcBase } from '../../trpc/trpc-base';
 import { ForumRouter } from './forum.router';
 import { stubContentSecurity } from '../content-security/content-security.test-stub';
 import type { PrismaService } from '../prisma/prisma.service';
 import type { TrpcContext } from '../../trpc/context';
+import type { UserRateLimiter } from '../../bootstrap/rate-limiters';
+
+const allowAll: UserRateLimiter = {
+  hit: async () => ({ limited: false, totalHits: 1, limit: 10 }),
+};
 
 /**
  * Verifies the M6 forum router invariants the rest of the system depends on:
@@ -57,6 +63,7 @@ function makeRouter() {
       req: {} as never,
       res: {} as never,
       user,
+      userRateLimit: allowAll,
     });
   }
 
@@ -184,6 +191,56 @@ describe('ForumRouter.topics.create', () => {
     await expect(
       caller(null).topics.create({ title: 'hello world', body: 'body' }),
     ).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+  });
+
+  const alice = {
+    sub: 'u-alice',
+    username: 'alice',
+    role: 'user' as const,
+    tokenVersion: 0,
+    bannedAt: null,
+  };
+
+  function slugClash() {
+    return new PrismaClientKnownRequestError('Unique constraint failed on the fields: (`slug`)', {
+      code: 'P2002',
+      clientVersion: 'test',
+    });
+  }
+
+  it.each(['Pikachu Deck 2026', '皮卡丘卡组'])(
+    'gives "%s" a slug with no title characters (CH-254 AC8-13)',
+    async (title) => {
+      const { caller, topicCreate } = makeRouter();
+      topicCreate.mockImplementation(async ({ data }: { data: { slug: string } }) =>
+        makeTopicRow({ slug: data.slug, title }),
+      );
+      const created = await caller(alice).topics.create({ title, body: 'body' });
+      expect(created.slug).toMatch(/^topic-[a-z0-9]{10}$/);
+      expect(created.slug).not.toMatch(/pikachu|deck|2026/);
+    },
+  );
+
+  it('retries a slug clash with a new slug, up to 5 attempts', async () => {
+    const { caller, topicCreate } = makeRouter();
+    topicCreate
+      .mockRejectedValueOnce(slugClash())
+      .mockRejectedValueOnce(slugClash())
+      .mockImplementationOnce(async ({ data }: { data: { slug: string } }) =>
+        makeTopicRow({ slug: data.slug }),
+      );
+    const created = await caller(alice).topics.create({ title: 'clash', body: 'body' });
+    const slugs = topicCreate.mock.calls.map((call) => call[0].data.slug);
+    expect(slugs).toHaveLength(3);
+    expect(new Set(slugs).size).toBe(3);
+    expect(created.slug).toBe(slugs[2]);
+  });
+
+  it('gives up after 5 slug clashes', async () => {
+    const { caller, topicCreate } = makeRouter();
+    topicCreate.mockRejectedValue(slugClash());
+    await expect(caller(alice).topics.create({ title: 'clash', body: 'body' })).rejects.toThrow();
+    expect(topicCreate).toHaveBeenCalledTimes(5);
   });
 });
 
