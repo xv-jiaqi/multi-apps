@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/node';
 import type { Breadcrumb, ErrorEvent, NodeOptions } from '@sentry/node';
+import { REDACTED_QUERY_KEYS } from './redacted-query-keys';
 
 type TransactionEvent = Parameters<NonNullable<NodeOptions['beforeSendTransaction']>>[0];
 
@@ -37,21 +38,27 @@ function withoutQuery(url: string): string {
   return end < 0 ? url : url.slice(0, end);
 }
 
-const QUERY_ATTRIBUTES: ReadonlySet<string> = new Set([
-  'url.query',
-  'url.fragment',
-  'http.query',
-  'http.fragment',
-  'query_string',
-]);
-const URL_ATTRIBUTES: ReadonlySet<string> = new Set(['url.full', 'http.url', 'url']);
-
-/** Edits span attributes in place: the event is ours until it is sent. */
+/**
+ * Span and trace attributes the SDK names `http.*` or `url.*` (`http.target`,
+ * `http.url`, `url.full`, `url.query`, whatever a later SDK adds) hold a URL
+ * or a part of one. A query or fragment attribute is dropped, and any other
+ * such string loses its query. Edits in place:
+ * the event is ours until it is sent.
+ */
 function scrubAttributes(data: Record<string, unknown> | undefined): void {
   if (!data) return;
   for (const [key, value] of Object.entries(data)) {
-    if (QUERY_ATTRIBUTES.has(key)) delete data[key];
-    else if (URL_ATTRIBUTES.has(key) && typeof value === 'string') data[key] = withoutQuery(value);
+    if (typeof value !== 'string') continue;
+    if (!key.startsWith('http.') && !key.startsWith('url.') && key !== 'url') continue;
+    // `http.query` is the bare query (`a=b`, no `?`): it is the query itself.
+    if (key.endsWith('.query') || key.endsWith('.fragment')) {
+      delete data[key];
+      continue;
+    }
+    if (!value.includes('?')) continue;
+    const stripped = withoutQuery(value);
+    if (stripped === '') delete data[key];
+    else data[key] = stripped;
   }
 }
 
@@ -82,8 +89,68 @@ export function scrubTransactionEvent(event: TransactionEvent): TransactionEvent
   return scrubbed;
 }
 
-export function sentryInitOptions(env: Readonly<Record<string, string | undefined>>): NodeOptions {
+/**
+ * Last line of defence, applied to everything that leaves the process: any
+ * string anywhere in an envelope that holds `<key>=<value>` for a name in
+ * REDACTED_QUERY_KEYS (or `secret`, `access_token`) after `?`, `&`, `;`, an
+ * encoded `?`/`&` or the start of the string has its value replaced. It does
+ * not depend on which SDK field carried the URL, so a field added by a later
+ * SDK is covered too.
+ */
+const SENSITIVE_KEYS = [...new Set([...REDACTED_QUERY_KEYS, 'secret', 'access_token'])];
+const SENSITIVE_PARAM = new RegExp(
+  `(^|[?&;]|%3[fF]|%26)(${SENSITIVE_KEYS.join('|')})(=|%3[dD])(?:(?!%26)[^&;\\s"'#])*`,
+  'gi',
+);
+
+export function redactSensitiveParams(text: string): string {
+  return text.replace(SENSITIVE_PARAM, '$1$2$3REDACTED');
+}
+
+/** Walks objects and arrays and rewrites every string in place. Cycle-safe. */
+export function redactDeep(root: unknown): void {
+  const seen = new WeakSet<object>();
+  const visit = (node: unknown): void => {
+    if (typeof node !== 'object' || node === null || seen.has(node)) return;
+    seen.add(node);
+    if (Array.isArray(node)) {
+      node.forEach((item, index) => {
+        if (typeof item === 'string') node[index] = redactSensitiveParams(item);
+        else visit(item);
+      });
+      return;
+    }
+    if (ArrayBuffer.isView(node)) return;
+    for (const [key, value] of Object.entries(node)) {
+      if (typeof value === 'string') Reflect.set(node, key, redactSensitiveParams(value));
+      else visit(value);
+    }
+  };
+  visit(root);
+}
+
+type TransportFactory = NonNullable<NodeOptions['transport']>;
+
+function scrubbingTransport(base: TransportFactory): TransportFactory {
+  return (options) => {
+    const transport = base(options);
+    return {
+      ...transport,
+      send: (envelope) => {
+        redactDeep(envelope);
+        return transport.send(envelope);
+      },
+    };
+  };
+}
+
+export function sentryInitOptions(
+  env: Readonly<Record<string, string | undefined>>,
+  /** Where envelopes finally go. Tests replace the network transport. */
+  baseTransport: TransportFactory = Sentry.makeNodeTransport,
+): NodeOptions {
   return {
+    transport: scrubbingTransport(baseTransport),
     dsn: env.SENTRY_DSN,
     environment: env.SENTRY_ENVIRONMENT || env.NODE_ENV || 'development',
     release: env.GIT_SHA?.trim() || undefined,

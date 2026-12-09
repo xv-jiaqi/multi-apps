@@ -1,6 +1,8 @@
 import * as Sentry from '@sentry/node';
 import {
   isWechatApiUrl,
+  redactDeep,
+  redactSensitiveParams,
   scrubTransactionEvent,
   scrubWechatBreadcrumb,
   sentryInitOptions,
@@ -72,6 +74,65 @@ describe('scrubTransactionEvent', () => {
     expect(sent).not.toMatch(/N[123]/);
     expect(sent).toContain('http://api.test/x');
     expect(sent).toContain('"keep":1');
+  });
+});
+
+describe('scrubTransactionEvent attribute names', () => {
+  it('strips the query of every http.* and url.* attribute, including names no list knows', () => {
+    const data = {
+      'http.target': '/internal/wechat/media-check?signature=S1&nonce=N1',
+      'http.future_field': '/x?input=I1',
+      'url.path_and_query': '/y?echostr=E1',
+      'http.query': 'signature=S2',
+      'url.query': '?nonce=N2',
+      'http.route': '/trpc/:path',
+      note: 'not a url attribute?keep=1',
+    };
+    const event = {
+      type: 'transaction' as const,
+      contexts: { trace: { trace_id: 'a'.repeat(32), span_id: 'b'.repeat(16), data } },
+      spans: [],
+    };
+    const sent = JSON.stringify(scrubTransactionEvent(event));
+    expect(sent).not.toMatch(/[SNIE][12]/);
+    expect(sent).toContain('/internal/wechat/media-check');
+    expect(sent).toContain('/trpc/:path');
+    expect(sent).toContain('?keep=1');
+  });
+});
+
+describe('redactSensitiveParams and redactDeep', () => {
+  it('redacts the values of sensitive parameters wherever they appear in a string', () => {
+    expect(redactSensitiveParams('/a?signature=S&timestamp=1&nonce=N&echostr=E&keep=1')).toBe(
+      '/a?signature=REDACTED&timestamp=REDACTED&nonce=REDACTED&echostr=REDACTED&keep=1',
+    );
+    expect(redactSensitiveParams('nonce=N&x=1')).toBe('nonce=REDACTED&x=1');
+    expect(redactSensitiveParams('GET /t?batch=1&INPUT=%7B%7D')).toBe(
+      'GET /t?batch=1&INPUT=REDACTED',
+    );
+    expect(redactSensitiveParams('/x%3Fsecret%3DSEC%26a%3D1')).toBe(
+      '/x%3Fsecret%3DREDACTED%26a%3D1',
+    );
+    expect(redactSensitiveParams('/b?access_token=T;other=1')).toBe(
+      '/b?access_token=REDACTED;other=1',
+    );
+  });
+
+  it('leaves text that merely mentions a name alone', () => {
+    const text = 'the nonce was reused; timestamp=ok? size=2 /a?tokens=1&nonces=2';
+    expect(redactSensitiveParams(text)).toBe(text);
+  });
+
+  it('rewrites strings at any depth, in arrays and objects, and survives cycles', () => {
+    const inner: Record<string, unknown> = { deep: ['x', { u: '/p?nonce=N' }] };
+    inner.self = inner;
+    const root = { a: { b: [{ c: 'echostr=E' }] }, inner, n: 5, ok: '/a?size=2' };
+    redactDeep(root);
+    const text = JSON.stringify({ ...root, inner: { deep: inner.deep } });
+    expect(text).not.toMatch(/"N"|=E"|=N"/);
+    expect(text).toContain('echostr=REDACTED');
+    expect(text).toContain('nonce=REDACTED');
+    expect(text).toContain('/a?size=2');
   });
 });
 
