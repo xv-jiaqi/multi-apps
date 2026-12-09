@@ -50,7 +50,7 @@ afterEach(() => {
 });
 
 describe('route error element', () => {
-  it('shows 页面出错了 when a child route throws', () => {
+  it('shows 页面出错了 when a child route throws', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     renderBoom(<ThrowOnRender />);
 
@@ -76,9 +76,12 @@ describe('route error element', () => {
     expect(
       screen.queryByRole('heading', { name: 'Unexpected Application Error!' }),
     ).not.toBeInTheDocument();
-    expect(Sentry.captureException).toHaveBeenCalledWith(
-      expect.objectContaining({ message: '首页渲染失败' }),
-    );
+    // Sentry loads in its own chunk on the first error (CH-255 B).
+    await waitFor(() => {
+      expect(Sentry.captureException).toHaveBeenCalledWith(
+        expect.objectContaining({ message: '首页渲染失败' }),
+      );
+    });
     expect(consoleError).toHaveBeenCalledWith(expect.objectContaining({ message: '首页渲染失败' }));
     consoleError.mockRestore();
   });
@@ -120,7 +123,9 @@ describe('route error element', () => {
     await user.click(screen.getByRole('button', { name: '重试' }));
     expect(reload.reload).toHaveBeenCalledTimes(1);
     expect(window.sessionStorage.getItem(CHUNK_RETRY_PATH_KEY)).toBe(window.location.pathname);
-    expect(Sentry.captureException).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(Sentry.captureException).toHaveBeenCalled();
+    });
 
     window.sessionStorage.removeItem(CHUNK_RETRY_PATH_KEY);
     consoleError.mockRestore();

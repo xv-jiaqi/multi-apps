@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import * as Sentry from '@sentry/react';
 import { MemoryRouter } from 'react-router';
 import { LazyRoute } from './app';
@@ -59,7 +59,10 @@ describe('LazyRoute chunk failures', () => {
     expect(alert).toHaveTextContent('页面出错了');
     expect(alert).toHaveTextContent('请重试，或返回首页。');
     expect(alert).not.toHaveTextContent('login.js');
-    expect(Sentry.captureException).toHaveBeenCalledTimes(1);
+    // Sentry loads in its own chunk on the first error (CH-255 B).
+    await waitFor(() => {
+      expect(Sentry.captureException).toHaveBeenCalledTimes(1);
+    });
     expect(Sentry.captureException).toHaveBeenCalledWith(chunkError, { tags: { route: '/login' } });
 
     consoleError.mockRestore();

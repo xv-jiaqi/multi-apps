@@ -190,10 +190,10 @@ Playwright 冒烟另用库 `cardhub_e2e`（可用 `DATABASE_URL` 覆盖）。每
 
 ### 6.13 Sentry 守卫式初始化
 
-API 端 [main.ts](../../apps/cardhub/api/src/main.ts) 与 Web 端 [main.tsx](../../apps/cardhub/web/src/main.tsx) 都用 `if (DSN)` 守卫包住 `Sentry.init()`，**dev 留空 DSN 时不上报、不增加任何运行时开销**。当 API `SENTRY_DSN` 或 Web `WEB_SENTRY_DSN` 设置后：
+API 端 [main.ts](../../apps/cardhub/api/src/main.ts) 与 Web 端 [lib/sentry.ts](../../apps/cardhub/web/src/lib/sentry.ts)（由 [main.tsx](../../apps/cardhub/web/src/main.tsx) 调 `startSentry()`）都用 DSN 守卫包住 `Sentry.init()`，**dev 留空 DSN 时不上报、不增加任何运行时开销**。当 API `SENTRY_DSN` 或 Web `WEB_SENTRY_DSN` 设置后：
 
 - API：`SentryExceptionFilter` 全局拦截 5xx；tRPC `onError` 仅上报 `INTERNAL_SERVER_ERROR`（避免 `BAD_REQUEST` / `UNAUTHORIZED` 噪音）；environment 取 `SENTRY_ENVIRONMENT`（compose 中等于 `ENV_NAME`），release 取 `GIT_SHA`。请求上的 id 写入 Sentry 标签 `request_id`（见 §6.19）。
-- Web：`ErrorBoundary` 的 `onError` 调 `Sentry.captureException`。
+- Web：`ErrorBoundary` 的 `onError` 调 `captureSentryException`。Sentry 包在独立分包里，`load` 事件 3 秒后空闲时或第一个错误时才加载（CH-255 B；更早加载会和首屏请求抢带宽，实测系列页 LCP 变慢）；加载前的错误先排队，`init` 后补发，e2e `sentry-envelope.spec.ts` 验证错误后 1 秒内有 envelope 发出。
 
 真实 DSN 不要写进仓库。API 的 DSN 放在 VPS 的 `/opt/cardhub/<environment>/<environment>.env` 的 `SENTRY_DSN`；Web 的 DSN 放在同一 env 文件的 `WEB_SENTRY_DSN`。Web Docker 入口脚本会把 `WEB_SENTRY_DSN`、`SENTRY_ENVIRONMENT` 和镜像 `GIT_SHA` 写入运行时 `/config.js`，因此同一个 Web 镜像可同时用于 staging 和 production。`VITE_SENTRY_DSN` 仅保留给非容器静态构建 fallback，不用于 Docker 部署。
 
