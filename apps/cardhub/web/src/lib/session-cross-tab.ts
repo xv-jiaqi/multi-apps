@@ -12,7 +12,9 @@ export function listenForCrossTabSessionChanges(): () => void {
   if (typeof window === 'undefined') return () => {};
 
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== SESSION_KEY) return;
+    // `key` is null when another tab called localStorage.clear(): the session
+    // went with everything else.
+    if (event.key !== null && event.key !== SESSION_KEY) return;
     if (event.storageArea && event.storageArea !== window.localStorage) return;
     if (event.newValue !== null) return;
     if (!rootStore.session.isAuthenticated) return;

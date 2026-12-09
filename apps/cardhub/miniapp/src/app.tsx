@@ -5,6 +5,7 @@ import { rootStore, StoreProvider } from './stores/root-store';
 import { applyTabBarLabels } from './lib/apply-tab-bar-labels';
 import { isWebEnv } from './lib/env';
 import { bindHtmlLang } from './lib/html-lang';
+import { miniappVisit } from './lib/miniapp-visit';
 import './app.scss';
 
 /**
@@ -30,7 +31,27 @@ function App({ children }: PropsWithChildren) {
         : undefined,
     [],
   );
-  Taro.useDidShow(applyTabBarLabels);
+  useEffect(
+    () =>
+      reaction(
+        () => rootStore.session.isAuthenticated,
+        (authenticated) => {
+          if (authenticated) {
+            void miniappVisit.reportVisit();
+            return;
+          }
+          miniappVisit.reset();
+        },
+      ),
+    [],
+  );
+  Taro.useLaunch(() => {
+    void miniappVisit.reportVisit();
+  });
+  Taro.useDidShow(() => {
+    applyTabBarLabels();
+    void miniappVisit.reportVisit();
+  });
   return <StoreProvider value={rootStore}>{children}</StoreProvider>;
 }
 

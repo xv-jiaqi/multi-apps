@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   MutationCache,
   QueryCache,
@@ -9,9 +9,10 @@ import {
 } from '@tanstack/react-query';
 import { createTRPCReact, httpBatchLink } from '@trpc/react-query';
 import type { AppRouter } from '@repo/trpc-contract';
-import { bindNotificationQueryClient } from './notification-cache';
+import { bindNotificationQueryClient, unbindNotificationQueryClient } from './notification-cache';
 import { noteTrpcFailure, noteTrpcQueryFailure } from './session-expiry';
 import { cardhubTrpcUrl } from './trpc-url';
+import { createEarlyAwareFetch } from './early-fetch';
 import { rootStore } from '../stores/root-store';
 
 export const trpc = createTRPCReact<AppRouter>();
@@ -93,16 +94,33 @@ export function TrpcProvider({ children }: PropsWithChildren) {
         },
       },
     });
-    activeQueryClient = client;
-    bindNotificationQueryClient(client);
     return client;
   });
+
+  // Register in an effect, not in the useState initializer: StrictMode runs the
+  // initializer twice and keeps one result, so registering there can point
+  // sign-out and session-expiry cache clearing at the discarded client.
+  useEffect(() => {
+    activeQueryClient = queryClient;
+    bindNotificationQueryClient(queryClient);
+    return () => {
+      if (activeQueryClient === queryClient) activeQueryClient = null;
+      unbindNotificationQueryClient(queryClient);
+    };
+  }, [queryClient]);
 
   const [trpcClient] = useState(() =>
     trpc.createClient({
       links: [
         httpBatchLink({
           url: TRPC_URL,
+          // CH-255 A: the series page's first batch may already be in flight
+          // from /assets/early-start-*.js; reuse it instead of sending it twice.
+          fetch: createEarlyAwareFetch({
+            store: () => window.__CARDHUB_EARLY__,
+            fetch: (input, init) => globalThis.fetch(input, init),
+            now: () => performance.now(),
+          }),
           // Read token lazily on every request so MobX-driven sign-in /
           // sign-out flows pick up the new value without recreating the
           // tRPC client.

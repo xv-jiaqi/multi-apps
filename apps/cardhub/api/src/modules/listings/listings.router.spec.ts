@@ -527,6 +527,51 @@ const viewer = {
   bannedAt: null,
 } as const;
 
+const bannedViewer = { ...viewer, bannedAt: new Date('2026-05-02T00:00:00Z') };
+
+describe('ListingsRouter contact and note visibility (CH-252)', () => {
+  const row = (overrides: Record<string, unknown> = {}) =>
+    listingRow({ note: 'wechat in note: alice-note', ...overrides });
+
+  it.each([
+    ['anonymous', null],
+    ['banned', bannedViewer],
+  ] as const)(
+    'returns null contact and note on list, byCard and mine for a %s caller',
+    async (_label, user) => {
+      const { caller, listingFindMany, cardFindMany } = makeRouter();
+      cardFindMany.mockResolvedValue([]);
+
+      listingFindMany.mockResolvedValue([row()]);
+      const listed = await caller(user).list({ limit: 20, sort: 'newest' });
+      expect(listed.items[0]).toMatchObject({ contact: null, note: null });
+
+      listingFindMany.mockResolvedValue([row()]);
+      const byCard = await caller(user).byCard({ cardSlug: 'aurora-knight', limit: 5 });
+      expect(byCard[0]).toMatchObject({ contact: null, note: null });
+
+      if (user) {
+        listingFindMany.mockResolvedValue([row({ userId: user.sub })]);
+        const mine = await caller(user).mine({ limit: 20 });
+        expect(mine.items[0]).toMatchObject({ contact: null, note: null });
+        expect(JSON.stringify(mine)).not.toContain('alice-note');
+      }
+    },
+  );
+
+  it('returns contact and note to a signed-in caller who is not banned', async () => {
+    const { caller, listingFindMany, cardFindMany } = makeRouter();
+    cardFindMany.mockResolvedValue([]);
+    listingFindMany.mockResolvedValue([row()]);
+
+    const listed = await caller(viewer).list({ limit: 20, sort: 'newest' });
+    expect(listed.items[0]).toMatchObject({
+      contact: 'wechat: alice',
+      note: 'wechat in note: alice-note',
+    });
+  });
+});
+
 describe('ListingsRouter contact visibility', () => {
   it('hides contact on list and byCard for anonymous callers', async () => {
     const { caller, listingFindMany, cardFindMany } = makeRouter();
