@@ -1,6 +1,13 @@
 // @vitest-environment node
+import { createHash } from 'node:crypto';
 import { earlySeriesBatchUrl } from '../src/early/early-start';
-import { earlyScriptSource, routeAssets } from '../vite-plugins/early-start';
+import {
+  TRPC_URL_META_TAG,
+  earlyScriptSource,
+  inlineEarlyStart,
+  inlineScriptHashes,
+  routeAssets,
+} from '../vite-plugins/early-start';
 
 type Chunk = {
   fileName: string;
@@ -52,6 +59,111 @@ describe('routeAssets', () => {
   });
 });
 
+function runInFakeWindow(source: string, metaContent: string | null) {
+  const preloaded: { rel: string; href: string; crossOrigin: string }[] = [];
+  const fetched: unknown[][] = [];
+  const fakeWindow = {
+    location: { pathname: '/series/celestial-dawn', search: '' },
+    localStorage: { getItem: () => null },
+    performance: { now: () => 1 },
+    fetch: (...args: unknown[]) => {
+      fetched.push(args);
+      return Promise.resolve(new Response('[]'));
+    },
+    document: {
+      querySelector: (selector: string) =>
+        selector === 'meta[name="cardhub-trpc-url"]' && metaContent !== null
+          ? { getAttribute: (name: string) => (name === 'content' ? metaContent : null) }
+          : null,
+      createElement: () => ({ rel: '', href: '', crossOrigin: '' }),
+      head: {
+        appendChild: (link: { rel: string; href: string; crossOrigin: string }) => {
+          preloaded.push({ ...link });
+        },
+      },
+    },
+  };
+  // Same as the browser running the inline <script>: no module scope.
+  new Function('window', source)(fakeWindow);
+  return { preloaded, fetched, store: Reflect.get(fakeWindow, '__CARDHUB_EARLY__') };
+}
+
+describe('earlyScriptSource (inline, before config.js)', () => {
+  const routes = { seriesDetail: ['/assets/series-detail-3.js'], search: ['/assets/search-6.js'] };
+
+  it('takes the API URL from the cardhub-trpc-url meta the entrypoint fills', async () => {
+    const source = await earlyScriptSource({ routes, buildTimeTrpcUrl: null });
+    const run = runInFakeWindow(source, 'https://api-staging.example.test/trpc');
+
+    expect(run.preloaded).toEqual([
+      { rel: 'modulepreload', href: '/assets/series-detail-3.js', crossOrigin: '' },
+    ]);
+    expect(run.fetched).toEqual([
+      [
+        earlySeriesBatchUrl('https://api-staging.example.test/trpc', 'celestial-dawn'),
+        { method: 'GET' },
+      ],
+    ]);
+  });
+
+  it('falls back to the build-time URL, then /trpc, when the meta is empty', async () => {
+    const withBuildUrl = await earlyScriptSource({
+      routes,
+      buildTimeTrpcUrl: 'https://api.example.test/trpc',
+    });
+    expect(runInFakeWindow(withBuildUrl, '').fetched[0]?.[0]).toBe(
+      earlySeriesBatchUrl('https://api.example.test/trpc', 'celestial-dawn'),
+    );
+    const plain = await earlyScriptSource({ routes, buildTimeTrpcUrl: null });
+    expect(runInFakeWindow(plain, null).fetched[0]?.[0]).toBe(
+      earlySeriesBatchUrl('/trpc', 'celestial-dawn'),
+    );
+  });
+
+  it('refuses route names that would end the inline script early', async () => {
+    await expect(
+      earlyScriptSource({
+        routes: { seriesDetail: ['/assets/</script><script>x.js'], search: [] },
+        buildTimeTrpcUrl: null,
+      }),
+    ).rejects.toThrow('inline script must not contain');
+  });
+});
+
+describe('inlineEarlyStart and inlineScriptHashes', () => {
+  const html = `<head>\n    ${TRPC_URL_META_TAG}\n    <script src="/theme-init.js"></script>\n</head>`;
+
+  function sha256(text: string): string {
+    return `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
+  }
+
+  it('puts the script right after the meta, before the blocking scripts', () => {
+    const out = inlineEarlyStart({ html, script: 'boot($&)' });
+    expect(out).toBe(
+      `<head>\n    ${TRPC_URL_META_TAG}\n    <script>boot($&)</script>\n    <script src="/theme-init.js"></script>\n</head>`,
+    );
+  });
+
+  it('fails the build when the meta is missing or repeated', () => {
+    expect(() => inlineEarlyStart({ html: '<head></head>', script: 'x' })).toThrow('exactly once');
+    expect(() =>
+      inlineEarlyStart({ html: `${TRPC_URL_META_TAG}${TRPC_URL_META_TAG}`, script: 'x' }),
+    ).toThrow('exactly once');
+  });
+
+  it('hashes the exact text of each inline script and skips external ones', () => {
+    const out = inlineEarlyStart({ html, script: 'boot(1);\n' });
+    expect(inlineScriptHashes(out)).toEqual([sha256('boot(1);\n')]);
+  });
+
+  it('changes the hash when the script changes', () => {
+    const a = inlineScriptHashes(inlineEarlyStart({ html, script: 'boot(1);' }));
+    const b = inlineScriptHashes(inlineEarlyStart({ html, script: 'boot(2);' }));
+    expect(a).not.toEqual(b);
+    expect(b).toEqual([sha256('boot(2);')]);
+  });
+});
+
 describe('earlyScriptSource', () => {
   it('is a classic script that preloads the route and starts the series batch', async () => {
     const source = await earlyScriptSource({
@@ -71,6 +183,7 @@ describe('earlyScriptSource', () => {
         return Promise.resolve(new Response('[]'));
       },
       document: {
+        querySelector: () => null,
         createElement: () => ({ rel: '', href: '', crossOrigin: '' }),
         head: {
           appendChild: (link: { rel: string; href: string; crossOrigin: string }) => {
@@ -79,7 +192,7 @@ describe('earlyScriptSource', () => {
         },
       },
     };
-    // Same as the browser running /assets/early-start-*.js: no module scope.
+    // Same as the browser running the inline <script>: no module scope.
     new Function('window', source)(fakeWindow);
 
     expect(preloaded).toEqual([

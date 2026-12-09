@@ -17,12 +17,16 @@
     <meta name="apple-mobile-web-app-title" content="Cardhub" />
     <meta name="theme-color" content="#ffffff" />
     <style>html.dark{background:#0a0a0a;color-scheme:dark}</style>
-    <script src="/theme-init.js"></script>
     <!--
-      CH-255 A: config.js sits in <head>, before the stylesheet Vite appends, so
-      it and the early-start script injected after it run without waiting for
-      CSS. That script reads TRPC_URL from config.js.
+      CH-255 A: the build inlines the early-start script right after this meta,
+      before the blocking theme-init.js and config.js, so the route chunk and
+      the series batch start while those two are still downloading. The web
+      container's entrypoint fills content with TRPC_URL (config.js has not run
+      yet when the inline script does). CSP allows the script by its sha256.
     -->
+    <meta name="cardhub-trpc-url" content="" />
+    <script src="/theme-init.js"></script>
+    <!-- config.js stays before the stylesheet Vite appends, so it runs without waiting for CSS. -->
     <script src="/config.js"></script>
     <title>Cardhub</title>
   </head>
