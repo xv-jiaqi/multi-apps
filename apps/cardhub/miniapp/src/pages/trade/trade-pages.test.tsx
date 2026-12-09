@@ -584,3 +584,44 @@ describe('trade list account switch and publish a11y', () => {
     lifecycle.cardSlug = 'aurora-knight';
   });
 });
+
+describe('trade publish blocked copy (CH-253 §11)', () => {
+  it('shows the shared blocked copy in a role=alert box and keeps the form text', async () => {
+    api.bySlug.mockResolvedValue({
+      slug: 'aurora-knight',
+      name: '极光骑士',
+      imageUrl: null,
+      seriesTitle: '极光',
+    });
+    const error = new Error('内容未通过审核，请修改后再试');
+    Object.defineProperty(error, 'data', {
+      value: { code: 'BAD_REQUEST', httpStatus: 400, appCode: 'CONTENT_BLOCKED' },
+      enumerable: true,
+    });
+    api.publish.mockRejectedValue(error);
+    render(<TradePublishPage />);
+    await act(async () => {
+      lifecycle.didShow?.();
+    });
+    await screen.findByText('极光骑士');
+    const inputs = Array.from(document.querySelectorAll('input')) as HTMLInputElement[];
+    const contact = inputs.find((el) => el.getAttribute('maxlength') === '200');
+    fireEvent.change(contact!, { target: { value: 'wx: me' } });
+    const submit = document.querySelector('button.primary-button') as HTMLButtonElement;
+    await act(async () => {
+      submit.click();
+    });
+    await waitFor(() => expect(api.publish).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(document.body.textContent).toContain(
+        '内容未通过审核，没有发布。修改内容后可以重新提交。',
+      ),
+    );
+    expect(document.body.textContent).not.toContain('请修改后再试');
+    expect(document.querySelector('[role="alert"]')?.textContent).toContain('没有发布。修改内容后');
+    expect(taro.switchTab).not.toHaveBeenCalled();
+    expect((document.querySelector('input[maxlength="200"]') as HTMLInputElement).value).toBe(
+      'wx: me',
+    );
+  });
+});

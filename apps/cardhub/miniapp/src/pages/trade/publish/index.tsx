@@ -319,7 +319,7 @@ export default observer(function TradePublishPage() {
           locale: locale.locale,
           error,
           copy: {
-            [APP_ERROR_CODES.CONTENT_BLOCKED]: tt('content.blocked'),
+            [APP_ERROR_CODES.CONTENT_BLOCKED]: tt('error.app.CONTENT_BLOCKED'),
             [APP_ERROR_CODES.TOO_MANY_REQUESTS]: tt('trade.publish.rateLimited'),
           },
         }),
