@@ -10,6 +10,7 @@ import { PageMeta } from '../components/page-meta';
 import { ForumSessionNotice } from '../components/forum-session-notice';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
+import { ReviewTag } from '../components/review-tag';
 
 export const ForumListPage = observer(function ForumListPage() {
   const { locale, session } = useStores();
@@ -130,6 +131,7 @@ export const ForumListPage = observer(function ForumListPage() {
                           </span>
                         ) : null}
                         <span>{topic.title}</span>
+                        {topic.safetyStatus === 'review' ? <ReviewTag /> : null}
                       </h2>
                       <span className="shrink-0 text-xs text-muted">
                         {tt('forum.list.replyCount', { count: topic.replyCount })}

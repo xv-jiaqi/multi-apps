@@ -19,6 +19,7 @@ type TopicFixture = {
   updatedAt: string;
   author: { id: string; username: string };
   replyCount: number;
+  safetyStatus?: 'pass' | 'review' | 'unchecked';
 };
 
 const queryState = {
@@ -84,6 +85,7 @@ function makeTopic(overrides: Partial<TopicFixture> = {}): TopicFixture {
     updatedAt: overrides.updatedAt ?? '2026-05-01T00:00:00.000Z',
     author: overrides.author ?? { id: 'u1', username: 'alice' },
     replyCount: overrides.replyCount ?? 0,
+    safetyStatus: overrides.safetyStatus,
   };
 }
 
@@ -256,5 +258,26 @@ describe('ForumListPage CH-226', () => {
     ).toHaveLength(1);
     if (state === 'error') expect(screen.getByRole('button', { name: '重试' })).toBeInTheDocument();
     if (state === 'empty') expect(screen.getByText('还没有话题，第一个开聊吧')).toBeInTheDocument();
+  });
+});
+
+describe('ForumListPage review tag (CH-253 §10)', () => {
+  it('puts the tag inside the card link so its name reads "title 审核中" (253-12)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    queryState.items = [
+      makeTopic({
+        id: 't-review',
+        slug: 't-review',
+        title: 'Review topic',
+        safetyStatus: 'review',
+      }),
+      makeTopic({ id: 't-pass', slug: 't-pass', title: 'Pass topic', safetyStatus: 'pass' }),
+      makeTopic({ id: 't-un', slug: 't-un', title: 'Unchecked topic', safetyStatus: 'unchecked' }),
+    ];
+    renderPage();
+
+    expect(screen.getByRole('link', { name: /^Review topic\s*审核中/ })).toBeInTheDocument();
+    expect(screen.getAllByText('审核中')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: /^Pass topic/ })).not.toHaveTextContent('审核中');
   });
 });

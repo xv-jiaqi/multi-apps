@@ -41,6 +41,7 @@ type TopicFixture = {
   title: string;
   replyCount: number;
   createdAt: string;
+  safetyStatus?: 'pass' | 'review' | 'unchecked';
 };
 
 type CommentTargetFixture =
@@ -599,5 +600,44 @@ describe('MePage', () => {
     const notice = await screen.findByRole('status');
     expect(notice).toHaveTextContent('密码已修改，其他设备已退出登录。');
     await waitFor(() => expect(notice).toHaveFocus());
+  });
+});
+
+describe('MePage review tag (CH-253 §10)', () => {
+  it('puts the tag after the title link, outside it (253-11, 253-12)', () => {
+    if (!topicState.data) throw new Error('fixture missing');
+    topicState.data = {
+      pages: [
+        {
+          items: [
+            {
+              id: 'topic-r',
+              slug: 'topic-review',
+              title: 'Review mine',
+              replyCount: 0,
+              createdAt: '2026-05-02T00:00:00.000Z',
+              safetyStatus: 'review',
+            },
+            {
+              id: 'topic-p',
+              slug: 'topic-pass',
+              title: 'Pass mine',
+              replyCount: 0,
+              createdAt: '2026-05-02T00:00:00.000Z',
+              safetyStatus: 'pass',
+            },
+          ],
+          nextCursor: null,
+        },
+      ],
+    };
+    renderMe();
+
+    const link = screen.getByRole('link', { name: 'Review mine' });
+    const tag = screen.getByText('审核中');
+    expect(link.contains(tag)).toBe(false);
+    expect(link.nextElementSibling).toBe(tag);
+    expect(link.closest('li')?.contains(tag)).toBe(true);
+    expect(screen.getAllByText('审核中')).toHaveLength(1);
   });
 });

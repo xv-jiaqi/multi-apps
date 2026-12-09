@@ -663,3 +663,68 @@ describe('forum compose submit lock and reply label', () => {
     ).toBe(true);
   });
 });
+
+describe('forum submit blocked copy (CH-253 §11)', () => {
+  const newCopy = '内容未通过审核，没有发布。修改内容后可以重新提交。';
+  function blockedError() {
+    const error = new Error('内容未通过审核，请修改后再试');
+    Object.defineProperty(error, 'data', {
+      value: { code: 'BAD_REQUEST', httpStatus: 400, appCode: 'CONTENT_BLOCKED' },
+      enumerable: true,
+    });
+    return error;
+  }
+
+  it('shows the shared blocked copy when a new topic is blocked and keeps the text', async () => {
+    api.createTopic.mockRejectedValue(blockedError());
+    render(<ForumNewPage />);
+    await act(async () => {
+      lifecycle.didShow?.();
+    });
+    fireEvent.change(screen.getByPlaceholderText('一句话概括你想讨论的内容'), {
+      target: { value: '新话题标题' },
+    });
+    const textarea = document.querySelector('textarea') as HTMLTextAreaElement;
+    fireEvent.change(textarea, { target: { value: '新话题正文内容' } });
+    const submit = document.querySelector('button.primary-button') as HTMLButtonElement;
+    await act(async () => {
+      submit.click();
+    });
+    await waitFor(() => expect(document.body.textContent).toContain(newCopy));
+    expect(document.body.textContent).not.toContain('请修改后再试');
+    expect((document.querySelector('textarea') as HTMLTextAreaElement).value).toBe(
+      '新话题正文内容',
+    );
+  });
+
+  it('shows the shared blocked copy when a reply is blocked', async () => {
+    api.topicBySlug.mockResolvedValueOnce(detail());
+    api.createReply.mockRejectedValue(blockedError());
+    render(<ForumDetailPage />);
+    await act(async () => {
+      lifecycle.didShow?.();
+    });
+    await screen.findByText('话题 1');
+    fireEvent.change(screen.getByPlaceholderText('说点什么…'), {
+      target: { value: '这是一条回帖内容' },
+    });
+    const submit = document.querySelector('button.primary-button') as HTMLButtonElement;
+    await act(async () => {
+      submit.click();
+    });
+    await waitFor(() => expect(document.body.textContent).toContain(newCopy));
+    expect(document.body.textContent).not.toContain('请修改后再试');
+  });
+
+  it("keeps content.blocked on the author's own blocked topic", async () => {
+    api.topicBySlug.mockResolvedValueOnce(
+      detail({ safetyStatus: 'blocked', title: '', body: '', replies: [], replyNextCursor: null }),
+    );
+    const view = render(<ForumDetailPage />);
+    await act(async () => {
+      lifecycle.didShow?.();
+    });
+    await waitFor(() => expect(view.container.textContent).toContain('内容未通过审核，没有发布。'));
+    expect(view.container.textContent).not.toContain('修改内容后可以重新提交');
+  });
+});

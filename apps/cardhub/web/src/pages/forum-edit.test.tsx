@@ -24,6 +24,7 @@ type TopicFixture = {
   replyCount: number;
   replies: [];
   replyNextCursor: null;
+  safetyStatus?: 'pass' | 'review' | 'unchecked' | 'blocked';
 };
 
 const topicState: {
@@ -65,7 +66,7 @@ vi.mock('../lib/trpc', () => ({
             onError,
           }: {
             onSuccess?: () => void | Promise<void>;
-            onError?: (error: { data?: { code?: string } }) => void;
+            onError?: (error: { data?: { code?: string; appCode?: string } }) => void;
           }) => ({
             mutate: (input: unknown) => updateMutate(input, { onSuccess, onError }),
             isPending: false,
@@ -110,6 +111,7 @@ function makeTopic(overrides: Partial<TopicFixture> = {}): TopicFixture {
     replyCount: overrides.replyCount ?? 0,
     replies: [],
     replyNextCursor: null,
+    safetyStatus: overrides.safetyStatus,
   };
 }
 
@@ -285,5 +287,61 @@ describe('ForumEditPage CH-223 preview images', () => {
     await user.click(save);
     expect(updateMutate).toHaveBeenCalledTimes(1);
     expect(updateMutate.mock.calls[0]![0]).toMatchObject({ body: SAMPLE_F });
+  });
+});
+
+describe('ForumEditPage author safety status (CH-253)', () => {
+  it('shows the blocked notice with no form for the author (253-4)', () => {
+    topicState.data = makeTopic({
+      safetyStatus: 'blocked',
+      title: 'LEAK-TITLE',
+      body: 'LEAK-BODY',
+    });
+    renderPage();
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      '内容未通过审核，没有发布。',
+    );
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '保存修改' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '发布新话题' })).toHaveAttribute('href', '/forum/new');
+    expect(screen.getByText('未发布的话题')).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByText('编辑')).not.toBeInTheDocument();
+    expect(document.title).toBe('未发布的话题 · Cardhub');
+    expect(document.body.textContent).not.toContain('LEAK-TITLE');
+  });
+
+  it('says the text was blocked, not "save failed", on CONTENT_BLOCKED (253-15)', async () => {
+    updateMutate.mockImplementation((_input, handlers) => {
+      handlers.onError?.({ data: { code: 'BAD_REQUEST', appCode: 'CONTENT_BLOCKED' } });
+    });
+    const user = userEvent.setup();
+    renderPage();
+
+    const body = screen.getByLabelText('正文');
+    await user.clear(body);
+    await user.type(body, 'Rewritten body');
+    await user.click(screen.getByRole('button', { name: '保存修改' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '内容未通过审核，没有发布。修改内容后可以重新提交。',
+    );
+    expect(screen.queryByText('保存失败，请重试')).not.toBeInTheDocument();
+    expect(screen.getByDisplayValue('Rewritten body')).toBeInTheDocument();
+  });
+
+  it('still says "save failed" for other errors', async () => {
+    updateMutate.mockImplementation((_input, handlers) => {
+      handlers.onError?.({ data: { code: 'INTERNAL_SERVER_ERROR' } });
+    });
+    const user = userEvent.setup();
+    renderPage();
+
+    const body = screen.getByLabelText('正文');
+    await user.clear(body);
+    await user.type(body, 'Another body');
+    await user.click(screen.getByRole('button', { name: '保存修改' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('保存失败，请重试');
   });
 });
