@@ -24,58 +24,43 @@ export function resolveArtwork(url: string | null | undefined): ResolvedArtwork 
   return { kind: 'placeholder' };
 }
 
-/**
- * Convert an arbitrary string into a kebab-case slug:
- * - lowercase ASCII
- * - non-alnum runs collapse into a single dash
- * - leading/trailing dashes trimmed
- * - capped at 64 chars (matches `slugSchema` in zod/index.ts)
- *
- * Non-ASCII characters (e.g. CJK) are stripped, so titles like "天穹黎明"
- * collapse to an empty base — callers MUST always append the random suffix
- * via `slugify` + uniqueness retry to keep the slug non-empty.
- */
-export function slugifyBase(input: string): string {
-  return input
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 56);
-}
-
 const SLUG_ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const TOPIC_SLUG_RANDOM_LENGTH = 10;
+
+/** Shape of every topic slug created since CH-254. Older slugs keep their old shape. */
+export const TOPIC_SLUG_PATTERN = /^topic-[a-z0-9]{10}$/;
 
 /**
- * Compose a slug as `<slugifyBase(title)>-<random suffix>`. The suffix length
- * defaults to 6 chars (~36^6 ≈ 2.2B combos), which collides only after
- * ~50k topics under the birthday bound. The forum router additionally
- * retries on Prisma P2002 (unique-constraint violation) before failing.
+ * New topic slug: `topic-` plus 10 random lowercase letters or digits
+ * (36^10 ≈ 3.7e15). It carries nothing from the title, so an edited or
+ * blocked title never shows up in a URL or a notification link (CH-254 B).
+ * The forum router still retries on a unique-constraint clash.
  *
- * Cross-runtime random: prefers `globalThis.crypto.getRandomValues` when
- * present (browsers, Node 19+, Cloudflare Workers, Tauri WebView). Falls
- * back to `Math.random` so the helper still works in the most stripped-down
- * miniapp jscore variants.
+ * Prefers `globalThis.crypto.getRandomValues` (browsers, Node 19+, Workers,
+ * Tauri WebView) and falls back to `Math.random` for stripped-down miniapp
+ * runtimes. Bytes ≥ 252 are redrawn so every character is equally likely.
  */
-export function slugify(input: string, suffixLength = 6): string {
-  const base = slugifyBase(input) || 'topic';
-  let suffix = '';
+export function topicSlug(): string {
   const cryptoLike = (
     globalThis as unknown as {
       crypto?: { getRandomValues?: (arr: Uint8Array) => Uint8Array };
     }
   ).crypto;
-  if (cryptoLike?.getRandomValues) {
-    const bytes = new Uint8Array(suffixLength);
-    cryptoLike.getRandomValues(bytes);
-    for (let i = 0; i < suffixLength; i += 1) {
-      suffix += SLUG_ALPHABET[bytes[i]! % SLUG_ALPHABET.length];
-    }
-  } else {
-    for (let i = 0; i < suffixLength; i += 1) {
-      suffix += SLUG_ALPHABET[Math.floor(Math.random() * SLUG_ALPHABET.length)];
+  const limit = 256 - (256 % SLUG_ALPHABET.length);
+  let random = '';
+  while (random.length < TOPIC_SLUG_RANDOM_LENGTH) {
+    if (cryptoLike?.getRandomValues) {
+      const bytes = cryptoLike.getRandomValues(new Uint8Array(TOPIC_SLUG_RANDOM_LENGTH));
+      for (const byte of bytes) {
+        if (byte < limit && random.length < TOPIC_SLUG_RANDOM_LENGTH) {
+          random += SLUG_ALPHABET[byte % SLUG_ALPHABET.length];
+        }
+      }
+    } else {
+      random += SLUG_ALPHABET[Math.floor(Math.random() * SLUG_ALPHABET.length)];
     }
   }
-  return `${base}-${suffix}`;
+  return `topic-${random}`;
 }
 
 export const CARD_RARITY_VALUES = ['common', 'rare', 'epic', 'legendary'] as const;

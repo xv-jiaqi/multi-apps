@@ -8,7 +8,7 @@ import {
   markdownToPlainText,
   optionalDeleteReason,
   replyCreateInput,
-  slugify,
+  topicSlug,
   topicBySlugInput,
   topicCreateInput,
   topicListInput,
@@ -41,10 +41,10 @@ const EDIT_WINDOW_MS = 5 * 60 * 1000;
 const SLUG_RETRY_LIMIT = 5;
 
 /**
- * Generate a unique slug by retrying on Prisma's P2002 unique-constraint
- * violation. The retry budget is small because the random suffix space is
- * 36^6 ≈ 2.2B — a clash within five attempts means the seed entropy is
- * broken and the failure should bubble.
+ * Create the topic with a fresh `topicSlug()`, retrying on Prisma's P2002
+ * unique-constraint violation. The slug does not depend on the title. The
+ * random space is 36^10, so a clash within five attempts means the entropy
+ * source is broken and the failure should bubble.
  */
 async function createTopicWithUniqueSlug(
   prisma: PrismaService,
@@ -52,7 +52,7 @@ async function createTopicWithUniqueSlug(
 ) {
   let lastError: unknown;
   for (let attempt = 0; attempt < SLUG_RETRY_LIMIT; attempt += 1) {
-    const slug = slugify(data.title);
+    const slug = topicSlug();
     try {
       return await prisma.topic.create({
         data: {
