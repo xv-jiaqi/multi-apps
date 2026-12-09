@@ -1,7 +1,8 @@
 import { observer } from 'mobx-react-lite';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { Button, ScrollView, Text, View } from '@tarojs/components';
+import { ScrollView, Text, View } from '@tarojs/components';
 import { t } from '@repo/shared';
+import { FocusableButton } from '@repo/ui-mini';
 import { applyTabBarLabels } from '../../lib/apply-tab-bar-labels';
 import { useStores } from '../../stores/root-store';
 import './index.scss';
@@ -32,7 +33,7 @@ export default observer(function MePage() {
               <Text className="me-page__user">
                 {tt('miniapp.home.profile', { username: user.username })}
               </Text>
-              <Button
+              <FocusableButton
                 className="me-page__button me-page__button--secondary"
                 onClick={() => {
                   session.signOut();
@@ -40,22 +41,22 @@ export default observer(function MePage() {
                 }}
               >
                 {tt('miniapp.home.logout')}
-              </Button>
+              </FocusableButton>
             </View>
           ) : (
             <View>
-              <Button
+              <FocusableButton
                 className="me-page__button me-page__button--primary"
                 onClick={() => void Taro.navigateTo({ url: '/pages/auth/login/index' })}
               >
                 {tt('nav.login')}
-              </Button>
-              <Button
+              </FocusableButton>
+              <FocusableButton
                 className="me-page__button me-page__button--secondary"
                 onClick={() => void Taro.navigateTo({ url: '/pages/auth/register/index' })}
               >
                 {tt('nav.register')}
-              </Button>
+              </FocusableButton>
             </View>
           )}
         </View>
