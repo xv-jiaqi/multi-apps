@@ -135,7 +135,15 @@ The handlers use `defer`, so they replace the same fields from upstream.
 `?Content-Security-Policy` adds `frame-ancestors 'none'` only when the web
 container did not send CSP. A current image sends the full policy, including
 `connect-src` from `TRPC_URL` and `SENTRY_DSN`; rolling the web image back
-still leaves `frame-ancestors`. Ship the web image to staging and production
+still leaves `frame-ancestors`. `script-src` is `'self'` plus the sha256 of
+each inline script in `index.html` (CH-255 A early-start), never
+`'unsafe-inline'`. The web build writes those hashes to
+`csp-script-hashes.txt`; `Dockerfile.web` copies it to
+`/etc/nginx/cardhub/csp-script-hashes.txt`, and the entrypoint refuses to
+start without it. The entrypoint also fills
+`<meta name="cardhub-trpc-url">` in `index.html` from `TRPC_URL`. HTML,
+hashes and the entrypoint ship in one image, so roll back by image, never by
+editing the CSP or the HTML on the host. Ship the web image to staging and production
 before recreating the edge. `lb_try_duration` is unchanged.
 `deploy/web-security-headers.test.sh` checks these three web headers. CI
 installs Caddy 2.11.7, the version currently reported by `caddy:2-alpine`,
@@ -299,7 +307,9 @@ process does not receive `MIGRATE_DATABASE_URL`. Within 60 seconds
 true. The web container gets a dummy `TRPC_URL` and must return 200 for
 `/` and for a hashed `/assets/` file. `/` must also send the API
 preconnect `Link` header, a `Content-Security-Policy`, and
-`Cache-Control: no-cache`. The hashed asset must be `immutable` and
+`Cache-Control: no-cache`. Every inline `<script>` in `/` must have its
+sha256 in `script-src`, `script-src` must not allow `'unsafe-inline'`, and
+the `cardhub-trpc-url` meta must equal `TRPC_URL` in `/config.js`. The hashed asset must be `immutable` and
 must not send a `Link` header. Failure prints `docker logs` and
 fails the job, so the digest artifact is not uploaded. Deploy then
 refuses the run and does not fall back to the tag. The tags themselves

@@ -2,16 +2,20 @@
  * CH-255 A: start the series page's data request and the route chunk download
  * before the entry module runs.
  *
- * index.html loads this as a classic script in <head>, right after /config.js.
- * The entry module and page-meta (about 300 KB) take a second or more to
- * download on a phone; this file is a couple of KB, so its requests start about
- * one round trip after the document instead of after the entry has executed.
+ * The Vite plugin inlines this as a classic <script> at the top of <head>,
+ * before /theme-init.js and /config.js. Those two are blocking external
+ * scripts, so anything after them waits one round trip; the inline script
+ * runs as soon as the HTML is parsed. CSP allows it by its sha256 hash, which
+ * the build writes next to the bundle (see vite-plugins/early-start.ts).
  *
- * This module must stay self-contained: no imports. The Vite plugin in
- * `vite-plugins/early-start.ts` strips the `export` keywords, wraps the code
- * in an IIFE and calls `bootEarlyStart` with the route chunk list it read from
- * the bundle. The constants below copy values from the app; early-start.test.ts
- * fails when they drift.
+ * config.js has not run yet at that point, so the API URL comes from
+ * <meta name="cardhub-trpc-url">, which the web container's entrypoint fills
+ * from the same TRPC_URL it writes into config.js.
+ *
+ * This module must stay self-contained: no imports. The Vite plugin strips the
+ * `export` keywords, wraps the code in an IIFE and calls `bootEarlyStart` with
+ * the route chunk list it read from the bundle. The constants below copy
+ * values from the app; early-start.test.ts fails when they drift.
  */
 
 /** Same-origin asset paths (`/assets/…`) to modulepreload per route. */
@@ -43,6 +47,8 @@ export type EarlyEnv = {
   preload: (href: string) => void;
 };
 
+/** <meta name> the web entrypoint fills with TRPC_URL (docker-entrypoint.d). */
+export const EARLY_TRPC_URL_META = 'cardhub-trpc-url';
 /** Copy of `SESSION_KEY` in stores/root-store.ts. */
 export const EARLY_SESSION_KEY = 'cardhub:session';
 /** Copy of `SERIES_LIST_PAGE_SIZE` in lib/series-list-params.ts. */
@@ -114,6 +120,13 @@ function readHasSession(win: Window): boolean {
   }
 }
 
+function readMetaTrpcUrl(win: Window): string | null {
+  return (
+    win.document.querySelector(`meta[name="${EARLY_TRPC_URL_META}"]`)?.getAttribute('content') ??
+    null
+  );
+}
+
 function nonEmpty(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
@@ -131,8 +144,12 @@ export function bootEarlyStart(
       {
         pathname: win.location.pathname,
         search: win.location.search,
+        // Same order as cardhubTrpcUrl(): the meta carries config.js's TRPC_URL.
         trpcUrl:
-          nonEmpty(win.__CARDHUB_CONFIG__?.TRPC_URL) ?? nonEmpty(buildTimeTrpcUrl) ?? '/trpc',
+          nonEmpty(readMetaTrpcUrl(win)) ??
+          nonEmpty(win.__CARDHUB_CONFIG__?.TRPC_URL) ??
+          nonEmpty(buildTimeTrpcUrl) ??
+          '/trpc',
         hasSession: readHasSession(win),
         isTauri: '__TAURI_INTERNALS__' in win,
         store,

@@ -3,6 +3,8 @@ set -eu
 
 CONFIG_FILE=${CARDHUB_CONFIG_FILE:-/usr/share/nginx/html/config.js}
 ROBOTS_FILE=${CARDHUB_ROBOTS_FILE:-/usr/share/nginx/html/robots.txt}
+INDEX_FILE=${CARDHUB_INDEX_FILE:-/usr/share/nginx/html/index.html}
+CSP_SCRIPT_HASHES_FILE=${CARDHUB_CSP_SCRIPT_HASHES_FILE:-/etc/nginx/cardhub/csp-script-hashes.txt}
 TRPC_URL_VALUE=${TRPC_URL:-}
 SENTRY_DSN_VALUE=${SENTRY_DSN:-}
 SENTRY_ENVIRONMENT_VALUE=${SENTRY_ENVIRONMENT:-}
@@ -129,6 +131,45 @@ printf '\n};\n' >> "$CONFIG_FILE"
 
 validate_written_config
 
+# CH-255 A: the inline early-start script in index.html runs before config.js,
+# so it reads TRPC_URL from <meta name="cardhub-trpc-url">. Only a plain
+# scheme://host[:port][/path]/trpc goes into the HTML attribute; anything else
+# leaves it empty and the page just skips the early series request.
+if [ ! -f "$INDEX_FILE" ]; then
+  echo "ERROR: $INDEX_FILE is missing." >&2
+  exit 1
+fi
+meta_count=$(grep -c '<meta name="cardhub-trpc-url" content="[^"]*" />' "$INDEX_FILE" || true)
+if [ "$meta_count" != 1 ]; then
+  echo "ERROR: index.html must contain exactly one <meta name=\"cardhub-trpc-url\"> placeholder (found $meta_count)." >&2
+  exit 1
+fi
+meta_trpc_url=""
+if printf '%s' "$TRPC_URL_VALUE" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~-]+)*/trpc$'; then
+  meta_trpc_url=$TRPC_URL_VALUE
+else
+  echo "WARNING: TRPC_URL is not a plain URL; index.html gets an empty cardhub-trpc-url meta, so the series page skips its early request." >&2
+fi
+sed -i "s|<meta name=\"cardhub-trpc-url\" content=\"[^\"]*\" />|<meta name=\"cardhub-trpc-url\" content=\"${meta_trpc_url}\" />|" "$INDEX_FILE"
+
+# CH-255 A: sha256 sources for the inline scripts in index.html, computed by
+# the web build (vite-plugins/early-start.ts) and copied here by Dockerfile.web.
+# Required: without them CSP would block the inline script.
+if [ ! -s "$CSP_SCRIPT_HASHES_FILE" ]; then
+  echo "ERROR: $CSP_SCRIPT_HASHES_FILE is missing or empty; CSP cannot allow the inline early-start script." >&2
+  exit 1
+fi
+script_hashes=""
+set -f
+for token in $(cat "$CSP_SCRIPT_HASHES_FILE"); do
+  if ! printf '%s' "$token" | grep -Eq "^'sha256-[A-Za-z0-9+/]{43}='$"; then
+    echo "ERROR: $CSP_SCRIPT_HASHES_FILE has an invalid CSP hash source: $token" >&2
+    exit 1
+  fi
+  script_hashes="${script_hashes} ${token}"
+done
+set +f
+
 if [ -n "$PUBLIC_WEB_ORIGIN_VALUE" ]; then
   printf '%s\n' \
     'User-agent: *' \
@@ -159,7 +200,7 @@ if [ -n "$headers_file" ]; then
     sentry_origin=$(printf '%s' "$SENTRY_DSN_VALUE" | sed -E 's#^(https?)://([^@/]+@)?([^/]+).*#\1://\3#')
     connect_src="${connect_src} ${sentry_origin}"
   fi
-  csp="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src ${connect_src}; form-action 'self'"
+  csp="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'${script_hashes}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src ${connect_src}; form-action 'self'"
   cat > "$headers_file" <<EOF
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;

@@ -58,6 +58,10 @@ RUN pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate \
 ############################
 FROM builder AS dist-runtime
 RUN find /repo/apps/cardhub/web/dist -type f -name '*.map' -delete
+# CH-255 A: CSP sha256 sources for index.html's inline scripts, written by the
+# build. They belong to nginx config, not the web root, so the file moves out.
+RUN mkdir -p /repo/nginx-cardhub \
+  && mv /repo/apps/cardhub/web/dist/csp-script-hashes.txt /repo/nginx-cardhub/csp-script-hashes.txt
 
 ############################
 # Stage 2c — JS + maps for CI upload only. Not pushed, not served.
@@ -78,6 +82,9 @@ COPY --from=builder /repo/apps/cardhub/web/docker-entrypoint.d/10-cardhub-runtim
 RUN chmod +x /docker-entrypoint.d/10-cardhub-runtime-config.sh
 
 COPY --from=dist-runtime /repo/apps/cardhub/web/dist /usr/share/nginx/html
+# Read by the entrypoint into script-src. Comes from the same build as
+# index.html, so the hash and the inline script always match in one image.
+COPY --from=dist-runtime /repo/nginx-cardhub/csp-script-hashes.txt /etc/nginx/cardhub/csp-script-hashes.txt
 
 ENV GIT_SHA=${GIT_SHA}
 ENV BUILD_TIME=${BUILD_TIME}
