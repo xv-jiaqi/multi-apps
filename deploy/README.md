@@ -1164,6 +1164,17 @@ never used as identity). Only the openid from `code2Session` is stored on
 explicitly and does not write. The response is `{ ok: true }` only;
 `session_key` is not stored or logged. `CONTENT_SECURITY_TEST_RESULT`
 is staging/dev only and must stay unset when `NODE_ENV=production`.
+Besides `pass`, `review` and `risky` it accepts `text_timeout`,
+`text_errcode` and `media_submit_failed` to inject a failure (CH-254).
+
+`WECHAT_MEDIA_CHECK_CALLBACK_TOKEN` is the Token entered in the mini-program
+console's message push settings (plaintext mode, JSON format; 3-32 letters or
+digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
+URL; the API checks `signature = sha1(sorted token, timestamp, nonce)` and
+echoes `echostr`. Each media-check push (`POST`) is verified the same way.
+With the token empty every callback gets 401. The `x-callback-token` header
+is a test path accepted only when `NODE_ENV` is not production or
+`ENV_NAME=staging`.
 
 ### Off-site OSS copy (required)
 

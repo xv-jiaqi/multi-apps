@@ -24,8 +24,40 @@ describe('readContentSecurityEnv', () => {
 
   it('rejects an unknown test-switch value', () => {
     expect(() => readContentSecurityEnv({ CONTENT_SECURITY_TEST_RESULT: 'block' })).toThrow(
-      'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky',
+      'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky, ' +
+        'text_timeout, text_errcode, media_submit_failed',
     );
+  });
+
+  it.each([
+    { value: 'text_timeout', testResult: null, testFault: 'text_timeout' },
+    { value: 'TEXT_ERRCODE', testResult: null, testFault: 'text_errcode' },
+    { value: 'media_submit_failed', testResult: 'pass', testFault: 'media_submit_failed' },
+    { value: 'review', testResult: 'review', testFault: null },
+  ])('reads $value as testResult $testResult and testFault $testFault', (row) => {
+    const env = readContentSecurityEnv({
+      NODE_ENV: 'test',
+      CONTENT_SECURITY_TEST_RESULT: row.value,
+    });
+    expect(env.testResult).toBe(row.testResult);
+    expect(env.testFault).toBe(row.testFault);
+  });
+
+  it('fails closed for an injected fault in production outside staging', () => {
+    const prod = readContentSecurityEnv({
+      NODE_ENV: 'production',
+      ENV_NAME: 'prod',
+      CONTENT_SECURITY_TEST_RESULT: 'text_timeout',
+    });
+    expect(contentSecurityEnvError(prod)).toBe(
+      'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production',
+    );
+    const staging = readContentSecurityEnv({
+      NODE_ENV: 'production',
+      ENV_NAME: 'staging',
+      CONTENT_SECURITY_TEST_RESULT: 'text_timeout',
+    });
+    expect(contentSecurityEnvError(staging)).toBeUndefined();
   });
 
   it('flags a test switch in production so startup can fail closed', () => {

@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import * as Sentry from '@sentry/node';
 import { TRPCError } from '@trpc/server';
 import { randomUUID } from 'node:crypto';
 import type { ContentSafetyKind, ContentSafetyStatus } from '@prisma/client';
@@ -20,13 +21,24 @@ import {
 import {
   WechatApiSecCheckClient,
   type Code2SessionResult,
+  type MediaCheckSubmitResult,
+  type MsgSecCheckResult,
   type MsgSecCheckScene,
+  type WechatCallFailure,
   type WechatSecCheckClient,
 } from './wechat-sec-check.client';
 
 export type ContentSafetyTargetType = 'TOPIC' | 'REPLY' | 'COMMENT' | 'LISTING' | 'REPORT';
 
 const OPENID_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+/** Total wait for every msgSecCheck chunk of one write (CH-254). */
+export const TEXT_CHECK_BUDGET_MS = 5_000;
+
+/** One submit plus one retry per image (CH-254). */
+const MEDIA_SUBMIT_ATTEMPTS = 2;
+
+type CheckFailureStage = 'text' | 'media_submit';
 
 export interface EvaluateWriteInput {
   actorId: string;
@@ -106,6 +118,18 @@ export class ContentSecurityService {
     });
     const openid = this.usableOpenid(actor);
 
+    if (env.testFault === 'text_timeout' || env.testFault === 'text_errcode') {
+      this.reportCheckFailure({
+        stage: 'text',
+        scene: input.scene,
+        failure:
+          env.testFault === 'text_timeout'
+            ? { ok: false, reason: 'timeout', errcode: null }
+            : { ok: false, reason: 'errcode', errcode: -1 },
+      });
+      return { safetyStatus: 'UNCHECKED', textResult: 'unchecked', excerpt, pendingMedia, openid };
+    }
+
     if (env.testResult !== null) {
       if (env.testResult === 'risky') {
         await this.writeCheck({
@@ -145,6 +169,9 @@ export class ContentSecurityService {
       texts: input.texts,
       env,
     });
+    if (suggest === 'unchecked') {
+      return { safetyStatus: 'UNCHECKED', textResult: 'unchecked', excerpt, pendingMedia, openid };
+    }
     if (suggest === 'risky') {
       await this.writeCheck({
         actor,
@@ -217,22 +244,28 @@ export class ContentSecurityService {
       });
       pendingIds.push({ id: created.id, mediaUrl });
     }
+    let anySubmitFailed = false;
     for (const pending of pendingIds) {
-      try {
-        const traceId = await this.submitMedia({
-          env,
-          openid,
-          scene: args.scene,
-          mediaUrl: pending.mediaUrl,
-        });
-        await this.prisma.contentSafetyCheck.update({
-          where: { id: pending.id },
-          data: { traceId },
-        });
-      } catch {
-        // Leave the row pending. The post is already saved; throwing
-        // would 500 the client and still leave a public-able row.
+      const submitted = await this.submitMediaWithRetry({
+        env,
+        openid,
+        scene: args.scene,
+        mediaUrl: pending.mediaUrl,
+      });
+      if (!submitted.ok) {
+        // The row stays pending without a trace id, which aggregates as
+        // unchecked. The post is already saved, so this must not throw.
+        anySubmitFailed = true;
+        this.reportCheckFailure({ stage: 'media_submit', scene: args.scene, failure: submitted });
+        continue;
       }
+      await this.prisma.contentSafetyCheck.update({
+        where: { id: pending.id },
+        data: { traceId: submitted.traceId },
+      });
+    }
+    if (anySubmitFailed) {
+      await this.recomputeTargetStatus({ targetType: args.targetType, targetId: args.targetId });
     }
   }
 
@@ -251,6 +284,23 @@ export class ContentSecurityService {
     await this.recomputeTargetStatus({
       targetType: check.targetType,
       targetId: check.targetId,
+    });
+  }
+
+  /**
+   * WeChat pushed a media result it marks as invalid (`errcode` ≠ 0, e.g.
+   * -1008 download failed). The row stays pending; log and report only.
+   */
+  reportMediaResultFailure(input: { traceId: string; errcode: number | null }): void {
+    this.safeLog('warn', 'wechat media result failed', {
+      event: 'wechat_media_result_failed',
+      traceId: input.traceId,
+      errcode: input.errcode,
+    });
+    Sentry.captureMessage('wechat media result failed', {
+      level: 'warning',
+      tags: { stage: 'media_result' },
+      extra: { errcode: input.errcode },
     });
   }
 
@@ -358,20 +408,76 @@ export class ContentSecurityService {
     return canCheckMedia ? 'REVIEW' : 'PASS';
   }
 
+  /**
+   * All chunks share one {@link TEXT_CHECK_BUDGET_MS} budget. Any failed
+   * chunk makes the write `unchecked` (saved, hidden from miniapp public
+   * reads), unless an earlier chunk was already `risky`.
+   */
   private async checkTextWithWeChat(args: {
     openid: string;
     scene: MsgSecCheckScene;
     texts: readonly string[];
     env: ContentSecurityEnv;
-  }): Promise<TextSuggest> {
+  }): Promise<TextSuggest | 'unchecked'> {
     const client = this.wechatClient(args.env);
     const chunks = args.texts.flatMap((text) => splitTextForMsgSecCheck(text));
     if (chunks.length === 0) return 'pass';
-    const suggests: TextSuggest[] = [];
-    for (const content of chunks) {
-      suggests.push(await client.msgSecCheck({ openid: args.openid, scene: args.scene, content }));
+    const budget = new AbortController();
+    let expire: () => void = () => undefined;
+    const expired = new Promise<WechatCallFailure>((resolve) => {
+      expire = () => resolve({ ok: false, reason: 'timeout', errcode: null });
+    });
+    const timer = setTimeout(() => {
+      budget.abort();
+      expire();
+    }, TEXT_CHECK_BUDGET_MS);
+    try {
+      const suggests: TextSuggest[] = [];
+      for (const content of chunks) {
+        const checked: MsgSecCheckResult = await Promise.race([
+          client.msgSecCheck({
+            openid: args.openid,
+            scene: args.scene,
+            content,
+            signal: budget.signal,
+          }),
+          expired,
+        ]);
+        if (!checked.ok) {
+          if (suggests.includes('risky')) return 'risky';
+          this.reportCheckFailure({ stage: 'text', scene: args.scene, failure: checked });
+          return 'unchecked';
+        }
+        suggests.push(checked.suggest);
+      }
+      return worstTextSuggest(suggests);
+    } finally {
+      clearTimeout(timer);
     }
-    return worstTextSuggest(suggests);
+  }
+
+  /**
+   * One structured log line and one Sentry event per failure. Neither
+   * carries the text, the media URL, or the openid.
+   */
+  private reportCheckFailure(args: {
+    stage: CheckFailureStage;
+    scene: MsgSecCheckScene;
+    failure: WechatCallFailure;
+  }): void {
+    const payload = {
+      event: 'content_security_check_failed',
+      stage: args.stage,
+      scene: args.scene,
+      reason: args.failure.reason,
+      errcode: args.failure.errcode,
+    };
+    this.safeLog('warn', 'content security check failed', payload);
+    Sentry.captureMessage('content security check failed', {
+      level: 'warning',
+      tags: { stage: args.stage, reason: args.failure.reason, scene: String(args.scene) },
+      extra: { errcode: args.failure.errcode },
+    });
   }
 
   private wechatInstance: WechatSecCheckClient | undefined;
@@ -387,23 +493,39 @@ export class ContentSecurityService {
     return this.wechatInstance;
   }
 
+  private async submitMediaWithRetry(args: {
+    env: ContentSecurityEnv;
+    openid: string;
+    scene: MsgSecCheckScene;
+    mediaUrl: string;
+  }): Promise<MediaCheckSubmitResult> {
+    let submitted: MediaCheckSubmitResult = { ok: false, reason: 'http', errcode: null };
+    for (let attempt = 0; attempt < MEDIA_SUBMIT_ATTEMPTS; attempt += 1) {
+      submitted = await this.submitMedia(args);
+      if (submitted.ok) return submitted;
+    }
+    return submitted;
+  }
+
   private async submitMedia(args: {
     env: ContentSecurityEnv;
     openid: string;
     scene: MsgSecCheckScene;
     mediaUrl: string;
-  }): Promise<string> {
+  }): Promise<MediaCheckSubmitResult> {
+    if (args.env.testFault === 'media_submit_failed') {
+      return { ok: false, reason: 'errcode', errcode: -1 };
+    }
     if (args.env.testResult !== null && !args.env.credentialsConfigured) {
-      return `test-${randomUUID()}`;
+      return { ok: true, traceId: `test-${randomUUID()}` };
     }
     const client = this.wechatClient(args.env);
-    const submitted = await client.mediaCheckAsync({
+    return client.mediaCheckAsync({
       openid: args.openid,
       scene: args.scene,
       mediaUrl: args.mediaUrl,
       mediaType: 2,
     });
-    return submitted.traceId;
   }
 
   private async writeCheck(args: {
@@ -441,7 +563,7 @@ export class ContentSecurityService {
   }): Promise<void> {
     const checks = await this.prisma.contentSafetyCheck.findMany({
       where: { targetType: args.targetType, targetId: args.targetId },
-      select: { kind: true, result: true },
+      select: { kind: true, result: true, traceId: true },
     });
     const next = aggregateTargetStatus(checks);
     await this.updateTargetStatus(args.targetType, args.targetId, next);
@@ -475,14 +597,24 @@ export class ContentSecurityService {
   }
 }
 
+/**
+ * Strictest first: risky, then a decided review. An IMAGE row still
+ * `pending` without a trace id never reached WeChat (submit failed); it makes
+ * the whole target unchecked even while other images wait for their callback
+ * (CH-248 merge rule 3, CH-254 AC8-9). Otherwise a pending image keeps it in
+ * review, and any unchecked row keeps it unchecked.
+ */
 export function aggregateTargetStatus(
-  checks: readonly { kind: ContentSafetyKind; result: string }[],
+  checks: readonly { kind: ContentSafetyKind; result: string; traceId?: string | null }[],
 ): ContentSafetyStatus {
   const results = checks.map((check) => check.result);
+  const submitFailed = checks.some(
+    (check) => check.kind === 'IMAGE' && check.result === 'pending' && !check.traceId,
+  );
   if (results.includes('risky')) return 'RISKY';
-  if (results.includes('pending') || results.includes('review') || results.includes('unchecked')) {
-    if (results.includes('pending') || results.includes('review')) return 'REVIEW';
-    return 'UNCHECKED';
-  }
+  if (results.includes('review')) return 'REVIEW';
+  if (submitFailed) return 'UNCHECKED';
+  if (results.includes('pending')) return 'REVIEW';
+  if (results.includes('unchecked')) return 'UNCHECKED';
   return 'PASS';
 }
