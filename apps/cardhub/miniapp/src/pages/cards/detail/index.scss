@@ -174,6 +174,22 @@
   word-break: break-word;
 }
 
+.trade-links {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+}
+
+.trade-links__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  font-size: 28rpx;
+  color: $color-brand-600;
+}
+
 .card-detail-page__comments-title {
   display: block;
   margin-bottom: $spacing-sm;
