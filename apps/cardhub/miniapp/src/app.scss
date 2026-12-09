@@ -107,3 +107,13 @@ taro-text.ui-mini-field__label {
   text-decoration: none;
   cursor: pointer;
 }
+
+// CH-251 AC 251-1: Taro H5 ships `.weui-input { outline: 0 }` and
+// `.taro-textarea:focus { outline: none }`, so a focused field showed only a
+// caret (WCAG 2.4.7). Give the inner field the user-agent focus ring, the same
+// one the native <button> / <a> controls already show (`outline: auto`). The
+// host-element prefix beats Taro's runtime-injected rules whatever the order.
+taro-input-core .weui-input:focus-visible,
+taro-textarea-core .taro-textarea:focus-visible {
+  outline: revert;
+}

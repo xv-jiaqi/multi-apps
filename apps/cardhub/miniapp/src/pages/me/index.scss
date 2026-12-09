@@ -60,3 +60,18 @@
   background-color: $color-white;
   border: 2rpx solid $color-brand-600;
 }
+
+// CH-251: on H5 these are real <button>s (FocusableButton), not
+// taro-button-core, so carry over what Taro's button gave them: full width,
+// side padding, the page font and no default button border.
+.me-page__button.h5-focusable {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 $spacing-md;
+  font-family: inherit;
+  line-height: 2.55555556; // Taro button's own value
+}
+
+.me-page__button--primary.h5-focusable {
+  border: none;
+}
