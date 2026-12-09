@@ -42,6 +42,7 @@ const api = vi.hoisted(() => ({
   commentDelete: vi.fn(),
   cardBySlug: vi.fn(),
   listForCard: vi.fn(),
+  listingsByCard: vi.fn(),
   listReplies: vi.fn(),
   reportCreate: vi.fn(),
 }));
@@ -56,6 +57,7 @@ vi.mock('../lib/trpc', () => ({
     },
     reports: { create: { mutate: api.reportCreate } },
     cards: { bySlug: { query: api.cardBySlug } },
+    listings: { byCard: { query: api.listingsByCard } },
   },
 }));
 
@@ -155,6 +157,7 @@ beforeEach(() => {
     attributes: {},
   });
   api.listForCard.mockResolvedValue([]);
+  api.listingsByCard.mockResolvedValue([]);
 });
 
 afterEach(() => {

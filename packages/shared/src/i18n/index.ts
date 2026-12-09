@@ -468,6 +468,7 @@ const zhCN: Dictionary = {
   'trade.publish.error.imageTooLong': '图片链接最长 2048 个字符',
   'trade.publish.error.priceTooLong': '价格最长 64 个字符',
   'trade.publish.error.contact': '联系方式需要 2–200 个字',
+  'trade.publish.error.note': '备注最多 500 个字',
   'trade.publish.rateLimited': '发布太频繁，请稍后再试',
   'trade.publish.disclaimer':
     'Cardhub 不参与交易、不担保资金安全，请通过站外联系并自行核实。请勿发布违法或侵权内容。',
@@ -1580,6 +1581,7 @@ const enUS: Dictionary = {
   'trade.publish.error.imageTooLong': 'Image links can be at most 2048 characters',
   'trade.publish.error.priceTooLong': 'Price can be at most 64 characters',
   'trade.publish.error.contact': 'Contact must be 2–200 characters',
+  'trade.publish.error.note': 'Use at most 500 characters for the notes.',
   'trade.publish.rateLimited': 'Too many listings. Try again later.',
   'trade.publish.disclaimer':
     'Cardhub does not facilitate trades or guarantee any funds. Contact off-platform and verify independently. Do not post illegal or infringing content.',
