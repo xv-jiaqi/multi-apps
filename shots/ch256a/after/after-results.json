@@ -1,0 +1,242 @@
+[
+ {
+  "file": "after-publish-card-error-1-submitted_1440_zh.png",
+  "state": "1-submitted",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": "请选择一张卡牌",
+   "cardErrorIsNull": false,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "true",
+   "comboDescribedby": "trade-card-error",
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-2-picked_1440_zh.png",
+  "state": "2-picked",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": true,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": [],
+   "comboPresent": false,
+   "comboInvalid": null,
+   "comboDescribedby": null,
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-3-changed_1440_zh.png",
+  "state": "3-changed",
+  "w": 1440,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "false",
+   "comboDescribedby": null,
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-1-submitted_1440_en.png",
+  "state": "1-submitted",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": "Pick a card",
+   "cardErrorIsNull": false,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "true",
+   "comboDescribedby": "trade-card-error",
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-2-picked_1440_en.png",
+  "state": "2-picked",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": true,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": [],
+   "comboPresent": false,
+   "comboInvalid": null,
+   "comboDescribedby": null,
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-3-changed_1440_en.png",
+  "state": "3-changed",
+  "w": 1440,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "false",
+   "comboDescribedby": null,
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-1-submitted_375_zh.png",
+  "state": "1-submitted",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": "请选择一张卡牌",
+   "cardErrorIsNull": false,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "true",
+   "comboDescribedby": "trade-card-error",
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-2-picked_375_zh.png",
+  "state": "2-picked",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": true,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": [],
+   "comboPresent": false,
+   "comboInvalid": null,
+   "comboDescribedby": null,
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-3-changed_375_zh.png",
+  "state": "3-changed",
+  "w": 375,
+  "lang": "zh",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "false",
+   "comboDescribedby": null,
+   "priceError": "请输入 0 到 9,999,999,999.99 之间的价格",
+   "contactError": "联系方式需要 2–200 个字"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-1-submitted_375_en.png",
+  "state": "1-submitted",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": "Pick a card",
+   "cardErrorIsNull": false,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "true",
+   "comboDescribedby": "trade-card-error",
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-2-picked_375_en.png",
+  "state": "2-picked",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": true,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": [],
+   "comboPresent": false,
+   "comboInvalid": null,
+   "comboDescribedby": null,
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ },
+ {
+  "file": "after-publish-card-error-3-changed_375_en.png",
+  "state": "3-changed",
+  "w": 375,
+  "lang": "en",
+  "dom": {
+   "cardErrorEl": null,
+   "cardErrorIsNull": true,
+   "groupPresent": false,
+   "groupAriaDescribedby": null,
+   "groupDescendantDescribedby": null,
+   "comboPresent": true,
+   "comboInvalid": "false",
+   "comboDescribedby": null,
+   "priceError": "Enter a price between 0 and 9,999,999,999.99",
+   "contactError": "Contact must be 2–200 characters"
+  },
+  "axe": [],
+  "pageOk": true
+ }
+]
