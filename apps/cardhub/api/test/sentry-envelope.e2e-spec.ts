@@ -5,6 +5,7 @@ import request from 'supertest';
 import { createApp } from '../src/bootstrap/create-app';
 import { wechatSignature } from '../src/modules/content-security/content-security.callback.controller';
 import { sentryInitOptions } from '../src/common/sentry-options';
+import { fakeEncodingAesKey, securePush } from './fixtures/wechat-secure-push';
 
 /**
  * What finally leaves the process for Sentry, with a real Nest app on a real
@@ -82,6 +83,58 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
     expect(envelope).toContain('/internal/wechat/media-check');
     for (const leak of [signature, nonce, echostr, `timestamp=${timestamp}`]) {
       expect(envelope).not.toContain(leak);
+    }
+  });
+
+  it('carries no Encrypt, msg_signature, openid, plaintext or EncodingAESKey after a secure-mode 503 (CH-257 AC257-5)', async () => {
+    const key = fakeEncodingAesKey();
+    const marker = probe('plaintext');
+    const before = {
+      mode: process.env.WECHAT_MEDIA_CHECK_CALLBACK_MODE,
+      key: process.env.WECHAT_MEDIA_CHECK_ENCODING_AES_KEY,
+      appId: process.env.WECHAT_APP_ID,
+    };
+    process.env.WECHAT_MEDIA_CHECK_CALLBACK_MODE = 'secure';
+    process.env.WECHAT_MEDIA_CHECK_ENCODING_AES_KEY = key;
+    process.env.WECHAT_APP_ID = 'wx-fake-sentry';
+    try {
+      const signed = securePush({
+        token: TOKEN,
+        encodingAesKey: key,
+        appId: 'wx-fake-sentry',
+        message: JSON.stringify({
+          trace_id: 'tr-sentry-secure',
+          result: { suggest: 'pass' },
+          errmsg: marker,
+        }),
+      });
+      const response = await request(app.getHttpServer())
+        .post('/internal/wechat/media-check')
+        .query(signed.query)
+        .send(signed.body);
+      expect(response.status).toBe(503);
+
+      const envelope = await flushed();
+      expect(envelope).toContain('"type":"event"');
+      expect(envelope).toContain('/internal/wechat/media-check');
+      for (const leak of [
+        signed.encrypt,
+        signed.query.msg_signature,
+        signed.query.openid,
+        marker,
+        key,
+      ]) {
+        expect(envelope).not.toContain(leak);
+      }
+    } finally {
+      for (const [name, value] of [
+        ['WECHAT_MEDIA_CHECK_CALLBACK_MODE', before.mode],
+        ['WECHAT_MEDIA_CHECK_ENCODING_AES_KEY', before.key],
+        ['WECHAT_APP_ID', before.appId],
+      ] as const) {
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
+      }
     }
   });
 

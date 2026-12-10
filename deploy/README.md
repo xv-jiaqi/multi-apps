@@ -1207,10 +1207,43 @@ as the data format, never XML, and compatible mode is not supported (WeChat
 itself advises against it). `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY` is a secret
 like the token and the app secret: keep it only in the env file (and
 `deploy/docker-compose.yml` lists it), never in this repository, and it is
-never logged or sent to Sentry. **Only `plain` is implemented today**: the
-code for `secure` arrives with CH-257 PR B. Until that is deployed the API
-reads and validates both variables but still verifies with `signature`, so do
-not switch the console to security mode yet.
+never logged or sent to Sentry.
+
+In `secure` mode a `POST` is checked in this order, and every failure is
+refused without touching the database:
+
+1. token, `WECHAT_APP_ID` and a valid EncodingAESKey (43 base64 characters,
+   32 bytes) are all set, else 401 `secure_not_configured`. It never falls
+   back to plain. A set but malformed key in secure mode makes the API refuse
+   to start; a missing key does not (pushes get 401).
+2. no `x-callback-token` header (also refused on staging), else 401
+   `secure_header_refused`; the query has `msg_signature`, `timestamp`,
+   `nonce` and the body a string `Encrypt`, else 401 `missing_msg_signature`.
+   The plain `signature` WeChat also sends is ignored.
+3. `msg_signature = sha1(sorted token, timestamp, nonce, Encrypt)`, compared
+   in constant time, else 401 `bad_msg_signature`.
+4. `timestamp` within 300 s, else 401 `stale_timestamp`.
+5. AES-256-CBC decryption (IV = first 16 bytes of the key, PKCS#7 with block
+   size 32) and the trailing appid equal to `WECHAT_APP_ID`, else 401
+   `decrypt_failed` / `appid_mismatch`.
+6. the decrypted JSON is a media-check push, else 400 `bad_plaintext` (no
+   parser text).
+7. `SET cardhub:wxcb:v2:<sha1(msg_signature+timestamp+nonce)> processing EX 600 NX`
+   (Redis down: 503; already claimed: 200 without processing), then the same
+   processing as plain mode. Success answers the text `success`.
+
+Rejections log only `event`, `reason` and the client IP; never `Encrypt`,
+`msg_signature`, the decrypted message or the key, and the callback's body is
+not sent to Sentry. In `plain` mode a request with `msg_signature` in the
+query or `Encrypt` in the body gets 401 and logs `mode_mismatch`, so a console
+switched to security mode ahead of the env shows up in the logs. The `GET` URL
+verification is the same in both modes (plain `signature`, `echostr` echoed);
+an encrypted `echostr` is not supported (CH-257 decision 1).
+
+Switching to security mode: deploy with `WECHAT_MEDIA_CHECK_CALLBACK_MODE=secure`,
+the key and `WECHAT_APP_ID` first, then set the console to security mode +
+JSON and submit. In the wrong order pushes only get 401 and WeChat retries;
+nothing is let through.
 
 ### Off-site OSS copy (required)
 

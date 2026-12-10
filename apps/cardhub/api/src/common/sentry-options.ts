@@ -68,13 +68,31 @@ function scrubAttributes(data: Record<string, unknown> | undefined): void {
  * the signed query (replayable for 300 s); for a tRPC GET it is `?input=`.
  * Neither is wanted in Sentry (CH-254 re-review).
  */
+/**
+ * The WeChat callback's request body is never sent to Sentry: in secure mode
+ * it is the `Encrypt` ciphertext, in plain mode the unsigned push (CH-257 AC257-5).
+ */
+const CALLBACK_PATH = '/internal/wechat/media-check';
+
+function isCallbackUrl(url: unknown): boolean {
+  if (typeof url !== 'string') return false;
+  const path = withoutQuery(url);
+  try {
+    return new URL(path, 'http://local').pathname === CALLBACK_PATH;
+  } catch {
+    return false;
+  }
+}
+
 function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
   const request = event.request;
   if (!request) return event;
   const { query_string: _dropped, ...rest } = request;
+  const { data: _body, ...withoutBody } = rest;
+  const kept = isCallbackUrl(rest.url) ? withoutBody : rest;
   return {
     ...event,
-    request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
+    request: { ...kept, ...(typeof kept.url === 'string' ? { url: withoutQuery(kept.url) } : {}) },
   };
 }
 
