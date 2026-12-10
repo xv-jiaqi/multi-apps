@@ -234,18 +234,19 @@ export class CommentsRouter {
         },
         include: { user: { select: { id: true, username: true } } },
       });
-      await contentSecurity.finalizeWrite({
+      const finalStatus = await contentSecurity.finalizeWrite({
         decision,
         actorId: input.userId,
         targetType: 'COMMENT',
         targetId: row.id,
         scene: 2,
+        currentStatus: row.safetyStatus,
       });
       const replyUserId =
         input.replyUserId && input.replyUserId !== input.userId ? input.replyUserId : null;
       const isPublic = input.parent
-        ? contentPublicForNotify(row.safetyStatus, input.parent.safetyStatus)
-        : contentPublicForNotify(row.safetyStatus);
+        ? contentPublicForNotify(finalStatus, input.parent.safetyStatus)
+        : contentPublicForNotify(finalStatus);
       if (isPublic && contentMayNotify(row.content, replyUserId, input.userId)) {
         await notifyAfterCommit(() =>
           notifyContent(prisma, {
@@ -259,7 +260,7 @@ export class CommentsRouter {
           }),
         );
       }
-      return row;
+      return { ...row, safetyStatus: finalStatus };
     }
 
     return t.router({

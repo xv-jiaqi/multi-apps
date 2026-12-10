@@ -352,15 +352,20 @@ export class ListingsRouter {
           },
           include: { user: { select: { id: true, username: true } } },
         });
-        await contentSecurity.finalizeWrite({
+        const finalStatus = await contentSecurity.finalizeWrite({
           decision,
           actorId,
           targetType: 'LISTING',
           targetId: created.id,
           scene: 4,
+          currentStatus: created.safetyStatus,
         });
         const cardsBySlug = await loadListingCards(prisma, [created.cardSlug]);
-        return mapListing(created, cardsBySlug, canReadListingPrivateFields(ctx.user));
+        return mapListing(
+          { ...created, safetyStatus: finalStatus },
+          cardsBySlug,
+          canReadListingPrivateFields(ctx.user),
+        );
       }),
 
       close: t.authedProcedure

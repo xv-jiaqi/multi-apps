@@ -251,17 +251,15 @@ export class ForumRouter {
           userId: actorId,
           safetyStatus: decision.safetyStatus,
         });
-        await contentSecurity.finalizeWrite({
+        const finalStatus = await contentSecurity.finalizeWrite({
           decision,
           actorId,
           targetType: 'TOPIC',
           targetId: created.id,
           scene: 3,
+          currentStatus: created.safetyStatus,
         });
-        if (
-          contentPublicForNotify(created.safetyStatus) &&
-          contentMayNotify(created.body, null, actorId)
-        ) {
+        if (contentPublicForNotify(finalStatus) && contentMayNotify(created.body, null, actorId)) {
           await notifyAfterCommit(() =>
             notifyContent(prisma, {
               actorId,
@@ -274,7 +272,7 @@ export class ForumRouter {
             }),
           );
         }
-        return mapTopicDetail({ ...created, _count: { replies: 0 } });
+        return mapTopicDetail({ ...created, safetyStatus: finalStatus, _count: { replies: 0 } });
       }),
 
       update: t.activeUserProcedure.input(topicUpdateInput).mutation(async ({ ctx, input }) => {
@@ -313,16 +311,17 @@ export class ForumRouter {
             _count: { select: { replies: true } },
           },
         });
-        await contentSecurity.finalizeWrite({
+        const finalStatus = await contentSecurity.finalizeWrite({
           decision,
           actorId,
           targetType: 'TOPIC',
           targetId: updated.id,
           scene: 3,
+          currentStatus: updated.safetyStatus,
           previousStatus: existing.safetyStatus,
         });
         // A RISKY / REVIEW topic is not public: an edit must not @ anyone.
-        if (contentPublicForNotify(updated.safetyStatus)) {
+        if (contentPublicForNotify(finalStatus)) {
           await notifyAfterCommit(() =>
             notifyContent(prisma, {
               actorId,
@@ -336,7 +335,7 @@ export class ForumRouter {
             }),
           );
         }
-        return mapTopicDetail(updated);
+        return mapTopicDetail({ ...updated, safetyStatus: finalStatus });
       }),
 
       setPinned: t.authedProcedure.input(topicSetPinnedInput).mutation(async ({ ctx, input }) => {
@@ -523,15 +522,16 @@ export class ForumRouter {
           },
           include: { user: { select: { id: true, username: true } } },
         });
-        await contentSecurity.finalizeWrite({
+        const finalStatus = await contentSecurity.finalizeWrite({
           decision,
           actorId,
           targetType: 'REPLY',
           targetId: created.id,
           scene: 3,
+          currentStatus: created.safetyStatus,
         });
         // Reply notices need both the reply and its topic to be public.
-        if (contentPublicForNotify(created.safetyStatus, topic.safetyStatus)) {
+        if (contentPublicForNotify(finalStatus, topic.safetyStatus)) {
           await notifyAfterCommit(() =>
             notifyContent(prisma, {
               actorId,
@@ -550,7 +550,7 @@ export class ForumRouter {
           body: created.body,
           createdAt: created.createdAt.toISOString(),
           author: created.user,
-          safetyStatus: toSafetyStatusDto(created.safetyStatus),
+          safetyStatus: toSafetyStatusDto(finalStatus),
         };
       }),
 
