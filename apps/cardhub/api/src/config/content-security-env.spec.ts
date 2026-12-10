@@ -75,6 +75,72 @@ describe('readContentSecurityEnv', () => {
   });
 });
 
+describe('callback mode and EncodingAESKey (CH-257)', () => {
+  const FAKE_KEY = 'A'.repeat(43);
+
+  it('defaults to plain when the mode is unset, empty or blank', () => {
+    for (const value of [undefined, null, '', '   ']) {
+      const env = readContentSecurityEnv({ WECHAT_MEDIA_CHECK_CALLBACK_MODE: value });
+      expect(env.callbackMode).toBe('plain');
+    }
+    expect(readContentSecurityEnv({}).callbackMode).toBe('plain');
+  });
+
+  it.each([
+    { value: 'plain', mode: 'plain' },
+    { value: 'secure', mode: 'secure' },
+    { value: ' Secure ', mode: 'secure' },
+    { value: 'PLAIN', mode: 'plain' },
+  ])('reads %j as %s', (row) => {
+    expect(
+      readContentSecurityEnv({ WECHAT_MEDIA_CHECK_CALLBACK_MODE: row.value }).callbackMode,
+    ).toBe(row.mode);
+  });
+
+  it.each(['compat', 'both', 'aes', 'xml', 'true', '1', 'secure,plain'])(
+    'rejects the unknown mode %j without echoing it',
+    (value) => {
+      const read = () => readContentSecurityEnv({ WECHAT_MEDIA_CHECK_CALLBACK_MODE: value });
+      expect(read).toThrow('WECHAT_MEDIA_CHECK_CALLBACK_MODE must be empty, plain or secure');
+      expect(read).not.toThrow(new RegExp(`${value}\b`));
+    },
+  );
+
+  it('fails startup validation on an unknown mode, in production and outside it', () => {
+    for (const nodeEnv of ['production', 'development']) {
+      expect(() =>
+        validateEnv({
+          NODE_ENV: nodeEnv,
+          JWT_SECRET: 'j'.repeat(40),
+          DATABASE_URL: 'postgresql://u:p@localhost:5432/db',
+          PUBLIC_WEB_ORIGIN: 'https://cardhub.example',
+          WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'compat',
+        }),
+      ).toThrow('WECHAT_MEDIA_CHECK_CALLBACK_MODE must be empty, plain or secure');
+    }
+  });
+
+  it('reads the EncodingAESKey trimmed, and empty when unset', () => {
+    expect(readContentSecurityEnv({}).encodingAesKey).toBe('');
+    expect(
+      readContentSecurityEnv({ WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: ` ${FAKE_KEY} ` })
+        .encodingAesKey,
+    ).toBe(FAKE_KEY);
+  });
+
+  it('leaves the other settings and the production check untouched', () => {
+    const base = readContentSecurityEnv({ NODE_ENV: 'production', ENV_NAME: 'prod' });
+    const secure = readContentSecurityEnv({
+      NODE_ENV: 'production',
+      ENV_NAME: 'prod',
+      WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'secure',
+      WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: FAKE_KEY,
+    });
+    expect({ ...secure, callbackMode: 'plain', encodingAesKey: '' }).toEqual(base);
+    expect(contentSecurityEnvError(secure)).toBeUndefined();
+  });
+});
+
 describe('contentSecurityEnvError with ENV_NAME whitelist', () => {
   const PROD_ERROR = 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';
 

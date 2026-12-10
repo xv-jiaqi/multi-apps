@@ -26,6 +26,8 @@ function env(overrides: Partial<ContentSecurityEnv> = {}): ContentSecurityEnv {
     appId: '',
     appSecret: '',
     callbackToken: '',
+    callbackMode: 'plain',
+    encodingAesKey: '',
     testResult: null,
     testFault: null,
     credentialsConfigured: false,

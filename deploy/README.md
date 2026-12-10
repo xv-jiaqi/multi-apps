@@ -1149,6 +1149,8 @@ container):
 WECHAT_APP_ID=
 WECHAT_APP_SECRET=
 WECHAT_MEDIA_CHECK_CALLBACK_TOKEN=
+WECHAT_MEDIA_CHECK_CALLBACK_MODE=
+WECHAT_MEDIA_CHECK_ENCODING_AES_KEY=
 CONTENT_SECURITY_TEST_RESULT=
 ```
 
@@ -1168,8 +1170,7 @@ Besides `pass`, `review` and `risky` it accepts `text_timeout`,
 `text_errcode` and `media_submit_failed` to inject a failure (CH-254).
 
 `WECHAT_MEDIA_CHECK_CALLBACK_TOKEN` is the Token entered in the mini-program
-console's message push settings (plaintext mode, JSON format; 3-32 letters or
-digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
+console's message push settings (JSON format; 3-32 letters or digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
 URL; the API checks `signature = sha1(sorted token, timestamp, nonce)` and
 echoes `echostr`. Each media-check push (`POST`) is verified the same way.
 With the token empty every callback gets 401. The `x-callback-token` header
@@ -1186,9 +1187,30 @@ processed. If Redis is unreachable the callback gets 503 (fail closed) and
 WeChat retries later. Sentry events carry the request path without the query
 string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
-`timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
-Caddy part, revert the four `request>uri regexp` lines for those keys and run
+`timestamp`, `nonce`, `echostr`, `msg_signature` (the security-mode
+signature) and `openid` as `REDACTED`; Sentry scrubs the same keys wherever
+they appear in an event. To roll back only the Caddy part, revert the six
+`request>uri regexp` lines for those keys and run
 `deploy/edge/apply-edge-config.sh`; the API keeps working either way.
+
+**Message push mode (CH-257).** The mini-program console offers three message
+encryption modes. The API supports two, chosen by `WECHAT_MEDIA_CHECK_CALLBACK_MODE`
+(never by the request):
+
+| Value                                       | Console setting          | Notes                                                                                                                        |
+| ------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `plain` (default; empty also means `plain`) | plaintext mode, **JSON** | verified with `signature`, as above                                                                                          |
+| `secure`                                    | security mode, **JSON**  | needs `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY` (the 43-character EncodingAESKey from the same console page) and `WECHAT_APP_ID` |
+
+Any other value makes the API refuse to start. The console must use **JSON**
+as the data format, never XML, and compatible mode is not supported (WeChat
+itself advises against it). `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY` is a secret
+like the token and the app secret: keep it only in the env file (and
+`deploy/docker-compose.yml` lists it), never in this repository, and it is
+never logged or sent to Sentry. **Only `plain` is implemented today**: the
+code for `secure` arrives with CH-257 PR B. Until that is deployed the API
+reads and validates both variables but still verifies with `signature`, so do
+not switch the console to security mode yet.
 
 ### Off-site OSS copy (required)
 

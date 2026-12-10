@@ -122,7 +122,7 @@ def enc(ch):
         return "(?:_|%5f)"
     return "(?:%s|%%%x|%%%x)" % (ch, ord(ch), ord(ch.upper()))
 missing = []
-for key in ("signature", "timestamp", "nonce", "echostr"):
+for key in ("signature", "timestamp", "nonce", "echostr", "msg_signature", "openid"):
     rx = ('request>uri regexp "(?i)([?&])(' + "".join(enc(c) for c in key)
           + '(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"')
     if rx not in text:
@@ -132,9 +132,9 @@ if missing:
     sys.exit(1)
 PY
 then
-  ok "WeChat callback signature, timestamp, nonce and echostr are redacted"
+  ok "WeChat callback signature, timestamp, nonce, echostr, msg_signature and openid are redacted"
 else
-  bad "Caddyfile does not redact the WeChat callback signature, timestamp, nonce and echostr"
+  bad "Caddyfile does not redact the WeChat callback signature, timestamp, nonce, echostr, msg_signature and openid"
 fi
 
 if grep -q 'request>body\|request>headers>.*body' "${caddyfile}"; then
@@ -425,7 +425,7 @@ EOF
   curl -g -sS -o /dev/null \
     "http://127.0.0.1:${caddy_port}/trpc/gap/amp?token[a&b]=GAPAMP&keep=1"
   curl -g -sS -o /dev/null \
-    "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&keep=1"
+    "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&openid=LEAKWXOPENID&encrypt_type=aes&msg_signature=LEAKWXMSGSIG&Msg_Signature=LEAKWXMSGUPPER&%6Fpenid=LEAKWXOPENENC&msg%5Fsignature=LEAKWXMSGENC&OPENID[]=LEAKWXOPENARR&keep=1"
   sleep 0.3
   if [ ! -s "${work}/access.log" ]; then
     bad "live access log was not written"
@@ -663,8 +663,24 @@ expect_exact(
 expect_exact("/trpc/gap/amp", "token[a=REDACTED&b]=GAPAMP&keep=1")
 expect_case(
     "/internal/wechat/media-check",
-    ["signature=REDACTED", "timestamp=REDACTED", "nonce=REDACTED", "echostr=REDACTED", "keep=1"],
-    ["LEAKWXSIG", "LEAKWXTS", "LEAKWXNONCE", "LEAKWXECHO", "LEAKWXUPPER", "LEAKWXENC"],
+    [
+        "signature=REDACTED",
+        "timestamp=REDACTED",
+        "nonce=REDACTED",
+        "echostr=REDACTED",
+        "openid=REDACTED",
+        "encrypt_type=aes",
+        "msg_signature=REDACTED",
+        "Msg_Signature=REDACTED",
+        "msg%5Fsignature=REDACTED",
+        "OPENID[]=REDACTED",
+        "keep=1",
+    ],
+    [
+        "LEAKWXSIG", "LEAKWXTS", "LEAKWXNONCE", "LEAKWXECHO", "LEAKWXUPPER", "LEAKWXENC",
+        "LEAKWXOPENID", "LEAKWXMSGSIG", "LEAKWXMSGUPPER", "LEAKWXOPENENC", "LEAKWXMSGENC",
+        "LEAKWXOPENARR",
+    ],
 )
 frag = one("/trpc/frag")
 if frag is None:
