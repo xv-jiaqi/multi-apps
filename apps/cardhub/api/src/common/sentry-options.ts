@@ -63,6 +63,26 @@ function scrubAttributes(data: Record<string, unknown> | undefined): void {
 }
 
 /**
+ * The WeChat callback's request body is never sent to Sentry: in secure mode
+ * it is the `Encrypt` ciphertext, in plain mode the unsigned push (CH-257 AC257-5).
+ * Express (case-insensitive, non-strict routing) also sends
+ * `/internal/wechat/media-check/` and `/INTERNAL/wechat/media-check` to the
+ * callback, so the path is compared lower-cased and without trailing slashes.
+ */
+const CALLBACK_PATH = '/internal/wechat/media-check';
+
+function isCallbackUrl(url: unknown): boolean {
+  if (typeof url !== 'string') return false;
+  const path = withoutQuery(url);
+  try {
+    const pathname = new URL(path, 'http://local').pathname.toLowerCase().replace(/\/+$/, '');
+    return pathname === CALLBACK_PATH;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The HTTP server integration copies the request's URL and query string onto
  * every event captured while it is served. For the WeChat callback that is
  * the signed query (replayable for 300 s); for a tRPC GET it is `?input=`.
@@ -72,9 +92,11 @@ function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
   const request = event.request;
   if (!request) return event;
   const { query_string: _dropped, ...rest } = request;
+  const { data: _body, ...withoutBody } = rest;
+  const kept = isCallbackUrl(rest.url) ? withoutBody : rest;
   return {
     ...event,
-    request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
+    request: { ...kept, ...(typeof kept.url === 'string' ? { url: withoutQuery(kept.url) } : {}) },
   };
 }
 

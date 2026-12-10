@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseEncodingAesKey } from '../modules/content-security/wechat-crypto';
 
 export const CONTENT_SECURITY_TEST_RESULTS = ['pass', 'review', 'risky'] as const;
 export type ContentSecurityTestResult = (typeof CONTENT_SECURITY_TEST_RESULTS)[number];
@@ -17,8 +18,8 @@ export type ContentSecurityTestFault = (typeof CONTENT_SECURITY_TEST_FAULTS)[num
 
 /**
  * How WeChat's message push is configured in the mini-program console (CH-257).
- * Chosen by config, never by the request. Only `plain` is implemented so far;
- * `secure` is read and validated here and gets its behaviour in CH-257 PR B.
+ * Chosen by config, never by the request: a secure deployment never falls back
+ * to the plain signature, and a plain one refuses security-mode requests.
  */
 export const CALLBACK_MODES = ['plain', 'secure'] as const;
 export type CallbackMode = (typeof CALLBACK_MODES)[number];
@@ -119,6 +120,15 @@ export function contentSecurityEnvError(config: ContentSecurityEnv): string | un
     config.envName !== 'staging'
   ) {
     return 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';
+  }
+  // CH-257: a key that is set must be usable in secure mode. A missing key is not a
+  // startup error (secure callbacks then get 401), so a default plain deploy never fails here.
+  if (
+    config.callbackMode === 'secure' &&
+    config.encodingAesKey !== '' &&
+    parseEncodingAesKey(config.encodingAesKey) === null
+  ) {
+    return 'WECHAT_MEDIA_CHECK_ENCODING_AES_KEY must be 43 base64 characters (32 bytes)';
   }
   return undefined;
 }
