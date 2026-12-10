@@ -3,6 +3,7 @@ import {
   isWechatApiUrl,
   redactDeep,
   redactSensitiveParams,
+  scrubErrorEvent,
   scrubTransactionEvent,
   scrubWechatBreadcrumb,
   sentryInitOptions,
@@ -178,5 +179,50 @@ describe('Sentry events with the CH-254 options', () => {
     expect(sent).toContain('?size=2');
     expect(sent).not.toContain(SECRET);
     expect(sent).not.toContain(TOKEN);
+  });
+});
+
+describe('callback request body in Sentry events (CH-257 AC257-5)', () => {
+  const body = '{"ToUserName":"gh_test","Encrypt":"CIPHERTEXT_MARKER_257"}';
+  const callbackVariants = [
+    '/internal/wechat/media-check',
+    '/internal/wechat/media-check/',
+    '/internal/wechat/media-check//',
+    '/INTERNAL/wechat/media-check',
+    '/INTERNAL/wechat/Media-Check/',
+  ];
+  const otherPaths = [
+    '/internal/wechat/media-check-other',
+    '/internal/wechat/media-checks',
+    '/trpc/auth.login',
+  ];
+
+  describe.each(callbackVariants)('callback path %s', (path) => {
+    it('is dropped from error and transaction events', () => {
+      const url = 'http://api.test' + path + '?msg_signature=abc';
+      const error = scrubErrorEvent({ type: undefined, request: { url, data: body } });
+      const transaction = scrubTransactionEvent({
+        type: 'transaction' as const,
+        request: { url, data: body },
+      });
+      for (const event of [error, transaction]) {
+        expect(event.request).not.toHaveProperty('data');
+        expect(JSON.stringify(event)).not.toContain('CIPHERTEXT_MARKER_257');
+      }
+    });
+  });
+
+  describe.each(otherPaths)('other path %s', (path) => {
+    it('keeps its request body in error and transaction events', () => {
+      const url = 'http://api.test' + path;
+      const error = scrubErrorEvent({ type: undefined, request: { url, data: body } });
+      const transaction = scrubTransactionEvent({
+        type: 'transaction' as const,
+        request: { url, data: body },
+      });
+      for (const event of [error, transaction]) {
+        expect(event.request?.data).toBe(body);
+      }
+    });
   });
 });
