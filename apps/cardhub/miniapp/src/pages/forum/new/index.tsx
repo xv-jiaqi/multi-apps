@@ -10,6 +10,7 @@ import { mutationErrorMessage } from '../../../lib/load-error';
 import { goLoginIfUnauthorized, LOGIN_PAGE, redirectToLogin } from '../../../lib/auth-redirect';
 import { nextNoticeId, type Notice } from '../../../lib/notice';
 import { usePendingSubmit } from '../../../lib/use-pending-submit';
+import { miniappVisit } from '../../../lib/miniapp-visit';
 import { leaveToTabPage, markListNeedsRefresh } from '../../../lib/list-refresh';
 import { isPublicSafetyStatus, SUBMITTED_FOR_REVIEW_KEY } from '../../../lib/post-safety';
 import { useStatusToast } from '../../../lib/status-toast';
@@ -52,6 +53,7 @@ export default observer(function ForumNewPage() {
     if (!submit.begin()) return;
     let leaveLocked = false;
     try {
+      await miniappVisit.ensureFresh();
       const created = await trpc.forum.topics.create.mutate(parsed.data);
       markListNeedsRefresh('forum');
       leaveLocked = true;

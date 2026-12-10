@@ -307,4 +307,17 @@ describe('miniapp client source', () => {
       comments.indexOf('trpc.comments.create.mutate'),
     );
   });
+
+  it.each([
+    ['pages/cards/detail/index.tsx', 'trpc.comments.create.mutate'],
+    ['pages/forum/new/index.tsx', 'trpc.forum.topics.create.mutate'],
+    ['pages/forum/detail/index.tsx', 'trpc.forum.replies.create.mutate'],
+    ['pages/trade/publish/index.tsx', 'trpc.listings.publish.mutate'],
+    ['components/report-entry/index.tsx', 'trpc.reports.create.mutate'],
+  ])('awaits miniappVisit.ensureFresh() right before the write in %s', (file, mutate) => {
+    const text = readFileSync(join(srcDir, file), 'utf8');
+    expect(text.match(/miniappVisit\.ensureFresh\(\)/g)).toHaveLength(1);
+    expect(text).toContain('await miniappVisit.ensureFresh();');
+    expect(text.indexOf('miniappVisit.ensureFresh')).toBeLessThan(text.indexOf(mutate));
+  });
 });
