@@ -107,6 +107,9 @@ describe('redactSensitiveParams and redactDeep', () => {
       '/a?signature=REDACTED&timestamp=REDACTED&nonce=REDACTED&echostr=REDACTED&keep=1',
     );
     expect(redactSensitiveParams('nonce=N&x=1')).toBe('nonce=REDACTED&x=1');
+    expect(
+      redactSensitiveParams('/a?openid=O&msg_signature=M&encrypt_type=aes&Msg_Signature=M2'),
+    ).toBe('/a?openid=REDACTED&msg_signature=REDACTED&encrypt_type=aes&Msg_Signature=REDACTED');
     expect(redactSensitiveParams('GET /t?batch=1&INPUT=%7B%7D')).toBe(
       'GET /t?batch=1&INPUT=REDACTED',
     );
