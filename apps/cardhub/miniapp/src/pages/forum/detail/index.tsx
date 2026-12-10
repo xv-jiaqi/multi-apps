@@ -22,6 +22,7 @@ import { formatDateTime } from '../../../lib/format-datetime';
 import { nextNoticeId, type Notice } from '../../../lib/notice';
 import { stripMarkdownKeepNewlines } from '../../../lib/plain-text';
 import { usePendingSubmit } from '../../../lib/use-pending-submit';
+import { miniappVisit } from '../../../lib/miniapp-visit';
 import { isPublicSafetyStatus, SUBMITTED_FOR_REVIEW_KEY } from '../../../lib/post-safety';
 import { useStatusToast } from '../../../lib/status-toast';
 import { ErrorBoxMini } from '../../../components/error-box-mini';
@@ -109,6 +110,7 @@ export default observer(function ForumDetailPage() {
     }
     if (!submit.begin()) return;
     try {
+      await miniappVisit.ensureFresh();
       const created = await trpc.forum.replies.create.mutate(parsed.data);
       setReplyBody('');
       if (!isPublicSafetyStatus(created.safetyStatus)) {

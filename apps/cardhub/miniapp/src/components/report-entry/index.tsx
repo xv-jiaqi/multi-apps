@@ -17,6 +17,7 @@ import { isWebEnv } from '../../lib/env';
 import { readTrpcErrorCodes } from '../../lib/load-error';
 import { nextNoticeId, type Notice } from '../../lib/notice';
 import { usePendingSubmit } from '../../lib/use-pending-submit';
+import { miniappVisit } from '../../lib/miniapp-visit';
 import { focusWhenSettled } from '../../lib/focus-when-settled';
 import './index.scss';
 
@@ -201,6 +202,7 @@ export function ReportEntry({ targetType, targetId, onSuccess }: ReportEntryProp
       return;
     }
     try {
+      await miniappVisit.ensureFresh();
       await trpc.reports.create.mutate(parsed.data);
       restoreFocusTo.current = () => document.querySelector<HTMLElement>(triggerSelector);
       setForm(null);

@@ -31,6 +31,7 @@ import { mutationErrorMessage, readTrpcErrorCodes } from '../../../lib/load-erro
 import { goLoginIfUnauthorized, goToLogin } from '../../../lib/auth-redirect';
 import { nextNoticeId, type Notice } from '../../../lib/notice';
 import { usePendingSubmit } from '../../../lib/use-pending-submit';
+import { miniappVisit } from '../../../lib/miniapp-visit';
 import { markListNeedsRefresh } from '../../../lib/list-refresh';
 import { isPublicSafetyStatus, SUBMITTED_FOR_REVIEW_KEY } from '../../../lib/post-safety';
 import { useStatusToast } from '../../../lib/status-toast';
@@ -296,6 +297,7 @@ export default observer(function TradePublishPage() {
     if (!submit.begin()) return;
     let leaveLocked = false;
     try {
+      await miniappVisit.ensureFresh();
       const created = await trpc.listings.publish.mutate(parsed.data);
       markListNeedsRefresh('trade');
       if (!isPublicSafetyStatus(created.safetyStatus)) {

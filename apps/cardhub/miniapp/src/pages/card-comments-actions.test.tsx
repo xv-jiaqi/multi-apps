@@ -388,6 +388,11 @@ describe('report entry', () => {
       submit.click();
       submit.click();
     });
+    // The write waits for miniappVisit.ensureFresh() (CH-256 B), so it is sent a tick later.
+    await waitFor(() => expect(api.reportCreate).toHaveBeenCalledTimes(1));
+    await act(async () => {
+      await Promise.resolve();
+    });
     expect(api.reportCreate).toHaveBeenCalledTimes(1);
     const body = api.reportCreate.mock.calls[0]![0] as {
       targetType: string;
