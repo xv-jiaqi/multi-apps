@@ -357,13 +357,15 @@ describe('ContentSecurityService.finalizeWrite and media callback', () => {
       imageUrls: ['https://cdn.example/a.png'],
       targetType: 'LISTING',
     });
-    await service.finalizeWrite({
+    const finalStatus = await service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-1',
       scene: 4,
     });
+    expect(finalStatus).toBe('UNCHECKED');
     expect(contentSafetyCheckCreate).toHaveBeenCalledTimes(1);
     expect(contentSafetyCheckCreate.mock.calls[0]?.[0]?.data).toMatchObject({
       targetId: 'listing-1',
@@ -398,6 +400,7 @@ describe('ContentSecurityService.finalizeWrite and media callback', () => {
     ]);
     await service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-1',
@@ -468,6 +471,7 @@ describe('ContentSecurityService.finalizeWrite and media callback', () => {
     await service
       .finalizeWrite({
         decision,
+        currentStatus: decision.safetyStatus,
         actorId: 'u-alice',
         targetType: 'LISTING',
         targetId: 'listing-2',
@@ -506,6 +510,7 @@ describe('ContentSecurityService.finalizeWrite and media callback', () => {
     });
     await service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-3',
@@ -679,14 +684,14 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
       imageUrls: args.images,
       targetType: 'LISTING',
     });
-    await args.service.finalizeWrite({
+    return args.service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: args.targetId,
       scene: 4,
     });
-    return decision;
   }
 
   it('retries a failed submit once, then keeps the row pending and the listing unchecked', async () => {
@@ -703,7 +708,11 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
     });
     service.useTestHooks({ log: (_level, _message, payload) => logs.push(payload) });
 
-    await writeListing({ service, images: ['https://cdn.example/a.png'], targetId: 'listing-f1' });
+    const finalStatus = await writeListing({
+      service,
+      images: ['https://cdn.example/a.png'],
+      targetId: 'listing-f1',
+    });
 
     expect(wechat.mediaCheckAsync).toHaveBeenCalledTimes(2);
     const image = checks.find((row) => row.kind === 'IMAGE');
@@ -711,6 +720,9 @@ describe('ContentSecurityService media submit failures (CH-254 AC8-9)', () => {
     expect(image?.traceId ?? null).toBeNull();
     expect(image?.submitFailedAt).toBeInstanceOf(Date);
     expect(listingStatus()).toBe('UNCHECKED');
+    // The caller answers and notifies from this value, not from the status the row was created with.
+    expect(finalStatus).toBe('UNCHECKED');
+    expect(finalStatus).toBe(listingStatus());
     const failures = logs.filter((log) => log.event === FAILURE_EVENT);
     expect(failures).toHaveLength(1);
     expect(failures[0]).toMatchObject({ stage: 'media_submit', reason: 'errcode', errcode: 45009 });
@@ -813,6 +825,7 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
     });
     await service.finalizeWrite({
       decision: first,
+      currentStatus: first.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-edit',
@@ -829,6 +842,7 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
     });
     await service.finalizeWrite({
       decision: edit,
+      currentStatus: edit.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-edit',
@@ -861,6 +875,7 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
     });
     const finalize = service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-race',
@@ -899,8 +914,9 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
       imageUrls: ['https://cdn.example/b.png'],
       targetType: 'LISTING',
     });
-    await service.finalizeWrite({
+    const finalStatus = await service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-risky',
@@ -908,6 +924,7 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
       previousStatus: 'RISKY',
     });
     expect(listingStatus()).toBe('RISKY');
+    expect(finalStatus).toBe('RISKY');
   });
 
   it('keeps a previous REVIEW even when no row backs it', async () => {
@@ -926,8 +943,9 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
       imageUrls: ['https://cdn.example/b.png'],
       targetType: 'LISTING',
     });
-    await service.finalizeWrite({
+    const finalStatus = await service.finalizeWrite({
       decision,
+      currentStatus: decision.safetyStatus,
       actorId: 'u-alice',
       targetType: 'LISTING',
       targetId: 'listing-held',
@@ -935,6 +953,7 @@ describe('media submit failures must not lower REVIEW (CH-254 review #1)', () =>
       previousStatus: 'REVIEW',
     });
     expect(listingStatus()).toBe('REVIEW');
+    expect(finalStatus).toBe('REVIEW');
   });
 });
 
@@ -1231,6 +1250,7 @@ describe('media submit total budget (CH-254 review)', () => {
     const finalize = service
       .finalizeWrite({
         decision,
+        currentStatus: decision.safetyStatus,
         actorId: 'u-alice',
         targetType: 'LISTING',
         targetId: 'listing-budget',
