@@ -31,6 +31,20 @@ const publishHarness = vi.hoisted(() => ({
     | undefined,
 }));
 
+const searchHarness = vi.hoisted(() => ({
+  results: [] as Array<{
+    id: string;
+    slug: string;
+    name: string;
+    rarity: string;
+    imageUrl: string | null;
+    seriesSlug: string;
+    seriesTitle: string;
+    parallelName: string | null;
+    isParallel: boolean;
+  }>,
+}));
+
 const schemaHarness = vi.hoisted(() => ({
   failOn: null as null | 'condition' | 'language' | 'currency',
 }));
@@ -93,8 +107,8 @@ vi.mock('../lib/trpc', () => ({
             : { data: undefined, isLoading: false, isError: false },
       },
       search: {
-        useQuery: () => ({
-          data: undefined,
+        useQuery: (_input: unknown, options?: { enabled?: boolean }) => ({
+          data: options?.enabled ? { results: searchHarness.results } : undefined,
           isLoading: false,
           isFetching: false,
           isError: false,
@@ -121,6 +135,7 @@ vi.mock('../lib/trpc', () => ({
 describe('TradePublishPage', () => {
   beforeEach(() => {
     schemaHarness.failOn = null;
+    searchHarness.results = [];
     rootStore.locale.setLocale('zh-CN');
     rootStore.session.signIn('token', { id: 'u1', username: 'alice', role: 'user' });
   });
@@ -430,6 +445,54 @@ describe('TradePublishPage', () => {
     expect(await screen.findByText('极光骑士')).toBeInTheDocument();
     const group = screen.getByRole('group', { name: 'Card' });
     expect(group).toContainElement(screen.getByRole('button', { name: 'Change' }));
+  });
+
+  it('clears only the card error once a card is picked and keeps it cleared after Change (CH-250 §2-17)', async () => {
+    const user = userEvent.setup();
+    searchHarness.results = [
+      {
+        id: 'c1',
+        slug: 'aurora-knight',
+        name: '极光骑士',
+        rarity: 'rare',
+        imageUrl: null,
+        seriesSlug: 'starter',
+        seriesTitle: '启程',
+        parallelName: null,
+        isParallel: false,
+      },
+    ];
+    render(
+      <MemoryRouter initialEntries={['/trade/new']}>
+        <TradePublishPage />
+      </MemoryRouter>,
+    );
+    await user.type(screen.getByRole('textbox', { name: /价格/ }), 'abc');
+    await user.click(screen.getByRole('button', { name: '发布意向' }));
+    expect(await screen.findByText('请选择一张卡牌')).toHaveAttribute('id', 'trade-card-error');
+    expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+    const priceError = document.getElementById('trade-price-error')?.textContent;
+    expect(priceError).toBeTruthy();
+
+    const picker = screen.getByRole('combobox', { name: '卡牌' });
+    await user.type(picker, '极光');
+    await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+
+    expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+    expect(document.querySelector('#trade-card-error')).toBeNull();
+    const group = screen.getByRole('group', { name: '卡牌' });
+    expect(group).not.toHaveAttribute('aria-describedby');
+    expect(group.querySelector('[aria-describedby]')).toBeNull();
+    expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+    expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+
+    await user.click(screen.getByRole('button', { name: '更换' }));
+    const reopened = screen.getByRole('combobox', { name: '卡牌' });
+    expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+    expect(document.querySelector('#trade-card-error')).toBeNull();
+    expect(reopened).not.toHaveAttribute('aria-invalid', 'true');
+    expect(reopened).not.toHaveAttribute('aria-describedby');
+    expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
   });
 
   it('focuses the contact field when the card is already selected', async () => {

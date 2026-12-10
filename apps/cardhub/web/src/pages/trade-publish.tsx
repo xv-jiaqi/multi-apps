@@ -361,6 +361,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       onValueChange={(card) => {
                         setSelectedCard(card);
                         setChangingCard(false);
+                        if (card) setFieldErrors((errors) => ({ ...errors, card: undefined }));
                       }}
                       id="trade-card"
                       ariaInvalid={Boolean(fieldErrors.card)}
