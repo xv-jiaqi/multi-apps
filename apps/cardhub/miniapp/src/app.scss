@@ -110,10 +110,38 @@ taro-text.ui-mini-field__label {
 
 // CH-251 AC 251-1: Taro H5 ships `.weui-input { outline: 0 }` and
 // `.taro-textarea:focus { outline: none }`, so a focused field showed only a
-// caret (WCAG 2.4.7). Give the inner field the user-agent focus ring, the same
-// one the native <button> / <a> controls already show (`outline: auto`). The
-// host-element prefix beats Taro's runtime-injected rules whatever the order.
+// caret (WCAG 2.4.7). CH-258 §2: the ring is the user-agent focus ring
+// (`outline: auto`, same as the native <button> / <a> controls) but is drawn on
+// the host element that owns the visible border, padding and radius, not on the
+// inner element inside the padding. The host is never itself focused, so
+// `:focus-within` (not `:focus-visible`) is what matches it; it shows on click,
+// touch and Tab just as `:focus-visible` did on a text field. The host-element
+// prefix beats Taro's runtime-injected rules whatever the order.
+taro-input-core:focus-within,
+taro-textarea-core:focus-within {
+  outline: auto;
+}
+
 taro-input-core .weui-input:focus-visible,
 taro-textarea-core .taro-textarea:focus-visible {
-  outline: revert;
+  outline: 0;
+}
+
+// CH-258 §3: the textarea host carries the border and min-height, the inner
+// element used to stay at a fixed 40px, so the ring and the click target
+// covered only the top half. A single-cell grid stretches the inner element to
+// the host content box. Do not use flex here (spec 3-4): Taro's
+// calculateContentHeight shrinks the inner `height` to measure content, and a
+// flex item either pins it (infinite loop) or ignores it (never restores the
+// inline overflow). In a grid an inline `height` still wins and is restored.
+taro-textarea-core {
+  display: grid;
+}
+
+// CH-258 §4: the browser scrolls the focused inner element, not the host, into
+// view. Keep the host border and the ring (padding 8-10px + 1px + ~3px) inside
+// the scroll container; $spacing-md is 16px at 375 and scales with rpx.
+taro-input-core .weui-input,
+taro-textarea-core .taro-textarea {
+  scroll-margin-block: $spacing-md;
 }
