@@ -108,6 +108,7 @@ for line in \
   $'	request>headers>Cookie delete' \
   $'	request>headers>Set-Cookie delete' \
   $'	request>headers>X-Api-Key delete' \
+  $'	request>headers>X-Callback-Token delete' \
   $'	request>headers>Referer delete' \
   $'	resp_headers>Set-Cookie delete'
 do
@@ -245,6 +246,7 @@ expected = {
     "request>headers>Cookie": {"filter": "delete"},
     "request>headers>Set-Cookie": {"filter": "delete"},
     "request>headers>X-Api-Key": {"filter": "delete"},
+    "request>headers>X-Callback-Token": {"filter": "delete"},
     "request>headers>Referer": {"filter": "delete"},
     "resp_headers>Set-Cookie": {"filter": "delete"},
 }
@@ -499,10 +501,13 @@ EOF
   curl -g -sS -o /dev/null \
     "http://127.0.0.1:${caddy_port}/trpc/gap/amp?token[a&b]=GAPAMP&keep=1"
   curl -g -sS -o /dev/null \
+    -H 'X-Callback-Token: LEAKCBTOKEN200' \
     "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&keep=1"
   # A 502 is logged by Caddy's default logger (stderr), not by the access
   # logger: the callback's signed query, openid and token must not be there.
   status502="$(curl -g -sS -o /dev/null -w '%{http_code}' \
+    -H 'X-Callback-Token: LEAKCBTOKEN502' \
+    -H 'x-callback-token: LEAKCBTOKEN502LOWER' \
     "http://127.0.0.1:${dead_port}/internal/wechat/media-check/?signature=LEAK502SIG&timestamp=LEAK502TS&nonce=LEAK502NONCE&echostr=LEAK502ECHO&msg_signature=LEAK502MSGSIG&openid=LEAK502OPENID&token=LEAK502TOKEN&access_token=LEAK502AT&keep=502")"
   if [ "${status502}" != "502" ]; then
     bad "dead upstream probe returned ${status502}, expected 502"
@@ -577,6 +582,7 @@ needles = [
     "LEAK502NONCE",
     "LEAK502ECHO",
     "LEAK502TOKEN",
+    "LEAKCBTOKEN",
     "LEAK502AT",
 ]
 for needle in needles:

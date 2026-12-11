@@ -1187,7 +1187,13 @@ WeChat retries later. Sentry events carry the request path without the query
 string, so the signed parameters (and a tRPC GET's `?input=`) never reach it.
 No Sentry event carries the request body: `request.data` is dropped from
 every event, whatever the path, so the passwords of `auth.login` and
-`auth.register` and the callback's `Encrypt` do not reach Sentry. Both the API request log and the Caddy access log
+`auth.register` and the callback's `Encrypt` do not reach Sentry. Nor does an event
+carry a credential: `request.cookies` is dropped, the values of `authorization`,
+`proxy-authorization`, `cookie`, `set-cookie`, `x-callback-token` and
+`x-api-key` in `request.headers` become `[Redacted]` (matched by lower-cased
+name), and the span attributes of those headers (`http.request.header.cookie.*`,
+`...authorization`, `...x_callback_token`) are deleted from the root span and
+the child spans. URL, method and the other headers stay for debugging. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
 `timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
 Caddy part, revert the four `request>uri regexp` lines for those keys and run
@@ -1386,7 +1392,8 @@ and drops rolled files after 14 days (`roll_keep_for 336h`). Rolled files
 are gzipped (`access-<timestamp>-size.log.gz` or `...-time.log.gz`). The
 active file plus nine rolled files is at most about 500 MiB before gzip.
 The log filter deletes request `Authorization`, `Proxy-Authorization`,
-`Cookie`, `Set-Cookie`, `X-Api-Key`, and `Referer`, and response
+`Cookie`, `Set-Cookie`, `X-Api-Key`, `X-Callback-Token` (the key of the
+WeChat callback's `msg_signature` in secure mode), and `Referer`, and response
 `Set-Cookie`. `Referer` is removed so a copied query cannot keep a token.
 On `request>uri`, the names are the same list as
 `apps/cardhub/api/src/bootstrap/http-logger.ts`: `input`, `token`, `code`,

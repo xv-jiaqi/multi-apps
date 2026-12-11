@@ -33,6 +33,34 @@ export function scrubWechatBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
   return { ...breadcrumb, data: { ...rest, url: url.toString() } };
 }
 
+/**
+ * Headers that carry a session or a shared secret, lower-case. The SDK copies
+ * every request header onto the event (`request.headers`) and, as span
+ * attributes, onto the root span (`http.request.header.<name>`, with `-`
+ * written as `_` and one attribute per cookie: `...cookie.<cookie name>`).
+ * Its own `[Filtered]` marker covers a few names, and leaves the value of
+ * every other cookie in clear text (backlog item 21 ⑤).
+ */
+const CREDENTIAL_HEADERS: ReadonlySet<string> = new Set([
+  'authorization',
+  'proxy-authorization',
+  'cookie',
+  'set-cookie',
+  'x-callback-token',
+  'x-api-key',
+]);
+
+const HEADER_ATTRIBUTE_PREFIX = /^http\.(?:request|response)\.header\.([^.]+)/;
+
+function isCredentialHeader(name: string): boolean {
+  return CREDENTIAL_HEADERS.has(name.toLowerCase());
+}
+
+function isCredentialHeaderAttribute(key: string): boolean {
+  const match = HEADER_ATTRIBUTE_PREFIX.exec(key);
+  return match?.[1] !== undefined && isCredentialHeader(match[1].replaceAll('_', '-'));
+}
+
 function withoutQuery(url: string): string {
   const end = url.search(/[?#]/);
   return end < 0 ? url : url.slice(0, end);
@@ -42,12 +70,18 @@ function withoutQuery(url: string): string {
  * Span and trace attributes the SDK names `http.*` or `url.*` (`http.target`,
  * `http.url`, `url.full`, `url.query`, whatever a later SDK adds) hold a URL
  * or a part of one. A query or fragment attribute is dropped, and any other
- * such string loses its query. Edits in place:
+ * such string loses its query. Credential header attributes
+ * (`http.request.header.cookie.*`, `...authorization`, `...x_callback_token`)
+ * are dropped. Edits in place:
  * the event is ours until it is sent.
  */
 function scrubAttributes(data: Record<string, unknown> | undefined): void {
   if (!data) return;
   for (const [key, value] of Object.entries(data)) {
+    if (isCredentialHeaderAttribute(key)) {
+      delete data[key];
+      continue;
+    }
     if (typeof value !== 'string') continue;
     if (!key.startsWith('http.') && !key.startsWith('url.') && key !== 'url') continue;
     // `http.query` is the bare query (`a=b`, no `?`): it is the query itself.
@@ -73,20 +107,37 @@ function scrubAttributes(data: Record<string, unknown> | undefined): void {
  * `request.data` is dropped from every event, whatever the path: a rule per
  * path misses `/internal/wechat/media-check/` and `/INTERNAL/...`, which Express
  * routes to the same handler, and misses every route nobody listed. URL,
- * method and the other request fields stay for debugging.
+ * method and the other request fields stay for debugging. The credential
+ * headers (authorization, cookie, x-callback-token, ...) are replaced by
+ * `[Redacted]`, `request.cookies` is dropped.
  */
+function redactCredentialHeaders(headers: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(headers).map(([name, value]) => [
+      name,
+      isCredentialHeader(name) ? '[Redacted]' : value,
+    ]),
+  );
+}
+
 function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
   const request = event.request;
   if (!request) return event;
-  const { query_string: _query, data: _body, ...rest } = request;
+  const { query_string: _query, data: _body, cookies: _cookies, headers, ...rest } = request;
   return {
     ...event,
-    request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
+    request: {
+      ...rest,
+      ...(headers ? { headers: redactCredentialHeaders(headers) } : {}),
+      ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}),
+    },
   };
 }
 
 export function scrubErrorEvent(event: ErrorEvent): ErrorEvent {
-  return scrubRequest(event);
+  const scrubbed = scrubRequest(event);
+  scrubAttributes(scrubbed.contexts?.trace?.data);
+  return scrubbed;
 }
 
 export function scrubTransactionEvent(event: TransactionEvent): TransactionEvent {
