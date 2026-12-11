@@ -110,4 +110,39 @@ describe('request logging through the Nest bootstrap', () => {
     const serialized = JSON.stringify(parsed);
     expect(serialized).not.toContain('PARSER_LEAK_MARKER');
   });
+
+  it('never writes the callback token header to the request log (it keys msg_signature)', async () => {
+    const start = lines.length;
+    const secret = 'CALLBACK_TOKEN_LEAK_MARKER';
+    const response = await request(app.getHttpServer())
+      .post('/internal/wechat/media-check')
+      .set('X-Callback-Token', secret)
+      .set('User-Agent', 'callback-token-probe/1')
+      .set('X-Request-Id', 'callback-token-1')
+      .send({ trace_id: 'tr-callback-token' });
+    expect(response.status).toBeGreaterThanOrEqual(400);
+
+    const matched = lines
+      .slice(start)
+      .filter((line) => line.includes('"requestId":"callback-token-1"'));
+    expect(matched.length).toBeGreaterThan(0);
+    for (const line of matched) expect(line).not.toContain(secret);
+    expect(matched.join('\n')).toContain('callback-token-probe/1');
+  });
+
+  it('never writes an x-api-key header to the request log', async () => {
+    const start = lines.length;
+    const secret = 'API_KEY_LEAK_MARKER';
+    const response = await request(app.getHttpServer())
+      .get('/trpc/auth.me')
+      .set('X-Api-Key', secret)
+      .set('User-Agent', 'api-key-probe/1')
+      .set('X-Request-Id', 'api-key-1');
+    expect(response.status).toBeLessThan(500);
+
+    const matched = lines.slice(start).filter((line) => line.includes('"requestId":"api-key-1"'));
+    expect(matched.length).toBeGreaterThan(0);
+    for (const line of matched) expect(line).not.toContain(secret);
+    expect(matched.join('\n')).toContain('api-key-probe/1');
+  });
 });

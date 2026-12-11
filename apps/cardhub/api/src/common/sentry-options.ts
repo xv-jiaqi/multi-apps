@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/node';
 import type { Breadcrumb, ErrorEvent, NodeOptions } from '@sentry/node';
+import { CREDENTIAL_HEADERS } from './credential-headers';
 import { REDACTED_QUERY_KEYS } from './redacted-query-keys';
 
 type TransactionEvent = Parameters<NonNullable<NodeOptions['beforeSendTransaction']>>[0];
@@ -33,6 +34,27 @@ export function scrubWechatBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
   return { ...breadcrumb, data: { ...rest, url: url.toString() } };
 }
 
+/**
+ * Headers that carry a session or a shared secret (CREDENTIAL_HEADERS). The SDK copies
+ * every request header onto the event (`request.headers`) and, as span
+ * attributes, onto the root span (`http.request.header.<name>`, with `-`
+ * written as `_` and one attribute per cookie: `...cookie.<cookie name>`).
+ * Its own `[Filtered]` marker covers a few names, and leaves the value of
+ * every other cookie in clear text (backlog item 21 ⑤).
+ */
+const CREDENTIAL_HEADER_SET: ReadonlySet<string> = new Set(CREDENTIAL_HEADERS);
+
+const HEADER_ATTRIBUTE_PREFIX = /^http\.(?:request|response)\.header\.([^.]+)/;
+
+function isCredentialHeader(name: string): boolean {
+  return CREDENTIAL_HEADER_SET.has(name.toLowerCase());
+}
+
+function isCredentialHeaderAttribute(key: string): boolean {
+  const match = HEADER_ATTRIBUTE_PREFIX.exec(key);
+  return match?.[1] !== undefined && isCredentialHeader(match[1].replaceAll('_', '-'));
+}
+
 function withoutQuery(url: string): string {
   const end = url.search(/[?#]/);
   return end < 0 ? url : url.slice(0, end);
@@ -42,12 +64,18 @@ function withoutQuery(url: string): string {
  * Span and trace attributes the SDK names `http.*` or `url.*` (`http.target`,
  * `http.url`, `url.full`, `url.query`, whatever a later SDK adds) hold a URL
  * or a part of one. A query or fragment attribute is dropped, and any other
- * such string loses its query. Edits in place:
+ * such string loses its query. Credential header attributes
+ * (`http.request.header.cookie.*`, `...authorization`, `...x_callback_token`)
+ * are dropped. Edits in place:
  * the event is ours until it is sent.
  */
 function scrubAttributes(data: Record<string, unknown> | undefined): void {
   if (!data) return;
   for (const [key, value] of Object.entries(data)) {
+    if (isCredentialHeaderAttribute(key)) {
+      delete data[key];
+      continue;
+    }
     if (typeof value !== 'string') continue;
     if (!key.startsWith('http.') && !key.startsWith('url.') && key !== 'url') continue;
     // `http.query` is the bare query (`a=b`, no `?`): it is the query itself.
@@ -63,23 +91,47 @@ function scrubAttributes(data: Record<string, unknown> | undefined): void {
 }
 
 /**
- * The HTTP server integration copies the request's URL and query string onto
- * every event captured while it is served. For the WeChat callback that is
- * the signed query (replayable for 300 s); for a tRPC GET it is `?input=`.
- * Neither is wanted in Sentry (CH-254 re-review).
+ * The HTTP server integration copies the request's URL, query string and body
+ * onto the events captured while it is served. For the WeChat callback the
+ * query is the signed query (replayable for 300 s) and the body is `Encrypt`;
+ * for a tRPC GET the query is `?input=`; for `auth.register` and `auth.login`
+ * the body holds the plain-text password. None of it is wanted in Sentry
+ * (CH-254 re-review; CH-257 review, backlog item 21).
+ *
+ * `request.data` is dropped from every event, whatever the path: a rule per
+ * path misses `/internal/wechat/media-check/` and `/INTERNAL/...`, which Express
+ * routes to the same handler, and misses every route nobody listed. URL,
+ * method and the other request fields stay for debugging. The credential
+ * headers (authorization, cookie, x-callback-token, ...) are replaced by
+ * `[Redacted]`, `request.cookies` is dropped.
  */
+function redactCredentialHeaders(headers: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(headers).map(([name, value]) => [
+      name,
+      isCredentialHeader(name) ? '[Redacted]' : value,
+    ]),
+  );
+}
+
 function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
   const request = event.request;
   if (!request) return event;
-  const { query_string: _dropped, ...rest } = request;
+  const { query_string: _query, data: _body, cookies: _cookies, headers, ...rest } = request;
   return {
     ...event,
-    request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
+    request: {
+      ...rest,
+      ...(headers ? { headers: redactCredentialHeaders(headers) } : {}),
+      ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}),
+    },
   };
 }
 
 export function scrubErrorEvent(event: ErrorEvent): ErrorEvent {
-  return scrubRequest(event);
+  const scrubbed = scrubRequest(event);
+  scrubAttributes(scrubbed.contexts?.trace?.data);
+  return scrubbed;
 }
 
 export function scrubTransactionEvent(event: TransactionEvent): TransactionEvent {
@@ -159,7 +211,12 @@ export function sentryInitOptions(
     tracesSampleRate: Number(env.SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
     // Replaces the default NodeFetch integration (same name): no span and no
     // breadcrumb for calls to the WeChat API.
-    integrations: [Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: isWechatApiUrl })],
+    integrations: [
+      Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: isWechatApiUrl }),
+      // Replaces the default HTTP integration (same name). It no longer reads
+      // inbound request bodies at all; scrubRequest is the guarantee.
+      Sentry.httpIntegration({ maxIncomingRequestBodySize: 'none' }),
+    ],
     beforeBreadcrumb: scrubWechatBreadcrumb,
     beforeSend: scrubErrorEvent,
     beforeSendTransaction: scrubTransactionEvent,
