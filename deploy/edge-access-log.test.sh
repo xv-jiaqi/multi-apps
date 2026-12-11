@@ -97,7 +97,7 @@ done
 # Backlog item 21: the redaction filter lives in one snippet, and every
 # global logger (the access logger and the default logger, whose error-level
 # lines carry the full request URI of a 502) imports it.
-filter="$(site_block "${caddyfile}" '^\(cardhub_log_filter\) \{')"
+filter="$(site_block "${caddyfile}" '^[(]cardhub_log_filter[)] [{]')"
 if [ -z "${filter}" ]; then
   bad "cardhub_log_filter snippet not found"
 fi
