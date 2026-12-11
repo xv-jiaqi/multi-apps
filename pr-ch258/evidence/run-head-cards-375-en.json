@@ -1,0 +1,100 @@
+{
+ "variant": "base",
+ "page": "cards",
+ "vw": 375,
+ "lang": "en",
+ "stages": [
+  [
+   "goto",
+   1796964564.24
+  ],
+  [
+   "dcl",
+   1796964564.58
+  ],
+  [
+   "waited",
+   1796964567.59
+  ],
+  [
+   "responsive",
+   1796964567.59
+  ],
+  [
+   "done",
+   1796964569.26
+  ]
+ ],
+ "evalMs": 7,
+ "all": [
+  {
+   "i": 0,
+   "cls": "comment-form__input",
+   "hostDisplay": "grid",
+   "hostH": 80,
+   "hostMinH": "80px",
+   "pad": "8px",
+   "border": "1px",
+   "content": 62,
+   "innerH": 62,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  }
+ ],
+ "targets": [
+  0
+ ],
+ "textareas": [
+  {
+   "i": 0,
+   "before": {
+    "i": 0,
+    "cls": "comment-form__input",
+    "hostDisplay": "grid",
+    "hostH": 80,
+    "hostMinH": "80px",
+    "pad": "8px",
+    "border": "1px",
+    "content": 62,
+    "innerH": 62,
+    "diff": 0,
+    "innerInline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "innerOverflowY": "auto",
+    "flex": "0 1 auto",
+    "rows": 2
+   },
+   "clickBottomFocus": true,
+   "clickPadFocus": false,
+   "typeEvalMs": 2,
+   "after": {
+    "hostH": 80,
+    "sh": 580,
+    "ch": 62,
+    "st": 515,
+    "len": 500,
+    "inline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "ovY": "auto"
+   },
+   "wheelScrollTop": 120
+  }
+ ],
+ "errors": [],
+ "leakedWrites": [],
+ "fakedWrites": [],
+ "externalBlocked": []
+}

@@ -1,0 +1,100 @@
+{
+ "variant": "base",
+ "page": "forum-new",
+ "vw": 1440,
+ "lang": "en",
+ "stages": [
+  [
+   "goto",
+   1796964576.49
+  ],
+  [
+   "dcl",
+   1796964576.61
+  ],
+  [
+   "waited",
+   1796964579.61
+  ],
+  [
+   "responsive",
+   1796964579.62
+  ],
+  [
+   "done",
+   1796964581.35
+  ]
+ ],
+ "evalMs": 7,
+ "all": [
+  {
+   "i": 0,
+   "cls": "forum-form__input",
+   "hostDisplay": "grid",
+   "hostH": 240,
+   "hostMinH": "240px",
+   "pad": "16px",
+   "border": "2px",
+   "content": 204,
+   "innerH": 204,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  }
+ ],
+ "targets": [
+  0
+ ],
+ "textareas": [
+  {
+   "i": 0,
+   "before": {
+    "i": 0,
+    "cls": "forum-form__input",
+    "hostDisplay": "grid",
+    "hostH": 240,
+    "hostMinH": "240px",
+    "pad": "16px",
+    "border": "2px",
+    "content": 204,
+    "innerH": 204,
+    "diff": 0,
+    "innerInline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "innerOverflowY": "auto",
+    "flex": "0 1 auto",
+    "rows": 2
+   },
+   "clickBottomFocus": true,
+   "clickPadFocus": false,
+   "typeEvalMs": 2,
+   "after": {
+    "hostH": 240,
+    "sh": 600,
+    "ch": 204,
+    "st": 393,
+    "len": 521,
+    "inline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "ovY": "auto"
+   },
+   "wheelScrollTop": 120
+  }
+ ],
+ "errors": [],
+ "leakedWrites": [],
+ "fakedWrites": [],
+ "externalBlocked": []
+}

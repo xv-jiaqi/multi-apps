@@ -1,0 +1,124 @@
+{
+ "variant": "base",
+ "page": "report",
+ "vw": 375,
+ "lang": "en",
+ "stages": [
+  [
+   "goto",
+   1796964569.86
+  ],
+  [
+   "dcl",
+   1796964569.99
+  ],
+  [
+   "waited",
+   1796964573.0
+  ],
+  [
+   "responsive",
+   1796964573.01
+  ],
+  [
+   "report-open",
+   1796964573.91
+  ],
+  [
+   "done",
+   1796964575.54
+  ]
+ ],
+ "evalMs": 8,
+ "all": [
+  {
+   "i": 0,
+   "cls": "comment-form__input",
+   "hostDisplay": "grid",
+   "hostH": 80,
+   "hostMinH": "80px",
+   "pad": "8px",
+   "border": "1px",
+   "content": 62,
+   "innerH": 62,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  },
+  {
+   "i": 1,
+   "cls": "report-entry__textarea",
+   "hostDisplay": "grid",
+   "hostH": 80,
+   "hostMinH": "80px",
+   "pad": "8px",
+   "border": "1px",
+   "content": 62,
+   "innerH": 62,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  }
+ ],
+ "targets": [
+  1
+ ],
+ "textareas": [
+  {
+   "i": 1,
+   "before": {
+    "i": 1,
+    "cls": "report-entry__textarea",
+    "hostDisplay": "grid",
+    "hostH": 80,
+    "hostMinH": "80px",
+    "pad": "8px",
+    "border": "1px",
+    "content": 62,
+    "innerH": 62,
+    "diff": 0,
+    "innerInline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "innerOverflowY": "auto",
+    "flex": "0 1 auto",
+    "rows": 2
+   },
+   "clickBottomFocus": true,
+   "clickPadFocus": false,
+   "typeEvalMs": 2,
+   "after": {
+    "hostH": 80,
+    "sh": 580,
+    "ch": 62,
+    "st": 515,
+    "len": 495,
+    "inline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "ovY": "auto"
+   },
+   "wheelScrollTop": 120
+  }
+ ],
+ "errors": [],
+ "leakedWrites": [],
+ "fakedWrites": [],
+ "externalBlocked": []
+}

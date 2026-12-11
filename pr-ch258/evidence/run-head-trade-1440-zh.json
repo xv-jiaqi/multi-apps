@@ -1,0 +1,161 @@
+{
+ "variant": "base",
+ "page": "trade",
+ "vw": 1440,
+ "lang": "zh",
+ "stages": [
+  [
+   "goto",
+   1796964587.18
+  ],
+  [
+   "dcl",
+   1796964587.32
+  ],
+  [
+   "waited",
+   1796964590.33
+  ],
+  [
+   "responsive",
+   1796964590.34
+  ],
+  [
+   "done",
+   1796964593.63
+  ]
+ ],
+ "evalMs": 6,
+ "all": [
+  {
+   "i": 0,
+   "cls": "trade-form__textarea",
+   "hostDisplay": "grid",
+   "hostH": 160,
+   "hostMinH": "160px",
+   "pad": "16px",
+   "border": "2px",
+   "content": 124,
+   "innerH": 124,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  },
+  {
+   "i": 1,
+   "cls": "trade-form__textarea",
+   "hostDisplay": "grid",
+   "hostH": 160,
+   "hostMinH": "160px",
+   "pad": "16px",
+   "border": "2px",
+   "content": 124,
+   "innerH": 124,
+   "diff": 0,
+   "innerInline": {
+    "h": "",
+    "ov": "",
+    "minH": ""
+   },
+   "innerOverflowY": "auto",
+   "flex": "0 1 auto",
+   "rows": 2
+  }
+ ],
+ "targets": [
+  0,
+  1
+ ],
+ "textareas": [
+  {
+   "i": 0,
+   "before": {
+    "i": 0,
+    "cls": "trade-form__textarea",
+    "hostDisplay": "grid",
+    "hostH": 160,
+    "hostMinH": "160px",
+    "pad": "16px",
+    "border": "2px",
+    "content": 124,
+    "innerH": 124,
+    "diff": 0,
+    "innerInline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "innerOverflowY": "auto",
+    "flex": "0 1 auto",
+    "rows": 2
+   },
+   "clickBottomFocus": true,
+   "clickPadFocus": false,
+   "typeEvalMs": 3,
+   "after": {
+    "hostH": 160,
+    "sh": 580,
+    "ch": 124,
+    "st": 453,
+    "len": 500,
+    "inline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "ovY": "auto"
+   },
+   "wheelScrollTop": 120
+  },
+  {
+   "i": 1,
+   "before": {
+    "i": 1,
+    "cls": "trade-form__textarea",
+    "hostDisplay": "grid",
+    "hostH": 160,
+    "hostMinH": "160px",
+    "pad": "16px",
+    "border": "2px",
+    "content": 124,
+    "innerH": 124,
+    "diff": 0,
+    "innerInline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "innerOverflowY": "auto",
+    "flex": "0 1 auto",
+    "rows": 2
+   },
+   "clickBottomFocus": true,
+   "clickPadFocus": false,
+   "typeEvalMs": 5,
+   "after": {
+    "hostH": 160,
+    "sh": 600,
+    "ch": 124,
+    "st": 473,
+    "len": 521,
+    "inline": {
+     "h": "",
+     "ov": "",
+     "minH": ""
+    },
+    "ovY": "auto"
+   },
+   "wheelScrollTop": 120
+  }
+ ],
+ "errors": [],
+ "leakedWrites": [],
+ "fakedWrites": [],
+ "externalBlocked": []
+}
