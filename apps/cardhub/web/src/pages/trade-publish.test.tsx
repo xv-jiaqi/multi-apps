@@ -3,7 +3,7 @@ import type * as Shared from '@repo/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router';
+import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { rootStore } from '../stores/root-store';
 import { SelectField, TradePublishPage } from './trade-publish';
 
@@ -43,6 +43,11 @@ const searchHarness = vi.hoisted(() => ({
     parallelName: string | null;
     isParallel: boolean;
   }>,
+}));
+
+const cardNames = vi.hoisted<Record<string, string>>(() => ({
+  'aurora-knight': '极光骑士',
+  'frost-mage': '霜法师',
 }));
 
 const schemaHarness = vi.hoisted(() => ({
@@ -95,7 +100,7 @@ vi.mock('../lib/trpc', () => ({
             ? {
                 data: {
                   slug: input.slug,
-                  name: '极光骑士',
+                  name: cardNames[input.slug] ?? '极光骑士',
                   rarity: 'rare',
                   imageUrl: null,
                   seriesSlug: 'starter',
@@ -565,6 +570,35 @@ describe('TradePublishPage', () => {
       parallelName: null,
       isParallel: false,
     };
+    const frost = { ...aurora, id: 'c2', slug: 'frost-mage', name: '霜法师' };
+
+    async function waitOneSecond() {
+      vi.useFakeTimers();
+      try {
+        await act(async () => {
+          vi.advanceTimersByTime(1000);
+        });
+      } finally {
+        vi.useRealTimers();
+      }
+    }
+
+    function HistoryControls() {
+      const navigate = useNavigate();
+      return (
+        <div>
+          <button type="button" onClick={() => navigate('/trade/new?cardSlug=frost-mage')}>
+            go-frost
+          </button>
+          <button type="button" onClick={() => navigate(-1)}>
+            history-back
+          </button>
+          <button type="button" onClick={() => navigate(1)}>
+            history-forward
+          </button>
+        </div>
+      );
+    }
 
     function renderPage(path = '/trade/new') {
       return render(
@@ -642,20 +676,92 @@ describe('TradePublishPage', () => {
 
     it('stays on the search box after Change when the card came from the cardSlug prefill', async () => {
       const user = userEvent.setup();
-      searchHarness.results = [aurora];
+      searchHarness.results = [aurora, frost];
       renderPage('/trade/new?cardSlug=aurora-knight');
       await user.click(await screen.findByRole('button', { name: '更换' }));
 
       const picker = screen.getByRole('combobox', { name: '卡牌' });
       await waitFor(() => expect(picker).toHaveFocus());
       expect(screen.queryByRole('group', { name: '卡牌' })).not.toBeInTheDocument();
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await waitOneSecond();
       expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
       expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
 
-      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '极光');
-      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '霜');
+      await user.click(await screen.findByRole('option', { name: /霜法师/ }));
       expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+      expect(screen.queryByText('极光骑士')).not.toBeInTheDocument();
+    });
+
+    it('applies the prefill once per history entry, so Change works after back and forward', async () => {
+      const user = userEvent.setup();
+      render(
+        <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+          <HistoryControls />
+          <TradePublishPage />
+        </MemoryRouter>,
+      );
+      expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+        '极光骑士',
+      );
+
+      await user.click(screen.getByRole('button', { name: 'go-frost' }));
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师'),
+      );
+
+      await user.click(screen.getByRole('button', { name: 'history-back' }));
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        ),
+      );
+      await user.click(screen.getByRole('button', { name: '更换' }));
+      const pickerOnA = screen.getByRole('combobox', { name: '卡牌' });
+      await waitFor(() => expect(pickerOnA).toHaveFocus());
+      await waitOneSecond();
+      expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+      expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'history-forward' }));
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师'),
+      );
+      await user.click(screen.getByRole('button', { name: '更换' }));
+      const pickerOnB = screen.getByRole('combobox', { name: '卡牌' });
+      await waitFor(() => expect(pickerOnB).toHaveFocus());
+      await waitOneSecond();
+      expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+      expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+    });
+
+    it('does not refill the prefill when Change was used before moving between entries', async () => {
+      const user = userEvent.setup();
+      render(
+        <MemoryRouter initialEntries={['/trade/new?cardSlug=aurora-knight']}>
+          <HistoryControls />
+          <TradePublishPage />
+        </MemoryRouter>,
+      );
+      await user.click(await screen.findByRole('button', { name: '更换' }));
+      await waitFor(() => expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus());
+
+      await user.click(screen.getByRole('button', { name: 'go-frost' }));
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师'),
+      );
+      await user.click(screen.getByRole('button', { name: 'history-back' }));
+      await waitFor(() =>
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        ),
+      );
+      await user.click(screen.getByRole('button', { name: '更换' }));
+      const picker = screen.getByRole('combobox', { name: '卡牌' });
+      await waitFor(() => expect(picker).toHaveFocus());
+      await waitOneSecond();
+      expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
     });
   });
 

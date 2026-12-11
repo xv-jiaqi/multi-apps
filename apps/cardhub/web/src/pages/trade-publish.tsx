@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite';
 import { forwardRef, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
   Card,
@@ -108,6 +108,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const navigate = useNavigate();
   const { locale, session } = useStores();
   const [searchParams] = useSearchParams();
+  const { key: locationKey } = useLocation();
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [kind, setKind] = useState<ListingKind>('SELL');
@@ -126,7 +127,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const cardInputRef = useRef<HTMLInputElement | null>(null);
   const changeButtonRef = useRef<HTMLButtonElement | null>(null);
   const focusChangeButtonRef = useRef(false);
-  const appliedPrefillSlugRef = useRef<string | null>(null);
+  const appliedPrefillKeyRef = useRef<string | null>(null);
   const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
@@ -142,11 +143,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
 
   useEffect(() => {
     const prefill = prefillQuery.data;
-    if (!prefill || selectedCard || appliedPrefillSlugRef.current === prefill.slug) return;
-    appliedPrefillSlugRef.current = prefill.slug;
+    if (!prefill || appliedPrefillKeyRef.current === locationKey) return;
+    appliedPrefillKeyRef.current = locationKey;
     setSelectedCard(toPickerItem(prefill));
     setChangingCard(false);
-  }, [prefillQuery.data, selectedCard]);
+  }, [prefillQuery.data, locationKey]);
 
   useEffect(() => {
     const button = changeButtonRef.current;
