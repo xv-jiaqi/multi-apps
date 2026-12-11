@@ -1,7 +1,7 @@
 import { APP_ERROR_CODES } from '@repo/shared';
 import type * as Shared from '@repo/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { rootStore } from '../stores/root-store';
@@ -482,7 +482,11 @@ describe('TradePublishPage', () => {
     expect(document.querySelector('#trade-card-error')).toBeNull();
     const group = screen.getByRole('group', { name: '卡牌' });
     expect(group).not.toHaveAttribute('aria-describedby');
-    expect(group.querySelector('[aria-describedby]')).toBeNull();
+    expect(group.querySelector('[aria-describedby="trade-card-error"]')).toBeNull();
+    expect(screen.getByRole('button', { name: '更换' })).toHaveAttribute(
+      'aria-describedby',
+      'trade-card-selected',
+    );
     expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
     expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
 
@@ -493,6 +497,148 @@ describe('TradePublishPage', () => {
     expect(reopened).not.toHaveAttribute('aria-invalid', 'true');
     expect(reopened).not.toHaveAttribute('aria-describedby');
     expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+  });
+
+  describe('heading (CH-259 §2)', () => {
+    function renderPage() {
+      return render(
+        <MemoryRouter initialEntries={['/trade/new']}>
+          <TradePublishPage />
+        </MemoryRouter>,
+      );
+    }
+
+    it('renders the title as the only h1 for a signed-in user, in both languages', () => {
+      const view = renderPage();
+      expect(screen.getByRole('heading', { level: 1, name: '发布交易意向' })).toBeInTheDocument();
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+      expect(screen.queryAllByRole('heading', { level: 3 })).toHaveLength(0);
+      view.unmount();
+
+      rootStore.locale.setLocale('en-US');
+      renderPage();
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Publish a listing' }),
+      ).toBeInTheDocument();
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+    });
+
+    it('keeps the visible h1 when the account is banned', () => {
+      rootStore.session.signIn('token', {
+        id: 'u1',
+        username: 'alice',
+        role: 'user',
+        bannedAt: '2026-10-27T00:00:00.000Z',
+      });
+      renderPage();
+      const heading = screen.getByRole('heading', { level: 1, name: '发布交易意向' });
+      expect(heading).not.toHaveClass('sr-only');
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+    });
+
+    it('adds a visually hidden h1 between the breadcrumb and the login box when signed out', () => {
+      rootStore.session.signOut();
+      renderPage();
+      const heading = screen.getByRole('heading', { level: 1, name: '发布交易意向' });
+      expect(heading).toHaveClass('sr-only');
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+      const login = screen.getByRole('link', { name: '登录后即可发布意向' });
+      const breadcrumb = screen.getByRole('navigation', { name: '面包屑导航' });
+      expect(
+        breadcrumb.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        heading.compareDocumentPosition(login) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+  });
+
+  describe('focus after picking a card (CH-259 §3)', () => {
+    const aurora = {
+      id: 'c1',
+      slug: 'aurora-knight',
+      name: '极光骑士',
+      rarity: 'rare',
+      imageUrl: null,
+      seriesSlug: 'starter',
+      seriesTitle: '启程',
+      parallelName: null,
+      isParallel: false,
+    };
+
+    function renderPage(path = '/trade/new') {
+      return render(
+        <MemoryRouter initialEntries={[path]}>
+          <TradePublishPage />
+        </MemoryRouter>,
+      );
+    }
+
+    it('moves focus to Change after a keyboard pick and keeps the ring visible', async () => {
+      const user = userEvent.setup();
+      searchHarness.results = [aurora];
+      renderPage();
+      const picker = screen.getByRole('combobox', { name: '卡牌' });
+      for (let i = 0; i < 40 && document.activeElement !== picker; i += 1) await user.tab();
+      expect(picker).toHaveFocus();
+      await user.keyboard('极光');
+      await screen.findByRole('option', { name: /极光骑士/ });
+      await user.keyboard('{ArrowDown}{Enter}');
+
+      const change = screen.getByRole('button', { name: '更换' });
+      expect(change).toHaveFocus();
+      expect(change).not.toHaveAttribute('data-pointer');
+      expect(change).toHaveAccessibleDescription('极光骑士');
+      expect(change).toHaveClass('scroll-mt-24');
+    });
+
+    it('moves focus to Change after a pointer pick, without the ring until a key is pressed', async () => {
+      const user = userEvent.setup();
+      searchHarness.results = [aurora];
+      renderPage();
+      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '极光');
+      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+
+      const change = screen.getByRole('button', { name: '更换' });
+      expect(change).toHaveFocus();
+      expect(change).toHaveAttribute('data-pointer');
+      await user.keyboard('{Shift}');
+      expect(change).toHaveFocus();
+      expect(change).not.toHaveAttribute('data-pointer');
+    });
+
+    it('drops the pointer marker when the button loses focus', async () => {
+      const user = userEvent.setup();
+      searchHarness.results = [aurora];
+      renderPage();
+      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '极光');
+      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+      const change = screen.getByRole('button', { name: '更换' });
+      expect(change).toHaveAttribute('data-pointer');
+      await user.click(screen.getByRole('textbox', { name: /价格/ }));
+      expect(change).not.toHaveAttribute('data-pointer');
+    });
+
+    it('does not take focus when the card comes from the cardSlug prefill', async () => {
+      renderPage('/trade/new?cardSlug=aurora-knight');
+      expect(await screen.findByRole('button', { name: '更换' })).not.toHaveFocus();
+      expect(document.body).toHaveFocus();
+    });
+
+    it('returns to the search box on Change and to Change on the next pick', async () => {
+      const user = userEvent.setup();
+      searchHarness.results = [aurora];
+      renderPage();
+      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '极光');
+      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+      await user.click(screen.getByRole('button', { name: '更换' }));
+      const picker = screen.getByRole('combobox', { name: '卡牌' });
+      await waitFor(() => expect(picker).toHaveFocus());
+
+      await user.type(picker, '极光');
+      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+      expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+    });
   });
 
   it('focuses the contact field when the card is already selected', async () => {

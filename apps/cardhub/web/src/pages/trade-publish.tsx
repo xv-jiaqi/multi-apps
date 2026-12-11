@@ -6,7 +6,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
   Input,
   Select,
   SelectContent,
@@ -125,6 +124,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const cardInputRef = useRef<HTMLInputElement | null>(null);
+  const changeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const focusChangeButtonRef = useRef(false);
+  const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
   const priceRef = useRef<HTMLInputElement | null>(null);
@@ -143,6 +145,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
       setChangingCard(false);
     }
   }, [prefillQuery.data, selectedCard]);
+
+  useEffect(() => {
+    const button = changeButtonRef.current;
+    if (!focusChangeButtonRef.current || !button) return;
+    focusChangeButtonRef.current = false;
+    if (pickSourceRef.current === 'pointer') button.dataset.pointer = '';
+    button.focus();
+  }, [selectedCard, changingCard]);
 
   const utils = trpc.useUtils();
   const mutation = trpc.listings.publish.useMutation({
@@ -171,6 +181,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
               { label: tt('trade.publish.title') },
             ]}
           />
+          <h1 className="sr-only">{tt('trade.publish.title')}</h1>
           <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600">
             <Link to="/login" state={{ from: '/trade/new' }} className="text-link hover:underline">
               {tt('trade.list.loginToPublish')}
@@ -275,7 +286,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
         />
         <Card className="border-card/60 bg-card/80 backdrop-blur">
           <CardHeader>
-            <CardTitle className="text-2xl">{tt('trade.publish.title')}</CardTitle>
+            <h1 className="font-semibold leading-none tracking-tight text-2xl">
+              {tt('trade.publish.title')}
+            </h1>
             <p className="rounded-md border border-warning-border bg-warning-soft px-3 py-2 text-xs text-warning">
               {tt('trade.publish.disclaimer')}
             </p>
@@ -333,7 +346,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         width="w-16"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold">{selectedCard.name}</p>
+                        <p id="trade-card-selected" className="truncate font-semibold">
+                          {selectedCard.name}
+                        </p>
                         <p className="truncate text-xs text-neutral-600">
                           {selectedCard.seriesTitle}
                         </p>
@@ -345,6 +360,15 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         type="button"
                         variant="outline"
                         size="sm"
+                        ref={changeButtonRef}
+                        aria-describedby="trade-card-selected"
+                        className="scroll-mt-24 data-pointer:focus-visible:ring-0 data-pointer:focus-visible:ring-offset-0"
+                        onKeyDown={(event) => {
+                          delete event.currentTarget.dataset.pointer;
+                        }}
+                        onBlur={(event) => {
+                          delete event.currentTarget.dataset.pointer;
+                        }}
                         onClick={() => {
                           setChangingCard(true);
                           setSelectedCard(null);
@@ -355,19 +379,31 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </Button>
                     </div>
                   ) : (
-                    <CardPicker
-                      locale={locale.locale}
-                      value={selectedCard}
-                      onValueChange={(card) => {
-                        setSelectedCard(card);
-                        setChangingCard(false);
-                        if (card) setFieldErrors((errors) => ({ ...errors, card: undefined }));
+                    <div
+                      onPointerDownCapture={() => {
+                        pickSourceRef.current = 'pointer';
                       }}
-                      id="trade-card"
-                      ariaInvalid={Boolean(fieldErrors.card)}
-                      ariaDescribedBy={fieldErrors.card ? 'trade-card-error' : undefined}
-                      inputRef={cardInputRef}
-                    />
+                      onKeyDownCapture={() => {
+                        pickSourceRef.current = 'keyboard';
+                      }}
+                    >
+                      <CardPicker
+                        locale={locale.locale}
+                        value={selectedCard}
+                        onValueChange={(card) => {
+                          setSelectedCard(card);
+                          setChangingCard(false);
+                          if (card) {
+                            focusChangeButtonRef.current = true;
+                            setFieldErrors((errors) => ({ ...errors, card: undefined }));
+                          }
+                        }}
+                        id="trade-card"
+                        ariaInvalid={Boolean(fieldErrors.card)}
+                        ariaDescribedBy={fieldErrors.card ? 'trade-card-error' : undefined}
+                        inputRef={cardInputRef}
+                      />
+                    </div>
                   )}
                   {prefillQuery.isError && !selectedCard ? (
                     <p className="text-xs text-danger">{tt('trade.publish.cardNotFound')}</p>
