@@ -126,6 +126,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const cardInputRef = useRef<HTMLInputElement | null>(null);
   const changeButtonRef = useRef<HTMLButtonElement | null>(null);
   const focusChangeButtonRef = useRef(false);
+  const appliedPrefillSlugRef = useRef<string | null>(null);
   const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
@@ -140,10 +141,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
   );
 
   useEffect(() => {
-    if (prefillQuery.data && !selectedCard) {
-      setSelectedCard(toPickerItem(prefillQuery.data));
-      setChangingCard(false);
-    }
+    const prefill = prefillQuery.data;
+    if (!prefill || selectedCard || appliedPrefillSlugRef.current === prefill.slug) return;
+    appliedPrefillSlugRef.current = prefill.slug;
+    setSelectedCard(toPickerItem(prefill));
+    setChangingCard(false);
   }, [prefillQuery.data, selectedCard]);
 
   useEffect(() => {

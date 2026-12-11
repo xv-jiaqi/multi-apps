@@ -639,6 +639,24 @@ describe('TradePublishPage', () => {
       await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
       expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
     });
+
+    it('stays on the search box after Change when the card came from the cardSlug prefill', async () => {
+      const user = userEvent.setup();
+      searchHarness.results = [aurora];
+      renderPage('/trade/new?cardSlug=aurora-knight');
+      await user.click(await screen.findByRole('button', { name: '更换' }));
+
+      const picker = screen.getByRole('combobox', { name: '卡牌' });
+      await waitFor(() => expect(picker).toHaveFocus());
+      expect(screen.queryByRole('group', { name: '卡牌' })).not.toBeInTheDocument();
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+      expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+
+      await user.type(screen.getByRole('combobox', { name: '卡牌' }), '极光');
+      await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+      expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+    });
   });
 
   it('focuses the contact field when the card is already selected', async () => {
