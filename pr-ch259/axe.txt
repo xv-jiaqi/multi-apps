@@ -1,0 +1,14 @@
+CH-259 axe (axe-core, default rule set incl. best-practice), local dev, head vs main 7596c862
+
+loggedin   1440 zh  head=none  main=['page-has-heading-one:1']
+loggedin   1440 en  head=none  main=['page-has-heading-one:1']
+loggedin    375 zh  head=none  main=['page-has-heading-one:1']
+loggedin    375 en  head=none  main=['page-has-heading-one:1']
+banned     1440 zh  head=none  main=['page-has-heading-one:1']
+banned     1440 en  head=none  main=['page-has-heading-one:1']
+banned      375 zh  head=none  main=['page-has-heading-one:1']
+banned      375 en  head=none  main=['page-has-heading-one:1']
+anon       1440 zh  head=none  main=['page-has-heading-one:1']
+anon       1440 en  head=none  main=['page-has-heading-one:1']
+anon        375 zh  head=none  main=['page-has-heading-one:1']
+anon        375 en  head=none  main=['page-has-heading-one:1']
