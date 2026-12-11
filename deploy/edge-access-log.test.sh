@@ -508,6 +508,8 @@ EOF
   status502="$(curl -g -sS -o /dev/null -w '%{http_code}' \
     -H 'X-Callback-Token: LEAKCBTOKEN502' \
     -H 'x-callback-token: LEAKCBTOKEN502LOWER' \
+    -H 'X-Api-Key: LEAKAPIKEY502' \
+    -H 'x-api-key: LEAKAPIKEY502LOWER' \
     "http://127.0.0.1:${dead_port}/internal/wechat/media-check/?signature=LEAK502SIG&timestamp=LEAK502TS&nonce=LEAK502NONCE&echostr=LEAK502ECHO&msg_signature=LEAK502MSGSIG&openid=LEAK502OPENID&token=LEAK502TOKEN&access_token=LEAK502AT&keep=502")"
   if [ "${status502}" != "502" ]; then
     bad "dead upstream probe returned ${status502}, expected 502"
@@ -583,6 +585,7 @@ needles = [
     "LEAK502ECHO",
     "LEAK502TOKEN",
     "LEAKCBTOKEN",
+    "LEAKAPIKEY",
     "LEAK502AT",
 ]
 for needle in needles:

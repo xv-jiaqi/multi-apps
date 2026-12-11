@@ -160,6 +160,7 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
     session: probe('session'),
     otherCookie: probe('othercookie'),
     callbackToken: probe('cbheader'),
+    apiKey: probe('apikey'),
   });
 
   it.each(['/internal/wechat/media-check', '/trpc/forum.topics.bySlug'])(
@@ -182,6 +183,7 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
         .set('Authorization', `Bearer ${secret.jwt}`)
         .set('Cookie', `session=${secret.session}; theme=${secret.otherCookie}`)
         .set('X-Callback-Token', secret.callbackToken)
+        .set('X-Api-Key', secret.apiKey)
         .set('X-Request-Id', 'keep-this-request-id')
         .set('User-Agent', 'sentry-cred-probe/1');
 
@@ -201,6 +203,7 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
         expect(event.request.headers.authorization).toBe('[Redacted]');
         expect(event.request.headers.cookie).toBe('[Redacted]');
         expect(event.request.headers['x-callback-token']).toBe('[Redacted]');
+        expect(event.request.headers['x-api-key']).toBe('[Redacted]');
         // What helps debugging stays.
         expect(event.request.headers['x-request-id']).toBe('keep-this-request-id');
         expect(event.request.headers['user-agent']).toBe('sentry-cred-probe/1');
@@ -211,7 +214,7 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
       );
       expect(
         traceData.filter((key) =>
-          /^http\.request\.header\.(authorization|cookie|x_callback_token)/.test(key),
+          /^http\.request\.header\.(authorization|cookie|x_callback_token|x_api_key)/.test(key),
         ),
       ).toEqual([]);
       expect(traceData).toContain('http.request.header.x_request_id');

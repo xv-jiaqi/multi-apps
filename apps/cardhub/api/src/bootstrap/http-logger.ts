@@ -7,23 +7,14 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Options } from 'pino-http';
 import { requestIdFrom, requestIdSchema, resolveRequestId } from './request-id';
+import { CREDENTIAL_HEADERS } from '../common/credential-headers';
 import { REDACTED_QUERY_KEYS } from '../common/redacted-query-keys';
 import { bindRequestScope } from './request-scope';
 
 const logLevelSchema = z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']);
 
-/**
- * Lower-case names, matched against the lower-cased header name.
- * `x-callback-token` is the WeChat media-check callback's shared token; in
- * secure mode it keys msg_signature.
- */
-const SECRET_HEADERS = new Set([
-  'authorization',
-  'cookie',
-  'set-cookie',
-  'proxy-authorization',
-  'x-callback-token',
-]);
+/** Matched against the lower-cased header name; the list is shared with Sentry. */
+const SECRET_HEADERS: ReadonlySet<string> = new Set(CREDENTIAL_HEADERS);
 
 const REDACTED_QUERY_KEY_SET: ReadonlySet<string> = new Set(REDACTED_QUERY_KEYS);
 

@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/node';
 import type { Breadcrumb, ErrorEvent, NodeOptions } from '@sentry/node';
+import { CREDENTIAL_HEADERS } from './credential-headers';
 import { REDACTED_QUERY_KEYS } from './redacted-query-keys';
 
 type TransactionEvent = Parameters<NonNullable<NodeOptions['beforeSendTransaction']>>[0];
@@ -34,26 +35,19 @@ export function scrubWechatBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
 }
 
 /**
- * Headers that carry a session or a shared secret, lower-case. The SDK copies
+ * Headers that carry a session or a shared secret (CREDENTIAL_HEADERS). The SDK copies
  * every request header onto the event (`request.headers`) and, as span
  * attributes, onto the root span (`http.request.header.<name>`, with `-`
  * written as `_` and one attribute per cookie: `...cookie.<cookie name>`).
  * Its own `[Filtered]` marker covers a few names, and leaves the value of
  * every other cookie in clear text (backlog item 21 ⑤).
  */
-const CREDENTIAL_HEADERS: ReadonlySet<string> = new Set([
-  'authorization',
-  'proxy-authorization',
-  'cookie',
-  'set-cookie',
-  'x-callback-token',
-  'x-api-key',
-]);
+const CREDENTIAL_HEADER_SET: ReadonlySet<string> = new Set(CREDENTIAL_HEADERS);
 
 const HEADER_ATTRIBUTE_PREFIX = /^http\.(?:request|response)\.header\.([^.]+)/;
 
 function isCredentialHeader(name: string): boolean {
-  return CREDENTIAL_HEADERS.has(name.toLowerCase());
+  return CREDENTIAL_HEADER_SET.has(name.toLowerCase());
 }
 
 function isCredentialHeaderAttribute(key: string): boolean {

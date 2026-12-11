@@ -129,4 +129,20 @@ describe('request logging through the Nest bootstrap', () => {
     for (const line of matched) expect(line).not.toContain(secret);
     expect(matched.join('\n')).toContain('callback-token-probe/1');
   });
+
+  it('never writes an x-api-key header to the request log', async () => {
+    const start = lines.length;
+    const secret = 'API_KEY_LEAK_MARKER';
+    const response = await request(app.getHttpServer())
+      .get('/trpc/auth.me')
+      .set('X-Api-Key', secret)
+      .set('User-Agent', 'api-key-probe/1')
+      .set('X-Request-Id', 'api-key-1');
+    expect(response.status).toBeLessThan(500);
+
+    const matched = lines.slice(start).filter((line) => line.includes('"requestId":"api-key-1"'));
+    expect(matched.length).toBeGreaterThan(0);
+    for (const line of matched) expect(line).not.toContain(secret);
+    expect(matched.join('\n')).toContain('api-key-probe/1');
+  });
 });

@@ -1,4 +1,5 @@
 import * as Sentry from '@sentry/node';
+import { CREDENTIAL_HEADERS } from './credential-headers';
 import {
   isWechatApiUrl,
   redactDeep,
@@ -315,5 +316,35 @@ describe('request credentials (backlog item 21 ⑤)', () => {
   it('leaves an event without a request alone', () => {
     const event = { type: 'transaction' as const, spans: [] };
     expect(scrubTransactionEvent(event)).toEqual(event);
+  });
+
+  it('redacts every header on the shared credential list, as a request header and as a span attribute', () => {
+    const headers = Object.fromEntries(
+      CREDENTIAL_HEADERS.map((name) => [name, `LIST_LEAK_${name}`] as const),
+    );
+    const attributes = Object.fromEntries(
+      CREDENTIAL_HEADERS.map(
+        (name) =>
+          [`http.request.header.${name.replaceAll('-', '_')}`, `LIST_LEAK_${name}`] as const,
+      ),
+    );
+    const out = scrubTransactionEvent({
+      type: 'transaction' as const,
+      request: { ...request(), headers: { ...headers, 'x-request-id': 'keep-request-id' } },
+      contexts: {
+        trace: {
+          trace_id: 'a'.repeat(32),
+          span_id: 'b'.repeat(16),
+          data: { ...attributes, 'http.request.header.x_request_id': 'keep-request-id' },
+        },
+      },
+    });
+    expect(JSON.stringify(out)).not.toContain('LIST_LEAK_');
+    expect(out.request?.headers).toMatchObject(
+      Object.fromEntries(CREDENTIAL_HEADERS.map((name) => [name, '[Redacted]'] as const)),
+    );
+    expect(out.contexts?.trace?.data).toEqual({
+      'http.request.header.x_request_id': 'keep-request-id',
+    });
   });
 });

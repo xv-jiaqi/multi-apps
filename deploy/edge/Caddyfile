@@ -10,7 +10,9 @@
 # Credential headers are deleted (Authorization, Proxy-Authorization, Cookie,
 # Set-Cookie, X-Api-Key, X-Callback-Token: the staging WeChat callback may
 # authenticate with it, and it is the HMAC key there). Request bodies are not
-# logged.
+# logged. The request headers are the list in apps/cardhub/api/src/common/
+# credential-headers.ts (also used by the API request log and Sentry) plus
+# Referer; credential-headers.spec.ts keeps them equal.
 # Query keys match apps/cardhub/api http-logger.ts REDACTED_QUERY_KEYS.
 # signature, timestamp, nonce and echostr are the WeChat callback's signed
 # query (CH-254): a logged copy could be replayed within the 300 s window.
