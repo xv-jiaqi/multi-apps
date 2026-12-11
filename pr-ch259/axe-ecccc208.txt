@@ -1,0 +1,13 @@
+# axe (head ecccc208, 本地 vite dev，tRPC 伪造) — 12 格违规列表；main 7596c862 对照
+loggedin 1440 zh: head=none main=['page-has-heading-one:1']
+loggedin 1440 en: head=none main=['page-has-heading-one:1']
+loggedin 375 zh: head=none main=['page-has-heading-one:1']
+loggedin 375 en: head=none main=['page-has-heading-one:1']
+banned 1440 zh: head=none main=['page-has-heading-one:1']
+banned 1440 en: head=none main=['page-has-heading-one:1']
+banned 375 zh: head=none main=['page-has-heading-one:1']
+banned 375 en: head=none main=['page-has-heading-one:1']
+anon 1440 zh: head=none main=['page-has-heading-one:1']
+anon 1440 en: head=none main=['page-has-heading-one:1']
+anon 375 zh: head=none main=['page-has-heading-one:1']
+anon 375 en: head=none main=['page-has-heading-one:1']
