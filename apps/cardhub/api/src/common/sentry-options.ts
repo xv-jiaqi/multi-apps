@@ -63,15 +63,22 @@ function scrubAttributes(data: Record<string, unknown> | undefined): void {
 }
 
 /**
- * The HTTP server integration copies the request's URL and query string onto
- * every event captured while it is served. For the WeChat callback that is
- * the signed query (replayable for 300 s); for a tRPC GET it is `?input=`.
- * Neither is wanted in Sentry (CH-254 re-review).
+ * The HTTP server integration copies the request's URL, query string and body
+ * onto the events captured while it is served. For the WeChat callback the
+ * query is the signed query (replayable for 300 s) and the body is `Encrypt`;
+ * for a tRPC GET the query is `?input=`; for `auth.register` and `auth.login`
+ * the body holds the plain-text password. None of it is wanted in Sentry
+ * (CH-254 re-review; CH-257 review, backlog item 21).
+ *
+ * `request.data` is dropped from every event, whatever the path: a rule per
+ * path misses `/internal/wechat/media-check/` and `/INTERNAL/...`, which Express
+ * routes to the same handler, and misses every route nobody listed. URL,
+ * method and the other request fields stay for debugging.
  */
 function scrubRequest<T extends ErrorEvent | TransactionEvent>(event: T): T {
   const request = event.request;
   if (!request) return event;
-  const { query_string: _dropped, ...rest } = request;
+  const { query_string: _query, data: _body, ...rest } = request;
   return {
     ...event,
     request: { ...rest, ...(typeof rest.url === 'string' ? { url: withoutQuery(rest.url) } : {}) },
@@ -159,7 +166,12 @@ export function sentryInitOptions(
     tracesSampleRate: Number(env.SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
     // Replaces the default NodeFetch integration (same name): no span and no
     // breadcrumb for calls to the WeChat API.
-    integrations: [Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: isWechatApiUrl })],
+    integrations: [
+      Sentry.nativeNodeFetchIntegration({ ignoreOutgoingRequests: isWechatApiUrl }),
+      // Replaces the default HTTP integration (same name). It no longer reads
+      // inbound request bodies at all; scrubRequest is the guarantee.
+      Sentry.httpIntegration({ maxIncomingRequestBodySize: 'none' }),
+    ],
     beforeBreadcrumb: scrubWechatBreadcrumb,
     beforeSend: scrubErrorEvent,
     beforeSendTransaction: scrubTransactionEvent,

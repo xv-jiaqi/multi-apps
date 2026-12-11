@@ -85,6 +85,35 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
     }
   });
 
+  it.each([
+    '/internal/wechat/media-check',
+    '/internal/wechat/media-check/',
+    '/INTERNAL/wechat/media-check',
+    '/Internal/WeChat/Media-Check/',
+  ])('carries no request body after a sampled 503 on %s', async (path) => {
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const nonce = probe('nonce');
+    const signature = wechatSignature({ token: TOKEN, timestamp, nonce });
+    const encrypt = probe('Encrypt');
+    const response = await request(app.getHttpServer())
+      .post(path)
+      .query({ signature, timestamp, nonce })
+      .send({
+        trace_id: 'tr-sentry-body',
+        result: { suggest: 'pass' },
+        ToUserName: 'gh_probe',
+        Encrypt: encrypt,
+      });
+    expect(response.status).toBe(503);
+
+    const envelope = await flushed();
+    expect(envelope).toContain('"type":"transaction"');
+    expect(envelope).toContain('"type":"event"');
+    expect(envelope).toContain('"method":"POST"');
+    expect(envelope).not.toContain(encrypt);
+    expect(envelope).not.toContain('gh_probe');
+  });
+
   it('carries no ?input= payload after a sampled tRPC GET', async () => {
     const payload = probe('payload');
     const input = JSON.stringify({ 0: { json: { slug: payload } } });

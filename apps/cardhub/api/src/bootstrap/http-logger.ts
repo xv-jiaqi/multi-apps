@@ -12,7 +12,18 @@ import { bindRequestScope } from './request-scope';
 
 const logLevelSchema = z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']);
 
-const SECRET_HEADERS = new Set(['authorization', 'cookie', 'set-cookie', 'proxy-authorization']);
+/**
+ * Lower-case names, matched against the lower-cased header name.
+ * `x-callback-token` is the WeChat media-check callback's shared token; in
+ * secure mode it keys msg_signature.
+ */
+const SECRET_HEADERS = new Set([
+  'authorization',
+  'cookie',
+  'set-cookie',
+  'proxy-authorization',
+  'x-callback-token',
+]);
 
 const REDACTED_QUERY_KEY_SET: ReadonlySet<string> = new Set(REDACTED_QUERY_KEYS);
 

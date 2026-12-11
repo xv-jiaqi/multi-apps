@@ -1184,7 +1184,10 @@ not get the claim answers 200 and is not processed, even with another
 `trace_id`. A failed attempt (404, 5xx) deletes the claim so WeChat's retry is
 processed. If Redis is unreachable the callback gets 503 (fail closed) and
 WeChat retries later. Sentry events carry the request path without the query
-string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
+string, so the signed parameters (and a tRPC GET's `?input=`) never reach it.
+No Sentry event carries the request body: `request.data` is dropped from
+every event, whatever the path, so the passwords of `auth.login` and
+`auth.register` and the callback's `Encrypt` do not reach Sentry. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
 `timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
 Caddy part, revert the four `request>uri regexp` lines for those keys and run
@@ -1408,6 +1411,16 @@ Caddy's built-in query filter compares the name exactly, so the edge uses
 a `(?i)` regexp instead. The path stays, so
 `/trpc/auth.login,auth.login` is still visible. Other query keys, such as
 `batch`, stay. Caddy does not log request bodies.
+
+The default logger (admin and process lines, and the error-level line Caddy
+writes to stderr when a proxied request fails, for example a 502 while the
+API restarts) carries the full request URI too. The redaction filter is one
+snippet, `cardhub_log_filter`, defined above the global block, and both
+`log default` and `log cardhub_access` import it, so stderr shows the same
+redacted URI as the access log. A new global logger must import
+`cardhub_log_filter` as well; `deploy/edge-access-log.test.sh` checks that
+every global logger imports it and that the adapted default encoder equals
+the access log encoder.
 
 Known gaps, for both the API log and this edge log:
 

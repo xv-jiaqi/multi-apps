@@ -4,7 +4,9 @@
 # not recreate Caddy when the running container already sees the Caddyfile
 # directory. 50 MiB x (1 active + 9 rolled) is about 500 MiB. 336h is 14
 # days. Rolled files are gzipped. The default logger keeps admin and
-# process lines on stderr and does not also copy access lines there.
+# process lines on stderr and does not also copy access lines there. Its
+# error-level lines carry the full request URI too, so it runs the same
+# redaction filter (cardhub_log_filter, below).
 # Credential headers are deleted. Request bodies are not logged.
 # Query keys match apps/cardhub/api http-logger.ts REDACTED_QUERY_KEYS.
 # signature, timestamp, nonce and echostr are the WeChat callback's signed
@@ -22,9 +24,44 @@
 # becomes REDACTED. The path stays,
 # including /trpc/auth.login,auth.login. Referer is deleted so a copied
 # query cannot put the same values back in the line.
+# The one redaction filter, defined before the global block because Caddy
+# resolves an import when it reads it. Both the access logger and the default
+# logger (admin, process, and the error-level lines Caddy writes for a failed
+# request, with the full request URI: a 502 while the API restarts) import it,
+# so no logger can hold a URI the other one hides. A new logger needs this
+# import too; deploy/edge-access-log.test.sh checks it.
+(cardhub_log_filter) {
+	wrap json
+	request>headers>Authorization delete
+	request>headers>Proxy-Authorization delete
+	request>headers>Cookie delete
+	request>headers>Set-Cookie delete
+	request>headers>X-Api-Key delete
+	request>headers>Referer delete
+	resp_headers>Set-Cookie delete
+	request>uri regexp "&" "&&"
+	request>uri regexp "(?i)([?&])(?:i|%69|%49)(?:n|%6e|%4e)(?:p|%70|%50)(?:u|%75|%55)(?:t|%74|%54)(?:(?:[[]|]|%5b|%5d)[^&=]*)?(?:=[^&]*)?(&|$)" "$1$2"
+	request>uri regexp "(?i)([?&])((?:r|%72|%52)(?:e|%65|%45)(?:f|%66|%46)(?:r|%72|%52)(?:e|%65|%45)(?:s|%73|%53)(?:h|%68|%48)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:a|%61|%41)(?:c|%63|%43)(?:c|%63|%43)(?:e|%65|%45)(?:s|%73|%53)(?:s|%73|%53)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:r|%72|%52)(?:e|%65|%45)(?:s|%73|%53)(?:e|%65|%45)(?:t|%74|%54)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:i|%69|%49)(?:d|%64|%44)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:c|%63|%43)(?:o|%6f|%4f)(?:d|%64|%44)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:s|%73|%53)(?:i|%69|%49)(?:g|%67|%47)(?:n|%6e|%4e)(?:a|%61|%41)(?:t|%74|%54)(?:u|%75|%55)(?:r|%72|%52)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:i|%69|%49)(?:m|%6d|%4d)(?:e|%65|%45)(?:s|%73|%53)(?:t|%74|%54)(?:a|%61|%41)(?:m|%6d|%4d)(?:p|%70|%50)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:n|%6e|%4e)(?:o|%6f|%4f)(?:n|%6e|%4e)(?:c|%63|%43)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:e|%65|%45)(?:c|%63|%43)(?:h|%68|%48)(?:o|%6f|%4f)(?:s|%73|%53)(?:t|%74|%54)(?:r|%72|%52)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "&{2,}" "&"
+	request>uri regexp "[?]&+" "?"
+	request>uri regexp "([^?&])[?&]$" "$1"
+}
+
 {
 	log default {
 		exclude http.log.access
+		format filter {
+			import cardhub_log_filter
+		}
 	}
 	log cardhub_access {
 		include http.log.access
@@ -35,29 +72,7 @@
 			roll_keep_for 336h
 		}
 		format filter {
-			wrap json
-			request>headers>Authorization delete
-			request>headers>Proxy-Authorization delete
-			request>headers>Cookie delete
-			request>headers>Set-Cookie delete
-			request>headers>X-Api-Key delete
-			request>headers>Referer delete
-			resp_headers>Set-Cookie delete
-			request>uri regexp "&" "&&"
-			request>uri regexp "(?i)([?&])(?:i|%69|%49)(?:n|%6e|%4e)(?:p|%70|%50)(?:u|%75|%55)(?:t|%74|%54)(?:(?:[[]|]|%5b|%5d)[^&=]*)?(?:=[^&]*)?(&|$)" "$1$2"
-			request>uri regexp "(?i)([?&])((?:r|%72|%52)(?:e|%65|%45)(?:f|%66|%46)(?:r|%72|%52)(?:e|%65|%45)(?:s|%73|%53)(?:h|%68|%48)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:a|%61|%41)(?:c|%63|%43)(?:c|%63|%43)(?:e|%65|%45)(?:s|%73|%53)(?:s|%73|%53)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:r|%72|%52)(?:e|%65|%45)(?:s|%73|%53)(?:e|%65|%45)(?:t|%74|%54)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:i|%69|%49)(?:d|%64|%44)(?:_|%5f)(?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:o|%6f|%4f)(?:k|%6b|%4b)(?:e|%65|%45)(?:n|%6e|%4e)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:c|%63|%43)(?:o|%6f|%4f)(?:d|%64|%44)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:s|%73|%53)(?:i|%69|%49)(?:g|%67|%47)(?:n|%6e|%4e)(?:a|%61|%41)(?:t|%74|%54)(?:u|%75|%55)(?:r|%72|%52)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:i|%69|%49)(?:m|%6d|%4d)(?:e|%65|%45)(?:s|%73|%53)(?:t|%74|%54)(?:a|%61|%41)(?:m|%6d|%4d)(?:p|%70|%50)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:n|%6e|%4e)(?:o|%6f|%4f)(?:n|%6e|%4e)(?:c|%63|%43)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "(?i)([?&])((?:e|%65|%45)(?:c|%63|%43)(?:h|%68|%48)(?:o|%6f|%4f)(?:s|%73|%53)(?:t|%74|%54)(?:r|%72|%52)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
-			request>uri regexp "&{2,}" "&"
-			request>uri regexp "[?]&+" "?"
-			request>uri regexp "([^?&])[?&]$" "$1"
+			import cardhub_log_filter
 		}
 		level INFO
 	}

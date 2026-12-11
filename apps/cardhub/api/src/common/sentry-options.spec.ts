@@ -3,6 +3,7 @@ import {
   isWechatApiUrl,
   redactDeep,
   redactSensitiveParams,
+  scrubErrorEvent,
   scrubTransactionEvent,
   scrubWechatBreadcrumb,
   sentryInitOptions,
@@ -74,6 +75,42 @@ describe('scrubTransactionEvent', () => {
     expect(sent).not.toMatch(/N[123]/);
     expect(sent).toContain('http://api.test/x');
     expect(sent).toContain('"keep":1');
+  });
+});
+
+describe('request bodies (backlog item 21)', () => {
+  const request = {
+    method: 'POST',
+    url: 'http://api.test/trpc/auth.login',
+    headers: { 'user-agent': 'probe/1' },
+    data: '{"identifier":"u","password":"PASSWORD_LEAK_21"}',
+  };
+
+  it.each(['/trpc/auth.login', '/internal/wechat/media-check/', '/INTERNAL/wechat/media-check'])(
+    'drops request.data of a transaction on %s and keeps the rest of the request',
+    (path) => {
+      const event = {
+        type: 'transaction' as const,
+        request: { ...request, url: `http://api.test${path}` },
+      };
+      const sent = scrubTransactionEvent(event);
+      expect(JSON.stringify(sent)).not.toContain('PASSWORD_LEAK_21');
+      expect(sent.request).toEqual({
+        method: 'POST',
+        url: `http://api.test${path}`,
+        headers: { 'user-agent': 'probe/1' },
+      });
+    },
+  );
+
+  it('drops request.data of an error event too', () => {
+    const sent = scrubErrorEvent({ type: undefined, request });
+    expect(JSON.stringify(sent)).not.toContain('PASSWORD_LEAK_21');
+    expect(sent.request).toEqual({
+      method: 'POST',
+      url: request.url,
+      headers: { 'user-agent': 'probe/1' },
+    });
   });
 });
 
