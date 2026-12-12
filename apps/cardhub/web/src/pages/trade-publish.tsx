@@ -1,14 +1,23 @@
 import { observer } from 'mobx-react-lite';
 import {
   forwardRef,
+  useCallback,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type FormEvent,
   type RefObject,
 } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
+import {
+  Link,
+  UNSAFE_DataRouterContext,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router';
 import {
   Button,
   Card,
@@ -139,11 +148,31 @@ function PrefillRecoveryFocus({
   return null;
 }
 
+/**
+ * CH-259 10-2: the router commits a new location inside startTransition, so the address changes
+ * before React renders the new entry and the previous card stays painted until that transition
+ * commits. The router notifies its subscribers synchronously when the address changes; reading it
+ * through useSyncExternalStore makes this page re-render synchronously (store updates never join a
+ * transition), so it can stop showing the previous entry before the next paint.
+ */
+function useNavigationPending({ pathname, key }: { pathname: string; key: string }) {
+  const router = useContext(UNSAFE_DataRouterContext)?.router;
+  const subscribe = useCallback(
+    (onChange: () => void) => (router ? router.subscribe(() => onChange()) : () => {}),
+    [router],
+  );
+  return useSyncExternalStore(subscribe, () => {
+    const next = router?.state.location;
+    return next !== undefined && next.pathname === pathname && next.key !== key;
+  });
+}
+
 export const TradePublishPage = observer(function TradePublishPage() {
   const navigate = useNavigate();
   const { locale, session } = useStores();
   const [searchParams] = useSearchParams();
-  const { key: locationKey } = useLocation();
+  const { key: locationKey, pathname } = useLocation();
+  const navigationPending = useNavigationPending({ pathname, key: locationKey });
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [kind, setKind] = useState<ListingKind>('SELL');
@@ -207,7 +236,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   // A failed first load that is refetching has no error object; only a Retry the user asked for
   // keeps the 500 bar, any other refetch (for example returning to a cached failure) shows the skeleton.
   const prefillFailure: 'notFound' | 'loadFailed' | null =
-    selectedCard || prefillView !== 'error'
+    navigationPending || selectedCard || prefillView !== 'error'
       ? null
       : prefillQuery.error
         ? isCardNotFound(prefillErrorCode)
@@ -224,7 +253,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
     : prefillView === 'ready' && prefillQuery.data && !selectedCard
       ? 'error'
       : prefillView;
-  const prefillLoading = !selectedCard && prefillFailure === null && prefillView !== 'ready';
+  // While the next entry is still in the router's transition, show the skeleton instead of the
+  // previous entry's card or error (10-2, 259-17).
+  const prefillLoading =
+    navigationPending || (!selectedCard && prefillFailure === null && prefillView !== 'ready');
 
   useEffect(() => {
     const button = changeButtonRef.current;

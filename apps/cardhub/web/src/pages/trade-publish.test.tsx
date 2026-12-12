@@ -4,7 +4,13 @@ import { Profiler, useSyncExternalStore } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation, useNavigate } from 'react-router';
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  RouterProvider,
+  useLocation,
+  useNavigate,
+} from 'react-router';
 import { rootStore } from '../stores/root-store';
 import { SelectField, TradePublishPage } from './trade-publish';
 
@@ -1222,6 +1228,69 @@ describe('TradePublishPage', () => {
         expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
         expect(document.querySelector('#trade-card-error')).toBeNull();
         expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+      });
+
+      it('never shows the previous entry under the new address while the router transition is pending (CH-259 10-2)', async () => {
+        prefillHarness.setOutcome('missing-card', notFound);
+        prefillHarness.setOutcome('broken-card', serverError);
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new?cardSlug=aurora-knight'],
+        });
+        render(<RouterProvider router={router} />);
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+
+        // The router commits each location inside startTransition. Outside act, React renders that
+        // transition in a later task, so what the page shows once the address has changed and the
+        // microtasks have run is what the browser paints for the new address.
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        async function shownRightAfter(to: string | number) {
+          const before = router.state.location.key;
+          void (typeof to === 'number' ? router.navigate(to) : router.navigate(to));
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          const shown = document.body.textContent ?? '';
+          await new Promise((resolve) => setTimeout(resolve, 50));
+          return { search: router.state.location.search, shown };
+        }
+        try {
+          const toMissing = await shownRightAfter('/trade/new?cardSlug=missing-card');
+          expect(toMissing.search).toBe('?cardSlug=missing-card');
+          expect(toMissing.shown).not.toContain('极光骑士');
+          expect(toMissing.shown).not.toContain('更换');
+          expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+
+          const back = await shownRightAfter(-1);
+          expect(back.search).toBe('?cardSlug=aurora-knight');
+          expect(back.shown).not.toContain(NOT_FOUND_TEXT);
+          expect(await screen.findByRole('button', { name: '更换' })).toBeInTheDocument();
+
+          const forward = await shownRightAfter(1);
+          expect(forward.search).toBe('?cardSlug=missing-card');
+          expect(forward.shown).not.toContain('极光骑士');
+          await screen.findByText(NOT_FOUND_TEXT);
+          await shownRightAfter(-1);
+          await screen.findByRole('button', { name: '更换' });
+
+          const toBroken = await shownRightAfter('/trade/new?cardSlug=broken-card');
+          expect(toBroken.shown).not.toContain('极光骑士');
+          expect(await screen.findByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+
+          const toFrost = await shownRightAfter('/trade/new?cardSlug=frost-mage');
+          expect(toFrost.shown).not.toContain(LOAD_FAILED_TEXT);
+          expect(await screen.findByText('霜法师')).toBeInTheDocument();
+
+          const toNone = await shownRightAfter('/trade/new');
+          expect(toNone.search).toBe('');
+          expect(toNone.shown).not.toContain('霜法师');
+          expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
       });
 
       it('uses the English copy for not found, load failed and retrying', async () => {
