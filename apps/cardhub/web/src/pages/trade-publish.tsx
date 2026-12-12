@@ -1,5 +1,13 @@
 import { observer } from 'mobx-react-lite';
-import { forwardRef, useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type RefObject,
+} from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import {
   Button,
@@ -38,6 +46,12 @@ import { BannedNotice } from '../components/banned-notice';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
 import { CardPicker, type CardPickerItem } from '../components/card-picker';
+import {
+  queryFallback,
+  RetryButton,
+  useFocusOnRecovery,
+  type QueryView,
+} from '../components/retry-button';
 import { CardThumb, isHttpsImageUrl } from '../components/card-thumb';
 import { RarityBadge } from '../components/rarity-badge';
 
@@ -104,6 +118,27 @@ function toPickerItem(card: {
   };
 }
 
+/** CH-259 10-3: a malformed or unknown slug is the user's address, not a service failure. */
+function isCardNotFound(code: string | undefined) {
+  return code === 'NOT_FOUND' || code === 'BAD_REQUEST';
+}
+
+/**
+ * CH-259 10-8: after Retry succeeds the retry button is gone and focus falls to body, so move it to
+ * Change. Keyed by history entry so a view change caused by navigation never counts as a recovery
+ * (10-9).
+ */
+function PrefillRecoveryFocus({
+  view,
+  targetRef,
+}: {
+  view: QueryView;
+  targetRef: RefObject<HTMLElement | null>;
+}) {
+  useFocusOnRecovery(view, targetRef);
+  return null;
+}
+
 export const TradePublishPage = observer(function TradePublishPage() {
   const navigate = useNavigate();
   const { locale, session } = useStores();
@@ -114,6 +149,8 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [kind, setKind] = useState<ListingKind>('SELL');
   const [selectedCard, setSelectedCard] = useState<CardPickerItem | null>(null);
   const [changingCard, setChangingCard] = useState(true);
+  const [entryKey, setEntryKey] = useState(locationKey);
+  const [retryRequested, setRetryRequested] = useState(false);
   const [condition, setCondition] = useState<ListingCondition | undefined>();
   const [language, setLanguage] = useState<ListingLanguage | undefined>();
   const [variantNote, setVariantNote] = useState('');
@@ -127,7 +164,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const cardInputRef = useRef<HTMLInputElement | null>(null);
   const changeButtonRef = useRef<HTMLButtonElement | null>(null);
   const focusChangeButtonRef = useRef(false);
-  const appliedPrefillKeyRef = useRef<string | null>(null);
+  const prefillSettledRef = useRef(false);
   const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
@@ -141,13 +178,53 @@ export const TradePublishPage = observer(function TradePublishPage() {
     { enabled: prefillSlug.length > 0, retry: false },
   );
 
-  useEffect(() => {
+  // CH-259 10-2: what the page shows depends on the current address only. Clearing during render
+  // means the previous entry's card is never committed, let alone painted. Text fields stay.
+  if (entryKey !== locationKey) {
+    setEntryKey(locationKey);
+    setRetryRequested(false);
+    setSelectedCard(null);
+    setChangingCard(true);
+  }
+
+  // Each history entry settles its prefill once, including an entry reached again by back or
+  // forward (react-router restores that entry's original key, so the key alone cannot tell visits apart).
+  useLayoutEffect(() => {
+    prefillSettledRef.current = false;
+  }, [locationKey]);
+
+  useLayoutEffect(() => {
     const prefill = prefillQuery.data;
-    if (!prefill || appliedPrefillKeyRef.current === locationKey) return;
-    appliedPrefillKeyRef.current = locationKey;
+    if (!prefill || prefillSettledRef.current) return;
+    prefillSettledRef.current = true;
     setSelectedCard(toPickerItem(prefill));
     setChangingCard(false);
+    setFieldErrors((errors) => ({ ...errors, card: undefined }));
   }, [prefillQuery.data, locationKey]);
+
+  const prefillView = queryFallback(prefillQuery);
+  const prefillErrorCode = prefillQuery.error?.data?.code;
+  // A failed first load that is refetching has no error object; only a Retry the user asked for
+  // keeps the 500 bar, any other refetch (for example returning to a cached failure) shows the skeleton.
+  const prefillFailure: 'notFound' | 'loadFailed' | null =
+    selectedCard || prefillView !== 'error'
+      ? null
+      : prefillQuery.error
+        ? isCardNotFound(prefillErrorCode)
+          ? 'notFound'
+          : 'loadFailed'
+        : retryRequested
+          ? 'loadFailed'
+          : null;
+  // After a successful Retry the card appears one commit after the data does, so hold the view at
+  // 'error' until the card is on screen; otherwise the focus target does not exist yet. Only a Retry
+  // the user asked for can recover, so loading and navigation never move focus (10-9).
+  const recoveryView: QueryView = !retryRequested
+    ? 'ready'
+    : prefillView === 'ready' && prefillQuery.data && !selectedCard
+      ? 'error'
+      : prefillView;
+  const prefillLoading = !selectedCard && prefillFailure === null && prefillView !== 'ready';
 
   useEffect(() => {
     const button = changeButtonRef.current;
@@ -329,8 +406,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
                   >
                     {tt('trade.publish.card')}
                   </label>
-                  {prefillQuery.isLoading && !selectedCard ? (
-                    <div className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3">
+                  {prefillLoading ? (
+                    <div
+                      aria-busy="true"
+                      className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
+                    >
+                      <span role="status" className="sr-only">
+                        {tt('state.loading')}
+                      </span>
                       <div className="aspect-[63/88] w-16 animate-pulse motion-reduce:animate-none rounded-sm bg-neutral-200" />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="h-4 w-1/2 rounded bg-neutral-200" />
@@ -397,20 +480,54 @@ export const TradePublishPage = observer(function TradePublishPage() {
                           setSelectedCard(card);
                           setChangingCard(false);
                           if (card) {
+                            // CH-259 10-6: a card chosen by hand settles this entry; a late
+                            // prefill result must not replace it.
+                            prefillSettledRef.current = true;
                             focusChangeButtonRef.current = true;
                             setFieldErrors((errors) => ({ ...errors, card: undefined }));
                           }
                         }}
                         id="trade-card"
                         ariaInvalid={Boolean(fieldErrors.card)}
-                        ariaDescribedBy={fieldErrors.card ? 'trade-card-error' : undefined}
+                        ariaDescribedBy={
+                          [
+                            prefillFailure === 'notFound' ? 'trade-card-prefill-error' : null,
+                            fieldErrors.card ? 'trade-card-error' : null,
+                          ]
+                            .filter((id) => id !== null)
+                            .join(' ') || undefined
+                        }
                         inputRef={cardInputRef}
                       />
                     </div>
                   )}
-                  {prefillQuery.isError && !selectedCard ? (
-                    <p className="text-xs text-danger">{tt('trade.publish.cardNotFound')}</p>
+                  {prefillFailure === 'notFound' ? (
+                    <p id="trade-card-prefill-error" role="alert" className="text-xs text-danger">
+                      {tt('trade.publish.cardNotFound')}
+                    </p>
                   ) : null}
+                  {prefillFailure === 'loadFailed' ? (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger">
+                      <span key={prefillQuery.errorUpdateCount} role="alert">
+                        {tt('trade.publish.cardLoadFailed')}
+                      </span>
+                      <RetryButton
+                        variant="inline"
+                        retrying={prefillQuery.isFetching}
+                        label={tt('state.retry')}
+                        retryingLabel={tt('state.retrying')}
+                        onRetry={() => {
+                          setRetryRequested(true);
+                          void prefillQuery.refetch();
+                        }}
+                      />
+                    </div>
+                  ) : null}
+                  <PrefillRecoveryFocus
+                    key={locationKey}
+                    view={recoveryView}
+                    targetRef={changeButtonRef}
+                  />
                   {fieldErrors.card ? (
                     <p id="trade-card-error" className="text-xs text-danger">
                       {fieldErrors.card}

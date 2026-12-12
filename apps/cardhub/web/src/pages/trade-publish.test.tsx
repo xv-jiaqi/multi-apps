@@ -1,5 +1,6 @@
 import { APP_ERROR_CODES } from '@repo/shared';
 import type * as Shared from '@repo/shared';
+import { Profiler, useSyncExternalStore } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -26,6 +27,7 @@ if (typeof ResizeObserver === 'undefined') {
 }
 
 const publishHarness = vi.hoisted(() => ({
+  mutate: vi.fn(),
   onError: undefined as
     | ((error: { message: string; data?: { code?: string; appCode?: string } }) => void)
     | undefined,
@@ -49,6 +51,102 @@ const cardNames = vi.hoisted<Record<string, string>>(() => ({
   'aurora-knight': '极光骑士',
   'frost-mage': '霜法师',
 }));
+
+type PrefillOutcome = { kind: 'ok' } | { kind: 'pending' } | { kind: 'error'; code: string };
+
+interface PrefillQueryState {
+  status: 'success' | 'error' | 'pending';
+  fetching: boolean;
+  errorCode: string | null;
+  errorUpdateCount: number;
+  dataUpdatedAt: number;
+}
+
+/**
+ * Stands in for the cards.bySlug query cache: one state per slug, outcome set by the test,
+ * refetch() moves a slug to a pending retry and settle() resolves it with the current outcome.
+ */
+const prefillHarness = vi.hoisted(() => {
+  const listeners = new Set<() => void>();
+  const outcomes = new Map<string, PrefillOutcome>();
+  const states = new Map<string, PrefillQueryState>();
+  const idle: PrefillQueryState = {
+    status: 'pending',
+    fetching: false,
+    errorCode: null,
+    errorUpdateCount: 0,
+    dataUpdatedAt: 0,
+  };
+  const emit = () => listeners.forEach((listener) => listener());
+  function resolve(slug: string, previous: PrefillQueryState | undefined): PrefillQueryState {
+    const outcome = outcomes.get(slug) ?? { kind: 'ok' };
+    const errorUpdateCount = previous?.errorUpdateCount ?? 0;
+    if (outcome.kind === 'pending') {
+      return {
+        status: 'pending',
+        fetching: true,
+        errorCode: null,
+        errorUpdateCount,
+        dataUpdatedAt: 0,
+      };
+    }
+    if (outcome.kind === 'error') {
+      return {
+        status: 'error',
+        fetching: false,
+        errorCode: outcome.code,
+        errorUpdateCount: errorUpdateCount + 1,
+        dataUpdatedAt: 0,
+      };
+    }
+    return {
+      status: 'success',
+      fetching: false,
+      errorCode: null,
+      errorUpdateCount,
+      dataUpdatedAt: 1,
+    };
+  }
+  function read(slug: string): PrefillQueryState {
+    const known = states.get(slug);
+    if (known) return known;
+    const created = resolve(slug, undefined);
+    states.set(slug, created);
+    return created;
+  }
+  return {
+    idle,
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    read,
+    setOutcome(slug: string, outcome: PrefillOutcome) {
+      outcomes.set(slug, outcome);
+    },
+    refetch(slug: string) {
+      const previous = read(slug);
+      states.set(slug, {
+        status: 'pending',
+        fetching: true,
+        errorCode: null,
+        errorUpdateCount: previous.errorUpdateCount,
+        dataUpdatedAt: 0,
+      });
+      emit();
+    },
+    settle(slug: string) {
+      states.set(slug, resolve(slug, states.get(slug)));
+      emit();
+    },
+    reset() {
+      outcomes.clear();
+      states.clear();
+    },
+  };
+});
 
 const schemaHarness = vi.hoisted(() => ({
   failOn: null as null | 'condition' | 'language' | 'currency',
@@ -95,21 +193,39 @@ vi.mock('../lib/trpc', () => ({
     },
     cards: {
       bySlug: {
-        useQuery: (input: { slug: string }, options?: { enabled?: boolean }) =>
-          options?.enabled && input.slug
-            ? {
-                data: {
-                  slug: input.slug,
-                  name: cardNames[input.slug] ?? '极光骑士',
-                  rarity: 'rare',
-                  imageUrl: null,
-                  seriesSlug: 'starter',
-                  seriesTitle: '启程',
-                },
-                isLoading: false,
-                isError: false,
-              }
-            : { data: undefined, isLoading: false, isError: false },
+        useQuery: (input: { slug: string }, options?: { enabled?: boolean }) => {
+          const enabled = Boolean(options?.enabled && input.slug);
+          const state = useSyncExternalStore(prefillHarness.subscribe, () =>
+            enabled ? prefillHarness.read(input.slug) : prefillHarness.idle,
+          );
+          return {
+            data:
+              enabled && state.status === 'success'
+                ? {
+                    slug: input.slug,
+                    name: cardNames[input.slug] ?? '极光骑士',
+                    rarity: 'rare',
+                    imageUrl: null,
+                    seriesSlug: 'starter',
+                    seriesTitle: '启程',
+                  }
+                : undefined,
+            error:
+              state.status === 'error'
+                ? { message: 'query failed', data: { code: state.errorCode } }
+                : null,
+            isError: state.status === 'error',
+            isPending: state.status !== 'success',
+            isLoading: state.status === 'pending' && state.fetching,
+            isFetching: state.fetching,
+            errorUpdateCount: state.errorUpdateCount,
+            dataUpdatedAt: state.dataUpdatedAt,
+            refetch: () => {
+              prefillHarness.refetch(input.slug);
+              return Promise.resolve();
+            },
+          };
+        },
       },
       search: {
         useQuery: (_input: unknown, options?: { enabled?: boolean }) => ({
@@ -130,7 +246,7 @@ vi.mock('../lib/trpc', () => ({
           }) => void;
         }) => {
           publishHarness.onError = options?.onError;
-          return { mutate: vi.fn(), isPending: false };
+          return { mutate: publishHarness.mutate, isPending: false };
         },
       },
     },
@@ -141,6 +257,8 @@ describe('TradePublishPage', () => {
   beforeEach(() => {
     schemaHarness.failOn = null;
     searchHarness.results = [];
+    prefillHarness.reset();
+    publishHarness.mutate.mockClear();
     rootStore.locale.setLocale('zh-CN');
     rootStore.session.signIn('token', { id: 'u1', username: 'alice', role: 'user' });
   });
@@ -590,6 +708,15 @@ describe('TradePublishPage', () => {
           <button type="button" onClick={() => navigate('/trade/new?cardSlug=frost-mage')}>
             go-frost
           </button>
+          <button type="button" onClick={() => navigate('/trade/new?cardSlug=missing-card')}>
+            go-missing
+          </button>
+          <button type="button" onClick={() => navigate('/trade/new?cardSlug=broken-card')}>
+            go-broken
+          </button>
+          <button type="button" onClick={() => navigate('/trade/new')}>
+            go-none
+          </button>
           <button type="button" onClick={() => navigate(-1)}>
             history-back
           </button>
@@ -762,6 +889,292 @@ describe('TradePublishPage', () => {
       await waitFor(() => expect(picker).toHaveFocus());
       await waitOneSecond();
       expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+    });
+    describe('prefill error states (CH-259 §10)', () => {
+      const notFound: PrefillOutcome = { kind: 'error', code: 'NOT_FOUND' };
+      const badRequest: PrefillOutcome = { kind: 'error', code: 'BAD_REQUEST' };
+      const serverError: PrefillOutcome = { kind: 'error', code: 'INTERNAL_SERVER_ERROR' };
+      const NOT_FOUND_TEXT = '找不到这张卡牌，请重新选择';
+      const LOAD_FAILED_TEXT = '卡牌加载失败，服务暂时没有响应';
+
+      function renderHistory(path: string, commits: string[] = []) {
+        return render(
+          <MemoryRouter initialEntries={[path]}>
+            <HistoryControls />
+            <Profiler
+              id="page"
+              onRender={() => {
+                commits.push(document.body.textContent ?? '');
+              }}
+            >
+              <TradePublishPage />
+            </Profiler>
+          </MemoryRouter>,
+        );
+      }
+
+      async function pickFrost(user: ReturnType<typeof userEvent.setup>) {
+        await user.type(screen.getByRole('combobox', { name: '卡牌' }), '霜');
+        await user.click(await screen.findByRole('option', { name: /霜法师/ }));
+      }
+
+      it('shows the not-found alert with a usable search box and no retry for NOT_FOUND', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('missing-card', notFound);
+        searchHarness.results = [frost];
+        renderPage('/trade/new?cardSlug=missing-card');
+
+        const alert = screen.getByText(NOT_FOUND_TEXT);
+        expect(alert).toHaveAttribute('role', 'alert');
+        expect(alert).toHaveAttribute('id', 'trade-card-prefill-error');
+        expect(screen.queryByRole('button', { name: /重试/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        const picker = screen.getByRole('combobox', { name: '卡牌' });
+        expect(picker).toHaveAccessibleDescription(NOT_FOUND_TEXT);
+        expect(picker).not.toHaveAttribute('aria-invalid', 'true');
+
+        await pickFrost(user);
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        expect(screen.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument();
+      });
+
+      it('treats BAD_REQUEST like not found and offers no retry', () => {
+        prefillHarness.setOutcome('missing-card', badRequest);
+        renderPage('/trade/new?cardSlug=missing-card');
+        expect(screen.getByText(NOT_FOUND_TEXT)).toHaveAttribute('role', 'alert');
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /重试/ })).not.toBeInTheDocument();
+      });
+
+      it('shows a separate load-failed alert with Retry for a server error and keeps search usable', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('broken-card', serverError);
+        searchHarness.results = [frost];
+        renderPage('/trade/new?cardSlug=broken-card');
+
+        const alert = screen.getByText(LOAD_FAILED_TEXT);
+        expect(alert).toHaveAttribute('role', 'alert');
+        expect(screen.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument();
+        const retry = screen.getByRole('button', { name: '重试' });
+        expect(alert).not.toContainElement(retry);
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+
+        await pickFrost(user);
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+      });
+
+      it('treats an error without a known code as a load failure', () => {
+        prefillHarness.setOutcome('broken-card', { kind: 'error', code: 'TIMEOUT' });
+        renderPage('/trade/new?cardSlug=broken-card');
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '重试' })).toBeInTheDocument();
+      });
+
+      it('shows an aria-busy skeleton with a status message while the card loads', () => {
+        prefillHarness.setOutcome('slow-card', { kind: 'pending' });
+        renderPage('/trade/new?cardSlug=slow-card');
+        expect(screen.getByRole('status')).toHaveTextContent('加载中…');
+        expect(document.querySelector('[aria-busy="true"]')).toContainElement(
+          screen.getByRole('status'),
+        );
+        expect(screen.queryByRole('combobox', { name: '卡牌' })).not.toBeInTheDocument();
+
+        prefillHarness.setOutcome('slow-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('slow-card'));
+        expect(screen.getByRole('button', { name: '更换' })).toBeInTheDocument();
+        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+      });
+
+      it('keeps the error bar and search box while Retry fails again, then announces it anew', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderPage('/trade/new?cardSlug=broken-card');
+        const firstAlert = screen.getByText(LOAD_FAILED_TEXT);
+
+        await user.click(screen.getByRole('button', { name: '重试' }));
+        const retrying = screen.getByRole('button', { name: '重试中…' });
+        expect(retrying).toHaveAttribute('aria-disabled', 'true');
+        expect(retrying).toHaveAttribute('aria-busy', 'true');
+        expect(retrying).not.toBeDisabled();
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+
+        act(() => prefillHarness.settle('broken-card'));
+        const again = screen.getByRole('button', { name: '重试' });
+        expect(again).toBe(retrying);
+        expect(again).toHaveFocus();
+        expect(again).not.toHaveAttribute('aria-disabled');
+        expect(screen.getByText(LOAD_FAILED_TEXT)).not.toBe(firstAlert);
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toHaveAttribute('role', 'alert');
+      });
+
+      it('prefills and moves focus to Change when Retry succeeds, without refilling after Change', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderPage('/trade/new?cardSlug=broken-card');
+        await user.click(screen.getByRole('button', { name: '重试' }));
+        prefillHarness.setOutcome('broken-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('broken-card'));
+
+        const change = screen.getByRole('button', { name: '更换' });
+        expect(change).toHaveAccessibleDescription('极光骑士');
+        expect(change).toHaveFocus();
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /重试/ })).not.toBeInTheDocument();
+
+        await user.click(change);
+        await waitFor(() => expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus());
+        await waitOneSecond();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+      });
+
+      it('does not overwrite a card picked by hand when a late Retry succeeds', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderPage('/trade/new?cardSlug=broken-card');
+        await user.click(screen.getByRole('button', { name: '重试' }));
+        await pickFrost(user);
+        expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+
+        prefillHarness.setOutcome('broken-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('broken-card'));
+        const change = screen.getByRole('button', { name: '更换' });
+        expect(change).toHaveAccessibleDescription('霜法师');
+        expect(change).toHaveFocus();
+        expect(screen.queryByText('极光骑士')).not.toBeInTheDocument();
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+      });
+
+      it('shows what the address says at every step of A (ok) -> B (404) -> back -> forward', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('missing-card', notFound);
+        const commits: string[] = [];
+        renderHistory('/trade/new?cardSlug=aurora-knight', commits);
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        await user.type(screen.getByRole('textbox', { name: /价格/ }), '12');
+
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'go-missing' }));
+        expect(commits.length).toBeGreaterThan(0);
+        expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(screen.getByText(NOT_FOUND_TEXT)).toHaveAttribute('role', 'alert');
+        expect(screen.getByRole('textbox', { name: /价格/ })).toHaveValue('12');
+
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(screen.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument();
+
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'history-forward' }));
+        expect(commits.length).toBeGreaterThan(0);
+        expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(screen.getByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        expect(screen.getByRole('textbox', { name: /价格/ })).toHaveValue('12');
+
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        await user.click(await screen.findByRole('button', { name: '更换' }));
+        await waitFor(() => expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus());
+        await waitOneSecond();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+      });
+
+      it('swaps the card for the load-failed bar and back across A (ok) -> B (500) -> back -> forward', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('broken-card', serverError);
+        const commits: string[] = [];
+        renderHistory('/trade/new?cardSlug=aurora-knight', commits);
+        await screen.findByRole('button', { name: '更换' });
+
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'go-broken' }));
+        expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '重试' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '更换' })).not.toHaveFocus();
+
+        await user.click(screen.getByRole('button', { name: 'history-forward' }));
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+      });
+
+      it('clears the card on an entry without cardSlug, including one picked by hand', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        const commits: string[] = [];
+        renderHistory('/trade/new?cardSlug=aurora-knight', commits);
+        await screen.findByRole('button', { name: '更换' });
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'go-none' }));
+        expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+
+        await pickFrost(user);
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'go-none' }));
+        expect(commits.some((text) => text.includes('霜法师'))).toBe(false);
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+      });
+
+      it('does not submit with the previous entry card and keeps Publish enabled', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('missing-card', notFound);
+        renderHistory('/trade/new?cardSlug=aurora-knight');
+        await screen.findByRole('button', { name: '更换' });
+        await user.click(screen.getByRole('button', { name: 'go-missing' }));
+        await user.type(screen.getByRole('textbox', { name: /联系方式/ }), '微信 abc123');
+
+        const publish = screen.getByRole('button', { name: '发布意向' });
+        expect(publish).not.toBeDisabled();
+        await user.click(publish);
+        expect(publishHarness.mutate).not.toHaveBeenCalled();
+        expect(screen.getByText('请选择一张卡牌')).toBeInTheDocument();
+        expect(screen.getByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
+      });
+
+      it('uses the English copy for not found, load failed and retrying', async () => {
+        const user = userEvent.setup();
+        rootStore.locale.setLocale('en-US');
+        prefillHarness.setOutcome('missing-card', notFound);
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderHistory('/trade/new?cardSlug=missing-card');
+        expect(screen.getByText("Couldn't find that card. Pick another one.")).toHaveAttribute(
+          'role',
+          'alert',
+        );
+        expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'go-broken' }));
+        expect(
+          screen.getByText("Couldn't load this card. The service isn't responding."),
+        ).toHaveAttribute('role', 'alert');
+        await user.click(screen.getByRole('button', { name: 'Retry' }));
+        expect(screen.getByRole('button', { name: 'Retrying…' })).toHaveAttribute(
+          'aria-disabled',
+          'true',
+        );
+      });
     });
   });
 
