@@ -1,0 +1,30 @@
+a8316dd0 CPU x6 production build; stale = rAF frames after URL change showing previous entry
+  push404            runs=5 runs_with_stale=5 stale_frames=12
+  back_404_to_A      runs=5 runs_with_stale=0 stale_frames=0
+  forward_A_to_404   runs=5 runs_with_stale=0 stale_frames=0
+  push500            runs=5 runs_with_stale=5 stale_frames=12
+  back_500_to_A      runs=5 runs_with_stale=0 stale_frames=0
+  forward_A_to_500   runs=5 runs_with_stale=0 stale_frames=0
+  push_ok_B          runs=5 runs_with_stale=5 stale_frames=12
+  back_B_to_A        runs=5 runs_with_stale=0 stale_frames=0
+  push_none          runs=5 runs_with_stale=5 stale_frames=10
+fix CPU x6 production build; stale = rAF frames after URL change showing previous entry
+  push404            runs=5 runs_with_stale=0 stale_frames=0
+  back_404_to_A      runs=5 runs_with_stale=0 stale_frames=0
+  forward_A_to_404   runs=5 runs_with_stale=0 stale_frames=0
+  push500            runs=5 runs_with_stale=0 stale_frames=0
+  back_500_to_A      runs=5 runs_with_stale=0 stale_frames=0
+  forward_A_to_500   runs=5 runs_with_stale=0 stale_frames=0
+  push_ok_B          runs=5 runs_with_stale=0 stale_frames=0
+  back_B_to_A        runs=5 runs_with_stale=0 stale_frames=0
+  push_none          runs=5 runs_with_stale=0 stale_frames=0
+exp-no-transition CPU x6 production build; stale = rAF frames after URL change showing previous entry
+  push404            runs=2 runs_with_stale=0 stale_frames=0
+  back_404_to_A      runs=2 runs_with_stale=0 stale_frames=0
+  forward_A_to_404   runs=2 runs_with_stale=0 stale_frames=0
+  push500            runs=2 runs_with_stale=0 stale_frames=0
+  back_500_to_A      runs=2 runs_with_stale=0 stale_frames=0
+  forward_A_to_500   runs=2 runs_with_stale=0 stale_frames=0
+  push_ok_B          runs=2 runs_with_stale=0 stale_frames=0
+  back_B_to_A        runs=2 runs_with_stale=0 stale_frames=0
+  push_none          runs=2 runs_with_stale=0 stale_frames=0
