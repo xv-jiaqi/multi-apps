@@ -1,0 +1,10 @@
+s15 [True, True, True, True]
+s20 [True, True, True, True]
+s21 [True, True, True, True]
+s22 [True, True, True, True]
+s22m [True, True, True, True]
+kbd [True, True, True, True]
+s17 1440 zh True True True frames 78 0 60 0
+s17 1440 en True True True frames 76 0 61 0
+s17 375 zh True True True frames 78 0 62 0
+s17 375 en True True True frames 78 0 60 0

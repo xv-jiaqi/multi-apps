@@ -1,0 +1,56 @@
+r56f8568d push404 0 frames 193 stale 0 oldcard 0 [['skel', 31.3, 52], ['404', 965.0, 141]]
+r56f8568d back_404_to_A 0 frames 142 stale 0 oldcard 0 [['card:极光骑士', 40.7, 142]]
+r56f8568d forward_A_to_404 0 frames 188 stale 0 oldcard 0 [['skel', 45.1, 48], ['404', 895.6, 140]]
+r56f8568d push500 0 frames 191 stale 0 oldcard 0 [['skel', 20.4, 49], ['500', 966.8, 142]]
+r56f8568d back_500_to_A 0 frames 143 stale 0 oldcard 0 [['card:极光骑士', 30.6, 143]]
+r56f8568d forward_A_to_500 0 frames 188 stale 0 oldcard 0 [['skel', 40.7, 48], ['500', 877.0, 140]]
+r56f8568d push_ok_B 0 frames 190 stale 0 oldcard 0 [['skel', 37.1, 51], ['card:霜法师', 954.4, 139]]
+r56f8568d back_B_to_A 0 frames 143 stale 0 oldcard 0 [['card:极光骑士', 37.8, 143]]
+r56f8568d push_none 0 frames 146 stale 0 oldcard 0 [['search', 21.3, 146]]
+r56f8568d push404 1 frames 192 stale 0 oldcard 0 [['skel', 27.3, 53], ['404', 927.5, 139]]
+r56f8568d back_404_to_A 1 frames 142 stale 0 oldcard 0 [['card:极光骑士', 32.6, 142]]
+r56f8568d forward_A_to_404 1 frames 188 stale 0 oldcard 0 [['skel', 36.6, 49], ['404', 878.8, 139]]
+r56f8568d push500 1 frames 195 stale 0 oldcard 0 [['skel', 26.6, 53], ['500', 920.7, 142]]
+r56f8568d back_500_to_A 1 frames 143 stale 0 oldcard 0 [['card:极光骑士', 49.8, 143]]
+r56f8568d forward_A_to_500 1 frames 184 stale 0 oldcard 0 [['skel', 43.5, 41], ['500', 918.5, 143]]
+r56f8568d push_ok_B 1 frames 192 stale 0 oldcard 0 [['skel', 27.2, 54], ['card:霜法师', 938.4, 138]]
+r56f8568d back_B_to_A 1 frames 145 stale 0 oldcard 0 [['card:极光骑士', 61.6, 145]]
+r56f8568d push_none 1 frames 146 stale 0 oldcard 0 [['search', 29.9, 146]]
+r56f8568d push404 2 frames 194 stale 0 oldcard 0 [['skel', 22.0, 53], ['404', 912.6, 141]]
+r56f8568d back_404_to_A 2 frames 143 stale 0 oldcard 0 [['card:极光骑士', 50.7, 143]]
+r56f8568d forward_A_to_404 2 frames 190 stale 0 oldcard 0 [['skel', 52.0, 49], ['404', 902.6, 141]]
+r56f8568d push500 2 frames 190 stale 0 oldcard 0 [['skel', 24.6, 53], ['500', 925.1, 137]]
+r56f8568d back_500_to_A 2 frames 143 stale 0 oldcard 0 [['card:极光骑士', 45.9, 143]]
+r56f8568d forward_A_to_500 2 frames 194 stale 0 oldcard 0 [['skel', 36.4, 51], ['500', 919.7, 143]]
+r56f8568d push_ok_B 2 frames 193 stale 0 oldcard 0 [['skel', 32.1, 49], ['card:霜法师', 957.5, 144]]
+r56f8568d back_B_to_A 2 frames 143 stale 0 oldcard 0 [['card:极光骑士', 46.1, 143]]
+r56f8568d push_none 2 frames 145 stale 0 oldcard 0 [['search', 26.3, 145]]
+r56f8568d push404 3 frames 195 stale 0 oldcard 0 [['skel', 27.0, 53], ['404', 928.0, 142]]
+r56f8568d back_404_to_A 3 frames 144 stale 0 oldcard 0 [['card:极光骑士', 105.0, 144]]
+r56f8568d forward_A_to_404 3 frames 191 stale 0 oldcard 0 [['skel', 64.6, 50], ['404', 915.5, 141]]
+r56f8568d push500 3 frames 188 stale 0 oldcard 0 [['skel', 24.5, 51], ['500', 937.9, 137]]
+r56f8568d back_500_to_A 3 frames 143 stale 0 oldcard 0 [['card:极光骑士', 46.1, 143]]
+r56f8568d forward_A_to_500 3 frames 191 stale 0 oldcard 0 [['skel', 43.7, 51], ['500', 922.8, 140]]
+r56f8568d push_ok_B 3 frames 196 stale 0 oldcard 0 [['skel', 23.7, 54], ['card:霜法师', 949.9, 142]]
+r56f8568d back_B_to_A 3 frames 143 stale 0 oldcard 0 [['card:极光骑士', 43.6, 143]]
+r56f8568d push_none 3 frames 145 stale 0 oldcard 0 [['search', 47.8, 145]]
+r56f8568d push404 4 frames 193 stale 0 oldcard 0 [['skel', 26.7, 54], ['404', 931.5, 139]]
+r56f8568d back_404_to_A 4 frames 144 stale 0 oldcard 0 [['card:极光骑士', 46.8, 144]]
+r56f8568d forward_A_to_404 4 frames 191 stale 0 oldcard 0 [['skel', 41.3, 50], ['404', 886.8, 141]]
+r56f8568d push500 4 frames 190 stale 0 oldcard 0 [['skel', 32.4, 51], ['500', 977.5, 139]]
+r56f8568d back_500_to_A 4 frames 143 stale 0 oldcard 0 [['card:极光骑士', 60.6, 143]]
+r56f8568d forward_A_to_500 4 frames 191 stale 0 oldcard 0 [['skel', 36.9, 51], ['500', 887.5, 140]]
+r56f8568d push_ok_B 4 frames 189 stale 0 oldcard 0 [['skel', 22.5, 51], ['card:霜法师', 932.6, 138]]
+r56f8568d back_B_to_A 4 frames 142 stale 0 oldcard 0 [['card:极光骑士', 41.5, 142]]
+r56f8568d push_none 4 frames 145 stale 0 oldcard 0 [['search', 30.2, 145]]
+unmocked [] writes []
+SUMMARY r56f8568d rate 6
+  push404            runs=5 runs_with_stale=0 stale_frames=0 total_frames=967
+  back_404_to_A      runs=5 runs_with_stale=0 stale_frames=0 total_frames=715
+  forward_A_to_404   runs=5 runs_with_stale=0 stale_frames=0 total_frames=948
+  push500            runs=5 runs_with_stale=0 stale_frames=0 total_frames=954
+  back_500_to_A      runs=5 runs_with_stale=0 stale_frames=0 total_frames=715
+  forward_A_to_500   runs=5 runs_with_stale=0 stale_frames=0 total_frames=948
+  push_ok_B          runs=5 runs_with_stale=0 stale_frames=0 total_frames=960
+  back_B_to_A        runs=5 runs_with_stale=0 stale_frames=0 total_frames=716
+  push_none          runs=5 runs_with_stale=0 stale_frames=0 total_frames=727

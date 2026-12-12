@@ -1,0 +1,9 @@
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 zh loggedin light
+open 5259 375 en loggedin light
+after [True, True, True, True]
+  {"w": 1440, "lang": "zh", "mode": "mouse", "after300": {"s": {"group": 0, "input": true}, "active": "trade-card"}, "after1s": {"s": {"group": 0, "input": true}, "active": "trade-card", "fv": true}, "repick": {"tag": "BUTTON", "id": "", "text": "更换", "fv": false, "pointer": true, "shadow": "none", "group": 1}, "unmocked": [], "writes": []}
+  {"w": 1440, "lang": "en", "mode": "mouse", "after300": {"s": {"group": 0, "input": true}, "active": "trade-card"}, "after1s": {"s": {"group": 0, "input": true}, "active": "trade-card", "fv": true}, "repick": {"tag": "BUTTON", "id": "", "text": "Change", "fv": false, "pointer": true, "shadow": "none", "group": 1}, "unmocked": [], "writes": []}
+  {"w": 375, "lang": "zh", "mode": "touch", "after300": {"s": {"group": 0, "input": true}, "active": "trade-card"}, "after1s": {"s": {"group": 0, "input": true}, "active": "trade-card", "fv": true}, "repick": {"tag": "BUTTON", "id": "", "text": "更换", "fv": false, "pointer": true, "shadow": "none", "group": 1}, "unmocked": [], "writes": []}
+  {"w": 375, "lang": "en", "mode": "touch", "after300": {"s": {"group": 0, "input": true}, "active": "trade-card"}, "after1s": {"s": {"group": 0, "input": true}, "active": "trade-card", "fv": true}, "repick": {"tag": "BUTTON", "id": "", "text": "Change", "fv": false, "pointer": true, "shadow": "none", "group": 1}, "unmocked": [], "writes": []}

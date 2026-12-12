@@ -1,0 +1,8 @@
+Browser regression on PR #353 head 56f8568d99f952a80a5e59f61c057c365cbefe0c (local vite dev :5259 vs main 7596c862 :5260; production vite preview :5396 for frames; tRPC faked; no staging, no DB)
+259-1..14 (part1, part2):
+  axe: 12/12 cells (signed-in/banned/anon x 375/1440 x zh/en) head 0 violations; main page-has-heading-one:1
+  pixel diff head vs main: identical 24/24; h1 style 24px/24px/600/-0.6px
+  keyboard/pointer/touch picks, loop, prefill [True,True,True,True]; scroll-margin 4/4 hitSelf; screen reader: button 更换/Change described by 极光骑士, live regions 1->1; CH-250 regression [True, True]
+Item 22 (part3b, part4): prefill then Change 4/4 cells; history combos 8/8 back_ok/fwd_ok True
+259-15..24 (part5): s15, s20, s21, s22, s22m, kbd all [True x4]; s17 4 cells True, old-card frames 0 after first DOM commit, writes []; axe 404/500/retrying 0 violations; overflow false in all cells
+Frames (production build, CPU x6, 5 runs each, from URL change): push404, push500, push_ok_B, push_none, back/forward: 0 stale frames in all runs. push404 first frame = skeleton; push_none first frame = empty search box (no skeleton).
