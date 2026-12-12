@@ -1293,6 +1293,74 @@ describe('TradePublishPage', () => {
         }
       });
 
+      it('ignores a submit made while the next entry is still pending, so the previous card is not published (CH-259 10-2)', async () => {
+        prefillHarness.setOutcome('missing-card', notFound);
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new?cardSlug=aurora-knight'],
+        });
+        render(<RouterProvider router={router} />);
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        fireEvent.change(screen.getByRole('textbox', { name: /联系方式/ }), {
+          target: { value: '微信 abc123' },
+        });
+        const form = screen.getByRole('button', { name: '发布意向' }).closest('form');
+        expect(form).not.toBeNull();
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate('/trade/new?cardSlug=missing-card');
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('?cardSlug=missing-card');
+          expect(document.body.textContent ?? '').not.toContain('极光骑士');
+          if (form) fireEvent.submit(form);
+          expect(publishHarness.mutate).not.toHaveBeenCalled();
+          expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+
+        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        if (form) fireEvent.submit(form);
+        expect(publishHarness.mutate).not.toHaveBeenCalled();
+        expect(await screen.findByText('请选择一张卡牌')).toBeInTheDocument();
+      });
+
+      it('shows the empty search box, not a skeleton or the old card, while a navigation to an entry without cardSlug is pending (CH-259 10-2)', async () => {
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new?cardSlug=aurora-knight'],
+        });
+        render(<RouterProvider router={router} />);
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate('/trade/new');
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('');
+          expect(document.body.textContent ?? '').not.toContain('极光骑士');
+          expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+          expect(document.querySelector('[aria-busy="true"]')).toBeNull();
+          expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+      });
+
       it('uses the English copy for not found, load failed and retrying', async () => {
         const user = userEvent.setup();
         rootStore.locale.setLocale('en-US');

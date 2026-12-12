@@ -149,21 +149,36 @@ function PrefillRecoveryFocus({
 }
 
 /**
+ * Depends on react-router's UNSAFE_DataRouterContext (public export, UNSAFE_ prefix, resolved
+ * 7.18.7) to read router.state.location and subscribe to address changes. After a react-router
+ * upgrade, rerun the sentinel test 'never shows the previous entry under the new address while
+ * the router transition is pending (CH-259 10-2)' in trade-publish.test.tsx: it fails when this
+ * hook stops seeing the pending navigation.
+ *
  * CH-259 10-2: the router commits a new location inside startTransition, so the address changes
  * before React renders the new entry and the previous card stays painted until that transition
  * commits. The router notifies its subscribers synchronously when the address changes; reading it
  * through useSyncExternalStore makes this page re-render synchronously (store updates never join a
  * transition), so it can stop showing the previous entry before the next paint.
  */
-function useNavigationPending({ pathname, key }: { pathname: string; key: string }) {
+type PendingNavigation = 'none' | 'withCardSlug' | 'withoutCardSlug';
+
+function useNavigationPending({
+  pathname,
+  key,
+}: {
+  pathname: string;
+  key: string;
+}): PendingNavigation {
   const router = useContext(UNSAFE_DataRouterContext)?.router;
   const subscribe = useCallback(
     (onChange: () => void) => (router ? router.subscribe(() => onChange()) : () => {}),
     [router],
   );
-  return useSyncExternalStore(subscribe, () => {
+  return useSyncExternalStore(subscribe, (): PendingNavigation => {
     const next = router?.state.location;
-    return next !== undefined && next.pathname === pathname && next.key !== key;
+    if (next === undefined || next.pathname !== pathname || next.key === key) return 'none';
+    return new URLSearchParams(next.search).get('cardSlug') ? 'withCardSlug' : 'withoutCardSlug';
   });
 }
 
@@ -172,7 +187,8 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const { locale, session } = useStores();
   const [searchParams] = useSearchParams();
   const { key: locationKey, pathname } = useLocation();
-  const navigationPending = useNavigationPending({ pathname, key: locationKey });
+  const pendingNavigation = useNavigationPending({ pathname, key: locationKey });
+  const navigationPending = pendingNavigation !== 'none';
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [kind, setKind] = useState<ListingKind>('SELL');
@@ -255,8 +271,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
       : prefillView;
   // While the next entry is still in the router's transition, show the skeleton instead of the
   // previous entry's card or error (10-2, 259-17).
+  // An entry without cardSlug has nothing to load, so it shows the empty search box instead.
   const prefillLoading =
-    navigationPending || (!selectedCard && prefillFailure === null && prefillView !== 'ready');
+    pendingNavigation === 'withCardSlug' ||
+    (!navigationPending && !selectedCard && prefillFailure === null && prefillView !== 'ready');
 
   useEffect(() => {
     const button = changeButtonRef.current;
@@ -330,6 +348,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError(null);
+    // While the router's transition is pending, the page shows a skeleton and selectedCard may still
+    // be the previous entry's card, so a submit must not publish it. Nothing is shown or changed.
+    if (navigationPending) return;
     const errors: FieldErrors = {};
     if (!selectedCard) errors.card = tt('trade.publish.error.cardRequired');
     if (price.trim() && !Number.isFinite(Number(price.trim())))
@@ -452,7 +473,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         <div className="h-3 w-2/3 rounded bg-neutral-200" />
                       </div>
                     </div>
-                  ) : selectedCard && !changingCard ? (
+                  ) : selectedCard && !changingCard && !navigationPending ? (
                     <div
                       className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
                       role="group"
