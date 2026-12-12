@@ -1153,6 +1153,77 @@ describe('TradePublishPage', () => {
         expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
       });
 
+      it('clears the card-required error when the first prefill arrives and keeps the other field errors (CH-259 10-10)', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('slow-card', { kind: 'pending' });
+        renderPage('/trade/new?cardSlug=slow-card');
+        await user.type(screen.getByRole('textbox', { name: /价格/ }), 'abc');
+        await user.click(screen.getByRole('button', { name: '发布意向' }));
+        expect(await screen.findByText('请选择一张卡牌')).toHaveAttribute('id', 'trade-card-error');
+        const priceError = document.getElementById('trade-price-error')?.textContent;
+        expect(priceError).toBeTruthy();
+        const contactError = screen.getByText('联系方式需要 2–200 个字');
+        expect(contactError).toBeInTheDocument();
+
+        prefillHarness.setOutcome('slow-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('slow-card'));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+        expect(document.querySelector('#trade-card-error')).toBeNull();
+        expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+        expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+      });
+
+      it('clears the card-required error when Retry succeeds after a 500 and keeps the other field errors (CH-259 10-10)', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderPage('/trade/new?cardSlug=broken-card');
+        expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
+        await user.type(screen.getByRole('textbox', { name: /价格/ }), 'abc');
+        await user.click(screen.getByRole('button', { name: '发布意向' }));
+        expect(await screen.findByText('请选择一张卡牌')).toHaveAttribute('id', 'trade-card-error');
+        const priceError = document.getElementById('trade-price-error')?.textContent;
+        expect(priceError).toBeTruthy();
+        expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: '重试' }));
+        prefillHarness.setOutcome('broken-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('broken-card'));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(screen.queryByText(LOAD_FAILED_TEXT)).not.toBeInTheDocument();
+        expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+        expect(document.querySelector('#trade-card-error')).toBeNull();
+        expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+        expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+      });
+
+      it('clears the card-required error shown on the 404 entry when going back to A prefills again (CH-259 259-18)', async () => {
+        const user = userEvent.setup();
+        prefillHarness.setOutcome('missing-card', notFound);
+        renderHistory('/trade/new?cardSlug=aurora-knight');
+        await screen.findByRole('button', { name: '更换' });
+        await user.click(screen.getByRole('button', { name: 'go-missing' }));
+        expect(screen.getByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        await user.type(screen.getByRole('textbox', { name: /价格/ }), 'abc');
+        await user.click(screen.getByRole('button', { name: '发布意向' }));
+        expect(await screen.findByText('请选择一张卡牌')).toHaveAttribute('id', 'trade-card-error');
+        const priceError = document.getElementById('trade-price-error')?.textContent;
+        expect(priceError).toBeTruthy();
+
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(screen.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument();
+        expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument();
+        expect(document.querySelector('#trade-card-error')).toBeNull();
+        expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+      });
+
       it('uses the English copy for not found, load failed and retrying', async () => {
         const user = userEvent.setup();
         rootStore.locale.setLocale('en-US');
