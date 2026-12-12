@@ -1,12 +1,28 @@
 import { observer } from 'mobx-react-lite';
-import { forwardRef, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import {
+  forwardRef,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type RefObject,
+} from 'react';
+import {
+  Link,
+  UNSAFE_DataRouterContext,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router';
 import {
   Button,
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
   Input,
   Select,
   SelectContent,
@@ -39,6 +55,12 @@ import { BannedNotice } from '../components/banned-notice';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
 import { CardPicker, type CardPickerItem } from '../components/card-picker';
+import {
+  queryFallback,
+  RetryButton,
+  useFocusOnRecovery,
+  type QueryView,
+} from '../components/retry-button';
 import { CardThumb, isHttpsImageUrl } from '../components/card-thumb';
 import { RarityBadge } from '../components/rarity-badge';
 
@@ -105,15 +127,75 @@ function toPickerItem(card: {
   };
 }
 
+/** CH-259 10-3: a malformed or unknown slug is the user's address, not a service failure. */
+function isCardNotFound(code: string | undefined) {
+  return code === 'NOT_FOUND' || code === 'BAD_REQUEST';
+}
+
+/**
+ * CH-259 10-8: after Retry succeeds the retry button is gone and focus falls to body, so move it to
+ * Change. Keyed by history entry so a view change caused by navigation never counts as a recovery
+ * (10-9).
+ */
+function PrefillRecoveryFocus({
+  view,
+  targetRef,
+}: {
+  view: QueryView;
+  targetRef: RefObject<HTMLElement | null>;
+}) {
+  useFocusOnRecovery(view, targetRef);
+  return null;
+}
+
+/**
+ * Depends on react-router's UNSAFE_DataRouterContext (public export, UNSAFE_ prefix, resolved
+ * 7.18.7) to read router.state.location and subscribe to address changes. After a react-router
+ * upgrade, rerun the sentinel test 'never shows the previous entry under the new address while
+ * the router transition is pending (CH-259 10-2)' in trade-publish.test.tsx: it fails when this
+ * hook stops seeing the pending navigation.
+ *
+ * CH-259 10-2: the router commits a new location inside startTransition, so the address changes
+ * before React renders the new entry and the previous card stays painted until that transition
+ * commits. The router notifies its subscribers synchronously when the address changes; reading it
+ * through useSyncExternalStore makes this page re-render synchronously (store updates never join a
+ * transition), so it can stop showing the previous entry before the next paint.
+ */
+type PendingNavigation = 'none' | 'withCardSlug' | 'withoutCardSlug';
+
+function useNavigationPending({
+  pathname,
+  key,
+}: {
+  pathname: string;
+  key: string;
+}): PendingNavigation {
+  const router = useContext(UNSAFE_DataRouterContext)?.router;
+  const subscribe = useCallback(
+    (onChange: () => void) => (router ? router.subscribe(() => onChange()) : () => {}),
+    [router],
+  );
+  return useSyncExternalStore(subscribe, (): PendingNavigation => {
+    const next = router?.state.location;
+    if (next === undefined || next.pathname !== pathname || next.key === key) return 'none';
+    return new URLSearchParams(next.search).get('cardSlug') ? 'withCardSlug' : 'withoutCardSlug';
+  });
+}
+
 export const TradePublishPage = observer(function TradePublishPage() {
   const navigate = useNavigate();
   const { locale, session } = useStores();
   const [searchParams] = useSearchParams();
+  const { key: locationKey, pathname } = useLocation();
+  const pendingNavigation = useNavigationPending({ pathname, key: locationKey });
+  const navigationPending = pendingNavigation !== 'none';
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [kind, setKind] = useState<ListingKind>('SELL');
   const [selectedCard, setSelectedCard] = useState<CardPickerItem | null>(null);
   const [changingCard, setChangingCard] = useState(true);
+  const [entryKey, setEntryKey] = useState(locationKey);
+  const [retryRequested, setRetryRequested] = useState(false);
   const [condition, setCondition] = useState<ListingCondition | undefined>();
   const [language, setLanguage] = useState<ListingLanguage | undefined>();
   const [variantNote, setVariantNote] = useState('');
@@ -125,6 +207,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const cardInputRef = useRef<HTMLInputElement | null>(null);
+  const changeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const focusChangeButtonRef = useRef(false);
+  const prefillSettledRef = useRef(false);
+  const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
   const priceRef = useRef<HTMLInputElement | null>(null);
@@ -137,12 +223,66 @@ export const TradePublishPage = observer(function TradePublishPage() {
     { enabled: prefillSlug.length > 0, retry: false },
   );
 
+  // CH-259 10-2: what the page shows depends on the current address only. Clearing during render
+  // means the previous entry's card is never committed, let alone painted. Text fields stay.
+  if (entryKey !== locationKey) {
+    setEntryKey(locationKey);
+    setRetryRequested(false);
+    setSelectedCard(null);
+    setChangingCard(true);
+  }
+
+  // Each history entry settles its prefill once, including an entry reached again by back or
+  // forward (react-router restores that entry's original key, so the key alone cannot tell visits apart).
+  useLayoutEffect(() => {
+    prefillSettledRef.current = false;
+  }, [locationKey]);
+
+  useLayoutEffect(() => {
+    const prefill = prefillQuery.data;
+    if (!prefill || prefillSettledRef.current) return;
+    prefillSettledRef.current = true;
+    setSelectedCard(toPickerItem(prefill));
+    setChangingCard(false);
+    setFieldErrors((errors) => ({ ...errors, card: undefined }));
+  }, [prefillQuery.data, locationKey]);
+
+  const prefillView = queryFallback(prefillQuery);
+  const prefillErrorCode = prefillQuery.error?.data?.code;
+  // A failed first load that is refetching has no error object; only a Retry the user asked for
+  // keeps the 500 bar, any other refetch (for example returning to a cached failure) shows the skeleton.
+  const prefillFailure: 'notFound' | 'loadFailed' | null =
+    navigationPending || selectedCard || prefillView !== 'error'
+      ? null
+      : prefillQuery.error
+        ? isCardNotFound(prefillErrorCode)
+          ? 'notFound'
+          : 'loadFailed'
+        : retryRequested
+          ? 'loadFailed'
+          : null;
+  // After a successful Retry the card appears one commit after the data does, so hold the view at
+  // 'error' until the card is on screen; otherwise the focus target does not exist yet. Only a Retry
+  // the user asked for can recover, so loading and navigation never move focus (10-9).
+  const recoveryView: QueryView = !retryRequested
+    ? 'ready'
+    : prefillView === 'ready' && prefillQuery.data && !selectedCard
+      ? 'error'
+      : prefillView;
+  // While the next entry is still in the router's transition, show the skeleton instead of the
+  // previous entry's card or error (10-2, 259-17).
+  // An entry without cardSlug has nothing to load, so it shows the empty search box instead.
+  const prefillLoading =
+    pendingNavigation === 'withCardSlug' ||
+    (!navigationPending && !selectedCard && prefillFailure === null && prefillView !== 'ready');
+
   useEffect(() => {
-    if (prefillQuery.data && !selectedCard) {
-      setSelectedCard(toPickerItem(prefillQuery.data));
-      setChangingCard(false);
-    }
-  }, [prefillQuery.data, selectedCard]);
+    const button = changeButtonRef.current;
+    if (!focusChangeButtonRef.current || !button) return;
+    focusChangeButtonRef.current = false;
+    if (pickSourceRef.current === 'pointer') button.dataset.pointer = '';
+    button.focus();
+  }, [selectedCard, changingCard]);
 
   const utils = trpc.useUtils();
   const mutation = trpc.listings.publish.useMutation({
@@ -171,6 +311,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
               { label: tt('trade.publish.title') },
             ]}
           />
+          <h1 className="sr-only">{tt('trade.publish.title')}</h1>
           <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600">
             <Link to="/login" state={{ from: '/trade/new' }} className="text-link hover:underline">
               {tt('trade.list.loginToPublish')}
@@ -207,6 +348,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError(null);
+    // While the router's transition is pending, the page shows a skeleton and selectedCard may still
+    // be the previous entry's card, so a submit must not publish it. Nothing is shown or changed.
+    if (navigationPending) return;
     const errors: FieldErrors = {};
     if (!selectedCard) errors.card = tt('trade.publish.error.cardRequired');
     if (price.trim() && !Number.isFinite(Number(price.trim())))
@@ -275,7 +419,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
         />
         <Card className="border-card/60 bg-card/80 backdrop-blur">
           <CardHeader>
-            <CardTitle className="text-2xl">{tt('trade.publish.title')}</CardTitle>
+            <h1 className="font-semibold leading-none tracking-tight text-2xl">
+              {tt('trade.publish.title')}
+            </h1>
             <p className="rounded-md border border-warning-border bg-warning-soft px-3 py-2 text-xs text-warning">
               {tt('trade.publish.disclaimer')}
             </p>
@@ -313,15 +459,21 @@ export const TradePublishPage = observer(function TradePublishPage() {
                   >
                     {tt('trade.publish.card')}
                   </label>
-                  {prefillQuery.isLoading && !selectedCard ? (
-                    <div className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3">
+                  {prefillLoading ? (
+                    <div
+                      aria-busy="true"
+                      className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
+                    >
+                      <span role="status" className="sr-only">
+                        {tt('state.loading')}
+                      </span>
                       <div className="aspect-[63/88] w-16 animate-pulse motion-reduce:animate-none rounded-sm bg-neutral-200" />
                       <div className="min-w-0 flex-1 space-y-2">
                         <div className="h-4 w-1/2 rounded bg-neutral-200" />
                         <div className="h-3 w-2/3 rounded bg-neutral-200" />
                       </div>
                     </div>
-                  ) : selectedCard && !changingCard ? (
+                  ) : selectedCard && !changingCard && !navigationPending ? (
                     <div
                       className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
                       role="group"
@@ -333,7 +485,9 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         width="w-16"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold">{selectedCard.name}</p>
+                        <p id="trade-card-selected" className="truncate font-semibold">
+                          {selectedCard.name}
+                        </p>
                         <p className="truncate text-xs text-neutral-600">
                           {selectedCard.seriesTitle}
                         </p>
@@ -345,6 +499,15 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         type="button"
                         variant="outline"
                         size="sm"
+                        ref={changeButtonRef}
+                        aria-describedby="trade-card-selected"
+                        className="scroll-mt-24 data-pointer:focus-visible:ring-0 data-pointer:focus-visible:ring-offset-0"
+                        onKeyDown={(event) => {
+                          delete event.currentTarget.dataset.pointer;
+                        }}
+                        onBlur={(event) => {
+                          delete event.currentTarget.dataset.pointer;
+                        }}
                         onClick={() => {
                           setChangingCard(true);
                           setSelectedCard(null);
@@ -355,23 +518,69 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       </Button>
                     </div>
                   ) : (
-                    <CardPicker
-                      locale={locale.locale}
-                      value={selectedCard}
-                      onValueChange={(card) => {
-                        setSelectedCard(card);
-                        setChangingCard(false);
-                        if (card) setFieldErrors((errors) => ({ ...errors, card: undefined }));
+                    <div
+                      onPointerDownCapture={() => {
+                        pickSourceRef.current = 'pointer';
                       }}
-                      id="trade-card"
-                      ariaInvalid={Boolean(fieldErrors.card)}
-                      ariaDescribedBy={fieldErrors.card ? 'trade-card-error' : undefined}
-                      inputRef={cardInputRef}
-                    />
+                      onKeyDownCapture={() => {
+                        pickSourceRef.current = 'keyboard';
+                      }}
+                    >
+                      <CardPicker
+                        locale={locale.locale}
+                        value={selectedCard}
+                        onValueChange={(card) => {
+                          setSelectedCard(card);
+                          setChangingCard(false);
+                          if (card) {
+                            // CH-259 10-6: a card chosen by hand settles this entry; a late
+                            // prefill result must not replace it.
+                            prefillSettledRef.current = true;
+                            focusChangeButtonRef.current = true;
+                            setFieldErrors((errors) => ({ ...errors, card: undefined }));
+                          }
+                        }}
+                        id="trade-card"
+                        ariaInvalid={Boolean(fieldErrors.card)}
+                        ariaDescribedBy={
+                          [
+                            prefillFailure === 'notFound' ? 'trade-card-prefill-error' : null,
+                            fieldErrors.card ? 'trade-card-error' : null,
+                          ]
+                            .filter((id) => id !== null)
+                            .join(' ') || undefined
+                        }
+                        inputRef={cardInputRef}
+                      />
+                    </div>
                   )}
-                  {prefillQuery.isError && !selectedCard ? (
-                    <p className="text-xs text-danger">{tt('trade.publish.cardNotFound')}</p>
+                  {prefillFailure === 'notFound' ? (
+                    <p id="trade-card-prefill-error" role="alert" className="text-xs text-danger">
+                      {tt('trade.publish.cardNotFound')}
+                    </p>
                   ) : null}
+                  {prefillFailure === 'loadFailed' ? (
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger">
+                      <span key={prefillQuery.errorUpdateCount} role="alert">
+                        {tt('trade.publish.cardLoadFailed')}
+                      </span>
+                      <RetryButton
+                        variant="inline"
+                        retrying={prefillQuery.isFetching}
+                        label={tt('state.retry')}
+                        retryingLabel={tt('state.retrying')}
+                        onRetry={() => {
+                          setRetryRequested(true);
+                          void prefillQuery.refetch();
+                        }}
+                      />
+                    </div>
+                  ) : null}
+                  <PrefillRecoveryFocus
+                    key={locationKey}
+                    view={recoveryView}
+                    targetRef={changeButtonRef}
+                  />
                   {fieldErrors.card ? (
                     <p id="trade-card-error" className="text-xs text-danger">
                       {fieldErrors.card}
