@@ -1529,6 +1529,98 @@ describe('TradePublishPage', () => {
         expect(await screen.findByRole('combobox', { name: '卡牌' })).toHaveValue('');
       });
 
+      it('ignores a submit made while going back to an entry with a hand-picked card is still pending (CH-259 10-14)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new'],
+        });
+        render(<RouterProvider router={router} />);
+        await pickFrost(user);
+        fireEvent.change(screen.getByRole('textbox', { name: /联系方式/ }), {
+          target: { value: '微信 abc123' },
+        });
+        await act(async () => {
+          await router.navigate('/trade/new?cardSlug=missing-card');
+        });
+        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        const form = screen.getByRole('button', { name: '发布意向' }).closest('form');
+        expect(form).not.toBeNull();
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate(-1);
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('');
+          expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+            '霜法师',
+          );
+          if (form) fireEvent.submit(form);
+          expect(publishHarness.mutate).not.toHaveBeenCalled();
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+        if (form) fireEvent.submit(form);
+        expect(publishHarness.mutate).toHaveBeenCalledTimes(1);
+      });
+
+      it('ignores Change while going back to an entry with a hand-picked card is still pending (CH-259 10-2)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new'],
+        });
+        render(<RouterProvider router={router} />);
+        await pickFrost(user);
+        await act(async () => {
+          await router.navigate('/trade/new?cardSlug=missing-card');
+        });
+        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate(-1);
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('');
+          fireEvent.click(screen.getByRole('button', { name: '更换' }));
+          expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+            '霜法师',
+          );
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+        await act(async () => {
+          await router.navigate(1);
+        });
+        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        await act(async () => {
+          await router.navigate(-1);
+        });
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+      });
+
       it('uses the English copy for not found, load failed and retrying', async () => {
         const user = userEvent.setup();
         rootStore.locale.setLocale('en-US');
