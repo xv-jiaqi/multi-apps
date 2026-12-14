@@ -1,0 +1,271 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (65 tests | 1 failed) 15538ms
+         × ignores Change while a navigation to an entry with a hand-picked card is pending, so the previous entry keeps its own hand-picked card (CH-259 10-2) 1762ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > ignores Change while a navigation to an entry with a hand-picked card is pending, so the previous entry keeps its own hand-picked card (CH-259 10-2)
+TestingLibraryElementError: Unable to find role="button" and name "更换"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-page text-neutral-900"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-neutral-900 focus:px-3 focus:py-2 focus:text-sm focus:text-on-inverse focus:shadow-lg"[39m
+        [33mhref[39m=[32m"#main"[39m
+      [36m>[39m
+        [0m跳到主内容[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"app-safe-top sticky top-0 z-30 border-b border-card/40 bg-card/60 backdrop-blur-xl"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"app-safe-x mx-auto flex h-16 w-full max-w-6xl flex-nowrap items-center gap-4"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400 text-sm font-black text-white shadow-md"[39m
+            [36m>[39m
+              [0mC[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-base font-semibold tracking-tight text-neutral-900"[39m
+            [36m>[39m
+              [0mCardhub[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"ml-2 hidden shrink-0 items-center gap-1 xl:flex"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0m首页[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/categories"[39m
+            [36m>[39m
+              [0m分类[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/series"[39m
+            [36m>[39m
+              [0m系列[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/calendar"[39m
+            [36m>[39m
+              [0m发售日历[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/forum"[39m
+            [36m>[39m
+              [0m论坛[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/trade"[39m
+            [36m>[39m
+              [0m交易[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ml-auto hidden w-56 shrink-0 lg:block"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-search pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21 21-4.34-4.34"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"11"[39m
+                  [33mcy[39m=[32m"11"[39m
+                  [33mr[39m=[32m"8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<input[39m
+                [33maria-autocomplete[39m=[32m"list"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-keyshortcuts[39m=[32m"/"[39m
+                [33maria-label[39m=[32m"全站搜索"[39m
+                [33mclass[39m=[32m"flex w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line h-8 text-sm pl-9 pr-9"[39m
+                [33mid[39m=[32m"_r_1jd_-input"[39m
+                [33mplaceholder[39m=[32m"搜索卡牌或系列…"[39m
+       ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-screen bg-page text-neutral-900"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-neutral-900 focus:px-3 focus:py-2 focus:text-sm focus:text-on-inverse focus:shadow-lg"[39m
+        [33mhref[39m=[32m"#main"[39m
+      [36m>[39m
+        [0m跳到主内容[0m
+      [36m</a>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"app-safe-top sticky top-0 z-30 border-b border-card/40 bg-card/60 backdrop-blur-xl"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"app-safe-x mx-auto flex h-16 w-full max-w-6xl flex-nowrap items-center gap-4"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400 text-sm font-black text-white shadow-md"[39m
+            [36m>[39m
+              [0mC[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"text-base font-semibold tracking-tight text-neutral-900"[39m
+            [36m>[39m
+              [0mCardhub[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<nav[39m
+            [33mclass[39m=[32m"ml-2 hidden shrink-0 items-center gap-1 xl:flex"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/"[39m
+            [36m>[39m
+              [0m首页[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/categories"[39m
+            [36m>[39m
+              [0m分类[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/series"[39m
+            [36m>[39m
+              [0m系列[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/calendar"[39m
+            [36m>[39m
+              [0m发售日历[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-600"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/forum"[39m
+            [36m>[39m
+              [0m论坛[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33maria-current[39m=[32m"page"[39m
+              [33mclass[39m=[32m"shrink-0 whitespace-nowrap rounded-md px-2 py-1 text-sm font-medium transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 text-neutral-900"[39m
+              [33mdata-discover[39m=[32m"true"[39m
+              [33mhref[39m=[32m"/trade"[39m
+            [36m>[39m
+              [0m交易[0m
+            [36m</a>[39m
+          [36m</nav>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ml-auto hidden w-56 shrink-0 lg:block"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-search pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21 21-4.34-4.34"[39m
+                [36m/>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"11"[39m
+                  [33mcy[39m=[32m"11"[39m
+                  [33mr[39m=[32m"8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<input[39m
+                [33maria-autocomplete[39m=[32m"list"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-keyshortcuts[39m=[32m"/"[39m
+                [33maria-label[39m=[32m"全站搜索"[39m
+                [33mclass[39m=[32m"flex w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line h-8 text-sm pl-9 pr-9"[39m
+                [33mid[39m=[32m"_r_1jd_-input"[39m
+                [33mplaceholder[39m=[32m"搜索卡牌或系列…"[39m
+       ...
+ ❯ waitForWrapper ../../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/trade-publish.test.tsx:1623:29
+    1621|           await router.navigate(1);
+    1622|         });
+    1623|         expect(await screen.findByRole('button', { name: '更换' })).toHa…
+       |                             ^
+    1624|           '极光骑士',
+    1625|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 64 passed (65)
+   Start at  11:44:38
+   Duration  17.14s (transform 459ms, setup 114ms, import 847ms, tests 15.54s, environment 518ms)
+

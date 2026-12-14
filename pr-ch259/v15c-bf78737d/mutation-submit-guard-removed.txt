@@ -1,0 +1,88 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (65 tests | 2 failed) 14420ms
+         × ignores a submit made while the next entry is still pending, so the previous card is not published (CH-259 10-2) 88ms
+         × ignores a submit made while a navigation to an entry with a hand-picked card is pending and the previous entry has a selected card (CH-259 10-14) 478ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > ignores a submit made while the next entry is still pending, so the previous card is not published (CH-259 10-2)
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "cardSlug": "aurora-knight",
+        "condition": undefined,
+        "contact": "微信 abc123",
+        "currency": "CNY",
+        "imageUrls": Array [],
+        "kind": "SELL",
+        "language": undefined,
+        "note": undefined,
+        "price": undefined,
+        "variantNote": undefined,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/pages/trade-publish.test.tsx:1461:45
+    1459|           expect(document.body.textContent ?? '').not.toContain('极光骑士'…
+    1460|           if (form) fireEvent.submit(form);
+    1461|           expect(publishHarness.mutate).not.toHaveBeenCalled();
+       |                                             ^
+    1462|           expect(screen.queryByText('请选择一张卡牌')).not.toBeInTheDocument(…
+    1463|         } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > ignores a submit made while a navigation to an entry with a hand-picked card is pending and the previous entry has a selected card (CH-259 10-14)
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "cardSlug": "aurora-knight",
+        "condition": undefined,
+        "contact": "微信 abc123",
+        "currency": "CNY",
+        "imageUrls": Array [],
+        "kind": "SELL",
+        "language": undefined,
+        "note": undefined,
+        "price": undefined,
+        "variantNote": undefined,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/pages/trade-publish.test.tsx:1568:45
+    1566|           );
+    1567|           if (form) fireEvent.submit(form);
+    1568|           expect(publishHarness.mutate).not.toHaveBeenCalled();
+       |                                             ^
+    1569|         } finally {
+    1570|           Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previous…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 63 passed (65)
+   Start at  11:44:56
+   Duration  16.01s (transform 448ms, setup 118ms, import 827ms, tests 14.42s, environment 508ms)
+
