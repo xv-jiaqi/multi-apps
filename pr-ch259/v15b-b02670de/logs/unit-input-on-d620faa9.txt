@@ -1,0 +1,34 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (63 tests | 1 failed | 62 skipped) 399ms
+         × leaves the search box empty while going back from a prefilled entry to an entry without cardSlug is pending (CH-259 10-2) 396ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > leaves the search box empty while going back from a prefilled entry to an entry without cardSlug is pending (CH-259 10-2)
+Error: expect(element).toHaveValue()
+
+Expected the element to have value:
+
+Received:
+  极光骑士
+ ❯ src/pages/trade-publish.test.tsx:1525:64
+    1523|           for (let i = 0; i < 10; i += 1) await Promise.resolve();
+    1524|           expect(router.state.location.search).toBe('');
+    1525|           expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveV…
+       |                                                                ^
+    1526|         } finally {
+    1527|           Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previous…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 62 skipped (63)
+   Start at  10:58:53
+   Duration  2.01s (transform 421ms, setup 110ms, import 828ms, tests 399ms, environment 525ms)
+

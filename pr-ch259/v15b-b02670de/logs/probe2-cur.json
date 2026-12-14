@@ -1,0 +1,772 @@
+[
+ {
+  "which": "publish",
+  "rate": 6,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "click": [
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4988.4000000003725,
+    "sincePop": 1671.0999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     "霜法师",
+     false,
+     null,
+     false
+    ],
+    5166.2,
+    106
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4969,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4988.4000000003725,
+    "sincePop": 1671.0999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5158.5,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 5158.5999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5346.299999998882,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ]
+ },
+ {
+  "which": "publish",
+  "rate": 6,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "click": [
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4897.0999999996275,
+    "sincePop": 1708,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     "霜法师",
+     false,
+     null,
+     false
+    ],
+    5089.7,
+    102
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4878.199999999255,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4897.0999999996275,
+    "sincePop": 1708,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5082.5999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 5082.699999999255,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5271.299999998882,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ]
+ },
+ {
+  "which": "publish",
+  "rate": 1,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "click": [
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4445.199999999255,
+    "sincePop": 1296.800000000745,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     "霜法师",
+     false,
+     null,
+     false
+    ],
+    4473.6,
+    145
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4442.299999998882,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4445.199999999255,
+    "sincePop": 1296.800000000745,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4472.5999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 4472.5999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4501.5,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ]
+ },
+ {
+  "which": "publish",
+  "rate": 1,
+  "writes": [
+   "POST listings.publish"
+  ],
+  "click": [
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4525.200000001118,
+    "sincePop": 1315.0999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     "霜法师",
+     false,
+     null,
+     false
+    ],
+    4553.2,
+    146
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4522.300000000745,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "publish",
+    "clicked": "submit",
+    "t": 4525.200000001118,
+    "sincePop": 1315.0999999996275,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4552,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 4552,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4580.4000000003725,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ]
+ },
+ {
+  "which": "change",
+  "rate": 6,
+  "writes": [],
+  "click": [
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4807.4000000003725,
+    "sincePop": 1628.9000000003725,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new?cardSlug=missing-card",
+     null,
+     true,
+     "",
+     false
+    ],
+    4415.1,
+    1
+   ],
+   [
+    [
+     "/trade/new",
+     null,
+     true,
+     "",
+     false
+    ],
+    4998.9,
+    115
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4804.200000001118,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4807.4000000003725,
+    "sincePop": 1628.9000000003725,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4993.800000000745,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 4993.800000000745,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5016,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   }
+  ],
+  "after": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "forward": {
+   "url": "/trade/new?cardSlug=missing-card",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "back_again": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  }
+ },
+ {
+  "which": "change",
+  "rate": 6,
+  "writes": [],
+  "click": [
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4857.5999999996275,
+    "sincePop": 1645.3999999985099,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new?cardSlug=missing-card",
+     null,
+     true,
+     "",
+     false
+    ],
+    4448.7,
+    1
+   ],
+   [
+    [
+     "/trade/new",
+     null,
+     true,
+     "",
+     false
+    ],
+    5064.9,
+    113
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4854.5,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4857.5999999996275,
+    "sincePop": 1645.3999999985099,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5060.300000000745,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 5060.4000000003725,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 5081.300000000745,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   }
+  ],
+  "after": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "forward": {
+   "url": "/trade/new?cardSlug=missing-card",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "back_again": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  }
+ },
+ {
+  "which": "change",
+  "rate": 1,
+  "writes": [],
+  "click": [
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4441.4000000003725,
+    "sincePop": 1292.699999999255,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     null,
+     true,
+     "",
+     false
+    ],
+    4469.7,
+    146
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4441,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4441.4000000003725,
+    "sincePop": 1292.699999999255,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4468.9000000003725,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 4469,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4471.700000001118,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   }
+  ],
+  "after": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "forward": {
+   "url": "/trade/new?cardSlug=missing-card",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "back_again": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  }
+ },
+ {
+  "which": "change",
+  "rate": 1,
+  "writes": [],
+  "click": [
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4517.300000000745,
+    "sincePop": 1313.5,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   }
+  ],
+  "raf": [
+   [
+    [
+     "/trade/new",
+     null,
+     true,
+     "",
+     false
+    ],
+    4554.1,
+    145
+   ]
+  ],
+  "events": [
+   {
+    "ev": "mutation",
+    "t": 4516.800000000745,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "click",
+    "which": "change",
+    "clicked": "change",
+    "t": 4517.300000000745,
+    "sincePop": 1313.5,
+    "url": "/trade/new",
+    "card": "霜法师",
+    "combo": false,
+    "input": null,
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4553,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "popstate",
+    "t": 4553.200000001118,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   },
+   {
+    "ev": "mutation",
+    "t": 4557,
+    "url": "/trade/new",
+    "card": null,
+    "combo": true,
+    "input": "",
+    "skel": false
+   }
+  ],
+  "after": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "forward": {
+   "url": "/trade/new?cardSlug=missing-card",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  },
+  "back_again": {
+   "url": "/trade/new",
+   "card": null,
+   "combo": true,
+   "input": "",
+   "skel": false
+  }
+ }
+]

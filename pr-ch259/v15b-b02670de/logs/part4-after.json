@@ -1,0 +1,778 @@
+[
+ {
+  "w": 1440,
+  "lang": "zh",
+  "mode": "mouse",
+  "first_change": false,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 1440,
+  "lang": "zh",
+  "mode": "mouse",
+  "first_change": true,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A0-change": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "mode": "mouse",
+  "first_change": false,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "mode": "mouse",
+  "first_change": true,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A0-change": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 375,
+  "lang": "zh",
+  "mode": "touch",
+  "first_change": false,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 375,
+  "lang": "zh",
+  "mode": "touch",
+  "first_change": true,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A0-change": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 375,
+  "lang": "en",
+  "mode": "touch",
+  "first_change": false,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ },
+ {
+  "w": 375,
+  "lang": "en",
+  "mode": "touch",
+  "first_change": true,
+  "ok_back": true,
+  "ok_fwd": true,
+  "steps": {
+   "A0": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A0-change": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "A-back": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 1,
+    "name": "极光骑士",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-300": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "A-back-change-1s": {
+    "url": "?cardSlug=aurora-knight",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": null,
+    "idx": 0
+   },
+   "B-fwd": {
+    "url": "?cardSlug=frost-mage",
+    "group": 1,
+    "name": "霜法师",
+    "input": false,
+    "active": "BODY",
+    "fv": false,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-300": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   },
+   "B-fwd-change-1s": {
+    "url": "?cardSlug=frost-mage",
+    "group": 0,
+    "name": null,
+    "input": true,
+    "active": "trade-card",
+    "fv": true,
+    "key": "kB",
+    "idx": 1
+   }
+  },
+  "unmocked": [],
+  "writes": []
+ }
+]

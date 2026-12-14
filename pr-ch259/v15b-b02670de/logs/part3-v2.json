@@ -1,0 +1,136 @@
+{
+ "after": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "mode": "mouse",
+   "prefill_active": "BODY",
+   "after300": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card"
+   },
+   "after1s": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card",
+    "fv": true
+   },
+   "repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none",
+    "group": 1
+   },
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "mode": "mouse",
+   "prefill_active": "BODY",
+   "after300": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card"
+   },
+   "after1s": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card",
+    "fv": true
+   },
+   "repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none",
+    "group": 1
+   },
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "mode": "touch",
+   "prefill_active": "BODY",
+   "after300": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card"
+   },
+   "after1s": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card",
+    "fv": true
+   },
+   "repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none",
+    "group": 1
+   },
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "mode": "touch",
+   "prefill_active": "BODY",
+   "after300": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card"
+   },
+   "after1s": {
+    "s": {
+     "group": 0,
+     "input": true
+    },
+    "active": "trade-card",
+    "fv": true
+   },
+   "repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none",
+    "group": 1
+   },
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  }
+ ]
+}

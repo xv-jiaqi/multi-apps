@@ -1,0 +1,29 @@
+1440_zh 259-25 B-ok True frames 70 bad 0
+1440_zh 259-25 B-404 True frames 70 bad 0
+1440_zh 259-25 B-500 True frames 70 bad 0
+1440_zh 259-25 prefill->Y True frames 89
+1440_zh 259-25 Change->empty True
+1440_zh 259-26 True
+1440_zh writes ['POST listings.publish'] alerts ['出了点问题，请稍后再试']
+1440_en 259-25 B-ok True frames 70 bad 0
+1440_en 259-25 B-404 True frames 70 bad 0
+1440_en 259-25 B-500 True frames 69 bad 0
+1440_en 259-25 prefill->Y True frames 88
+1440_en 259-25 Change->empty True
+1440_en 259-26 True
+1440_en writes ['POST listings.publish'] alerts ['Something went wrong. Try again later.']
+375_zh 259-25 B-ok True frames 69 bad 0
+375_zh 259-25 B-404 True frames 71 bad 0
+375_zh 259-25 B-500 True frames 71 bad 0
+375_zh 259-25 prefill->Y True frames 88
+375_zh 259-25 Change->empty True
+375_zh 259-26 True
+375_zh writes ['POST listings.publish'] alerts ['出了点问题，请稍后再试']
+375_en 259-25 B-ok True frames 70 bad 0
+375_en 259-25 B-404 True frames 70 bad 0
+375_en 259-25 B-500 True frames 71 bad 0
+375_en 259-25 prefill->Y True frames 88
+375_en 259-25 Change->empty True
+375_en 259-26 True
+375_en writes ['POST listings.publish'] alerts ['Something went wrong. Try again later.']
+ALL True

@@ -1,0 +1,6 @@
+s27 [True, True, True, True]
+s28 [True, True, True, True]
+1440 zh {'busy': True, 'group': False, 'combo': False, 'text': False} [] ['找不到这张卡牌，请重新选择'] ['找不到这张卡牌，请重新选择']
+1440 en {'busy': True, 'group': False, 'combo': False, 'text': False} [] ["Couldn't find that card. Pick another one."] ["Couldn't find that card. Pick another one."]
+375 zh {'busy': True, 'group': False, 'combo': False, 'text': False} [] ['找不到这张卡牌，请重新选择'] ['找不到这张卡牌，请重新选择']
+375 en {'busy': True, 'group': False, 'combo': False, 'text': False} [] ["Couldn't find that card. Pick another one."] ["Couldn't find that card. Pick another one."]
