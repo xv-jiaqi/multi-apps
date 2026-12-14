@@ -1529,10 +1529,9 @@ describe('TradePublishPage', () => {
         expect(await screen.findByRole('combobox', { name: '卡牌' })).toHaveValue('');
       });
 
-      it('ignores a submit made while going back to an entry with a hand-picked card is still pending (CH-259 10-14)', async () => {
+      it('ignores a submit made while a navigation to an entry with a hand-picked card is pending and the previous entry has a selected card (CH-259 10-14)', async () => {
         const user = userEvent.setup();
         searchHarness.results = [frost];
-        prefillHarness.setOutcome('missing-card', notFound);
         const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
           initialEntries: ['/trade/new'],
         });
@@ -1541,10 +1540,14 @@ describe('TradePublishPage', () => {
         fireEvent.change(screen.getByRole('textbox', { name: /联系方式/ }), {
           target: { value: '微信 abc123' },
         });
+        // The previous entry is a prefilled one, so it has a selected card that a submit
+        // without the guard would publish.
         await act(async () => {
-          await router.navigate('/trade/new?cardSlug=missing-card');
+          await router.navigate('/trade/new?cardSlug=aurora-knight');
         });
-        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
         const form = screen.getByRole('button', { name: '发布意向' }).closest('form');
         expect(form).not.toBeNull();
 
@@ -1574,19 +1577,23 @@ describe('TradePublishPage', () => {
         expect(publishHarness.mutate).toHaveBeenCalledTimes(1);
       });
 
-      it('ignores Change while going back to an entry with a hand-picked card is still pending (CH-259 10-2)', async () => {
+      it('ignores Change while a navigation to an entry with a hand-picked card is pending, so the previous entry keeps its own hand-picked card (CH-259 10-2)', async () => {
         const user = userEvent.setup();
-        searchHarness.results = [frost];
-        prefillHarness.setOutcome('missing-card', notFound);
+        searchHarness.results = [aurora, frost];
         const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
           initialEntries: ['/trade/new'],
         });
         render(<RouterProvider router={router} />);
         await pickFrost(user);
+        // Leave the first entry, then hand-pick another card on a second entry without cardSlug.
         await act(async () => {
-          await router.navigate('/trade/new?cardSlug=missing-card');
+          await router.navigate('/trade/new');
         });
-        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+        await user.type(await screen.findByRole('combobox', { name: '卡牌' }), '极光');
+        await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
 
         const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
         Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
@@ -1597,11 +1604,12 @@ describe('TradePublishPage', () => {
             await Promise.resolve();
           }
           for (let i = 0; i < 10; i += 1) await Promise.resolve();
-          expect(router.state.location.search).toBe('');
-          fireEvent.click(screen.getByRole('button', { name: '更换' }));
+          // The window draws the target entry's stored card, but the committed entry is still
+          // the previous one, so an unguarded Change would delete the previous entry's card.
           expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
             '霜法师',
           );
+          fireEvent.click(screen.getByRole('button', { name: '更换' }));
         } finally {
           Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
         }
@@ -1612,12 +1620,8 @@ describe('TradePublishPage', () => {
         await act(async () => {
           await router.navigate(1);
         });
-        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
-        await act(async () => {
-          await router.navigate(-1);
-        });
         expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
-          '霜法师',
+          '极光骑士',
         );
       });
 
