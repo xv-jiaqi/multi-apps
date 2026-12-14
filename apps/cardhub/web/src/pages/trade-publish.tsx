@@ -557,7 +557,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     >
                       <CardPicker
                         locale={locale.locale}
-                        value={selectedCard}
+                        value={shownCard}
                         onValueChange={(card) => {
                           setSelectedCard(card);
                           setChangingCard(false);

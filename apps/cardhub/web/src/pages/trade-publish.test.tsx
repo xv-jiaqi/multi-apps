@@ -1499,6 +1499,36 @@ describe('TradePublishPage', () => {
         expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
       });
 
+      it('leaves the search box empty while going back from a prefilled entry to an entry without cardSlug is pending (CH-259 10-2)', async () => {
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new'],
+        });
+        render(<RouterProvider router={router} />);
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        await act(async () => {
+          await router.navigate('/trade/new?cardSlug=aurora-knight');
+        });
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate(-1);
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('');
+          expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveValue('');
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toHaveValue('');
+      });
+
       it('uses the English copy for not found, load failed and retrying', async () => {
         const user = userEvent.setup();
         rootStore.locale.setLocale('en-US');
