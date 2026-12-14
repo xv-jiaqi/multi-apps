@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@trpc/server": "^11.28.0"
+    "@trpc/server": "^11.36.11"
   },
   "devDependencies": {
     "@cardhub/api": "workspace:*",
