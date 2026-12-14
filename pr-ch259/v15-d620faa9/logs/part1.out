@@ -1,0 +1,64 @@
+open 5259 1440 zh loggedin light
+open 5260 1440 zh loggedin light
+open 5259 1440 zh loggedin dark
+open 5260 1440 zh loggedin dark
+open 5259 1440 en loggedin light
+open 5260 1440 en loggedin light
+open 5259 1440 en loggedin dark
+open 5260 1440 en loggedin dark
+open 5259 375 zh loggedin light
+open 5260 375 zh loggedin light
+open 5259 375 zh loggedin dark
+open 5260 375 zh loggedin dark
+open 5259 375 en loggedin light
+open 5260 375 en loggedin light
+open 5259 375 en loggedin dark
+open 5260 375 en loggedin dark
+open 5259 1440 zh banned light
+open 5260 1440 zh banned light
+open 5259 1440 zh banned dark
+open 5260 1440 zh banned dark
+open 5259 1440 en banned light
+open 5260 1440 en banned light
+open 5259 1440 en banned dark
+open 5260 1440 en banned dark
+open 5259 375 zh banned light
+open 5260 375 zh banned light
+open 5259 375 zh banned dark
+open 5260 375 zh banned dark
+open 5259 375 en banned light
+open 5260 375 en banned light
+open 5259 375 en banned dark
+open 5260 375 en banned dark
+open 5259 1440 zh anon light
+open 5260 1440 zh anon light
+open 5259 1440 zh anon dark
+open 5260 1440 zh anon dark
+open 5259 1440 en anon light
+open 5260 1440 en anon light
+open 5259 1440 en anon dark
+open 5260 1440 en anon dark
+open 5259 375 zh anon light
+open 5260 375 zh anon light
+open 5259 375 zh anon dark
+open 5260 375 zh anon dark
+open 5259 375 en anon light
+open 5260 375 en anon light
+open 5259 375 en anon dark
+open 5260 375 en anon dark
+pixel identical 24 / 24
+h1style ['24px', '24px', '600', '-0.6px', 'oklch(0.205 0 none)']
+h1 bad [{'state': 'banned', 'w': 1440, 'lang': 'zh', 'h1': [{'text': '发布交易意向', 'cls': 'font-semibold leading-none tracking-tight text-2xl'}], 'n': 1, 'h3': 1, 'lang_attr': 'zh-CN', 'ok': True, 'unmocked': [], 'writes': []}, {'state': 'banned', 'w': 1440, 'lang': 'en', 'h1': [{'text': 'Publish a listing', 'cls': 'font-semibold leading-none tracking-tight text-2xl'}], 'n': 1, 'h3': 1, 'lang_attr': 'en-US', 'ok': True, 'unmocked': [], 'writes': []}, {'state': 'banned', 'w': 375, 'lang': 'zh', 'h1': [{'text': '发布交易意向', 'cls': 'font-semibold leading-none tracking-tight text-2xl'}], 'n': 1, 'h3': 1, 'lang_attr': 'zh-CN', 'ok': True, 'unmocked': [], 'writes': []}, {'state': 'banned', 'w': 375, 'lang': 'en', 'h1': [{'text': 'Publish a listing', 'cls': 'font-semibold leading-none tracking-tight text-2xl'}], 'n': 1, 'h3': 1, 'lang_attr': 'en-US', 'ok': True, 'unmocked': [], 'writes': []}]
+dark not applied None
+('loggedin', 1440, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('loggedin', 1440, 'en') HEAD [] MAIN ['page-has-heading-one:1']
+('loggedin', 375, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('loggedin', 375, 'en') HEAD [] MAIN ['page-has-heading-one:1']
+('banned', 1440, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('banned', 1440, 'en') HEAD [] MAIN ['page-has-heading-one:1']
+('banned', 375, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('banned', 375, 'en') HEAD [] MAIN ['page-has-heading-one:1']
+('anon', 1440, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('anon', 1440, 'en') HEAD [] MAIN ['page-has-heading-one:1']
+('anon', 375, 'zh') HEAD [] MAIN ['page-has-heading-one:1']
+('anon', 375, 'en') HEAD [] MAIN ['page-has-heading-one:1']

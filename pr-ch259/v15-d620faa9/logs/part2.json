@@ -1,0 +1,440 @@
+{
+ "kbd": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "tabs": 17,
+   "active": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "tabs": 17,
+   "active": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "tabs": 10,
+   "active": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "tabs": 10,
+   "active": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  }
+ ],
+ "ptr": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "mode": "mouse",
+   "after_pick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none"
+   },
+   "ring_after_pick": false,
+   "after_shift": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring_after_shift": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "mode": "mouse",
+   "after_pick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none"
+   },
+   "ring_after_pick": false,
+   "after_shift": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring_after_shift": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "mode": "touch",
+   "after_pick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none"
+   },
+   "ring_after_pick": false,
+   "after_shift": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring_after_shift": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "mode": "touch",
+   "after_pick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "pointer": true,
+    "shadow": "none"
+   },
+   "ring_after_pick": false,
+   "after_shift": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ring_after_shift": true,
+   "ok": true,
+   "unmocked": [],
+   "writes": []
+  }
+ ],
+ "loop": [
+  {
+   "lang": "zh",
+   "after_change_click": {
+    "tag": "INPUT",
+    "id": "trade-card",
+    "text": "",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+   },
+   "after_repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ok": true
+  },
+  {
+   "lang": "en",
+   "after_change_click": {
+    "tag": "INPUT",
+    "id": "trade-card",
+    "text": "",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+   },
+   "after_repick": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "pointer": false,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "ok": true
+  }
+ ],
+ "ch250": [
+  {
+   "lang": "zh",
+   "error_before": "请选择一张卡牌",
+   "focus_after_submit": "trade-card",
+   "error_after_pick": null,
+   "group": {
+    "name": "trade-card-label",
+    "desc": null,
+    "inner": [
+     "BUTTON>trade-card-selected"
+    ]
+   },
+   "error_after_change": null,
+   "ok": true
+  },
+  {
+   "lang": "en",
+   "error_before": "Pick a card",
+   "focus_after_submit": "trade-card",
+   "error_after_pick": null,
+   "group": {
+    "name": "trade-card-label",
+    "desc": null,
+    "inner": [
+     "BUTTON>trade-card-selected"
+    ]
+   },
+   "error_after_change": null,
+   "ok": true
+  }
+ ],
+ "ax": [
+  {
+   "lang": "zh",
+   "button": {
+    "role": "button",
+    "name": "更换",
+    "description": "极光骑士"
+   },
+   "group": {
+    "role": "group",
+    "name": "卡牌",
+    "description": null
+   },
+   "live_before": 1,
+   "live_after": 1,
+   "aria_snapshot": "- group \"卡牌\":\n  - paragraph: 极光骑士\n  - paragraph: 启程\n  - text: 稀有\n  - button \"更换\""
+  },
+  {
+   "lang": "en",
+   "button": {
+    "role": "button",
+    "name": "Change",
+    "description": "极光骑士"
+   },
+   "group": {
+    "role": "group",
+    "name": "Card",
+    "description": null
+   },
+   "live_before": 1,
+   "live_after": 1,
+   "aria_snapshot": "- group \"Card\":\n  - paragraph: 极光骑士\n  - paragraph: 启程\n  - text: Rare\n  - button \"Change\""
+  }
+ ],
+ "prefill": [
+  {
+   "lang": "zh",
+   "w": 1440,
+   "active": "BODY",
+   "group_button": 1,
+   "ok": true
+  },
+  {
+   "lang": "zh",
+   "w": 375,
+   "active": "BODY",
+   "group_button": 1,
+   "ok": true
+  },
+  {
+   "lang": "en",
+   "w": 1440,
+   "active": "BODY",
+   "group_button": 1,
+   "ok": true
+  },
+  {
+   "lang": "en",
+   "w": 375,
+   "active": "BODY",
+   "group_button": 1,
+   "ok": true
+  }
+ ],
+ "scroll": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "before": {
+    "y": 326,
+    "inputTop": 40,
+    "doc": 1360,
+    "vh": 900
+   },
+   "after": {
+    "y": 312,
+    "btnTop": 95.6875,
+    "btnBottom": 127.6875,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "active": true,
+    "doc": 1435
+   },
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "before": {
+    "y": 342,
+    "inputTop": 40,
+    "doc": 1376,
+    "vh": 900
+   },
+   "after": {
+    "y": 328,
+    "btnTop": 95.6875,
+    "btnBottom": 127.6875,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "active": true,
+    "doc": 1451
+   },
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "before": {
+    "y": 342,
+    "inputTop": 40,
+    "doc": 1560,
+    "vh": 812
+   },
+   "after": {
+    "y": 328,
+    "btnTop": 95.6875,
+    "btnBottom": 127.6875,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "active": true,
+    "doc": 1635
+   },
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "before": {
+    "y": 374,
+    "inputTop": 40,
+    "doc": 1664,
+    "vh": 812
+   },
+   "after": {
+    "y": 360,
+    "btnTop": 95.6875,
+    "btnBottom": 127.6875,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "active": true,
+    "doc": 1739
+   },
+   "ok": true
+  }
+ ],
+ "h1shot": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "h1": {
+    "text": "发布交易意向",
+    "h": 24,
+    "w": 622,
+    "lines": 1
+   }
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "h1": {
+    "text": "Publish a listing",
+    "h": 24,
+    "w": 622,
+    "lines": 1
+   }
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "h1": {
+    "text": "发布交易意向",
+    "h": 24,
+    "w": 293,
+    "lines": 1
+   }
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "h1": {
+    "text": "Publish a listing",
+    "h": 24,
+    "w": 293,
+    "lines": 1
+   }
+  }
+ ]
+}

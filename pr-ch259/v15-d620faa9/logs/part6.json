@@ -1,0 +1,762 @@
+{
+ "1440_zh": {
+  "s25": {
+   "B-ok": {
+    "mid": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 71,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-404": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "找不到这张卡牌，请重新选择"
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 68,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "找不到这张卡牌，请重新选择"
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-500": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "卡牌加载失败，服务暂时没有响应"
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 70,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "卡牌加载失败，服务暂时没有响应"
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "name": "s25",
+   "w": 1440,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25b": {
+   "back": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "frames": 89,
+   "bad_frames": 0,
+   "bad": [],
+   "stays_Y": true,
+   "name": "s25b",
+   "w": 1440,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25c": {
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "empty_search": true,
+   "name": "s25c",
+   "w": 1440,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s26": {
+   "bad": [],
+   "shown": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "bad_frames": 0,
+   "fwd": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "after_change": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "ok": true,
+   "name": "s26",
+   "w": 1440,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s28": {
+   "state": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [
+     "出了点问题，请稍后再试"
+    ],
+    "skel": false,
+    "contact": ""
+   },
+   "writes": [
+    "POST listings.publish"
+   ],
+   "name": "s28",
+   "w": 1440,
+   "lang": "zh",
+   "unmocked": []
+  }
+ },
+ "1440_en": {
+  "s25": {
+   "B-ok": {
+    "mid": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 70,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-404": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't find that card. Pick another one."
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 72,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't find that card. Pick another one."
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-500": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't load this card. The service isn't responding."
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 70,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't load this card. The service isn't responding."
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "name": "s25",
+   "w": 1440,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25b": {
+   "back": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "frames": 87,
+   "bad_frames": 0,
+   "bad": [],
+   "stays_Y": true,
+   "name": "s25b",
+   "w": 1440,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25c": {
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "empty_search": true,
+   "name": "s25c",
+   "w": 1440,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s26": {
+   "bad": [],
+   "shown": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "bad_frames": 0,
+   "fwd": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "after_change": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "ok": true,
+   "name": "s26",
+   "w": 1440,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s28": {
+   "state": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [
+     "Something went wrong. Try again later."
+    ],
+    "skel": false,
+    "contact": ""
+   },
+   "writes": [
+    "POST listings.publish"
+   ],
+   "name": "s28",
+   "w": 1440,
+   "lang": "en",
+   "unmocked": []
+  }
+ },
+ "375_zh": {
+  "s25": {
+   "B-ok": {
+    "mid": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 70,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-404": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "找不到这张卡牌，请重新选择"
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 70,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "找不到这张卡牌，请重新选择"
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-500": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "卡牌加载失败，服务暂时没有响应"
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 71,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "卡牌加载失败，服务暂时没有响应"
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "name": "s25",
+   "w": 375,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25b": {
+   "back": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "frames": 88,
+   "bad_frames": 0,
+   "bad": [],
+   "stays_Y": true,
+   "name": "s25b",
+   "w": 375,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25c": {
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "empty_search": true,
+   "name": "s25c",
+   "w": 375,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s26": {
+   "bad": [],
+   "shown": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "bad_frames": 0,
+   "fwd": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "after_change": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "ok": true,
+   "name": "s26",
+   "w": 375,
+   "lang": "zh",
+   "writes": [],
+   "unmocked": []
+  },
+  "s28": {
+   "state": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [
+     "出了点问题，请稍后再试"
+    ],
+    "skel": false,
+    "contact": ""
+   },
+   "writes": [
+    "POST listings.publish"
+   ],
+   "name": "s28",
+   "w": 375,
+   "lang": "zh",
+   "unmocked": []
+  }
+ },
+ "375_en": {
+  "s25": {
+   "B-ok": {
+    "mid": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 71,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": "极光骑士",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-404": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't find that card. Pick another one."
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 71,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't find that card. Pick another one."
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "B-500": {
+    "mid": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't load this card. The service isn't responding."
+     ],
+     "skel": false,
+     "contact": ""
+    },
+    "back": {
+     "desc": "霜法师",
+     "combo": false,
+     "alerts": [],
+     "skel": false,
+     "contact": ""
+    },
+    "contact": "微信 abc123",
+    "frames": 71,
+    "bad_frames": 0,
+    "bad": [],
+    "fwd_has_X": false,
+    "fwd": {
+     "desc": null,
+     "combo": true,
+     "alerts": [
+      "Couldn't load this card. The service isn't responding."
+     ],
+     "skel": false,
+     "contact": ""
+    }
+   },
+   "name": "s25",
+   "w": 375,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25b": {
+   "back": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "frames": 88,
+   "bad_frames": 0,
+   "bad": [],
+   "stays_Y": true,
+   "name": "s25b",
+   "w": 375,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s25c": {
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "empty_search": true,
+   "name": "s25c",
+   "w": 375,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s26": {
+   "bad": [],
+   "shown": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "back": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "bad_frames": 0,
+   "fwd": {
+    "desc": "极光骑士",
+    "combo": false,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "after_change": {
+    "desc": null,
+    "combo": true,
+    "alerts": [],
+    "skel": false,
+    "contact": ""
+   },
+   "ok": true,
+   "name": "s26",
+   "w": 375,
+   "lang": "en",
+   "writes": [],
+   "unmocked": []
+  },
+  "s28": {
+   "state": {
+    "desc": "霜法师",
+    "combo": false,
+    "alerts": [
+     "Something went wrong. Try again later."
+    ],
+    "skel": false,
+    "contact": ""
+   },
+   "writes": [
+    "POST listings.publish"
+   ],
+   "name": "s28",
+   "w": 375,
+   "lang": "en",
+   "unmocked": []
+  }
+ }
+}

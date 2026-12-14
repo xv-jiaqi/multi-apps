@@ -1,0 +1,43 @@
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 zh loggedin light
+open 5259 375 en loggedin light
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 zh loggedin light
+open 5259 375 en loggedin light
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 1440 zh loggedin light
+open 5259 375 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 en loggedin light
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 zh loggedin light
+open 5259 375 en loggedin light
+open 5259 1440 zh loggedin light
+open 5259 1440 en loggedin light
+open 5259 375 zh loggedin light
+open 5259 375 en loggedin light
+kbd [True, True, True, True]
+ptr [True, True, True, True]
+loop [True, True]
+ch250 [True, True]
+prefill [True, True, True, True]
+scroll [True, True, True, True]
+kbd 1440 zh {"tag": "BUTTON", "id": "", "text": "更换", "fv": true, "pointer": false, "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+kbd 1440 en {"tag": "BUTTON", "id": "", "text": "Change", "fv": true, "pointer": false, "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+kbd 375 zh {"tag": "BUTTON", "id": "", "text": "更换", "fv": true, "pointer": false, "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+kbd 375 en {"tag": "BUTTON", "id": "", "text": "Change", "fv": true, "pointer": false, "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+mouse 1440 zh {"tag": "BUTTON", "id": "", "text": "更换", "fv": false, "pointer": true, "shadow": "none"}
+mouse 1440 en {"tag": "BUTTON", "id": "", "text": "Change", "fv": false, "pointer": true, "shadow": "none"}
+touch 375 zh {"tag": "BUTTON", "id": "", "text": "更换", "fv": false, "pointer": true, "shadow": "none"}
+touch 375 en {"tag": "BUTTON", "id": "", "text": "Change", "fv": false, "pointer": true, "shadow": "none"}
+{"w": 1440, "lang": "zh", "before": {"y": 326, "inputTop": 40, "doc": 1360, "vh": 900}, "after": {"y": 312, "btnTop": 95.6875, "btnBottom": 127.6875, "headerBottom": 65, "hitSelf": true, "active": true, "doc": 1435}, "ok": true}
+{"w": 1440, "lang": "en", "before": {"y": 342, "inputTop": 40, "doc": 1376, "vh": 900}, "after": {"y": 328, "btnTop": 95.6875, "btnBottom": 127.6875, "headerBottom": 65, "hitSelf": true, "active": true, "doc": 1451}, "ok": true}
+{"w": 375, "lang": "zh", "before": {"y": 342, "inputTop": 40, "doc": 1560, "vh": 812}, "after": {"y": 328, "btnTop": 95.6875, "btnBottom": 127.6875, "headerBottom": 65, "hitSelf": true, "active": true, "doc": 1635}, "ok": true}
+{"w": 375, "lang": "en", "before": {"y": 374, "inputTop": 40, "doc": 1664, "vh": 812}, "after": {"y": 360, "btnTop": 95.6875, "btnBottom": 127.6875, "headerBottom": 65, "hitSelf": true, "active": true, "doc": 1739}, "ok": true}
+{"lang": "zh", "button": {"role": "button", "name": "更换", "description": "极光骑士"}, "group": {"role": "group", "name": "卡牌", "description": null}, "live_before": 1, "live_after": 1}
+{"lang": "en", "button": {"role": "button", "name": "Change", "description": "极光骑士"}, "group": {"role": "group", "name": "Card", "description": null}, "live_before": 1, "live_after": 1}
+[{'w': 1440, 'lang': 'zh', 'h1': {'text': '发布交易意向', 'h': 24, 'w': 622, 'lines': 1}}, {'w': 1440, 'lang': 'en', 'h1': {'text': 'Publish a listing', 'h': 24, 'w': 622, 'lines': 1}}, {'w': 375, 'lang': 'zh', 'h1': {'text': '发布交易意向', 'h': 24, 'w': 293, 'lines': 1}}, {'w': 375, 'lang': 'en', 'h1': {'text': 'Publish a listing', 'h': 24, 'w': 293, 'lines': 1}}]

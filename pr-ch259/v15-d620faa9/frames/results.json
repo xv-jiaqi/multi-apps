@@ -1,0 +1,3622 @@
+[
+ {
+  "scenario": "push404_from_picked",
+  "run": 0,
+  "t0": 2663.2000000011176,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 185,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    51.6,
+    42
+   ],
+   [
+    "404",
+    1044.5,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_picked_0_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_0_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_0_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_0_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_picked_none",
+  "run": 0,
+  "t0": 6123.0999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    64.9,
+    144
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_picked_none_0_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_0_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_0_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_0_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_picked_to_404",
+  "run": 0,
+  "t0": 8627.800000000745,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    62.7,
+    51
+   ],
+   [
+    "404",
+    918.7,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_picked_to_404_0_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_0_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_0_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_0_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500_from_picked",
+  "run": 0,
+  "t0": 2663,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    34.8,
+    52
+   ],
+   [
+    "500",
+    958.8,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_from_picked_0_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_0_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_0_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_0_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_picked_none",
+  "run": 0,
+  "t0": 5986.5999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    55.9,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_picked_none_0_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_0_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_0_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_0_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_okB_from_picked",
+  "run": 0,
+  "t0": 2625.5999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    40.0,
+    5
+   ],
+   [
+    "card:极光骑士",
+    160.9,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_okB_from_picked_0_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_0_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_0_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_0_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_okB_to_picked_none",
+  "run": 0,
+  "t0": 5140.89999999851,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    46.2,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_okB_to_picked_none_0_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_0_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_0_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_0_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_prefill_then_picked",
+  "run": 0,
+  "t0": 2717.0999999996275,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    56.9,
+    55
+   ],
+   [
+    "404",
+    1011.4,
+    136
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_prefill_then_picked_0_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_0_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_0_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_0_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A_picked_Y",
+  "run": 0,
+  "t0": 6040.39999999851,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    53.1,
+    144
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_picked_Y_0_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_0_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_0_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_0_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_picked",
+  "run": 1,
+  "t0": 2178.300000000745,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 185,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    56.6,
+    49
+   ],
+   [
+    "404",
+    1009.7,
+    136
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_picked_1_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_1_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_1_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_1_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_picked_none",
+  "run": 1,
+  "t0": 5499.10000000149,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    54.3,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_picked_none_1_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_1_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_1_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_1_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_picked_to_404",
+  "run": 1,
+  "t0": 7957.700000001118,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 189,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    45.9,
+    50
+   ],
+   [
+    "404",
+    903.6,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_picked_to_404_1_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_1_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_1_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_1_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500_from_picked",
+  "run": 1,
+  "t0": 2627.5999999996275,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    31.7,
+    50
+   ],
+   [
+    "500",
+    943.9,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_from_picked_1_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_1_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_1_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_1_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_picked_none",
+  "run": 1,
+  "t0": 5962.5,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    53.3,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_picked_none_1_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_1_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_1_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_1_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_okB_from_picked",
+  "run": 1,
+  "t0": 2641.5999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    31.0,
+    5
+   ],
+   [
+    "card:极光骑士",
+    124.6,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_okB_from_picked_1_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_1_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_1_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_1_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_okB_to_picked_none",
+  "run": 1,
+  "t0": 5099.300000000745,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    47.8,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_okB_to_picked_none_1_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_1_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_1_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_1_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_prefill_then_picked",
+  "run": 1,
+  "t0": 2688.7000000011176,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    33.9,
+    54
+   ],
+   [
+    "404",
+    954.7,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_prefill_then_picked_1_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_1_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_1_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_1_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A_picked_Y",
+  "run": 1,
+  "t0": 6009.60000000149,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    48.8,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_picked_Y_1_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_1_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_1_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_1_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_picked",
+  "run": 2,
+  "t0": 2658.300000000745,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    32.1,
+    54
+   ],
+   [
+    "404",
+    937.8,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_picked_2_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_2_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_2_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_2_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_picked_none",
+  "run": 2,
+  "t0": 5950.800000000745,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    55.7,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_picked_none_2_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_2_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_2_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_2_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_picked_to_404",
+  "run": 2,
+  "t0": 8423.400000000373,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    66.6,
+    51
+   ],
+   [
+    "404",
+    921.5,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_picked_to_404_2_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_2_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_2_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_2_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500_from_picked",
+  "run": 2,
+  "t0": 2645.5,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    33.8,
+    52
+   ],
+   [
+    "500",
+    947.0,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_from_picked_2_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_2_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_2_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_2_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_picked_none",
+  "run": 2,
+  "t0": 5946.5,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    51.7,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_picked_none_2_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_2_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_2_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_2_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_okB_from_picked",
+  "run": 2,
+  "t0": 2629.9000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    32.9,
+    5
+   ],
+   [
+    "card:极光骑士",
+    133.3,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_okB_from_picked_2_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_2_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_2_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_2_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_okB_to_picked_none",
+  "run": 2,
+  "t0": 5119.700000001118,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    60.5,
+    144
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_okB_to_picked_none_2_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_2_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_2_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_2_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_prefill_then_picked",
+  "run": 2,
+  "t0": 2707.9000000003725,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    33.3,
+    54
+   ],
+   [
+    "404",
+    947.7,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_prefill_then_picked_2_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_2_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_2_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_2_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A_picked_Y",
+  "run": 2,
+  "t0": 5963.300000000745,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 141,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    48.2,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_picked_Y_2_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_2_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_2_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_2_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_picked",
+  "run": 3,
+  "t0": 2629,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    34.8,
+    53
+   ],
+   [
+    "404",
+    940.6,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_picked_3_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_3_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_3_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_3_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_picked_none",
+  "run": 3,
+  "t0": 5950.0999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    51.0,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_picked_none_3_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_3_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_3_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_3_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_picked_to_404",
+  "run": 3,
+  "t0": 8462.099999999627,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 190,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    45.1,
+    51
+   ],
+   [
+    "404",
+    914.3,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_picked_to_404_3_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_3_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_3_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_3_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500_from_picked",
+  "run": 3,
+  "t0": 2640,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 187,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    33.5,
+    48
+   ],
+   [
+    "500",
+    968.1,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_from_picked_3_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_3_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_3_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_3_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_picked_none",
+  "run": 3,
+  "t0": 5947.799999998882,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 141,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    55.4,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_picked_none_3_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_3_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_3_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_3_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_okB_from_picked",
+  "run": 3,
+  "t0": 2626.0999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 145,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    32.1,
+    5
+   ],
+   [
+    "card:极光骑士",
+    132.1,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_okB_from_picked_3_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_3_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_3_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_3_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_okB_to_picked_none",
+  "run": 3,
+  "t0": 5109.5,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    58.0,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_okB_to_picked_none_3_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_3_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_3_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_3_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_prefill_then_picked",
+  "run": 3,
+  "t0": 2684.7999999988824,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    32.4,
+    53
+   ],
+   [
+    "404",
+    936.8,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_prefill_then_picked_3_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_3_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_3_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_3_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A_picked_Y",
+  "run": 3,
+  "t0": 6004.0999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    67.4,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_picked_Y_3_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_3_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_3_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_3_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_picked",
+  "run": 4,
+  "t0": 2636.0999999996275,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 197,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    49.2,
+    55
+   ],
+   [
+    "404",
+    989.6,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_picked_4_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_4_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_4_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_picked_4_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_picked_none",
+  "run": 4,
+  "t0": 6016.0999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    60.6,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_picked_none_4_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_4_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_4_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_404_to_picked_none_4_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_picked_to_404",
+  "run": 4,
+  "t0": 8502.099999999627,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 187,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    56.8,
+    48
+   ],
+   [
+    "404",
+    908.8,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_picked_to_404_4_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_4_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_4_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_picked_to_404_4_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500_from_picked",
+  "run": 4,
+  "t0": 2659.4000000003725,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    34.7,
+    54
+   ],
+   [
+    "500",
+    952.7,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_from_picked_4_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_4_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_4_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_from_picked_4_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_picked_none",
+  "run": 4,
+  "t0": 5987.0999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    63.3,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_picked_none_4_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_4_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_4_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_500_to_picked_none_4_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_okB_from_picked",
+  "run": 4,
+  "t0": 2647.699999999255,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 145,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    40.9,
+    5
+   ],
+   [
+    "card:极光骑士",
+    148.3,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_okB_from_picked_4_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_4_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_4_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/push_okB_from_picked_4_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_okB_to_picked_none",
+  "run": 4,
+  "t0": 5158.299999998882,
+  "url": "/trade/new",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 144,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    53.2,
+    144
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_okB_to_picked_none_4_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_4_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_4_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/back_okB_to_picked_none_4_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404_from_prefill_then_picked",
+  "run": 4,
+  "t0": 2666,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 190,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    33.8,
+    52
+   ],
+   [
+    "404",
+    953.5,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_from_prefill_then_picked_4_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_4_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_4_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_from_prefill_then_picked_4_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A_picked_Y",
+  "run": 4,
+  "t0": 5949.9000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:霜法师",
+    57.5,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_picked_Y_4_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_4_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_4_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_picked_Y_4_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404",
+  "run": 0,
+  "t0": 1508.1000000014901,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    24.7,
+    55
+   ],
+   [
+    "404",
+    937.1,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_0_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_0_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_0_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_0_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A",
+  "run": 0,
+  "t0": 4803.60000000149,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    49.2,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_0_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_0_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_0_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_0_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_404",
+  "run": 0,
+  "t0": 7274.60000000149,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 189,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    43.6,
+    47
+   ],
+   [
+    "404",
+    893.2,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_404_0_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_0_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_0_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_0_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500",
+  "run": 0,
+  "t0": 1481.5,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    23.8,
+    52
+   ],
+   [
+    "500",
+    921.1,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_0_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_0_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_0_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_0_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_A",
+  "run": 0,
+  "t0": 4805,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 141,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    52.2,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_A_0_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_0_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_0_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_0_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_500",
+  "run": 0,
+  "t0": 7269.60000000149,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    57.5,
+    50
+   ],
+   [
+    "500",
+    915.4,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_500_0_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_0_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_0_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_0_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_ok_B",
+  "run": 0,
+  "t0": 1476.0999999996275,
+  "url": "/trade/new?cardSlug=frost-mage",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    24.3,
+    54
+   ],
+   [
+    "card:霜法师",
+    964.3,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_ok_B_0_0.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_0_1.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_0_2.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_0_3.png",
+    "/trade/new?cardSlug=frost-mage"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_B_to_A",
+  "run": 0,
+  "t0": 4772.4000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    42.7,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_B_to_A_0_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_0_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_0_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_0_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_none",
+  "run": 0,
+  "t0": 1479.7000000011176,
+  "url": "/trade/new",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 145,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "search",
+    27.9,
+    145
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_none_0_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_0_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_0_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_0_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404",
+  "run": 1,
+  "t0": 1470.5,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 195,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    22.1,
+    54
+   ],
+   [
+    "404",
+    922.8,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_1_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_1_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_1_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_1_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A",
+  "run": 1,
+  "t0": 4803.9000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    56.0,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_1_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_1_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_1_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_1_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_404",
+  "run": 1,
+  "t0": 7284.0999999996275,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 190,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    55.3,
+    51
+   ],
+   [
+    "404",
+    903.8,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_404_1_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_1_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_1_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_1_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500",
+  "run": 1,
+  "t0": 1474.9000000003725,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    24.4,
+    54
+   ],
+   [
+    "500",
+    922.9,
+    137
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_1_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_1_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_1_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_1_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_A",
+  "run": 1,
+  "t0": 4716.9000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    51.5,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_A_1_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_1_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_1_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_1_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_500",
+  "run": 1,
+  "t0": 7188.5999999996275,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    69.1,
+    51
+   ],
+   [
+    "500",
+    918.5,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_500_1_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_1_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_1_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_1_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_ok_B",
+  "run": 1,
+  "t0": 1498.699999999255,
+  "url": "/trade/new?cardSlug=frost-mage",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 189,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    30.6,
+    51
+   ],
+   [
+    "card:霜法师",
+    959.5,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_ok_B_1_0.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_1_1.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_1_2.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_1_3.png",
+    "/trade/new?cardSlug=frost-mage"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_B_to_A",
+  "run": 1,
+  "t0": 4794.799999998882,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    54.4,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_B_to_A_1_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_1_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_1_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_1_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_none",
+  "run": 1,
+  "t0": 1474.800000000745,
+  "url": "/trade/new",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "search",
+    28.1,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_none_1_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_1_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_1_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_1_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404",
+  "run": 2,
+  "t0": 1472.0999999996275,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    23.6,
+    55
+   ],
+   [
+    "404",
+    934.3,
+    137
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_2_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_2_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_2_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_2_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A",
+  "run": 2,
+  "t0": 4732.5,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    52.3,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_2_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_2_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_2_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_2_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_404",
+  "run": 2,
+  "t0": 7219.9000000003725,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    41.8,
+    51
+   ],
+   [
+    "404",
+    888.7,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_404_2_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_2_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_2_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_2_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500",
+  "run": 2,
+  "t0": 1476.5999999996275,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 194,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    22.5,
+    53
+   ],
+   [
+    "500",
+    917.6,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_2_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_2_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_2_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_2_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_A",
+  "run": 2,
+  "t0": 4783.300000000745,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    49.7,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_A_2_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_2_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_2_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_2_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_500",
+  "run": 2,
+  "t0": 7240.800000000745,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 189,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    43.0,
+    51
+   ],
+   [
+    "500",
+    895.8,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_500_2_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_2_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_2_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_2_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_ok_B",
+  "run": 2,
+  "t0": 1486.5,
+  "url": "/trade/new?cardSlug=frost-mage",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 196,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    25.4,
+    54
+   ],
+   [
+    "card:霜法师",
+    933.0,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_ok_B_2_0.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_2_1.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_2_2.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_2_3.png",
+    "/trade/new?cardSlug=frost-mage"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_B_to_A",
+  "run": 2,
+  "t0": 4818.0999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    51.8,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_B_to_A_2_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_2_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_2_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_2_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_none",
+  "run": 2,
+  "t0": 1465.8999999985099,
+  "url": "/trade/new",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 145,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "search",
+    30.3,
+    145
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_none_2_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_2_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_2_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_2_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404",
+  "run": 3,
+  "t0": 1473.699999999255,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 192,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    23.9,
+    53
+   ],
+   [
+    "404",
+    937.3,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_3_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_3_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_3_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_3_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A",
+  "run": 3,
+  "t0": 4784.5999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    51.9,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_3_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_3_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_3_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_3_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_404",
+  "run": 3,
+  "t0": 7241.0999999996275,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 189,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    42.7,
+    51
+   ],
+   [
+    "404",
+    891.1,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_404_3_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_3_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_3_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_3_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500",
+  "run": 3,
+  "t0": 1471.2000000011176,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    25.0,
+    52
+   ],
+   [
+    "500",
+    920.7,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_3_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_3_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_3_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_3_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_A",
+  "run": 3,
+  "t0": 4796.9000000003725,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    61.2,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_A_3_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_3_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_3_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_3_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_500",
+  "run": 3,
+  "t0": 7286,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 186,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    60.1,
+    47
+   ],
+   [
+    "500",
+    914.1,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_500_3_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_3_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_3_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_3_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_ok_B",
+  "run": 3,
+  "t0": 1480.0999999996275,
+  "url": "/trade/new?cardSlug=frost-mage",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    25.0,
+    53
+   ],
+   [
+    "card:霜法师",
+    934.7,
+    140
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_ok_B_3_0.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_3_1.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_3_2.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_3_3.png",
+    "/trade/new?cardSlug=frost-mage"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_B_to_A",
+  "run": 3,
+  "t0": 4787.0999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 141,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    49.9,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_B_to_A_3_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_3_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_3_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_3_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_none",
+  "run": 3,
+  "t0": 1473,
+  "url": "/trade/new",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 145,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "search",
+    24.6,
+    145
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_none_3_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_3_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_3_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_3_3.png",
+    "/trade/new"
+   ]
+  ]
+ },
+ {
+  "scenario": "push404",
+  "run": 4,
+  "t0": 1469.5,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 193,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    25.7,
+    54
+   ],
+   [
+    "404",
+    921.2,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push404_4_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_4_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_4_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/push404_4_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_404_to_A",
+  "run": 4,
+  "t0": 4742.5999999996275,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 143,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    44.8,
+    143
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_404_to_A_4_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_4_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_4_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_404_to_A_4_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_404",
+  "run": 4,
+  "t0": 7245.699999999255,
+  "url": "/trade/new?cardSlug=bad-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 188,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    38.5,
+    49
+   ],
+   [
+    "404",
+    882.0,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_404_4_0.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_4_1.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_4_2.png",
+    "/trade/new?cardSlug=bad-card"
+   ],
+   [
+    "runs/v15/forward_A_to_404_4_3.png",
+    "/trade/new?cardSlug=bad-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push500",
+  "run": 4,
+  "t0": 1472.199999999255,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    23.7,
+    52
+   ],
+   [
+    "500",
+    923.0,
+    139
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push500_4_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_4_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_4_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/push500_4_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_500_to_A",
+  "run": 4,
+  "t0": 4746.199999999255,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    50.1,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_500_to_A_4_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_4_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_4_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_500_to_A_4_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "forward_A_to_500",
+  "run": 4,
+  "t0": 7215.0999999996275,
+  "url": "/trade/new?cardSlug=broken-card",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 191,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    43.7,
+    50
+   ],
+   [
+    "500",
+    900.2,
+    141
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/forward_A_to_500_4_0.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_4_1.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_4_2.png",
+    "/trade/new?cardSlug=broken-card"
+   ],
+   [
+    "runs/v15/forward_A_to_500_4_3.png",
+    "/trade/new?cardSlug=broken-card"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_ok_B",
+  "run": 4,
+  "t0": 1483.5,
+  "url": "/trade/new?cardSlug=frost-mage",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 185,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "skel",
+    26.4,
+    47
+   ],
+   [
+    "card:霜法师",
+    947.5,
+    138
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_ok_B_4_0.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_4_1.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_4_2.png",
+    "/trade/new?cardSlug=frost-mage"
+   ],
+   [
+    "runs/v15/push_ok_B_4_3.png",
+    "/trade/new?cardSlug=frost-mage"
+   ]
+  ]
+ },
+ {
+  "scenario": "back_B_to_A",
+  "run": 4,
+  "t0": 4777.5,
+  "url": "/trade/new?cardSlug=aurora-knight",
+  "marks": [
+   "popstate"
+  ],
+  "frames_after": 142,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "card:极光骑士",
+    47.4,
+    142
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/back_B_to_A_4_0.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_4_1.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_4_2.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ],
+   [
+    "runs/v15/back_B_to_A_4_3.png",
+    "/trade/new?cardSlug=aurora-knight"
+   ]
+  ]
+ },
+ {
+  "scenario": "push_none",
+  "run": 4,
+  "t0": 1480.5999999996275,
+  "url": "/trade/new",
+  "marks": [
+   "pushState",
+   "popstate"
+  ],
+  "frames_after": 147,
+  "stale_frames": 0,
+  "old_card_frames": 0,
+  "seq": [
+   [
+    "search",
+    40.5,
+    147
+   ]
+  ],
+  "shots": [
+   [
+    "runs/v15/push_none_4_0.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_4_1.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_4_2.png",
+    "/trade/new"
+   ],
+   [
+    "runs/v15/push_none_4_3.png",
+    "/trade/new"
+   ]
+  ]
+ }
+]
