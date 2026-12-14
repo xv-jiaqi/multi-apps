@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -161,7 +162,11 @@ function PrefillRecoveryFocus({
  * through useSyncExternalStore makes this page re-render synchronously (store updates never join a
  * transition), so it can stop showing the previous entry before the next paint.
  */
-type PendingNavigation = 'none' | 'withCardSlug' | 'withoutCardSlug';
+type PendingNavigation =
+  | { kind: 'none' }
+  | { kind: 'withCardSlug' | 'withoutCardSlug'; targetKey: string };
+
+const NO_PENDING_NAVIGATION = '';
 
 function useNavigationPending({
   pathname,
@@ -175,11 +180,26 @@ function useNavigationPending({
     (onChange: () => void) => (router ? router.subscribe(() => onChange()) : () => {}),
     [router],
   );
-  return useSyncExternalStore(subscribe, (): PendingNavigation => {
+  // The snapshot is a string so that an unchanged pending navigation compares equal.
+  const snapshot = useSyncExternalStore(subscribe, () => {
     const next = router?.state.location;
-    if (next === undefined || next.pathname !== pathname || next.key === key) return 'none';
-    return new URLSearchParams(next.search).get('cardSlug') ? 'withCardSlug' : 'withoutCardSlug';
+    if (next === undefined || next.pathname !== pathname || next.key === key) {
+      return NO_PENDING_NAVIGATION;
+    }
+    const kind = new URLSearchParams(next.search).get('cardSlug')
+      ? 'withCardSlug'
+      : 'withoutCardSlug';
+    return kind + ':' + next.key;
   });
+  return useMemo((): PendingNavigation => {
+    if (snapshot === NO_PENDING_NAVIGATION) return { kind: 'none' };
+    const separator = snapshot.indexOf(':');
+    const kind = snapshot.slice(0, separator);
+    const targetKey = snapshot.slice(separator + 1);
+    return kind === 'withCardSlug'
+      ? { kind: 'withCardSlug', targetKey }
+      : { kind: 'withoutCardSlug', targetKey };
+  }, [snapshot]);
 }
 
 export const TradePublishPage = observer(function TradePublishPage() {
@@ -188,7 +208,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [searchParams] = useSearchParams();
   const { key: locationKey, pathname } = useLocation();
   const pendingNavigation = useNavigationPending({ pathname, key: locationKey });
-  const navigationPending = pendingNavigation !== 'none';
+  const navigationPending = pendingNavigation.kind !== 'none';
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [kind, setKind] = useState<ListingKind>('SELL');
@@ -210,6 +230,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const changeButtonRef = useRef<HTMLButtonElement | null>(null);
   const focusChangeButtonRef = useRef(false);
   const prefillSettledRef = useRef(false);
+  // CH-259 10-2: cards picked by hand, one per history entry (react-router restores an entry's
+  // key on back and forward). Prefilled cards are never stored: they belong to the entry that
+  // produced them.
+  const pickedCardsRef = useRef(new Map<string, CardPickerItem>());
   const pickSourceRef = useRef<'keyboard' | 'pointer'>('keyboard');
   const conditionRef = useRef<HTMLButtonElement | null>(null);
   const languageRef = useRef<HTMLButtonElement | null>(null);
@@ -226,16 +250,19 @@ export const TradePublishPage = observer(function TradePublishPage() {
   // CH-259 10-2: what the page shows depends on the current address only. Clearing during render
   // means the previous entry's card is never committed, let alone painted. Text fields stay.
   if (entryKey !== locationKey) {
+    const pickedCard = pickedCardsRef.current.get(locationKey) ?? null;
     setEntryKey(locationKey);
     setRetryRequested(false);
-    setSelectedCard(null);
-    setChangingCard(true);
+    setSelectedCard(pickedCard);
+    setChangingCard(pickedCard === null);
+    if (pickedCard) setFieldErrors((errors) => ({ ...errors, card: undefined }));
   }
 
   // Each history entry settles its prefill once, including an entry reached again by back or
   // forward (react-router restores that entry's original key, so the key alone cannot tell visits apart).
+  // An entry with a hand-picked card is already settled, so a cached prefill cannot replace it.
   useLayoutEffect(() => {
-    prefillSettledRef.current = false;
+    prefillSettledRef.current = pickedCardsRef.current.has(locationKey);
   }, [locationKey]);
 
   useLayoutEffect(() => {
@@ -272,8 +299,14 @@ export const TradePublishPage = observer(function TradePublishPage() {
   // While the next entry is still in the router's transition, show the skeleton instead of the
   // previous entry's card or error (10-2, 259-17).
   // An entry without cardSlug has nothing to load, so it shows the empty search box instead.
+  // When the target entry has a hand-picked card, that card is drawn straight away (10-2).
+  const pendingCard =
+    pendingNavigation.kind === 'none'
+      ? null
+      : (pickedCardsRef.current.get(pendingNavigation.targetKey) ?? null);
+  const shownCard = navigationPending ? pendingCard : selectedCard;
   const prefillLoading =
-    pendingNavigation === 'withCardSlug' ||
+    (pendingNavigation.kind === 'withCardSlug' && !pendingCard) ||
     (!navigationPending && !selectedCard && prefillFailure === null && prefillView !== 'ready');
 
   useEffect(() => {
@@ -473,26 +506,20 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         <div className="h-3 w-2/3 rounded bg-neutral-200" />
                       </div>
                     </div>
-                  ) : selectedCard && !changingCard && !navigationPending ? (
+                  ) : shownCard && (navigationPending || !changingCard) ? (
                     <div
                       className="flex items-center gap-3 rounded-md border border-neutral-300 bg-card p-3"
                       role="group"
                       aria-labelledby="trade-card-label"
                     >
-                      <CardThumb
-                        src={selectedCard.imageUrl}
-                        slug={selectedCard.slug}
-                        width="w-16"
-                      />
+                      <CardThumb src={shownCard.imageUrl} slug={shownCard.slug} width="w-16" />
                       <div className="min-w-0 flex-1">
                         <p id="trade-card-selected" className="truncate font-semibold">
-                          {selectedCard.name}
+                          {shownCard.name}
                         </p>
-                        <p className="truncate text-xs text-neutral-600">
-                          {selectedCard.seriesTitle}
-                        </p>
-                        {isKnownRarity(selectedCard.rarity) ? (
-                          <RarityBadge rarity={selectedCard.rarity} locale={locale.locale} />
+                        <p className="truncate text-xs text-neutral-600">{shownCard.seriesTitle}</p>
+                        {isKnownRarity(shownCard.rarity) ? (
+                          <RarityBadge rarity={shownCard.rarity} locale={locale.locale} />
                         ) : null}
                       </div>
                       <Button
@@ -509,6 +536,8 @@ export const TradePublishPage = observer(function TradePublishPage() {
                           delete event.currentTarget.dataset.pointer;
                         }}
                         onClick={() => {
+                          if (navigationPending) return;
+                          pickedCardsRef.current.delete(locationKey);
                           setChangingCard(true);
                           setSelectedCard(null);
                           window.requestAnimationFrame(() => cardInputRef.current?.focus());
@@ -532,9 +561,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         onValueChange={(card) => {
                           setSelectedCard(card);
                           setChangingCard(false);
+                          if (!card) pickedCardsRef.current.delete(locationKey);
                           if (card) {
                             // CH-259 10-6: a card chosen by hand settles this entry; a late
                             // prefill result must not replace it.
+                            pickedCardsRef.current.set(locationKey, card);
                             prefillSettledRef.current = true;
                             focusChangeButtonRef.current = true;
                             setFieldErrors((errors) => ({ ...errors, card: undefined }));

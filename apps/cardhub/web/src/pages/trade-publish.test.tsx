@@ -711,6 +711,9 @@ describe('TradePublishPage', () => {
       const navigate = useNavigate();
       return (
         <div>
+          <button type="button" onClick={() => navigate('/trade/new?cardSlug=aurora-knight')}>
+            go-aurora
+          </button>
           <button type="button" onClick={() => navigate('/trade/new?cardSlug=frost-mage')}>
             go-frost
           </button>
@@ -910,7 +913,8 @@ describe('TradePublishPage', () => {
             <Profiler
               id="page"
               onRender={() => {
-                commits.push(document.body.textContent ?? '');
+                const searchBox = document.getElementById('trade-card') ? '[search-box]' : '';
+                commits.push((document.body.textContent ?? '') + searchBox);
               }}
             >
               <TradePublishPage />
@@ -1121,7 +1125,7 @@ describe('TradePublishPage', () => {
         expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
       });
 
-      it('clears the card on an entry without cardSlug, including one picked by hand', async () => {
+      it('clears the prefilled card on an entry without cardSlug but keeps a hand-picked one (CH-259 10-2)', async () => {
         const user = userEvent.setup();
         searchHarness.results = [frost];
         const commits: string[] = [];
@@ -1135,11 +1139,145 @@ describe('TradePublishPage', () => {
 
         await pickFrost(user);
         expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
         commits.length = 0;
-        await user.click(screen.getByRole('button', { name: 'go-none' }));
-        expect(commits.some((text) => text.includes('霜法师'))).toBe(false);
+        await user.click(screen.getByRole('button', { name: 'history-forward' }));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        expect(commits.every((text) => text.includes('霜法师'))).toBe(true);
+        expect(commits.some((text) => text.includes('[search-box]'))).toBe(false);
+      });
+
+      it('restores a hand-picked card and the typed fields when coming back to its entry (259-25)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        prefillHarness.setOutcome('broken-card', serverError);
+        const commits: string[] = [];
+        renderHistory('/trade/new', commits);
+        await pickFrost(user);
+        fireEvent.change(screen.getByRole('textbox', { name: /联系方式/ }), {
+          target: { value: '微信 abc123' },
+        });
+
+        for (const destination of ['go-aurora', 'go-missing', 'go-broken']) {
+          await user.click(screen.getByRole('button', { name: destination }));
+          await screen.findByText(
+            destination === 'go-aurora'
+              ? '极光骑士'
+              : destination === 'go-missing'
+                ? NOT_FOUND_TEXT
+                : LOAD_FAILED_TEXT,
+          );
+          commits.length = 0;
+          await user.click(screen.getByRole('button', { name: 'history-back' }));
+          expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+            '霜法师',
+          );
+          expect(screen.getByRole('textbox', { name: /联系方式/ })).toHaveValue('微信 abc123');
+          expect(commits.every((text) => text.includes('霜法师'))).toBe(true);
+          expect(commits.some((text) => text.includes('[search-box]'))).toBe(false);
+          expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+          expect(commits.some((text) => text.includes(NOT_FOUND_TEXT))).toBe(false);
+          expect(commits.some((text) => text.includes(LOAD_FAILED_TEXT))).toBe(false);
+          await user.click(screen.getByRole('button', { name: 'history-forward' }));
+          expect(screen.queryByText('霜法师')).not.toBeInTheDocument();
+          await user.click(screen.getByRole('button', { name: 'history-back' }));
+        }
+      });
+
+      it('keeps a card picked over a prefill when the prefilled entry is revisited (259-25)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        const commits: string[] = [];
+        renderHistory('/trade/new?cardSlug=aurora-knight', commits);
+        await user.click(await screen.findByRole('button', { name: '更换' }));
+        await pickFrost(user);
+        await user.click(screen.getByRole('button', { name: 'go-missing' }));
+        await screen.findByText(NOT_FOUND_TEXT);
+        commits.length = 0;
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+        await waitOneSecond();
+        expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription('霜法师');
+        expect(commits.some((text) => text.includes('极光骑士'))).toBe(false);
+      });
+
+      it('shows an empty search box after Change was used and the entry is revisited (259-25)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        renderHistory('/trade/new');
+        await pickFrost(user);
+        await user.click(screen.getByRole('button', { name: '更换' }));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'go-missing' }));
+        await screen.findByText(NOT_FOUND_TEXT);
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(screen.queryByText('霜法师')).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+      });
+
+      it('does not carry a prefilled card to an entry without cardSlug, and shows it again on forward (259-26)', async () => {
+        const user = userEvent.setup();
+        renderHistory('/trade/new');
+        await user.click(screen.getByRole('button', { name: 'go-aurora' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        await user.click(screen.getByRole('button', { name: 'history-forward' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        await user.click(screen.getByRole('button', { name: '更换' }));
+        await waitOneSecond();
         expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+      });
+
+      it('draws the hand-picked card of the target entry during the navigation window without a search box or skeleton (10-2)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('missing-card', notFound);
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new'],
+        });
+        render(<RouterProvider router={router} />);
+        await pickFrost(user);
+        await act(async () => {
+          await router.navigate('/trade/new?cardSlug=missing-card');
+        });
+        expect(await screen.findByText(NOT_FOUND_TEXT)).toBeInTheDocument();
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate(-1);
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(router.state.location.search).toBe('');
+          expect(screen.queryByRole('combobox', { name: '卡牌' })).not.toBeInTheDocument();
+          expect(screen.queryByRole('status')).not.toBeInTheDocument();
+          expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+            '霜法师',
+          );
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
       });
 
       it('does not submit with the previous entry card and keeps Publish enabled', async () => {
