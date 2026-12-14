@@ -17,7 +17,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 71,
+    "price": "12",
+    "frames": 70,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -47,7 +48,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 68,
+    "price": "12",
+    "frames": 70,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -79,6 +81,7 @@
      "contact": ""
     },
     "contact": "微信 abc123",
+    "price": "12",
     "frames": 70,
     "bad_frames": 0,
     "bad": [],
@@ -107,7 +110,7 @@
     "skel": false,
     "contact": ""
    },
-   "frames": 89,
+   "frames": 88,
    "bad_frames": 0,
    "bad": [],
    "stays_Y": true,
@@ -207,7 +210,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 70,
+    "price": "12",
+    "frames": 71,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -237,7 +241,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 72,
+    "price": "12",
+    "frames": 70,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -269,7 +274,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 70,
+    "price": "12",
+    "frames": 71,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -297,7 +303,7 @@
     "skel": false,
     "contact": ""
    },
-   "frames": 87,
+   "frames": 88,
    "bad_frames": 0,
    "bad": [],
    "stays_Y": true,
@@ -397,7 +403,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 70,
+    "price": "12",
+    "frames": 71,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -427,7 +434,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 70,
+    "price": "12",
+    "frames": 71,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -459,6 +467,7 @@
      "contact": ""
     },
     "contact": "微信 abc123",
+    "price": "12",
     "frames": 71,
     "bad_frames": 0,
     "bad": [],
@@ -587,7 +596,8 @@
      "contact": ""
     },
     "contact": "微信 abc123",
-    "frames": 71,
+    "price": "12",
+    "frames": 70,
     "bad_frames": 0,
     "bad": [],
     "fwd_has_X": false,
@@ -617,6 +627,7 @@
      "contact": ""
     },
     "contact": "微信 abc123",
+    "price": "12",
     "frames": 71,
     "bad_frames": 0,
     "bad": [],
@@ -649,6 +660,7 @@
      "contact": ""
     },
     "contact": "微信 abc123",
+    "price": "12",
     "frames": 71,
     "bad_frames": 0,
     "bad": [],

@@ -48,7 +48,7 @@ async def contact_val(pg):
     return await box.input_value()
 async def s25(pg,env,w,lang):
     out={}
-    await pick(pg); box=await contact_fill(pg,'微信 abc123')
+    await pick(pg); box=await contact_fill(pg,'微信 abc123'); await pg.fill('#trade-price','12')
     for variant,slug in (('B-ok','aurora-knight'),('B-404','missing-card'),('B-500','broken-card')):
         await go_push(pg,slug,variant); await hold(pg,900)
         mid=await state(pg)
@@ -61,7 +61,7 @@ async def s25(pg,env,w,lang):
         fwd=await state(pg)
         await pg.screenshot(path=SH+'/s25_%s_%s_%d_%s.png'%(variant,'forward',w,lang))
         await pg.go_back(); await hold(pg,600)
-        out[variant]=dict(mid=mid,back=after,contact=await contact_val(pg),frames=len(frames),bad_frames=len(bad),bad=bad[:3],fwd_has_X=('霜法师' in json.dumps(fwd,ensure_ascii=False)),fwd=fwd)
+        out[variant]=dict(mid=mid,back=after,contact=await contact_val(pg),price=await pg.input_value('#trade-price'),frames=len(frames),bad_frames=len(bad),bad=bad[:3],fwd_has_X=('霜法师' in json.dumps(fwd,ensure_ascii=False)),fwd=fwd)
     return out
 async def s25b(pg,env,w,lang):
     # A prefilled -> Change -> hand-pick Y -> B -> back to A
@@ -122,7 +122,7 @@ ok=True
 for k,v in R.items():
     s=v['s25']
     for var in ('B-ok','B-404','B-500'):
-        x=s[var]; good=(x['back']['desc']=='霜法师' and not x['back']['combo'] and x['contact']=='微信 abc123' and x['bad_frames']==0 and not x['fwd_has_X'])
+        x=s[var]; good=(x['back']['desc']=='霜法师' and not x['back']['combo'] and x['contact']=='微信 abc123' and x['price']=='12' and x['bad_frames']==0 and not x['fwd_has_X'])
         print(k,'259-25',var,good,'frames',x['frames'],'bad',x['bad_frames']); ok&=good
     x=v['s25b']; g=x['stays_Y'] and x['bad_frames']==0; print(k,'259-25 prefill->Y',g,'frames',x['frames']); ok&=g
     x=v['s25c']; g=x['empty_search']; print(k,'259-25 Change->empty',g); ok&=g
