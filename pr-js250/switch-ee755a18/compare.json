@@ -1,0 +1,506 @@
+[
+ {
+  "case": "1440-home-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-home-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-home-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": false
+ },
+ {
+  "case": "1440-search-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-search-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": false
+ },
+ {
+  "case": "1440-series-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "1440-series-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-home-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-search-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-zh-CN-to-en-US-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-footer",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-footer",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-footer",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-header",
+  "step": "before",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-header",
+  "step": "afterSwitch",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": true
+ },
+ {
+  "case": "375-series-en-US-to-zh-CN-header",
+  "step": "afterReload",
+  "domEqual": true,
+  "diffFields": [],
+  "screenshotEqual": null
+ }
+]
