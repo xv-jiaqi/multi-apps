@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,11 @@ const SEARCH_DECODED_MAX = 1_020_000;
 const SERIES_DECODED_MAX = 1_050_000;
 const SEARCH_GZIP_MAX = 315_000;
 const SERIES_GZIP_MAX = 320_000;
+
+// Backlog item 14: entry first load (every chunk index.html loads, including
+// rolldown-runtime) measured per file with GNU gzip -6, the acceptance metric
+// (AC8-5). A PR that pushes it over must bring it back down; the limit stays.
+export const ENTRY_FIRST_LOAD_GZIP_MAX = 250_000;
 
 // Backlog item 14 (i18n split): the en-US copy is its own chunk and the admin
 // copy ships with the admin route chunks. A barrel re-export or a static
@@ -55,6 +61,36 @@ function listJs(dir) {
 
 function gzipSize(buffer) {
   return gzipSync(buffer, { level: 6 }).length;
+}
+
+/** GNU gzip -6 -n output size, as the acceptance measurement counts it. */
+function gnuGzipSize(buffer) {
+  const result = spawnSync('gzip', ['-6', '-n', '-c'], {
+    input: buffer,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (result.error || result.status !== 0) {
+    throw new Error(
+      `check-first-load-js: GNU gzip failed: ${result.error?.message ?? result.stderr?.toString() ?? result.status}`,
+    );
+  }
+  return result.stdout.length;
+}
+
+/**
+ * The hard limit in force. CARDHUB_ENTRY_FIRST_LOAD_GZIP_MAX can only lower it
+ * (tests use that to show a limit below the current size fails the check).
+ */
+export function entryFirstLoadGzipMax(env = process.env) {
+  const raw = env.CARDHUB_ENTRY_FIRST_LOAD_GZIP_MAX;
+  if (raw === undefined || raw === '') return ENTRY_FIRST_LOAD_GZIP_MAX;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value <= 0) {
+    throw new Error(
+      `check-first-load-js: CARDHUB_ENTRY_FIRST_LOAD_GZIP_MAX must be a positive integer, got ${raw}`,
+    );
+  }
+  return Math.min(value, ENTRY_FIRST_LOAD_GZIP_MAX);
 }
 
 function importsOf(source, fileNames) {
@@ -134,6 +170,7 @@ export function checkFirstLoadJs(distDir) {
     files.set(name, {
       name,
       source: buffer.toString('utf8'),
+      buffer,
       raw: buffer.length,
       gzip: gzipSize(buffer),
     });
@@ -189,6 +226,18 @@ export function checkFirstLoadJs(distDir) {
   const search = summarize(searchGraph, files);
   const series = summarize(seriesGraph, files);
   const initial = summarize(initialGraph, files);
+  const entryFiles = [...initialGraph].sort().map((name) => ({
+    name,
+    gnuGzip: gnuGzipSize(files.get(name).buffer),
+  }));
+  const entryGzip = entryFiles.reduce((sum, item) => sum + item.gnuGzip, 0);
+  const entryMax = entryFirstLoadGzipMax();
+  const entryFirstLoad = {
+    gzip: entryGzip,
+    max: entryMax,
+    margin: entryMax - entryGzip,
+    files: entryFiles,
+  };
 
   const report = {
     spec: {
@@ -198,10 +247,17 @@ export function checkFirstLoadJs(distDir) {
       seriesMeets: series.raw <= SPEC_DECODED_MAX && series.gzip <= SPEC_GZIP_MAX,
     },
     initial,
+    entryFirstLoad,
     search,
     series,
   };
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+
+  if (entryGzip > entryMax) {
+    failures.push(
+      `entry first load ${entryGzip} B (GNU gzip -6, ${entryFiles.map((item) => item.name).join(' + ')}) exceeds the 250,000 B limit in force, ${entryMax} B`,
+    );
+  }
 
   if (search.includesMarkdown || series.includesMarkdown) {
     failures.push('markdown-view-*.js must not be in the series or search first-load graph');
@@ -221,6 +277,7 @@ export function checkFirstLoadJs(distDir) {
     ok: failures.length === 0,
     failures,
     initial,
+    entryFirstLoad,
     search,
     series,
     searchFiles: [...searchGraph].sort(),
@@ -243,6 +300,8 @@ if (isCli()) {
     const lines = [
       'CH-242 first-load JS (Vite dist, gzip-6):',
       `  entry + preloads: ${result.initial.raw} raw, ${result.initial.gzip} gzip (${result.initial.files.length} files)`,
+      `  entry first load (backlog 14, GNU gzip -6): ${result.entryFirstLoad.gzip} B of ${result.entryFirstLoad.max} B, margin ${result.entryFirstLoad.margin} B` +
+        ` (${result.entryFirstLoad.files.map((item) => `${item.name} ${item.gnuGzip}`).join(', ')})`,
       `  search:           ${result.search.raw} raw, ${result.search.gzip} gzip (${result.search.files.length} files)` +
         (result.search.raw <= SPEC_DECODED_MAX && result.search.gzip <= SPEC_GZIP_MAX
           ? ''
