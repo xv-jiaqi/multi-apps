@@ -1,0 +1,258 @@
+{
+ "cases": [
+  {
+   "w": 1440,
+   "start": "zh",
+   "via": "header",
+   "steps": [
+    {
+     "step": "stable",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BODY:跳到主内容CCardhub首页分"
+    },
+    {
+     "step": "picked X",
+     "status": [
+      "已选择 极光骑士"
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:更换"
+    },
+    {
+     "step": "after language switch",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:中"
+    },
+    {
+     "step": "after Change",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "trade-card"
+    },
+    {
+     "step": "picked Y in new language",
+     "status": [
+      "Selected 霜法师"
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:Change"
+    },
+    {
+     "step": "after switching back",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:EN"
+    }
+   ],
+   "mutations": [
+    "已选择 极光骑士",
+    "",
+    "Selected 霜法师",
+    "",
+    ""
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "start": "en",
+   "via": "footer",
+   "steps": [
+    {
+     "step": "stable",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BODY:Skip to main con"
+    },
+    {
+     "step": "picked X",
+     "status": [
+      "Selected 极光骑士"
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:Change"
+    },
+    {
+     "step": "after language switch",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:English"
+    },
+    {
+     "step": "after Change",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "trade-card"
+    },
+    {
+     "step": "picked Y in new language",
+     "status": [
+      "已选择 霜法师"
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:更换"
+    },
+    {
+     "step": "after switching back",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:中文"
+    }
+   ],
+   "mutations": [
+    "Selected 极光骑士",
+    "",
+    "已选择 霜法师",
+    "",
+    ""
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "start": "zh",
+   "via": "header",
+   "steps": [
+    {
+     "step": "stable",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BODY:跳到主内容CCardhub首页分"
+    },
+    {
+     "step": "picked X",
+     "status": [
+      "已选择 极光骑士"
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:更换"
+    },
+    {
+     "step": "after language switch",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:中"
+    },
+    {
+     "step": "after Change",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "trade-card"
+    },
+    {
+     "step": "picked Y in new language",
+     "status": [
+      "Selected 霜法师"
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:Change"
+    },
+    {
+     "step": "after switching back",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:EN"
+    }
+   ],
+   "mutations": [
+    "已选择 极光骑士",
+    "",
+    "Selected 霜法师",
+    "",
+    ""
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "start": "en",
+   "via": "footer",
+   "steps": [
+    {
+     "step": "stable",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BODY:Skip to main con"
+    },
+    {
+     "step": "picked X",
+     "status": [
+      "Selected 极光骑士"
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:Change"
+    },
+    {
+     "step": "after language switch",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:English"
+    },
+    {
+     "step": "after Change",
+     "status": [
+      ""
+     ],
+     "htmlLang": "zh-CN",
+     "active": "trade-card"
+    },
+    {
+     "step": "picked Y in new language",
+     "status": [
+      "已选择 霜法师"
+     ],
+     "htmlLang": "zh-CN",
+     "active": "BUTTON:更换"
+    },
+    {
+     "step": "after switching back",
+     "status": [
+      ""
+     ],
+     "htmlLang": "en-US",
+     "active": "BUTTON:中文"
+    }
+   ],
+   "mutations": [
+    "Selected 极光骑士",
+    "",
+    "已选择 霜法师",
+    "",
+    ""
+   ],
+   "ok": true
+  }
+ ],
+ "writes": [],
+ "unmocked": []
+}
