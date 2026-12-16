@@ -15,6 +15,37 @@ const SERIES_DECODED_MAX = 1_050_000;
 const SEARCH_GZIP_MAX = 315_000;
 const SERIES_GZIP_MAX = 320_000;
 
+// Backlog item 14 (i18n split): the en-US copy is its own chunk and the admin
+// copy ships with the admin route chunks. A barrel re-export or a static
+// import would put either back into the first load without failing a size line.
+const EN_US_CHUNK = /^en-us-[\w-]+\.js$/;
+const ADMIN_ONLY_COPY = /["'`]admin\.(?!deleteReason\.)[\w.]+["'`]\s*:/;
+
+function i18nSplitFailures(graphs, files) {
+  const failures = [];
+  const enUsChunks = [...files.keys()].filter((name) => EN_US_CHUNK.test(name));
+  if (enUsChunks.length !== 1) {
+    failures.push(
+      `expected exactly one en-us-*.js chunk, found: ${enUsChunks.join(', ') || '(none)'}`,
+    );
+  }
+  for (const [label, graph] of Object.entries(graphs)) {
+    const enUs = [...graph].filter((name) => EN_US_CHUNK.test(name));
+    if (enUs.length > 0) {
+      failures.push(
+        `${label} first-load graph must not include en-us-*.js, found: ${enUs.join(', ')}`,
+      );
+    }
+    const admin = [...graph].filter((name) => ADMIN_ONLY_COPY.test(files.get(name)?.source ?? ''));
+    if (admin.length > 0) {
+      failures.push(
+        `${label} first-load graph must not include admin.* copy, found in: ${admin.join(', ')}`,
+      );
+    }
+  }
+  return failures;
+}
+
 function listJs(dir) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
@@ -53,12 +84,10 @@ function walk(entryNames, files) {
 }
 
 function summarize(names, files) {
-  const items = [...names]
-    .sort()
-    .map((name) => {
-      const file = files.get(name);
-      return { name, raw: file.raw, gzip: file.gzip };
-    });
+  const items = [...names].sort().map((name) => {
+    const file = files.get(name);
+    return { name, raw: file.raw, gzip: file.gzip };
+  });
   return {
     raw: items.reduce((sum, item) => sum + item.raw, 0),
     gzip: items.reduce((sum, item) => sum + item.gzip, 0),
@@ -152,6 +181,10 @@ export function checkFirstLoadJs(distDir) {
       `series first-load graph must not include search-*.js, found: ${seriesHasSearch.join(', ')}`,
     );
   }
+
+  failures.push(
+    ...i18nSplitFailures({ entry: initialGraph, search: searchGraph, series: seriesGraph }, files),
+  );
 
   const search = summarize(searchGraph, files);
   const series = summarize(seriesGraph, files);

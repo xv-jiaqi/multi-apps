@@ -25,6 +25,8 @@ function isolatedPages() {
     'assets/shared-bbb.js': 'export const shell = 1;',
     'assets/search-ccc.js': 'import "./shared-bbb.js"; export const searchPage = 1;',
     'assets/series-detail-ddd.js': 'import "./shared-bbb.js"; export const seriesPage = 1;',
+    'assets/en-us-eee.js': 'export const enUS = { "nav.home": "Home" };',
+    'assets/admin-fff.js': 'export const admin = { "admin.users.title": "Users" };',
   };
 }
 
@@ -87,3 +89,53 @@ try {
 }
 
 console.info('check-first-load-js isolation tests passed');
+
+for (const [label, mutate, expected] of [
+  [
+    'the entry imports the en-US copy',
+    (files) => {
+      files['assets/index-aaa.js'] = 'import "./shared-bbb.js"; import "./en-us-eee.js";';
+    },
+    'entry first-load graph must not include en-us-*.js',
+  ],
+  [
+    'the en-US copy has no chunk of its own',
+    (files) => {
+      delete files['assets/en-us-eee.js'];
+    },
+    'expected exactly one en-us-*.js chunk',
+  ],
+  [
+    'admin copy is in a shared first-load chunk',
+    (files) => {
+      files['assets/shared-bbb.js'] = 'export const d = { "admin.users.title": "Users" };';
+    },
+    'search first-load graph must not include admin.* copy',
+  ],
+]) {
+  const files = isolatedPages();
+  mutate(files);
+  const dir = writeDist(files);
+  try {
+    const failed = checkFirstLoadJs(dir);
+    assert(!failed.ok, `expected the check to fail when ${label}`);
+    assert(
+      failed.failures.some((item) => item.includes(expected)),
+      `expected "${expected}" when ${label}, got: ${failed.failures.join('; ')}`,
+    );
+    console.info(`check-first-load-js: fail-closed when ${label}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const deleteReasonFiles = isolatedPages();
+deleteReasonFiles['assets/shared-bbb.js'] =
+  'export const d = { "admin.deleteReason.label": "Reason" };';
+const deleteReasonDir = writeDist(deleteReasonFiles);
+try {
+  const passed = checkFirstLoadJs(deleteReasonDir);
+  assert(passed.ok, `admin.deleteReason.* stays shared, got: ${passed.failures.join('; ')}`);
+} finally {
+  rmSync(deleteReasonDir, { recursive: true, force: true });
+}

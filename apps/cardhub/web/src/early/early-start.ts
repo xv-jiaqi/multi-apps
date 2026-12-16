@@ -1,6 +1,7 @@
 /**
  * CH-255 A: start the series page's data request and the route chunk download
- * before the entry module runs.
+ * before the entry module runs. For a stored en-US locale, also start the
+ * en-US copy chunk the entry waits for before its first render.
  *
  * The Vite plugin inlines this as a classic <script> at the top of <head>,
  * before /theme-init.js and /config.js. Those two are blocking external
@@ -18,10 +19,12 @@
  * values from the app; early-start.test.ts fails when they drift.
  */
 
-/** Same-origin asset paths (`/assets/…`) to modulepreload per route. */
+/** Same-origin asset paths (`/assets/…`) to modulepreload per route, and for en-US readers. */
 export type EarlyRouteAssets = {
   seriesDetail: readonly string[];
   search: readonly string[];
+  /** The en-US copy chunk (packages/shared/src/i18n/en-us.ts). */
+  enUS: readonly string[];
 };
 
 export type EarlyEntry = { promise: Promise<Response>; startedAt: number };
@@ -40,6 +43,8 @@ export type EarlyEnv = {
   /** Resolved the same way as `cardhubTrpcUrl()` for the web build. */
   trpcUrl: string;
   hasSession: boolean;
+  /** Raw value under `EARLY_LOCALE_KEY`, or null. */
+  storedLocale: string | null;
   isTauri: boolean;
   store: EarlyStore;
   now: () => number;
@@ -51,6 +56,10 @@ export type EarlyEnv = {
 export const EARLY_TRPC_URL_META = 'cardhub-trpc-url';
 /** Copy of `SESSION_KEY` in stores/root-store.ts. */
 export const EARLY_SESSION_KEY = 'cardhub:session';
+/** Copy of `LOCALE_KEY` in stores/root-store.ts. */
+export const EARLY_LOCALE_KEY = 'cardhub:locale';
+/** The only locale whose copy is not in the entry. */
+export const EARLY_LAZY_LOCALE = 'en-US';
 /** Copy of `SERIES_LIST_PAGE_SIZE` in lib/series-list-params.ts. */
 export const EARLY_SERIES_PAGE_SIZE = 60;
 const SERIES_PATH = /^\/series\/([^/]+)\/?$/;
@@ -85,6 +94,8 @@ export function earlySeriesBatchUrl(trpcUrl: string, slug: string): string {
 
 export function runEarlyStart(env: EarlyEnv, routes: EarlyRouteAssets): void {
   if (env.isTauri) return;
+  // Every page renders only after this chunk arrives, so it goes first.
+  if (env.storedLocale === EARLY_LAZY_LOCALE) routes.enUS.forEach(env.preload);
   const route = matchEarlyRoute(env.pathname, env.search);
   switch (route.kind) {
     case 'search':
@@ -120,6 +131,14 @@ function readHasSession(win: Window): boolean {
   }
 }
 
+function readStoredLocale(win: Window): string | null {
+  try {
+    return win.localStorage.getItem(EARLY_LOCALE_KEY);
+  } catch {
+    return null;
+  }
+}
+
 function readMetaTrpcUrl(win: Window): string | null {
   return (
     win.document.querySelector(`meta[name="${EARLY_TRPC_URL_META}"]`)?.getAttribute('content') ??
@@ -151,6 +170,7 @@ export function bootEarlyStart(
           nonEmpty(buildTimeTrpcUrl) ??
           '/trpc',
         hasSession: readHasSession(win),
+        storedLocale: readStoredLocale(win),
         isTauri: '__TAURI_INTERNALS__' in win,
         store,
         now: () => win.performance.now(),

@@ -137,6 +137,8 @@ export default defineConfig({
       '@testing-library/user-event',
       '@sentry/react',
       '@repo/shared',
+      // CommonJS like the barrel; the admin route chunks import this subpath.
+      '@repo/shared/i18n-admin',
       'axe-core',
       '@repo/stores',
       'mobx',
