@@ -15,6 +15,21 @@ export const CONTENT_SECURITY_TEST_FAULTS = [
 ] as const;
 export type ContentSecurityTestFault = (typeof CONTENT_SECURITY_TEST_FAULTS)[number];
 
+/**
+ * How WeChat's message push is configured in the mini-program console (CH-257).
+ * Chosen by config, never by the request. Only `plain` is implemented so far;
+ * `secure` is read and validated here and gets its behaviour in CH-257 PR B.
+ */
+export const CALLBACK_MODES = ['plain', 'secure'] as const;
+export type CallbackMode = (typeof CALLBACK_MODES)[number];
+
+const callbackModeSchema = z.preprocess((value) => {
+  if (value === undefined || value === null) return 'plain';
+  if (typeof value !== 'string') return value;
+  const trimmed = value.trim().toLowerCase();
+  return trimmed === '' ? 'plain' : trimmed;
+}, z.enum(CALLBACK_MODES));
+
 const testSwitchSchema = z.preprocess(
   (value) => {
     if (value === undefined || value === null) return null;
@@ -40,6 +55,13 @@ export interface ContentSecurityEnv {
   appId: string;
   appSecret: string;
   callbackToken: string;
+  /** `WECHAT_MEDIA_CHECK_CALLBACK_MODE`: empty or unset is `plain`. */
+  callbackMode: CallbackMode;
+  /**
+   * `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY`, the EncodingAESKey of the message
+   * push settings. A secret: never log it, send it to Sentry or commit it.
+   */
+  encodingAesKey: string;
   testResult: ContentSecurityTestResult | null;
   /** Injected failure; `media_submit_failed` also sets `testResult` to `pass`. */
   testFault: ContentSecurityTestFault | null;
@@ -55,6 +77,11 @@ export function readContentSecurityEnv(
       'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky, ' +
         'text_timeout, text_errcode, media_submit_failed',
     );
+  }
+  const parsedMode = callbackModeSchema.safeParse(source.WECHAT_MEDIA_CHECK_CALLBACK_MODE);
+  if (!parsedMode.success) {
+    // The rejected value is not echoed back.
+    throw new Error('WECHAT_MEDIA_CHECK_CALLBACK_MODE must be empty, plain or secure');
   }
   const testSwitch = parsedTest.data;
   const testResult: ContentSecurityTestResult | null =
@@ -76,6 +103,8 @@ export function readContentSecurityEnv(
     appId,
     appSecret,
     callbackToken: envString(source.WECHAT_MEDIA_CHECK_CALLBACK_TOKEN),
+    callbackMode: parsedMode.data,
+    encodingAesKey: envString(source.WECHAT_MEDIA_CHECK_ENCODING_AES_KEY),
     testResult,
     testFault,
     credentialsConfigured: appId.length > 0 && appSecret.length > 0,
