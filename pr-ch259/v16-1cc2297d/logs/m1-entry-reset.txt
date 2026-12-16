@@ -1,0 +1,38 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259-v16/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (73 tests | 1 failed) 17761ms
+         × says nothing for a prefill, a successful Retry or a hand-picked card restored by history (259-34) 509ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > says nothing for a prefill, a successful Retry or a hand-picked card restored by history (259-34)
+AssertionError: expected [ '已选择 霜法师' ] to deeply equal [ '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "已选择 霜法师",
+  ]
+
+ ❯ src/pages/trade-publish.test.tsx:1776:35
+    1774|         await user.click(screen.getByRole('button', { name: 'go-none' …
+    1775|         expect(await screen.findByRole('combobox', { name: '卡牌' })).to…
+    1776|         expect(pickStatusTexts()).toEqual(['']);
+       |                                   ^
+    1777|         await user.click(screen.getByRole('button', { name: 'history-b…
+    1778|         expect(await screen.findByRole('button', { name: '更换' })).toHa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 72 passed (73)
+   Start at  15:59:28
+   Duration  19.49s (transform 494ms, setup 113ms, import 942ms, tests 17.76s, environment 542ms)
+

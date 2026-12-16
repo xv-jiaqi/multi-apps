@@ -1,0 +1,41 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259-v16/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (73 tests | 1 failed) 17895ms
+         × clears the card-required error when an entry gets its hand-picked card back and keeps the other field errors (CH-259 10-16, 259-35) 502ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > clears the card-required error when an entry gets its hand-picked card back and keeps the other field errors (CH-259 10-16, 259-35)
+AssertionError: expected <p id="trade-card-error" …(1)></p> to be null
+
+- Expected:
+null
+
++ Received:
+<p
+  class="text-xs text-danger"
+  id="trade-card-error"
+>
+  请选择一张卡牌
+</p>
+
+ ❯ src/pages/trade-publish.test.tsx:1801:61
+    1799|           '霜法师',
+    1800|         );
+    1801|         expect(document.querySelector('#trade-card-error')).toBeNull();
+       |                                                             ^
+    1802|         expect(document.getElementById('trade-price-error')?.textConte…
+    1803|         expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 72 passed (73)
+   Start at  15:58:36
+   Duration  19.60s (transform 480ms, setup 128ms, import 874ms, tests 17.90s, environment 574ms)
+

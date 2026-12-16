@@ -1,0 +1,38 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259-v16/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (74 tests | 1 failed) 18078ms
+         × stops announcing the previous pick while the next entry is still pending (CH-259 3-9, 259-34) 386ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > stops announcing the previous pick while the next entry is still pending (CH-259 3-9, 259-34)
+AssertionError: expected [ '已选择 霜法师' ] to deeply equal [ '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "已选择 霜法师",
+  ]
+
+ ❯ src/pages/trade-publish.test.tsx:1847:37
+    1845|           for (let i = 0; i < 10; i += 1) await Promise.resolve();
+    1846|           expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInT…
+    1847|           expect(pickStatusTexts()).toEqual(['']);
+       |                                     ^
+    1848|         } finally {
+    1849|           Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previous…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 73 passed (74)
+   Start at  16:00:46
+   Duration  19.65s (transform 438ms, setup 110ms, import 843ms, tests 18.08s, environment 502ms)
+

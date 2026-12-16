@@ -1,0 +1,966 @@
+{
+ "anon": [
+  {
+   "count": 1,
+   "text": "发布交易意向",
+   "cls": "font-semibold tracking-tight text-2xl",
+   "font": "24px",
+   "weight": "600",
+   "lh": "32px",
+   "height": 32,
+   "top": 145,
+   "bcBottom": 129,
+   "boxTop": 193,
+   "allHeadings": [
+    "H1:发布交易意向"
+   ],
+   "w": 1440,
+   "lang": "zh",
+   "axe": [],
+   "ok": true
+  },
+  {
+   "count": 1,
+   "text": "Publish a listing",
+   "cls": "font-semibold tracking-tight text-2xl",
+   "font": "24px",
+   "weight": "600",
+   "lh": "32px",
+   "height": 32,
+   "top": 145,
+   "bcBottom": 129,
+   "boxTop": 193,
+   "allHeadings": [
+    "H1:Publish a listing"
+   ],
+   "w": 1440,
+   "lang": "en",
+   "axe": [],
+   "ok": true
+  },
+  {
+   "count": 1,
+   "text": "发布交易意向",
+   "cls": "font-semibold tracking-tight text-2xl",
+   "font": "24px",
+   "weight": "600",
+   "lh": "32px",
+   "height": 32,
+   "top": 145,
+   "bcBottom": 129,
+   "boxTop": 193,
+   "allHeadings": [
+    "H1:发布交易意向"
+   ],
+   "w": 375,
+   "lang": "zh",
+   "axe": [],
+   "ok": true
+  },
+  {
+   "count": 1,
+   "text": "Publish a listing",
+   "cls": "font-semibold tracking-tight text-2xl",
+   "font": "24px",
+   "weight": "600",
+   "lh": "32px",
+   "height": 32,
+   "top": 145,
+   "bcBottom": 129,
+   "boxTop": 193,
+   "allHeadings": [
+    "H1:Publish a listing"
+   ],
+   "w": 375,
+   "lang": "en",
+   "axe": [],
+   "ok": true
+  }
+ ],
+ "status": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "empty": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "kbd": [
+    "已选择 极光骑士"
+   ],
+   "kbd_active": "BUTTON:更换",
+   "ax_after_kbd": [
+    {
+     "role": "status",
+     "live": "polite",
+     "text": "已选择 极光骑士"
+    }
+   ],
+   "axe_picked": [],
+   "after_change": [
+    ""
+   ],
+   "pointer": [
+    "已选择 霜法师"
+   ],
+   "pointer_active": "BUTTON:更换",
+   "same_again": [
+    "已选择 霜法师"
+   ],
+   "mutations": [
+    "已选择 极光骑士",
+    "",
+    "已选择 霜法师",
+    "",
+    "已选择 霜法师"
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "prefill",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "loading",
+   "statuses": [
+    {
+     "text": "加载中…",
+     "cls": "sr-only",
+     "inBusy": true
+    },
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "error500",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "empty": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "kbd": [
+    "Selected 极光骑士"
+   ],
+   "kbd_active": "BUTTON:Change",
+   "ax_after_kbd": [
+    {
+     "role": "status",
+     "live": "polite",
+     "text": "Selected 极光骑士"
+    }
+   ],
+   "axe_picked": [],
+   "after_change": [
+    ""
+   ],
+   "pointer": [
+    "Selected 霜法师"
+   ],
+   "pointer_active": "BUTTON:Change",
+   "same_again": [
+    "Selected 霜法师"
+   ],
+   "mutations": [
+    "Selected 极光骑士",
+    "",
+    "Selected 霜法师",
+    "",
+    "Selected 霜法师"
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "prefill",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "loading",
+   "statuses": [
+    {
+     "text": "Loading…",
+     "cls": "sr-only",
+     "inBusy": true
+    },
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "error500",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "empty": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "kbd": [
+    "已选择 极光骑士"
+   ],
+   "kbd_active": "BUTTON:更换",
+   "ax_after_kbd": [
+    {
+     "role": "status",
+     "live": "polite",
+     "text": "已选择 极光骑士"
+    }
+   ],
+   "axe_picked": [],
+   "after_change": [
+    ""
+   ],
+   "pointer": [
+    "已选择 霜法师"
+   ],
+   "pointer_active": "BUTTON:更换",
+   "same_again": [
+    "已选择 霜法师"
+   ],
+   "mutations": [
+    "已选择 极光骑士",
+    "",
+    "已选择 霜法师",
+    "",
+    "已选择 霜法师"
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "prefill",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "loading",
+   "statuses": [
+    {
+     "text": "加载中…",
+     "cls": "sr-only",
+     "inBusy": true
+    },
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "error500",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "empty": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "kbd": [
+    "Selected 极光骑士"
+   ],
+   "kbd_active": "BUTTON:Change",
+   "ax_after_kbd": [
+    {
+     "role": "status",
+     "live": "polite",
+     "text": "Selected 极光骑士"
+    }
+   ],
+   "axe_picked": [],
+   "after_change": [
+    ""
+   ],
+   "pointer": [
+    "Selected 霜法师"
+   ],
+   "pointer_active": "BUTTON:Change",
+   "same_again": [
+    "Selected 霜法师"
+   ],
+   "mutations": [
+    "Selected 极光骑士",
+    "",
+    "Selected 霜法师",
+    "",
+    "Selected 霜法师"
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "prefill",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "loading",
+   "statuses": [
+    {
+     "text": "Loading…",
+     "cls": "sr-only",
+     "inBusy": true
+    },
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "error500",
+   "statuses": [
+    {
+     "text": "",
+     "cls": "sr-only",
+     "inBusy": false
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "radio": [],
+ "lang": [
+  {
+   "w": 1440,
+   "state": "loggedin",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "state": "loggedin",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "state": "anon",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "state": "anon",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "state": "banned",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 1440,
+   "state": "banned",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "loggedin",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "loggedin",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "anon",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "anon",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "banned",
+   "via": "header",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "w": 375,
+   "state": "banned",
+   "via": "footer",
+   "seq": [
+    {
+     "lang": "en-US",
+     "h1": "Publish a listing",
+     "url": "/trade/new"
+    },
+    {
+     "lang": "zh-CN",
+     "h1": "发布交易意向",
+     "url": "/trade/new"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "px": [
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "empty",
+   "size": [
+    [
+     1440,
+     1360
+    ],
+    [
+     1440,
+     1360
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "prefill",
+   "size": [
+    [
+     1440,
+     1435
+    ],
+    [
+     1440,
+     1435
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "loading",
+   "size": [
+    [
+     1440,
+     1435
+    ],
+    [
+     1440,
+     1435
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "error500",
+   "size": [
+    [
+     1440,
+     1406
+    ],
+    [
+     1440,
+     1406
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "zh",
+   "state": "picked",
+   "size": [
+    [
+     1440,
+     1435
+    ],
+    [
+     1440,
+     1435
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "empty",
+   "size": [
+    [
+     1440,
+     1376
+    ],
+    [
+     1440,
+     1376
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "prefill",
+   "size": [
+    [
+     1440,
+     1451
+    ],
+    [
+     1440,
+     1451
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "loading",
+   "size": [
+    [
+     1440,
+     1451
+    ],
+    [
+     1440,
+     1451
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "error500",
+   "size": [
+    [
+     1440,
+     1422
+    ],
+    [
+     1440,
+     1422
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 1440,
+   "lang": "en",
+   "state": "picked",
+   "size": [
+    [
+     1440,
+     1451
+    ],
+    [
+     1440,
+     1451
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "empty",
+   "size": [
+    [
+     750,
+     3120
+    ],
+    [
+     750,
+     3120
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "prefill",
+   "size": [
+    [
+     750,
+     3270
+    ],
+    [
+     750,
+     3270
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "loading",
+   "size": [
+    [
+     750,
+     3270
+    ],
+    [
+     750,
+     3270
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "error500",
+   "size": [
+    [
+     750,
+     3212
+    ],
+    [
+     750,
+     3212
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "zh",
+   "state": "picked",
+   "size": [
+    [
+     750,
+     3270
+    ],
+    [
+     750,
+     3270
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "empty",
+   "size": [
+    [
+     750,
+     3328
+    ],
+    [
+     750,
+     3328
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "prefill",
+   "size": [
+    [
+     750,
+     3478
+    ],
+    [
+     750,
+     3478
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "loading",
+   "size": [
+    [
+     750,
+     3478
+    ],
+    [
+     750,
+     3478
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "error500",
+   "size": [
+    [
+     750,
+     3492
+    ],
+    [
+     750,
+     3492
+    ]
+   ],
+   "diff_bbox": null
+  },
+  {
+   "w": 375,
+   "lang": "en",
+   "state": "picked",
+   "size": [
+    [
+     750,
+     3478
+    ],
+    [
+     750,
+     3478
+    ]
+   ],
+   "diff_bbox": null
+  }
+ ],
+ "axe": [],
+ "writes": [],
+ "unmocked": []
+}

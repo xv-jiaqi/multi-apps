@@ -1,0 +1,38 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:18:37). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.5 /workspace/wt-ch259-v16/apps/cardhub/web
+
+ ❯ src/pages/trade-publish.test.tsx (73 tests | 1 failed) 17294ms
+         × announces a hand pick in a visually hidden status and clears it on Change (CH-259 3-9, 259-34) 404ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/trade-publish.test.tsx > TradePublishPage > focus after picking a card (CH-259 §3) > prefill error states (CH-259 §10) > announces a hand pick in a visually hidden status and clears it on Change (CH-259 3-9, 259-34)
+AssertionError: expected [ '已选择 极光骑士' ] to deeply equal [ '' ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "已选择 极光骑士",
+  ]
+
+ ❯ src/pages/trade-publish.test.tsx:1733:35
+    1731|
+    1732|         await user.click(screen.getByRole('button', { name: '更换' }));
+    1733|         expect(pickStatusTexts()).toEqual(['']);
+       |                                   ^
+    1734|
+    1735|         await pickFrost(user);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 72 passed (73)
+   Start at  15:58:59
+   Duration  19.01s (transform 468ms, setup 139ms, import 904ms, tests 17.29s, environment 551ms)
+
