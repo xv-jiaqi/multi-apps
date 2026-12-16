@@ -1751,6 +1751,29 @@ describe('TradePublishPage', () => {
         expect(screen.getByRole('button', { name: 'Change' })).toHaveFocus();
       });
 
+      it('empties the pick status on a language switch and announces the next pick in the new language (CH-259 3-9)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [aurora];
+        renderHistory('/trade/new');
+        const picker = screen.getByRole('combobox', { name: '卡牌' });
+        await user.click(picker);
+        await user.keyboard('极光');
+        await screen.findByRole('option', { name: /极光骑士/ });
+        await user.keyboard('{ArrowDown}{Enter}');
+        expect(pickStatusTexts()).toEqual(['已选择 极光骑士']);
+
+        act(() => rootStore.locale.setLocale('en-US'));
+        expect(pickStatusTexts()).toEqual(['']);
+        expect(screen.getByRole('button', { name: 'Change' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Change' }));
+        await user.type(screen.getByRole('combobox', { name: 'Card' }), '极光');
+        await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+        expect(pickStatusTexts()).toEqual(['Selected 极光骑士']);
+      });
+
       it('says nothing for a prefill, a successful Retry or a hand-picked card restored by history (259-34)', async () => {
         const user = userEvent.setup();
         searchHarness.results = [frost];

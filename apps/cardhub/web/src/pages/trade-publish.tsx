@@ -221,6 +221,8 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [pickAnnouncement, setPickAnnouncement] = useState<{ id: number; text: string } | null>(
     null,
   );
+  // The language the announcement was written in; a language switch empties the status (3-9).
+  const [announcementLocale, setAnnouncementLocale] = useState(locale.locale);
   const [condition, setCondition] = useState<ListingCondition | undefined>();
   const [language, setLanguage] = useState<ListingLanguage | undefined>();
   const [variantNote, setVariantNote] = useState('');
@@ -262,6 +264,13 @@ export const TradePublishPage = observer(function TradePublishPage() {
     setSelectedCard(pickedCard);
     setChangingCard(pickedCard === null);
     if (pickedCard) setFieldErrors((errors) => ({ ...errors, card: undefined }));
+  }
+
+  // A language switch clears the pick status without announcing anything, so it never keeps text
+  // in a language other than <html lang>. The next pick announces in the new language.
+  if (announcementLocale !== locale.locale) {
+    setAnnouncementLocale(locale.locale);
+    setPickAnnouncement(null);
   }
 
   // Each history entry settles its prefill once, including an entry reached again by back or
