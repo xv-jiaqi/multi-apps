@@ -478,7 +478,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
               </>
             ) : (
               <form onSubmit={onSubmit} noValidate className="space-y-4">
+                {/* CH-259 11-5: the radios are clipped to 1px, so give them the scroll margin the
+                    sticky header needs when focus scrolls them into view. Page scope only (11-6). */}
                 <SegmentedControl
+                  className="**:scroll-mt-24"
                   legend={tt('trade.publish.kind')}
                   name="publish-kind"
                   value={kind}
