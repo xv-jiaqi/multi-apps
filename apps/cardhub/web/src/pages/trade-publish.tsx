@@ -216,6 +216,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [changingCard, setChangingCard] = useState(true);
   const [entryKey, setEntryKey] = useState(locationKey);
   const [retryRequested, setRetryRequested] = useState(false);
+  // CH-259 3-9: what the status region says after a card is picked by hand. The id remounts the
+  // text, so picking the same card again is announced again.
+  const [pickAnnouncement, setPickAnnouncement] = useState<{ id: number; text: string } | null>(
+    null,
+  );
   const [condition, setCondition] = useState<ListingCondition | undefined>();
   const [language, setLanguage] = useState<ListingLanguage | undefined>();
   const [variantNote, setVariantNote] = useState('');
@@ -253,6 +258,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
     const pickedCard = pickedCardsRef.current.get(locationKey) ?? null;
     setEntryKey(locationKey);
     setRetryRequested(false);
+    setPickAnnouncement(null);
     setSelectedCard(pickedCard);
     setChangingCard(pickedCard === null);
     if (pickedCard) setFieldErrors((errors) => ({ ...errors, card: undefined }));
@@ -344,7 +350,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
               { label: tt('trade.publish.title') },
             ]}
           />
-          <h1 className="sr-only">{tt('trade.publish.title')}</h1>
+          <h1 className="font-semibold tracking-tight text-2xl">{tt('trade.publish.title')}</h1>
           <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600">
             <Link to="/login" state={{ from: '/trade/new' }} className="text-link hover:underline">
               {tt('trade.list.loginToPublish')}
@@ -538,6 +544,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         onClick={() => {
                           if (navigationPending) return;
                           pickedCardsRef.current.delete(locationKey);
+                          setPickAnnouncement(null);
                           setChangingCard(true);
                           setSelectedCard(null);
                           window.requestAnimationFrame(() => cardInputRef.current?.focus());
@@ -561,8 +568,15 @@ export const TradePublishPage = observer(function TradePublishPage() {
                         onValueChange={(card) => {
                           setSelectedCard(card);
                           setChangingCard(false);
-                          if (!card) pickedCardsRef.current.delete(locationKey);
+                          if (!card) {
+                            pickedCardsRef.current.delete(locationKey);
+                            setPickAnnouncement(null);
+                          }
                           if (card) {
+                            setPickAnnouncement((previous) => ({
+                              id: (previous?.id ?? 0) + 1,
+                              text: tt('trade.publish.cardSelected', { name: card.name }),
+                            }));
                             // CH-259 10-6: a card chosen by hand settles this entry; a late
                             // prefill result must not replace it.
                             pickedCardsRef.current.set(locationKey, card);
@@ -617,6 +631,11 @@ export const TradePublishPage = observer(function TradePublishPage() {
                       {fieldErrors.card}
                     </p>
                   ) : null}
+                  <p role="status" className="sr-only">
+                    {pickAnnouncement && !navigationPending ? (
+                      <span key={pickAnnouncement.id}>{pickAnnouncement.text}</span>
+                    ) : null}
+                  </p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <SelectField
