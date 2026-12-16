@@ -1,0 +1,157 @@
+{
+ "en": {
+  "home-1440": {
+   "frames": 2,
+   "firstFrameMs": 148,
+   "firstChrome": "CCardhubHomeCategoriesSeriesRelease calendarForumTradeSign inSign up CategoriesSeriesRelease calendarForumTradeAppearanc",
+   "firstHasSeries": true,
+   "firstBody": "Skip to main contentCCardhubHomeCategoriesSeriesRelease calendarForumTrade中Sign inSign upWelcome to CardhubA central, authoritative card knowledge platformBrows",
+   "firstWithChrome": 148,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 894,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  },
+  "home-375": {
+   "frames": 2,
+   "firstFrameMs": 144,
+   "firstChrome": "CCardhubHomeCategoriesSeriesRelease calendarForumTradeSign inSign up CategoriesSeriesRelease calendarForumTradeAppearanc",
+   "firstHasSeries": true,
+   "firstBody": "Skip to main contentCCardhubHomeCategoriesSeriesRelease calendarForumTrade中Sign inSign upWelcome to CardhubA central, authoritative card knowledge platformBrows",
+   "firstWithChrome": 144,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 894,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  },
+  "series-1440": {
+   "frames": 3,
+   "firstFrameMs": 121,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 440,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 2106,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  },
+  "series-375": {
+   "frames": 3,
+   "firstFrameMs": 122,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 440,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 2106,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  },
+  "search-1440": {
+   "frames": 3,
+   "firstFrameMs": 141,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 455,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 1417,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  },
+  "search-375": {
+   "frames": 3,
+   "firstFrameMs": 120,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 433,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 1417,
+   "lang": "en-US",
+   "enUsRequested": false,
+   "order": [
+    "index-D2hRVT7O.js",
+    "page-meta-EeW931_4.js",
+    "index-Cv0xf_tM.css"
+   ]
+  }
+ },
+ "zh": {
+  "home": {
+   "enUsRequested": false
+  },
+  "series": {
+   "enUsRequested": false
+  },
+  "search": {
+   "enUsRequested": false
+  }
+ },
+ "admin": {
+  "admin-en-US-admin-users": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": true
+  },
+  "admin-en-US-admin-catalog": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": true
+  },
+  "admin-en-US-admin-releases": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": true
+  },
+  "admin-zh-CN-admin-users": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": null
+  },
+  "admin-zh-CN-admin-catalog": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": null
+  },
+  "admin-zh-CN-admin-releases": {
+   "rawAdminKeys": [],
+   "h1": null,
+   "cjkInEn": null
+  }
+ },
+ "lcp": {},
+ "encoding": {}
+}

@@ -1,0 +1,52 @@
+{
+ "label": "base-7596c862",
+ "dist": "/tmp/js250-dist-base",
+ "html_first_visit_scripts": [
+  "/theme-init.js",
+  "/config.js",
+  "/assets/index-D2hRVT7O.js",
+  "/assets/react-DacvmRCx.js",
+  "/assets/page-meta-EeW931_4.js"
+ ],
+ "files": [
+  {
+   "kind": "entry",
+   "file": "index-D2hRVT7O.js",
+   "raw": 220154,
+   "gzip6": 67936,
+   "gzip9": 67803,
+   "sha256": "11d9c9b74f4c6e08a53c69cc9821775d2dad614048dc43124d9bc8c18ecbef9a",
+   "in_index_html": true
+  },
+  {
+   "kind": "page-meta",
+   "file": "page-meta-EeW931_4.js",
+   "raw": 647002,
+   "gzip6": 195310,
+   "gzip9": 194561,
+   "sha256": "f6468a80987764db76181a9798d49e68b17f2d8a7ff6c65340c5e840e760cac6",
+   "in_index_html": true
+  },
+  {
+   "kind": "react",
+   "file": "react-DacvmRCx.js",
+   "raw": 8380,
+   "gzip6": 3246,
+   "gzip9": 3247,
+   "sha256": "b0d3f2bdb0428ef8337f95aa7c28da0163bde3939c0972ce5897907e3bce6d4e",
+   "in_index_html": true
+  }
+ ],
+ "checks": {},
+ "counted_files": [
+  "index-D2hRVT7O.js",
+  "page-meta-EeW931_4.js",
+  "react-DacvmRCx.js"
+ ],
+ "sum_gzip6": 266492,
+ "sum_gzip9": 265611,
+ "margin_gzip6": 3508,
+ "verdict_ac85_sum": "PASS",
+ "verdict_page_meta_single": "PASS",
+ "verdict_entry_single": "PASS"
+}

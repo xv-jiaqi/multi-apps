@@ -1,0 +1,163 @@
+{
+ "en": {
+  "home-1440": {
+   "frames": 2,
+   "firstFrameMs": 147,
+   "firstChrome": "CCardhubHomeCategoriesSeriesRelease calendarForumTradeSign inSign up CategoriesSeriesRelease calendarForumTradeAppearanc",
+   "firstHasSeries": true,
+   "firstBody": "Skip to main contentCCardhubHomeCategoriesSeriesRelease calendarForumTrade中Sign inSign upWelcome to CardhubA central, authoritative card knowledge platformBrows",
+   "firstWithChrome": 147,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 894,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  },
+  "home-375": {
+   "frames": 2,
+   "firstFrameMs": 125,
+   "firstChrome": "CCardhubHomeCategoriesSeriesRelease calendarForumTradeSign inSign up CategoriesSeriesRelease calendarForumTradeAppearanc",
+   "firstHasSeries": true,
+   "firstBody": "Skip to main contentCCardhubHomeCategoriesSeriesRelease calendarForumTrade中Sign inSign upWelcome to CardhubA central, authoritative card knowledge platformBrows",
+   "firstWithChrome": 125,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 894,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  },
+  "series-1440": {
+   "frames": 3,
+   "firstFrameMs": 115,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 434,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 2106,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  },
+  "series-375": {
+   "frames": 3,
+   "firstFrameMs": 115,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 434,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 2106,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  },
+  "search-1440": {
+   "frames": 3,
+   "firstFrameMs": 124,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 435,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 1417,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  },
+  "search-375": {
+   "frames": 3,
+   "firstFrameMs": 112,
+   "firstChrome": "",
+   "firstHasSeries": false,
+   "firstBody": "",
+   "firstWithChrome": 426,
+   "cjkChromeFrames": [],
+   "rawKeys": [],
+   "finalBodyChars": 1417,
+   "lang": "en-US",
+   "enUsRequested": true,
+   "order": [
+    "index-BbvmOE_j.js",
+    "page-meta-G0jhETG-.js",
+    "index-Cv0xf_tM.css",
+    "en-us-B26EKEvd.js"
+   ]
+  }
+ },
+ "zh": {
+  "home": {
+   "enUsRequested": false
+  },
+  "series": {
+   "enUsRequested": false
+  },
+  "search": {
+   "enUsRequested": false
+  }
+ },
+ "admin": {
+  "admin-en-US-admin-users": {
+   "rawAdminKeys": [],
+   "h1": "Users",
+   "cjkInEn": true
+  },
+  "admin-en-US-admin-catalog": {
+   "rawAdminKeys": [],
+   "h1": "Catalog",
+   "cjkInEn": true
+  },
+  "admin-en-US-admin-releases": {
+   "rawAdminKeys": [],
+   "h1": "Releases",
+   "cjkInEn": true
+  },
+  "admin-zh-CN-admin-users": {
+   "rawAdminKeys": [],
+   "h1": "用户管理",
+   "cjkInEn": null
+  },
+  "admin-zh-CN-admin-catalog": {
+   "rawAdminKeys": [],
+   "h1": "内容管理",
+   "cjkInEn": null
+  },
+  "admin-zh-CN-admin-releases": {
+   "rawAdminKeys": [],
+   "h1": "发售条目",
+   "cjkInEn": null
+  }
+ },
+ "lcp": {},
+ "encoding": {}
+}
