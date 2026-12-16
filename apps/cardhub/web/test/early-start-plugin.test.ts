@@ -52,6 +52,21 @@ describe('routeAssets', () => {
     ]);
   });
 
+  it('finds the en-US copy chunk the shared i18n module imports on demand', () => {
+    const withLocale = graph([
+      ...chunks.values(),
+      {
+        fileName: 'assets/en-us-6.js',
+        imports: [],
+        isEntry: false,
+        facadeModuleId: '/w/packages/shared/src/i18n/en-us.ts',
+      },
+    ]);
+    expect(
+      routeAssets({ chunks: withLocale, page: 'packages/shared/src/i18n/en-us.ts', base: '/' }),
+    ).toEqual(['/assets/en-us-6.js']);
+  });
+
   it('fails the build when a route page has no chunk', () => {
     expect(() => routeAssets({ chunks, page: 'src/pages/search.tsx', base: '/' })).toThrow(
       'early-start: no chunk for src/pages/search.tsx',
@@ -59,12 +74,18 @@ describe('routeAssets', () => {
   });
 });
 
-function runInFakeWindow(source: string, metaContent: string | null) {
+function runInFakeWindow(
+  source: string,
+  metaContent: string | null,
+  storedLocale: string | null = null,
+) {
   const preloaded: { rel: string; href: string; crossOrigin: string }[] = [];
   const fetched: unknown[][] = [];
   const fakeWindow = {
     location: { pathname: '/series/celestial-dawn', search: '' },
-    localStorage: { getItem: () => null },
+    localStorage: {
+      getItem: (key: string) => (key === 'cardhub:locale' ? storedLocale : null),
+    },
     performance: { now: () => 1 },
     fetch: (...args: unknown[]) => {
       fetched.push(args);
@@ -89,7 +110,11 @@ function runInFakeWindow(source: string, metaContent: string | null) {
 }
 
 describe('earlyScriptSource (inline, before config.js)', () => {
-  const routes = { seriesDetail: ['/assets/series-detail-3.js'], search: ['/assets/search-6.js'] };
+  const routes = {
+    seriesDetail: ['/assets/series-detail-3.js'],
+    search: ['/assets/search-6.js'],
+    enUS: ['/assets/en-us-7.js'],
+  };
 
   it('takes the API URL from the cardhub-trpc-url meta the entrypoint fills', async () => {
     const source = await earlyScriptSource({ routes, buildTimeTrpcUrl: null });
@@ -120,10 +145,23 @@ describe('earlyScriptSource (inline, before config.js)', () => {
     );
   });
 
+  it('preloads the en-US copy chunk first when en-US is stored, and never for zh-CN', async () => {
+    const source = await earlyScriptSource({ routes, buildTimeTrpcUrl: null });
+    expect(runInFakeWindow(source, '', 'en-US').preloaded.map((link) => link.href)).toEqual([
+      '/assets/en-us-7.js',
+      '/assets/series-detail-3.js',
+    ]);
+    for (const stored of ['zh-CN', null]) {
+      expect(runInFakeWindow(source, '', stored).preloaded.map((link) => link.href)).toEqual([
+        '/assets/series-detail-3.js',
+      ]);
+    }
+  });
+
   it('refuses route names that would end the inline script early', async () => {
     await expect(
       earlyScriptSource({
-        routes: { seriesDetail: ['/assets/</script><script>x.js'], search: [] },
+        routes: { seriesDetail: ['/assets/</script><script>x.js'], search: [], enUS: [] },
         buildTimeTrpcUrl: null,
       }),
     ).rejects.toThrow('inline script must not contain');
@@ -167,7 +205,11 @@ describe('inlineEarlyStart and inlineScriptHashes', () => {
 describe('earlyScriptSource', () => {
   it('is a classic script that preloads the route and starts the series batch', async () => {
     const source = await earlyScriptSource({
-      routes: { seriesDetail: ['/assets/series-detail-3.js'], search: ['/assets/search-6.js'] },
+      routes: {
+        seriesDetail: ['/assets/series-detail-3.js'],
+        search: ['/assets/search-6.js'],
+        enUS: ['/assets/en-us-7.js'],
+      },
       buildTimeTrpcUrl: 'https://api.example.test/trpc',
     });
     expect(source).not.toMatch(/^\s*(?:import|export)\b/m);
