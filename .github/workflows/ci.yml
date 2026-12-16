@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # rehearsal/merge-order only (backlog v2.18 item 25); not for main.
+    branches: [main, 'rehearsal/**']
   pull_request:
     branches: [main]
 
