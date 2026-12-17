@@ -198,4 +198,9 @@ describe('review 6388286915 non-blocking', () => {
     expect(newsListInput.safeParse({ limit: 5 }).success).toBe(true);
     expect(newsListInput.safeParse({ limit: 5, extra: 1 }).success).toBe(false);
   });
+
+  it('accepts the direction key that tRPC infinite queries send', () => {
+    expect(newsListInput.safeParse({ limit: 5, direction: 'forward' }).success).toBe(true);
+    expect(newsListInput.safeParse({ limit: 5, direction: 'sideways' }).success).toBe(false);
+  });
 });

@@ -703,4 +703,13 @@ describe('news articles and categories (CH-214)', () => {
       expect(row.publishedAt).not.toBeNull();
     });
   });
+
+  it('accepts the direction key that web infinite queries send', async () => {
+    await createArticle('d-live', { status: 'PUBLISHED' });
+    const response = await get('news.list', { limit: 50, direction: 'forward' });
+    expect(response.status).toBe(200);
+    expect(readItems(resultData(response.body)).map((row) => readString(row, 'slug'))).toContain(
+      MARK + '-d-live',
+    );
+  });
 });
