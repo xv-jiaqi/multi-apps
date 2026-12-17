@@ -636,6 +636,83 @@ export const adminCategoryDeleteInput = z.object({
 });
 export type AdminCategoryDeleteInput = z.infer<typeof adminCategoryDeleteInput>;
 
+/**
+ * CH-214 news. Only admins write (D10). The slug is fixed after create, so an
+ * update names the article by slug and cannot carry a new one: these inputs
+ * are strict, and an unknown key is a 400 instead of being dropped.
+ */
+export const ARTICLE_TITLE_MAX = 120;
+export const ARTICLE_SUMMARY_MAX = 300;
+export const ARTICLE_BODY_MAX = 20_000;
+export const ARTICLE_SOURCE_URL_MAX = 2048;
+export const NEWS_CATEGORY_NAME_MAX = 120;
+export const NEWS_LIST_LIMIT_DEFAULT = 20;
+export const NEWS_LIST_LIMIT_MAX = 50;
+/** base64url of an ISO instant, "|", and a uuid is 82 characters. */
+export const NEWS_CURSOR_MAX = 96;
+
+export const ARTICLE_STATUS_VALUES = ['DRAFT', 'PUBLISHED'] as const;
+export type ArticleStatusValue = (typeof ARTICLE_STATUS_VALUES)[number];
+
+/** https only, a non-empty host, no whitespace. Does not need the URL global (miniapp). */
+export function isHttpsLink(value: string): boolean {
+  if (!value.startsWith('https://') || /\s/.test(value)) return false;
+  const host = value.slice('https://'.length).split(/[/?#]/)[0] ?? '';
+  return host.length > 0;
+}
+
+/** Empty string means no link. Anything else must be https. */
+const articleSourceUrlSchema = z
+  .string()
+  .trim()
+  .max(ARTICLE_SOURCE_URL_MAX, 'source_url_too_long')
+  .refine((value) => value === '' || isHttpsLink(value), 'source_url')
+  .optional();
+
+export const articleUpsertInput = z.strictObject({
+  slug: slugSchema,
+  title: z.string().trim().min(1, 'title_required').max(ARTICLE_TITLE_MAX, 'title_too_long'),
+  summary: z
+    .string()
+    .trim()
+    .min(1, 'summary_required')
+    .max(ARTICLE_SUMMARY_MAX, 'summary_too_long'),
+  body: z.string().trim().min(1, 'body_required').max(ARTICLE_BODY_MAX, 'body_too_long'),
+  /** Same rule as the series cover. */
+  coverUrl: adminImageUrlSchema,
+  /** Omitted or empty means no category. */
+  categorySlug: optionalSlugOrEmpty,
+  status: z.enum(ARTICLE_STATUS_VALUES).default('DRAFT'),
+  sourceUrl: articleSourceUrlSchema,
+});
+export type ArticleUpsertInput = z.infer<typeof articleUpsertInput>;
+
+export const articleSlugInput = z.strictObject({
+  slug: slugSchema,
+});
+export type ArticleSlugInput = z.infer<typeof articleSlugInput>;
+
+export const newsCategoryUpsertInput = z.strictObject({
+  slug: slugSchema,
+  name: z.string().trim().min(1, 'name_required').max(NEWS_CATEGORY_NAME_MAX, 'name_too_long'),
+  sortOrder: catalogSortOrderSchema.default(0),
+});
+export type NewsCategoryUpsertInput = z.infer<typeof newsCategoryUpsertInput>;
+
+export const newsCategorySlugInput = z.strictObject({
+  slug: slugSchema,
+});
+export type NewsCategorySlugInput = z.infer<typeof newsCategorySlugInput>;
+
+export const newsListInput = z
+  .object({
+    categorySlug: slugSchema.optional(),
+    cursor: z.string().min(1).max(NEWS_CURSOR_MAX).optional(),
+    limit: z.number().int().min(1).max(NEWS_LIST_LIMIT_MAX).optional(),
+  })
+  .optional();
+export type NewsListInput = z.infer<typeof newsListInput>;
+
 export const adminSubsetListInput = z.object({
   seriesSlug: slugSchema,
 });
