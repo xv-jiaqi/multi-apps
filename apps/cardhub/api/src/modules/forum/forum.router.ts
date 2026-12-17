@@ -21,6 +21,7 @@ import { forumReplyHref, forumTopicHref } from '../notifications/href';
 import { notificationExcerpt } from '../notifications/plan';
 import { contentMayNotify, notifyAfterCommit, notifyContent } from '../notifications/notify';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
 import {
@@ -343,9 +344,9 @@ export class ForumRouter {
         if (!ctx.user) throw new TRPCError({ code: 'UNAUTHORIZED' });
         const requester = await prisma.user.findUnique({
           where: { id: ctx.user.sub },
-          select: { role: true },
+          select: { role: true, bannedAt: true },
         });
-        if (requester?.role !== 'admin') {
+        if (!isActiveAdmin(requester)) {
           throw new TRPCError({ code: 'FORBIDDEN', message: '只有管理员可以置顶话题' });
         }
         const topic = await prisma.topic.findUnique({
@@ -381,9 +382,9 @@ export class ForumRouter {
             // extra round-trip.
             const requester = await prisma.user.findUnique({
               where: { id: actor.sub },
-              select: { role: true },
+              select: { role: true, bannedAt: true },
             });
-            if (requester?.role !== 'admin') {
+            if (!isActiveAdmin(requester)) {
               throw new TRPCError({ code: 'FORBIDDEN', message: '没有删除权限' });
             }
           }
@@ -568,9 +569,9 @@ export class ForumRouter {
           if (!isSelf) {
             const requester = await prisma.user.findUnique({
               where: { id: actor.sub },
-              select: { role: true },
+              select: { role: true, bannedAt: true },
             });
-            if (requester?.role !== 'admin') {
+            if (!isActiveAdmin(requester)) {
               throw new TRPCError({ code: 'FORBIDDEN', message: '没有删除权限' });
             }
           }

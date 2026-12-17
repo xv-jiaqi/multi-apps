@@ -24,7 +24,7 @@ describe('catalog import query count', () => {
   const caller = new AdminRouter(new TrpcBase(), prisma).build().createCaller({
     req: {},
     res: {},
-    user: { sub: `qc-${suffix}`, username: 'qc', role: 'admin', tokenVersion: 0 },
+    user: { sub: `qc-${suffix}`, username: 'qc', role: 'admin', tokenVersion: 0, bannedAt: null },
   });
 
   afterAll(async () => {
