@@ -612,7 +612,11 @@ const CategoriesSection = observer(function CategoriesSection({ tt }: { tt: Tran
       <NewsDeleteDialog
         open={deleting !== null}
         title={tt('admin.news.categoryDeleteTitle')}
-        description={deleting ? `${deleting.name} (${deleting.slug})` : ''}
+        description={
+          deleting
+            ? tt('admin.news.categoryDeleteBody', { name: deleting.name, slug: deleting.slug })
+            : ''
+        }
         busy={remove.isPending}
         error={deleteError}
         onOpenChange={(open) => {

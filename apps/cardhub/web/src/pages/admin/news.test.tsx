@@ -245,6 +245,25 @@ describe('/admin/news (CH-214 §6)', () => {
     expect(screen.queryByRole('link', { name: '标题1' })).not.toBeInTheDocument();
   });
 
+  it('6-6: the category delete dialog describes the category with admin.news.categoryDeleteBody', async () => {
+    const user = userEvent.setup();
+    renderAt('/admin/news');
+    await user.click(screen.getByRole('button', { name: '删除「赛事」' }));
+    const dialog = await screen.findByRole('alertdialog');
+    expect(within(dialog).getByText('「赛事」（tour）会被删除，无法恢复。')).toBeInTheDocument();
+  });
+
+  it('6-6: the category delete description is translated in English', async () => {
+    rootStore.locale.setLocale('en-US');
+    const user = userEvent.setup();
+    renderAt('/admin/news');
+    await user.click(await screen.findByRole('button', { name: 'Delete “赛事”' }));
+    const dialog = await screen.findByRole('alertdialog');
+    expect(
+      within(dialog).getByText('"赛事" (tour) will be deleted. This can\'t be undone.'),
+    ).toBeInTheDocument();
+  });
+
   it('214-10: keeps the category delete dialog open with an alert while it has articles', async () => {
     const user = userEvent.setup();
     harness.catRemove.mockRejectedValue(trpcError('CONFLICT', 'NEWS_CATEGORY_HAS_ARTICLES'));
