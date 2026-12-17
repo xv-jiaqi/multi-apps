@@ -40,7 +40,13 @@ const SOURCE_ROOTS = [
   'packages/ui-web/src',
   'packages/ui-mini/src',
   'packages/stores/src',
+  // Shared helpers that call t() themselves (printRunLabel, cardAttributeLabel).
+  // packages/shared/src/i18n is the dictionary and the t() implementation; it is
+  // not scanned (see EXCLUDED_DIRS).
+  'packages/shared/src',
 ];
+
+const EXCLUDED_DIRS = ['packages/shared/src/i18n'];
 
 /**
  * Template keys whose interpolated part is not a literal union in the code.
@@ -98,6 +104,14 @@ export const DYNAMIC_KEY_PREFIXES = [
   },
   // item.region: ReleaseRegionValue | null.
   { prefix: 'region.', keys: ['region.CN', 'region.JP', 'region.GLOBAL'] },
+  // packages/shared/src/card-attribute-label.ts: card.attr.<attribute key>. The
+  // attribute key comes from card data. The known attributes are listed in
+  // KNOWN_CARD_ATTRIBUTE_KEYS; any other attribute is shown as written when it
+  // has no label, so only the known ones must have a dictionary entry.
+  {
+    prefix: 'card.attr.',
+    keys: ['card.attr.cost', 'card.attr.attack', 'card.attr.health', 'card.attr.type'],
+  },
 ];
 
 /**
@@ -121,7 +135,9 @@ function listFiles(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const full = path.join(dir, entry);
     if (statSync(full).isDirectory()) {
-      if (entry !== 'node_modules' && entry !== 'dist') listFiles(full, out);
+      const relDir = path.relative(repoRoot, full);
+      if (entry !== 'node_modules' && entry !== 'dist' && !EXCLUDED_DIRS.includes(relDir))
+        listFiles(full, out);
     } else if (/\.[jt]sx?$/.test(entry) && !entry.endsWith('.d.ts') && !isTestFile(entry)) {
       out.push(full);
     }
@@ -144,9 +160,38 @@ export async function loadDictionaries(root = repoRoot) {
   return dictionaries;
 }
 
-const hasKey = (dictionary, key) =>
-  Object.hasOwn(dictionary, key) ||
-  PLURAL_SUFFIXES.some((s) => Object.hasOwn(dictionary, key + '_' + s));
+const pluralCategories = new Map();
+/** Plural categories the locale selects with Intl.PluralRules, the rule t() uses. */
+function categoriesFor(locale) {
+  if (!pluralCategories.has(locale)) {
+    pluralCategories.set(locale, new Intl.PluralRules(locale).resolvedOptions().pluralCategories);
+  }
+  return pluralCategories.get(locale);
+}
+
+const isPluralBase = (dictionaries, key) =>
+  Object.values(dictionaries).some((dictionary) =>
+    PLURAL_SUFFIXES.some((s) => Object.hasOwn(dictionary, key + '_' + s)),
+  );
+
+/**
+ * Missing forms of a used key in one locale, as dictionary keys.
+ * - The key itself present: nothing missing (t() without a numeric count).
+ * - A plural base (some dictionary has key_<category>): every category the
+ *   locale needs must exist, because t() falls back from key_<category> to
+ *   key_other and then to the key itself, which shows the raw key.
+ * - Otherwise: the key is missing.
+ */
+function missingForms(dictionaries, locale, key) {
+  const dictionary = dictionaries[locale];
+  if (Object.hasOwn(dictionary, key)) return [];
+  if (isPluralBase(dictionaries, key)) {
+    return categoriesFor(locale)
+      .filter((c) => !Object.hasOwn(dictionary, key + '_' + c))
+      .map((c) => key + '_' + c);
+  }
+  return [key];
+}
 
 function resolver(checker) {
   const seen = new Set();
@@ -193,7 +238,9 @@ function resolver(checker) {
         decl.initializer
       ) {
         const r = resolve(decl.initializer);
-        if (!r) return null;
+        // An unresolved template keeps its prefix, so DYNAMIC_KEY_PREFIXES can match it.
+        if (r && r.unresolvedTemplate) return r;
+        if (!Array.isArray(r)) return null;
         results.push(...r);
       } else if (ts.isParameter(decl)) {
         const fn = decl.parent;
@@ -249,7 +296,10 @@ function resolver(checker) {
     if (ts.isIdentifier(node)) {
       const fromType = literalsOfType(node);
       if (fromType) return fromType;
-      return fromSymbol(symbolOf(node));
+      const fromDecl = fromSymbol(symbolOf(node));
+      if (fromDecl && fromDecl.unresolvedTemplate && ts.isVariableDeclaration(node.parent))
+        return null;
+      return fromDecl;
     }
     if (ts.isPropertyAccessExpression(node)) {
       const fromType = literalsOfType(node);
@@ -539,6 +589,33 @@ function isWrapperDefinition(checker, call, keyArg) {
   return enclosingFunction(call) === param.parent;
 }
 
+const TRANSLATE_NAMES = /^(t|tt)$/;
+
+function aliasedSymbol(checker, node) {
+  let symbol = checker.getSymbolAtLocation(node);
+  if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+  return symbol;
+}
+
+/**
+ * t / tt called directly, through a renamed import (import { t as tr }), or
+ * through a namespace import (import * as i18n; i18n.t(...)).
+ */
+function isTranslateCallee(checker, callee) {
+  if (ts.isIdentifier(callee)) {
+    if (TRANSLATE_NAMES.test(callee.text)) return true;
+    const symbol = aliasedSymbol(checker, callee);
+    return Boolean(symbol && TRANSLATE_NAMES.test(symbol.getName()));
+  }
+  if (ts.isPropertyAccessExpression(callee) && TRANSLATE_NAMES.test(callee.name.text)) {
+    const symbol = aliasedSymbol(checker, callee.expression);
+    return Boolean(
+      symbol && symbol.flags & (ts.SymbolFlags.NamespaceModule | ts.SymbolFlags.ValueModule),
+    );
+  }
+  return false;
+}
+
 export function collectUsages(root = repoRoot) {
   const files = SOURCE_ROOTS.flatMap((r) => listFiles(path.join(root, r)));
   const options = {
@@ -563,11 +640,7 @@ export function collectUsages(root = repoRoot) {
     const rel = path.relative(root, file);
     const lineOf = (n) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
     const visit = (n) => {
-      if (
-        ts.isCallExpression(n) &&
-        ts.isIdentifier(n.expression) &&
-        /^(t|tt)$/.test(n.expression.text)
-      ) {
+      if (ts.isCallExpression(n) && isTranslateCallee(checker, n.expression)) {
         const args = n.arguments;
         const localeFirst =
           args.length > 1 &&
@@ -610,6 +683,20 @@ export function collectUsages(root = repoRoot) {
   return { usages, dynamic, program };
 }
 
+/**
+ * Keys looked up by helpers in packages/shared/src/i18n, which is not scanned
+ * because it also holds the dictionaries. Each entry names the helper.
+ */
+export const I18N_HELPER_KEYS = [
+  // appErrorMessage(): fallback sentence for an unknown app error code.
+  'error.app.unknown',
+  // appErrorMessage(): error.app.<code> for every APP_ERROR_CODES value. A code
+  // without its own sentence falls back to error.app.unknown, so these are not
+  // required (today error.app.INVALID_CREDENTIALS has no entry on purpose).
+  // fieldErrorMessage(): error.app.UNKNOWN for an unmapped field code.
+  'error.app.UNKNOWN',
+];
+
 export function checkI18nKeys({
   root = repoRoot,
   dictionaries,
@@ -636,6 +723,7 @@ export function checkI18nKeys({
   for (const sf of program.getSourceFiles()) {
     const rel = path.relative(root, sf.fileName);
     if (!SOURCE_ROOTS.some((r) => rel.startsWith(r + '/')) || isTestFile(rel)) continue;
+    if (EXCLUDED_DIRS.some((d) => rel.startsWith(d + '/'))) continue;
     const visit = (n) => {
       if (
         (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) &&
@@ -670,20 +758,25 @@ export function checkI18nKeys({
     for (const key of entry.keys) usages.push({ key, file: d.file, line: d.line });
   }
 
-  const all = [...usages, ...literalUsages].filter((u) => !UNREACHABLE_KEYS.includes(u.key));
+  const helperUsages = I18N_HELPER_KEYS.map((key) => ({
+    key,
+    file: 'packages/shared/src/i18n',
+    line: null,
+  }));
+  const all = [...usages, ...literalUsages, ...helperUsages].filter(
+    (u) => !UNREACHABLE_KEYS.includes(u.key),
+  );
   const reported = new Set();
   for (const u of all) {
     for (const locale of locales) {
-      if (!hasKey(dictionaries[locale], u.key)) {
-        const id = u.key + '|' + locale;
+      for (const missing of missingForms(dictionaries, locale, u.key)) {
+        const id = missing + '|' + locale;
         if (reported.has(id)) continue;
         reported.add(id);
         problems.push(
-          u.file +
-            ':' +
-            u.line +
+          (u.line === null ? u.file : u.file + ':' + u.line) +
             " key '" +
-            u.key +
+            missing +
             "' is missing from the " +
             locale +
             ' dictionary',
