@@ -158,3 +158,105 @@ test('the CLI exits 1 on a violation and 0 on the clean tree', () => {
     assert.match(dirty.stderr, /other-violation\.ts:1:\d+: direct admin role check/);
   });
 });
+
+const SIBLING_ENTRY = {
+  file: 'src/trpc/trpc-base.ts',
+  text: "ctx.user.role !== 'admin'",
+  reason: 'adminProcedure separates non-admins before the banned-admin check',
+  requiresSiblingCall: { name: 'isActiveAdmin', firstArgument: 'ctx.user' },
+};
+
+function withTrpcBase(dir, source) {
+  writeFileSync(path.join(dir, 'src/trpc/trpc-base.ts'), source);
+  return checkRoot(dir, [
+    ...ALLOWLIST.filter((e) => e.file !== 'src/trpc/trpc-base.ts'),
+    SIBLING_ENTRY,
+  ]);
+}
+
+test('requiresSiblingCall: allows the comparison when the same callback calls isActiveAdmin(ctx.user)', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      [
+        'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+        "  if (ctx.user.role !== 'admin') throw forbidden();",
+        '  if (!isActiveAdmin(ctx.user)) throw userBanned();',
+        '  return next();',
+        '});',
+        '',
+      ].join('\n'),
+    );
+    assert.deepEqual(found, []);
+  });
+});
+
+test('requiresSiblingCall: reports the comparison when the same callback lost isActiveAdmin(ctx.user)', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      [
+        'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+        "  if (ctx.user.role !== 'admin') throw forbidden();",
+        '  return next();',
+        '});',
+        '',
+      ].join('\n'),
+    );
+    assert.equal(found.length, 1);
+    assert.match(found[0].description, /same function also calls isActiveAdmin\(ctx\.user\)/);
+  });
+});
+
+test('requiresSiblingCall: a call in another function does not count', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      [
+        'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+        "  if (ctx.user.role !== 'admin') throw forbidden();",
+        '  return next();',
+        '});',
+        'export function elsewhere(ctx) {',
+        '  return isActiveAdmin(ctx.user);',
+        '}',
+        '',
+      ].join('\n'),
+    );
+    assert.equal(found.length, 1);
+  });
+});
+
+test('requiresSiblingCall: a call in a nested function does not count', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      [
+        'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+        "  if (ctx.user.role !== 'admin') throw forbidden();",
+        '  const later = () => isActiveAdmin(ctx.user);',
+        '  return next(later);',
+        '});',
+        '',
+      ].join('\n'),
+    );
+    assert.equal(found.length, 1);
+  });
+});
+
+test('requiresSiblingCall: isActiveAdmin with another argument does not count', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      [
+        'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+        "  if (ctx.user.role !== 'admin') throw forbidden();",
+        '  if (!isActiveAdmin(other)) throw userBanned();',
+        '  return next();',
+        '});',
+        '',
+      ].join('\n'),
+    );
+    assert.equal(found.length, 1);
+  });
+});

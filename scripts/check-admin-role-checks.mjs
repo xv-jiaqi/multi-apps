@@ -5,6 +5,21 @@
  * role checks (#306, #362). This check fails lint when apps/cardhub/api compares
  * a role with 'admin' directly, in any spelling, outside the explicit allowlist.
  *
+ * Scope: only the spellings listed below are detected.
+ *   - ===, ==, !==, != with the operands in either order, including parentheses,
+ *     `as const`, non-null assertions, optional chaining and bracket access
+ *   - destructured `role` (also renamed) and local aliases of a role value
+ *   - switch (role) { case 'admin': } and switch ('admin') { case role: }
+ *   - ['admin'].includes(role), [...].indexOf(role), new Set(['admin']).has(role),
+ *     role.includes('admin') / startsWith / endsWith
+ * Out of scope (not detected):
+ *   - comparisons against a constant or enum, e.g. role === ROLE_ADMIN, role === Role.Admin
+ *   - regular expressions, e.g. /^admin$/.test(role)
+ *   - comparisons after toLowerCase() or a similar conversion
+ *   - role filters inside a Prisma `where`
+ * An allowlist entry may set `requiresSiblingCall`; then the comparison is only
+ * allowed when the same function (or middleware callback) also calls that function.
+ *
  *   node scripts/check-admin-role-checks.mjs            # scan apps/cardhub/api
  *   node scripts/check-admin-role-checks.mjs <dir>      # scan another root (tests)
  */
@@ -40,6 +55,7 @@ export const ALLOWLIST = [
     text: "ctx.user.role !== 'admin'",
     reason:
       'adminProcedure: only separates non-admins (FORBIDDEN) from admins. The next statement calls isActiveAdmin, so a banned admin is still rejected with USER_BANNED.',
+    requiresSiblingCall: { name: 'isActiveAdmin', firstArgument: 'ctx.user' },
   },
 ];
 
@@ -237,12 +253,73 @@ export function findRoleChecks(fileName, sourceText) {
         column: character + 1,
         text: normalize(node.getText(sourceFile)),
         description,
+        start: node.getStart(sourceFile),
+        sourceFile,
       });
     }
     ts.forEachChild(node, visit);
   };
   visit(sourceFile);
   return found;
+}
+
+function isFunctionLike(node) {
+  return (
+    ts.isArrowFunction(node) ||
+    ts.isFunctionExpression(node) ||
+    ts.isFunctionDeclaration(node) ||
+    ts.isMethodDeclaration(node) ||
+    ts.isGetAccessorDeclaration(node) ||
+    ts.isSetAccessorDeclaration(node) ||
+    ts.isConstructorDeclaration(node)
+  );
+}
+
+/** True when the function enclosing the comparison calls `required` (nested functions excluded). */
+function hasSiblingCall(hit, required) {
+  const node = findNodeAt(hit.sourceFile, hit.start, hit.text);
+  let fn = node?.parent;
+  while (fn && !isFunctionLike(fn)) fn = fn.parent;
+  if (!fn) return false;
+  let found = false;
+  const visit = (current) => {
+    if (found) return;
+    if (current !== fn && isFunctionLike(current)) return;
+    if (ts.isCallExpression(current)) {
+      const callee = unwrap(current.expression);
+      const name = ts.isIdentifier(callee)
+        ? callee.text
+        : ts.isPropertyAccessExpression(callee)
+          ? callee.name.text
+          : undefined;
+      if (
+        name === required.name &&
+        (!required.firstArgument ||
+          (current.arguments[0] &&
+            normalize(current.arguments[0].getText(hit.sourceFile)) === required.firstArgument))
+      ) {
+        found = true;
+        return;
+      }
+    }
+    ts.forEachChild(current, visit);
+  };
+  visit(fn);
+  return found;
+}
+
+function findNodeAt(sourceFile, start, text) {
+  let result;
+  const visit = (node) => {
+    if (result) return;
+    if (node.getStart(sourceFile) === start && normalize(node.getText(sourceFile)) === text) {
+      result = node;
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return result;
 }
 
 export function checkRoot(root, allowlist = ALLOWLIST) {
@@ -263,6 +340,22 @@ export function checkRoot(root, allowlist = ALLOWLIST) {
         const left = budget.has(index) ? budget.get(index) : (allowlist[index].count ?? 1);
         if (left > 0) {
           budget.set(index, left - 1);
+          const required = allowlist[index].requiresSiblingCall;
+          if (!required || hasSiblingCall(hit, required)) {
+            continue;
+          }
+          const call = required.firstArgument
+            ? required.name + '(' + required.firstArgument + ')'
+            : required.name + '()';
+          violations.push({
+            file: relative,
+            ...hit,
+            description:
+              hit.description +
+              '; allowlisted only if the same function also calls ' +
+              call +
+              ', which is missing here, so a banned admin would pass this check',
+          });
           continue;
         }
       }
