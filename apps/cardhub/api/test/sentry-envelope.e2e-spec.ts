@@ -99,6 +99,27 @@ describe('Sentry envelopes of failing and sampled requests (CH-254)', () => {
     }
   });
 
+  it('carries no msg_signature or openid after a sampled request (CH-257)', async () => {
+    const msgSignature = probe('msgsig');
+    const openid = probe('openid');
+    const response = await request(app.getHttpServer())
+      .get('/trpc/forum.topics.bySlug')
+      .query({
+        batch: '1',
+        input: JSON.stringify({ 0: { json: { slug: 'none' } } }),
+        msg_signature: msgSignature,
+        openid,
+      });
+    expect(response.status).toBeLessThan(500);
+
+    const envelope = await flushed();
+    expect(envelope).toContain('"type":"transaction"');
+    expect(envelope).toContain('/trpc/forum.topics.bySlug');
+    for (const leak of [msgSignature, openid]) {
+      expect(envelope).not.toContain(leak);
+    }
+  });
+
   it.each([
     '/internal/wechat/media-check',
     '/internal/wechat/media-check/',
