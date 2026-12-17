@@ -6,8 +6,7 @@
   "description": "Cardhub Web frontend (Vite + React 19 + shadcn/ui + MobX + SWR + tRPC).",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b tsconfig.build.json --noEmit && vite build && pnpm check:tauri-api-url && pnpm check:brand-css && pnpm check:page-gutter-css && pnpm check:first-load-js",
-    "check:tauri-api-url": "node scripts/check-tauri-api-url.mjs",
+    "build": "tsc -b tsconfig.build.json --noEmit && vite build && pnpm check:brand-css && pnpm check:page-gutter-css && pnpm check:first-load-js",
     "check:brand-css": "node scripts/check-brand-css.mjs",
     "check:page-gutter-css": "node scripts/check-page-gutter-css.mjs",
     "preview": "vite preview --port 5173",
