@@ -125,3 +125,8 @@ test('the CLI fails when the environment overrides the URL with a relative path'
   assert.equal(result.status, 1);
   assert.match(result.stderr, /relative path/);
 });
+
+test('checkCsp false skips only the CSP comparison', () => {
+  assert.deepEqual(check('https://api.card-hub.app/trpc', { csp: undefined, checkCsp: false }), []);
+  assert.ok(check('/api/trpc', { csp: undefined, checkCsp: false }).length > 0);
+});

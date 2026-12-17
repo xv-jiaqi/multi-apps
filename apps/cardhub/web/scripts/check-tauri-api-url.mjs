@@ -10,7 +10,7 @@
  *
  *   node scripts/check-tauri-api-url.mjs [--mode production|staging]
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,7 +56,7 @@ export function connectSrcSources(csp) {
  * Validates the Tauri tRPC URL for a build mode. Returns a list of problems;
  * an empty list means the configuration is valid.
  */
-export function validateTauriApiUrl({ mode, tauriUrl, fallbackUrl, csp }) {
+export function validateTauriApiUrl({ mode, tauriUrl, fallbackUrl, csp, checkCsp = true }) {
   const problems = [];
   const expected = EXPECTED_TAURI_TRPC_URL[mode];
   if (!expected) return ['unsupported mode: ' + mode];
@@ -87,6 +87,7 @@ export function validateTauriApiUrl({ mode, tauriUrl, fallbackUrl, csp }) {
       'VITE_TRPC_URL_TAURI for the ' + mode + ' Tauri build must be ' + expected + ', got ' + value,
     );
   }
+  if (checkCsp === false) return problems;
   const sources = connectSrcSources(csp);
   if (!sources.includes(parsed.origin)) {
     problems.push('tauri.conf.json CSP connect-src does not list ' + parsed.origin + ' exactly');
@@ -117,20 +118,29 @@ function main() {
     Object.assign(fileEnv, parseEnvFile(readOptional(path.join(webRoot, name))));
   }
   const pick = (key) => (process.env[key] !== undefined ? process.env[key] : fileEnv[key]);
-  const conf = JSON.parse(
-    readFileSync(path.join(webRoot, '../native/src-tauri/tauri.conf.json'), 'utf8'),
-  );
+  // The web Docker image is built from a pruned workspace without apps/cardhub/native.
+  // There the URL is still validated; the CSP comparison runs wherever tauri.conf.json
+  // exists (repo checkout, Tauri builds) and in the unit tests.
+  const confPath = path.join(webRoot, '../native/src-tauri/tauri.conf.json');
+  const hasConf = existsSync(confPath);
+  const conf = hasConf ? JSON.parse(readFileSync(confPath, 'utf8')) : undefined;
   const problems = validateTauriApiUrl({
     mode,
     tauriUrl: pick('VITE_TRPC_URL_TAURI'),
     fallbackUrl: pick('VITE_TRPC_URL'),
-    csp: conf.app?.security?.csp,
+    csp: conf?.app?.security?.csp,
+    checkCsp: hasConf,
   });
   if (problems.length) {
     for (const problem of problems) console.error('tauri api url check: ' + problem);
     process.exit(1);
   }
-  console.log('tauri api url check: ok (' + mode + ')');
+  console.log(
+    'tauri api url check: ok (' +
+      mode +
+      (hasConf ? '' : ', CSP not compared: tauri.conf.json absent') +
+      ')',
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
