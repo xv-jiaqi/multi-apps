@@ -736,6 +736,17 @@ describe('news articles and categories (CH-214)', () => {
       }
     });
 
+    it('accepts the direction key that web infinite queries send', async () => {
+      await createArticle('d-live', { status: 'PUBLISHED' });
+      const admin = await adminSlugs({ limit: 50, direction: 'forward' });
+      expect(admin.slugs).toEqual([MARK + '-d-live']);
+      const pub = await get('news.list', { limit: 50, direction: 'forward' });
+      expect(pub.status).toBe(200);
+      expect(readItems(resultData(pub.body)).map((row) => readString(row, 'slug'))).toContain(
+        MARK + '-d-live',
+      );
+    });
+
     it('pages by updatedAt desc with id as the tie-break, without repeats or gaps', async () => {
       for (const suffix of ['u1', 'u2', 'u3', 'u4']) await createArticle(suffix);
       const same = new Date('2031-02-01T00:00:00.000Z');

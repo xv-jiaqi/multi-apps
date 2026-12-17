@@ -12,6 +12,7 @@ import {
   newsCategoryUpdateInput,
   isHttpsLink,
   newsCategoryUpsertInput,
+  adminNewsListInput,
   newsListInput,
 } from './index';
 
@@ -197,5 +198,12 @@ describe('review 6388286915 non-blocking', () => {
   it('rejects unknown keys on news.list', () => {
     expect(newsListInput.safeParse({ limit: 5 }).success).toBe(true);
     expect(newsListInput.safeParse({ limit: 5, extra: 1 }).success).toBe(false);
+  });
+
+  it('accepts the direction key that tRPC infinite queries send', () => {
+    for (const schema of [newsListInput, adminNewsListInput]) {
+      expect(schema.safeParse({ limit: 5, direction: 'forward' }).success).toBe(true);
+      expect(schema.safeParse({ limit: 5, direction: 'sideways' }).success).toBe(false);
+    }
   });
 });

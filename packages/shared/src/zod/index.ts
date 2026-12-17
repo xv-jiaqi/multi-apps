@@ -745,9 +745,16 @@ export const newsCategoryUpdateInput = z.strictObject({
 });
 export type NewsCategoryUpdateInput = z.infer<typeof newsCategoryUpdateInput>;
 
+/**
+ * tRPC 11 useInfiniteQuery adds direction to every page request. The news
+ * list inputs are strict, so they accept that key and nothing else extra.
+ */
+const infiniteDirection = z.enum(['forward', 'backward']).optional();
+
 export const newsListInput = z
   .strictObject({
     categorySlug: slugSchema.optional(),
+    direction: infiniteDirection,
     cursor: z.string().min(1).max(NEWS_CURSOR_MAX).optional(),
     limit: z.number().int().min(1).max(NEWS_LIST_LIMIT_MAX).optional(),
   })
@@ -758,6 +765,7 @@ export type NewsListInput = z.infer<typeof newsListInput>;
 export const adminNewsListInput = z
   .strictObject({
     status: z.enum(ARTICLE_STATUS_VALUES).optional(),
+    direction: infiniteDirection,
     cursor: z.string().min(1).max(NEWS_CURSOR_MAX).optional(),
     limit: z.number().int().min(1).max(NEWS_LIST_LIMIT_MAX).optional(),
   })
