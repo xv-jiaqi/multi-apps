@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { transformWithOxc, type Plugin } from 'vite';
+import type { EarlyRouteAssets } from '../src/early/early-start';
 
 /**
  * CH-255 A: inlines src/early/early-start.ts as a classic <script> right after
@@ -22,6 +23,8 @@ export const CSP_HASHES_FILE = 'csp-script-hashes.txt';
 const ROUTE_PAGES = {
   seriesDetail: path.join('src', 'pages', 'series-detail.tsx'),
   search: path.join('src', 'pages', 'search.tsx'),
+  // Dynamic import in packages/shared/src/i18n/lazy.ts.
+  enUS: path.join('packages', 'shared', 'src', 'i18n', 'en-us.ts'),
 } as const;
 
 type ChunkInfo = {
@@ -69,7 +72,7 @@ export async function earlyScriptSource({
   routes,
   buildTimeTrpcUrl,
 }: {
-  routes: { seriesDetail: readonly string[]; search: readonly string[] };
+  routes: EarlyRouteAssets;
   buildTimeTrpcUrl: string | null;
 }): Promise<string> {
   const source = readFileSync(EARLY_SOURCE, 'utf8');
@@ -148,6 +151,7 @@ export function earlyStartPlugin(): Plugin[] {
         const routes = {
           seriesDetail: routeAssets({ chunks, page: ROUTE_PAGES.seriesDetail, base }),
           search: routeAssets({ chunks, page: ROUTE_PAGES.search, base }),
+          enUS: routeAssets({ chunks, page: ROUTE_PAGES.enUS, base }),
         };
         earlyScript = await earlyScriptSource({ routes, buildTimeTrpcUrl });
       },
