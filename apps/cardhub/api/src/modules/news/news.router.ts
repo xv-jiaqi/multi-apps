@@ -263,27 +263,29 @@ export class NewsRouter {
           input.categorySlug === undefined
             ? undefined
             : await categoryIdFor(input.categorySlug ?? '');
+        // Only the fields in the request are written. Nothing is read first and
+        // written back, so a concurrent update (for example an unpublish) is
+        // never overwritten by a value this request did not send.
         const row = await prisma.$transaction(async (tx) => {
-          const existing = await tx.article.findUnique({
+          const updated = await tx.article.updateMany({
             where: { slug: input.slug },
-            select: { id: true, publishedAt: true, status: true },
+            data: { ...patchFields(input, categoryId), status: input.status },
           });
-          if (!existing) throw notFound('文章不存在');
-          const status = input.status ?? existing.status;
-          return tx.article.update({
-            where: { id: existing.id },
-            data: {
-              ...patchFields(input, categoryId),
-              status,
-              publishedAt: nextPublishedAt({
-                stored: existing.publishedAt,
-                status,
-                now: new Date(),
-              }),
-            },
+          if (updated.count === 0) throw notFound('文章不存在');
+          // First publish only: the stamp lands only while publishedAt is still
+          // NULL, so a republish, or two racing publishes, keep the first value.
+          if (input.status === 'PUBLISHED') {
+            await tx.article.updateMany({
+              where: { slug: input.slug, publishedAt: null },
+              data: { publishedAt: new Date() },
+            });
+          }
+          return tx.article.findUnique({
+            where: { slug: input.slug },
             select: articleDetailSelect,
           });
         });
+        if (!row) throw notFound('文章不存在');
         return formatArticle(row);
       }),
 

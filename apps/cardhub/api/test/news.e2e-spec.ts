@@ -658,4 +658,49 @@ describe('news articles and categories (CH-214)', () => {
       ).toBe(404);
     });
   });
+
+  describe('concurrent unpublish and title edit (review 6388538014)', () => {
+    const ROUNDS = 40;
+
+    it('keeps the article DRAFT and the new title in every round', async () => {
+      const lost: number[] = [];
+      for (let round = 0; round < ROUNDS; round += 1) {
+        const suffix = `cc-${round}`;
+        const slug = `${MARK}-${suffix}`;
+        await createArticle(suffix, { status: 'PUBLISHED' });
+        const title = `并发标题 ${round}`;
+        const [unpublish, retitle] = await Promise.all([
+          post('admin.news.update', { slug, status: 'DRAFT' }, adminToken),
+          post('admin.news.update', { slug, title }, adminToken),
+        ]);
+        expect(unpublish.status).toBe(200);
+        expect(retitle.status).toBe(200);
+        const row = await prisma.article.findUniqueOrThrow({
+          where: { slug },
+          select: { status: true, title: true, publishedAt: true },
+        });
+        if (row.status !== 'DRAFT' || row.title !== title || row.publishedAt === null) {
+          lost.push(round);
+        }
+        if ((await get('news.bySlug', { slug })).status !== 404) lost.push(-round - 1);
+      }
+      expect(lost).toEqual([]);
+    });
+
+    it('stamps publishedAt once when two first publishes race', async () => {
+      const slug = `${MARK}-cc-first`;
+      await createArticle('cc-first');
+      const results = await Promise.all([
+        post('admin.news.update', { slug, status: 'PUBLISHED' }, adminToken),
+        post('admin.news.update', { slug, status: 'PUBLISHED', title: '并发发布' }, adminToken),
+      ]);
+      for (const result of results) expect(result.status).toBe(200);
+      const row = await prisma.article.findUniqueOrThrow({
+        where: { slug },
+        select: { status: true, publishedAt: true },
+      });
+      expect(row.status).toBe('PUBLISHED');
+      expect(row.publishedAt).not.toBeNull();
+    });
+  });
 });
