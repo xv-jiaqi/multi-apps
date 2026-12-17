@@ -376,3 +376,56 @@ describe('runtime config entrypoint: inline early-start (CH-255 A)', () => {
     expect(result.stderr).toContain('exactly one <meta name="cardhub-trpc-url"> placeholder');
   });
 });
+
+describe('runtime config entrypoint: same-origin API path (item 19)', () => {
+  it.each(['/api/trpc', '/trpc'])(
+    'accepts the same-origin path %s in config.js and the meta',
+    (value) => {
+      const result = runScript(value);
+
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(result.config).toContain('TRPC_URL: "' + value + '"');
+      expect(result.index).toContain('<meta name="cardhub-trpc-url" content="' + value + '" />');
+    },
+  );
+
+  it('limits connect-src to self and the Sentry origin for a same-origin path', () => {
+    const withoutSentry = runScript('/api/trpc');
+    expect(withoutSentry.ok).toBe(true);
+    if (!withoutSentry.ok) return;
+    expect(withoutSentry.headers).toContain("connect-src 'self';");
+
+    const withSentry = runScript('/api/trpc', {
+      SENTRY_DSN: 'https://abc@example.ingest.sentry.io/1',
+    });
+    expect(withSentry.ok).toBe(true);
+    if (!withSentry.ok) return;
+    expect(withSentry.headers).toContain("connect-src 'self' https://example.ingest.sentry.io;");
+  });
+
+  it('writes no preconnect hint for a same-origin path', () => {
+    const result = runScript('/api/trpc');
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.preconnect).toBe('');
+  });
+
+  it.each(['//evil.example/trpc', 'api/trpc', '/api/trpc/', '/api/trpc?x=1'])(
+    'refuses %s',
+    (value) => {
+      const result = runScript(value);
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.stderr).toContain('TRPC_URL must be set');
+    },
+  );
+
+  it('keeps the API origin in connect-src and the preconnect hint for an absolute URL', () => {
+    const result = runScript('https://api.card-hub.app/trpc');
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.headers).toContain("connect-src 'self' https://api.card-hub.app;");
+    expect(result.preconnect).toContain('<https://api.card-hub.app>; rel=preconnect');
+  });
+});

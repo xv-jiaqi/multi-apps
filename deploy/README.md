@@ -901,6 +901,40 @@ TLS connection while the JS bundle downloads (CH-240 first card). A
 `TRPC_URL` whose origin is not a plain `scheme://host[:port]` gets an empty
 file and no hint.
 
+### Same-origin API path (backlog item 19, draft)
+
+The web container also accepts a same-origin path as `TRPC_URL`, for example
+`/api/trpc`. The browser then sends API requests to the web domain, so the
+series page's first API request reuses the connection that loaded the HTML
+instead of opening a second TLS connection to the API domain. The default
+stays the absolute API URL; nothing changes until the env is switched.
+
+- Accepted values: an absolute `http(s)://.../trpc` URL (unchanged), or a path
+  that starts with exactly one `/` and ends in `/trpc` (`/api/trpc`, `/trpc`).
+  `//host/trpc` is rejected because a browser reads it as another host.
+- With a path, `/config.js` and `<meta name="cardhub-trpc-url">` carry the
+  path, so the inline early-start request goes to the same origin too. CSP
+  `connect-src` is `'self'` (plus the Sentry origin when set), and no API
+  `Link: preconnect` hint is sent.
+- The edge must route the prefix to the API and **strip** it: the API serves
+  `/trpc`, `/health`, `/sitemap.xml` at the root and has no `/api` prefix.
+  `/api/` does not collide with a web route. The API domain stays for the
+  miniapp, Tauri and old tabs; `CORS_ORIGIN` stays as it is. Suggested Caddy
+  block for the web site (not applied in this repository):
+
+  ```caddy
+  handle_path /api/* {
+      reverse_proxy {$ENV_NAME}-api:4000
+  }
+  ```
+
+- Auth is a bearer token from localStorage, not a cookie, so cookie Domain,
+  SameSite, Secure and Path do not change. The browser Sentry SDK is loaded
+  without tracing, so there is no `tracePropagationTargets` to extend.
+- Proof: `node apps/cardhub/e2e/same-origin-connection.mjs` (needs built api
+  and web, a migrated and seeded database, and `CADDY_BIN`) puts Caddy with
+  TLS and HTTP/2 in front of both and compares CDP `connectionId`s.
+
 ### Sentry source maps
 
 Browser events already have a DSN (`WEB_SENTRY_DSN` in `/config.js`). Uploading
