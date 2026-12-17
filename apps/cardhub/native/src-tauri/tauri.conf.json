@@ -5,7 +5,7 @@
   "identifier": "com.cardhub.app",
   "build": {
     "beforeDevCommand": "pnpm --filter @cardhub/web --fail-if-no-match exec pnpm run dev",
-    "beforeBuildCommand": "pnpm --filter @cardhub/web --fail-if-no-match exec pnpm run build",
+    "beforeBuildCommand": "pnpm --filter @cardhub/web --fail-if-no-match exec pnpm run build && pnpm --filter @cardhub/web --fail-if-no-match exec node scripts/check-tauri-api-url.mjs",
     "devUrl": "http://localhost:5173",
     "frontendDist": "../../web/dist"
   },
