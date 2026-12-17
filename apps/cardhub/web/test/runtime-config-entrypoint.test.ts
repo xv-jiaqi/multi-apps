@@ -378,17 +378,14 @@ describe('runtime config entrypoint: inline early-start (CH-255 A)', () => {
 });
 
 describe('runtime config entrypoint: same-origin API path (item 19)', () => {
-  it.each(['/api/trpc', '/trpc'])(
-    'accepts the same-origin path %s in config.js and the meta',
-    (value) => {
-      const result = runScript(value);
+  it.each(['/api/trpc'])('accepts the same-origin path %s in config.js and the meta', (value) => {
+    const result = runScript(value);
 
-      expect(result.ok).toBe(true);
-      if (!result.ok) return;
-      expect(result.config).toContain('TRPC_URL: "' + value + '"');
-      expect(result.index).toContain('<meta name="cardhub-trpc-url" content="' + value + '" />');
-    },
-  );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.config).toContain('TRPC_URL: "' + value + '"');
+    expect(result.index).toContain('<meta name="cardhub-trpc-url" content="' + value + '" />');
+  });
 
   it('limits connect-src to self and the Sentry origin for a same-origin path', () => {
     const withoutSentry = runScript('/api/trpc');
@@ -411,15 +408,26 @@ describe('runtime config entrypoint: same-origin API path (item 19)', () => {
     expect(result.preconnect).toBe('');
   });
 
-  it.each(['//evil.example/trpc', 'api/trpc', '/api/trpc/', '/api/trpc?x=1'])(
-    'refuses %s',
-    (value) => {
-      const result = runScript(value);
-      expect(result.ok).toBe(false);
-      if (result.ok) return;
-      expect(result.stderr).toContain('TRPC_URL must be set');
-    },
-  );
+  it.each([
+    '//evil.example/trpc',
+    'api/trpc',
+    '/api/trpc/',
+    '/api/trpc?x=1',
+    '/trpc',
+    '/API/trpc',
+    '/api/TRPC',
+    '/api/../trpc',
+    '/api/./trpc',
+    '//api/trpc',
+    '/api//trpc',
+    '/api/trpc/..',
+    ' /api/trpc',
+  ])('refuses %s', (value) => {
+    const result = runScript(value);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.stderr).toContain('TRPC_URL must be set');
+  });
 
   it('keeps the API origin in connect-src and the preconnect hint for an absolute URL', () => {
     const result = runScript('https://api.card-hub.app/trpc');

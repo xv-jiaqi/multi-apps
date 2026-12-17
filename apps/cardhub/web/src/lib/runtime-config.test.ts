@@ -69,16 +69,26 @@ describe('runtime config assertion', () => {
 });
 
 describe('runtime config: same-origin API path (item 19)', () => {
-  it.each(['/api/trpc', '/trpc'])('accepts %s', (value) => {
+  it.each(['/api/trpc'])('accepts %s', (value) => {
     expect(assertRuntimeConfigScript(script({ TRPC_URL: value }))).toEqual({ TRPC_URL: value });
   });
 
-  it.each(['//evil.example/trpc', 'api/trpc', '/api/trpc/', '/api/trpc?x=1', '/api'])(
-    'rejects %s',
-    (value) => {
-      expect(() => assertRuntimeConfigScript(script({ TRPC_URL: value }))).toThrow(
-        /field TRPC_URL has an invalid format/,
-      );
-    },
-  );
+  it.each([
+    '//evil.example/trpc',
+    'api/trpc',
+    '/api/trpc/',
+    '/api/trpc?x=1',
+    '/api',
+    '/trpc',
+    '/API/trpc',
+    '/api/TRPC',
+    '/api/../trpc',
+    '/api/./trpc',
+    '//api/trpc',
+    '/api//trpc',
+  ])('rejects %s', (value) => {
+    expect(() => assertRuntimeConfigScript(script({ TRPC_URL: value }))).toThrow(
+      /field TRPC_URL has an invalid format/,
+    );
+  });
 });

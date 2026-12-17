@@ -903,37 +903,76 @@ file and no hint.
 
 ### Same-origin API path (backlog item 19, draft)
 
-The web container also accepts a same-origin path as `TRPC_URL`, for example
-`/api/trpc`. The browser then sends API requests to the web domain, so the
-series page's first API request reuses the connection that loaded the HTML
-instead of opening a second TLS connection to the API domain. The default
-stays the absolute API URL; nothing changes until the env is switched.
+The web container also accepts `TRPC_URL=/api/trpc`. The browser then sends
+API requests to the web domain under `/api/trpc/...`, so the series page's
+first API request reuses the connection that loaded the HTML instead of
+opening a second TLS connection to the API domain. The default stays the
+absolute API URL; nothing changes until the env is switched.
 
-- Accepted values: an absolute `http(s)://.../trpc` URL (unchanged), or a path
-  that starts with exactly one `/` and ends in `/trpc` (`/api/trpc`, `/trpc`).
-  `//host/trpc` is rejected because a browser reads it as another host.
-- With a path, `/config.js` and `<meta name="cardhub-trpc-url">` carry the
-  path, so the inline early-start request goes to the same origin too. CSP
-  `connect-src` is `'self'` (plus the Sentry origin when set), and no API
+- Accepted values: an absolute `http(s)://.../trpc` URL (unchanged), or
+  exactly `/api/trpc`. Any other path is rejected and the web container exits
+  with an error, including `/trpc`, upper case, dot segments (`..`, `.`) and
+  repeated slashes (`//`).
+- With `/api/trpc`, `/config.js` and `<meta name="cardhub-trpc-url">` carry
+  the path, so the inline early-start request goes to the same origin too.
+  CSP `connect-src` is `'self'` (plus the Sentry origin when set), and no API
   `Link: preconnect` hint is sent.
-- The edge must route the prefix to the API and **strip** it: the API serves
-  `/trpc`, `/health`, `/sitemap.xml` at the root and has no `/api` prefix.
-  `/api/` does not collide with a web route. The API domain stays for the
-  miniapp, Tauri and old tabs; `CORS_ORIGIN` stays as it is. Suggested Caddy
-  block for the web site (not applied in this repository):
+- The edge forwards only `/api/trpc/*` to the API and strips `/api`, because
+  the API serves `/trpc/...`. Only `/api` is stripped, so the API still sees
+  `/trpc/...`. `/health`, `/internal/*` and `/sitemap.xml` are not exposed
+  under `/api/` on the web domain. The API domain stays for the miniapp,
+  Tauri and old tabs; `CORS_ORIGIN` stays as it is. Suggested Caddy block for
+  the web site, before the generic `handle` (not applied in this repository):
 
   ```caddy
-  handle_path /api/* {
-      reverse_proxy {$ENV_NAME}-api:4000
+  handle /api/trpc/* {
+      uri strip_prefix /api
+      import cardhub_upstream {$ENV_NAME}-api:4000
   }
   ```
 
+  The staging web site block names its upstream directly, so use
+  `staging-api:4000` there. `cardhub_upstream` keeps the existing rule that
+  GET and HEAD are retried for up to 5 seconds while other methods are sent
+  once. Do not use `handle_path /api/trpc/*`: it strips the whole matched
+  prefix `/api/trpc`, so the API receives `/<procedure>` and answers 404.
+
+  Local check with Caddy 2.11.7 in front of the built API and a web stub
+  that marks its responses `upstream=web`:
+
+  ```
+  api /health 200
+  === :19501  handle /api/trpc/* { uri strip_prefix /api; import cardhub_upstream <api> }
+  GET /api/trpc/series.bySlug,cards.listBySeries?batch=1&input=% -> 200  upstream=api  body: [{"result":{"data":{"id":"50ed7425-be24-4a98-884e-0e06a112cd
+  POST /api/trpc/auth.login -> 415  upstream=api  body: {"error":{"message":"Missing content-type header","code":-32
+  GET /api/health -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/health
+  GET /api/internal/x -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/internal/x
+  GET /api/internal/wechat/media-check -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/internal/wechat/m
+  GET /api/sitemap.xml -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/sitemap.xml
+  GET /series/celestial-dawn -> 200  upstream=web  body: <!doctype html><title>web</title>path /series/celestial-dawn
+  === :19502  对照 handle_path /api/trpc/* { import cardhub_upstream <api> }
+  GET /api/trpc/series.bySlug,cards.listBySeries?batch=1&input=% -> 404  upstream=api  body: {"message":"Cannot GET /series.bySlug,cards.listBySeries?bat
+  POST /api/trpc/auth.login -> 404  upstream=api  body: {"message":"Cannot POST /auth.login","error":"Not Found","st
+  GET /api/health -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/health
+  GET /api/internal/x -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/internal/x
+  GET /api/internal/wechat/media-check -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/internal/wechat/m
+  GET /api/sitemap.xml -> 200  upstream=web  body: <!doctype html><title>web</title>path /api/sitemap.xml
+  GET /series/celestial-dawn -> 200  upstream=web  body: <!doctype html><title>web</title>path /series/celestial-dawn
+  ```
+
+- Rollback order: first set `TRPC_URL` back to the absolute API URL
+  (`https://<api domain>/trpc`) and recreate the web container, then roll the
+  web image back if needed. An older web image rejects `/api/trpc` and exits
+  at startup, so rolling the image back while `TRPC_URL=/api/trpc` would keep
+  the web container from starting. The edge `/api/trpc/*` route can stay; it
+  is unused while the web calls the API domain.
 - Auth is a bearer token from localStorage, not a cookie, so cookie Domain,
   SameSite, Secure and Path do not change. The browser Sentry SDK is loaded
   without tracing, so there is no `tracePropagationTargets` to extend.
 - Proof: `node apps/cardhub/e2e/same-origin-connection.mjs` (needs built api
   and web, a migrated and seeded database, and `CADDY_BIN`) puts Caddy with
-  TLS and HTTP/2 in front of both and compares CDP `connectionId`s.
+  TLS and HTTP/2 in front of both, uses the `/api/trpc/*` route above, and
+  compares CDP `connectionId`s.
 
 ### Sentry source maps
 

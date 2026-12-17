@@ -7,7 +7,7 @@
  *
  * Local rig, nothing outside this machine:
  * - Caddy (TLS, HTTP/2) in front of the built web dist and the built API.
- *   same-origin: https://web.test  -> /  web dist, /api/*  API (prefix stripped)
+ *   same-origin: https://web.test  -> /  web dist, /api/trpc/*  API (/api stripped)
  *   cross-origin: https://webx.test -> web dist, https://api.test -> API
  * - Headless Chromium (Playwright) with a fresh context per run; CDP Network
  *   events give each response's connectionId, remote address and protocol.
@@ -83,11 +83,27 @@ function caddyfile(sameRoot, crossRoot) {
     '\t}',
     '}',
     '',
-    '# Same origin: /api/* goes to the API with the /api prefix stripped.',
+    '(cardhub_upstream) {',
+    '\t@cardhub_read method GET HEAD',
+    '\treverse_proxy @cardhub_read {args[0]} {',
+    '\t\tlb_try_duration 5s',
+    '\t\tlb_try_interval 250ms',
+    '\t\tlb_retry_match {',
+    '\t\t\tmethod GET HEAD',
+    '\t\t}',
+    '\t}',
+    '\treverse_proxy {args[0]} {',
+    '\t\tlb_try_duration 0s',
+    '\t}',
+    '}',
+    '',
+    '# Same origin: only /api/trpc/* goes to the API, with /api stripped.',
+    '# handle_path /api/trpc/* would strip /api/trpc and the API would see /<proc>.',
     'web.test:' + HTTPS_PORT + ' {',
     '\ttls internal',
-    '\thandle_path /api/* {',
-    '\t\treverse_proxy 127.0.0.1:' + API_PORT,
+    '\thandle /api/trpc/* {',
+    '\t\turi strip_prefix /api',
+    '\t\timport cardhub_upstream 127.0.0.1:' + API_PORT,
     '\t}',
     '\thandle {',
     '\t\troot * ' + sameRoot,
