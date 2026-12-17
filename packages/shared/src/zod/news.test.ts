@@ -7,7 +7,9 @@ import {
   NEWS_CURSOR_MAX,
   NEWS_LIST_LIMIT_MAX,
   articleSlugInput,
+  articleUpdateInput,
   articleUpsertInput,
+  newsCategoryUpdateInput,
   isHttpsLink,
   newsCategoryUpsertInput,
   newsListInput,
@@ -135,5 +137,65 @@ describe('newsListInput', () => {
     expect(newsListInput.safeParse({ cursor: 'a'.repeat(NEWS_CURSOR_MAX + 1) }).success).toBe(
       false,
     );
+  });
+});
+
+describe('articleUpdateInput', () => {
+  it('accepts the slug alone and leaves every other field undefined', () => {
+    expect(articleUpdateInput.parse({ slug: 'pack-review' })).toEqual({ slug: 'pack-review' });
+  });
+
+  it('accepts null on the nullable fields only', () => {
+    expect(
+      articleUpdateInput.parse({
+        slug: 'pack-review',
+        coverUrl: null,
+        categorySlug: null,
+        sourceUrl: null,
+      }),
+    ).toEqual({ slug: 'pack-review', coverUrl: null, categorySlug: null, sourceUrl: null });
+    for (const field of ['title', 'summary', 'body', 'status']) {
+      expect(articleUpdateInput.safeParse({ slug: 'pack-review', [field]: null }).success).toBe(
+        false,
+      );
+    }
+  });
+
+  it('keeps the create rules for values that are present', () => {
+    expect(
+      articleUpdateInput.safeParse({ slug: 'pack-review', sourceUrl: 'http://x.example' }).success,
+    ).toBe(false);
+    expect(articleUpdateInput.safeParse({ slug: 'pack-review', title: ' ' }).success).toBe(false);
+    expect(articleUpdateInput.safeParse({ slug: 'pack-review', newSlug: 'other' }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('newsCategoryUpdateInput', () => {
+  it('does not default sortOrder, so an omitted sortOrder stays stored', () => {
+    expect(newsCategoryUpdateInput.parse({ slug: 'tips', name: '攻略' })).toEqual({
+      slug: 'tips',
+      name: '攻略',
+    });
+    expect(newsCategoryUpdateInput.parse({ slug: 'tips' })).toEqual({ slug: 'tips' });
+    expect(newsCategoryUpdateInput.safeParse({ slug: 'tips', sortOrder: null }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('review 6388286915 non-blocking', () => {
+  it('rejects a backslash in sourceUrl', () => {
+    expect(isHttpsLink('https://a.example/x')).toBe(true);
+    expect(isHttpsLink('https://a.example\\evil')).toBe(false);
+    expect(
+      articleUpsertInput.safeParse({ ...valid, sourceUrl: 'https://a.example\\evil' }).success,
+    ).toBe(false);
+  });
+
+  it('rejects unknown keys on news.list', () => {
+    expect(newsListInput.safeParse({ limit: 5 }).success).toBe(true);
+    expect(newsListInput.safeParse({ limit: 5, extra: 1 }).success).toBe(false);
   });
 });

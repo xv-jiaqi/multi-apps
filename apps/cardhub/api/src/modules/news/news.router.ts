@@ -5,10 +5,13 @@ import {
   APP_ERROR_CODES,
   NEWS_LIST_LIMIT_DEFAULT,
   articleSlugInput,
+  articleUpdateInput,
   articleUpsertInput,
   newsCategorySlugInput,
+  newsCategoryUpdateInput,
   newsCategoryUpsertInput,
   newsListInput,
+  type ArticleUpdateInput,
   type ArticleUpsertInput,
 } from '@repo/shared';
 import { writeContentDelete } from '../audit/content-delete';
@@ -211,6 +214,16 @@ export class NewsRouter {
       return category.id;
     };
 
+    /** Prisma leaves an undefined value unchanged, so omitted fields are not written. */
+    const patchFields = (input: ArticleUpdateInput, categoryId: string | null | undefined) => ({
+      title: input.title,
+      summary: input.summary,
+      body: input.body,
+      coverUrl: input.coverUrl === undefined ? undefined : emptyToNull(input.coverUrl ?? ''),
+      categoryId,
+      sourceUrl: input.sourceUrl === undefined ? undefined : emptyToNull(input.sourceUrl ?? ''),
+    });
+
     const contentFields = (input: ArticleUpsertInput, categoryId: string | null) => ({
       title: input.title,
       summary: input.summary,
@@ -244,21 +257,27 @@ export class NewsRouter {
 
       // The slug names the article and cannot change: there is no field for a
       // new one, and the strict input rejects unknown keys.
-      update: t.adminProcedure.input(articleUpsertInput).mutation(async ({ input }) => {
-        const categoryId = await categoryIdFor(input.categorySlug);
+      update: t.adminProcedure.input(articleUpdateInput).mutation(async ({ input }) => {
+        // Omitted fields stay as stored; null or '' clears a nullable field.
+        const categoryId =
+          input.categorySlug === undefined
+            ? undefined
+            : await categoryIdFor(input.categorySlug ?? '');
         const row = await prisma.$transaction(async (tx) => {
           const existing = await tx.article.findUnique({
             where: { slug: input.slug },
-            select: { id: true, publishedAt: true },
+            select: { id: true, publishedAt: true, status: true },
           });
           if (!existing) throw notFound('文章不存在');
+          const status = input.status ?? existing.status;
           return tx.article.update({
             where: { id: existing.id },
             data: {
-              ...contentFields(input, categoryId),
+              ...patchFields(input, categoryId),
+              status,
               publishedAt: nextPublishedAt({
                 stored: existing.publishedAt,
-                status: input.status,
+                status,
                 now: new Date(),
               }),
             },
@@ -311,7 +330,8 @@ export class NewsRouter {
         }
       }),
 
-      update: t.adminProcedure.input(newsCategoryUpsertInput).mutation(async ({ input }) => {
+      // Partial: an omitted name or sortOrder is undefined and stays as stored.
+      update: t.adminProcedure.input(newsCategoryUpdateInput).mutation(async ({ input }) => {
         try {
           const row = await prisma.newsCategory.update({
             where: { slug: input.slug },

@@ -654,9 +654,9 @@ export const NEWS_CURSOR_MAX = 96;
 export const ARTICLE_STATUS_VALUES = ['DRAFT', 'PUBLISHED'] as const;
 export type ArticleStatusValue = (typeof ARTICLE_STATUS_VALUES)[number];
 
-/** https only, a non-empty host, no whitespace. Does not need the URL global (miniapp). */
+/** https only, a non-empty host, no whitespace or backslash. Does not need the URL global (miniapp). */
 export function isHttpsLink(value: string): boolean {
-  if (!value.startsWith('https://') || /\s/.test(value)) return false;
+  if (!value.startsWith('https://') || /[\s\\]/.test(value)) return false;
   const host = value.slice('https://'.length).split(/[/?#]/)[0] ?? '';
   return host.length > 0;
 }
@@ -704,8 +704,49 @@ export const newsCategorySlugInput = z.strictObject({
 });
 export type NewsCategorySlugInput = z.infer<typeof newsCategorySlugInput>;
 
+/**
+ * Partial update. An omitted field keeps its stored value. An explicit null
+ * clears a nullable field (coverUrl, categorySlug, sourceUrl); '' does the
+ * same, as on create. title, summary, body, and status do not accept null.
+ * The slug names the article and cannot change.
+ */
+export const articleUpdateInput = z.strictObject({
+  slug: slugSchema,
+  title: z
+    .string()
+    .trim()
+    .min(1, 'title_required')
+    .max(ARTICLE_TITLE_MAX, 'title_too_long')
+    .optional(),
+  summary: z
+    .string()
+    .trim()
+    .min(1, 'summary_required')
+    .max(ARTICLE_SUMMARY_MAX, 'summary_too_long')
+    .optional(),
+  body: z.string().trim().min(1, 'body_required').max(ARTICLE_BODY_MAX, 'body_too_long').optional(),
+  coverUrl: adminImageUrlSchema.nullable(),
+  categorySlug: z.union([slugSchema, z.literal(''), z.null()]).optional(),
+  status: z.enum(ARTICLE_STATUS_VALUES).optional(),
+  sourceUrl: articleSourceUrlSchema.nullable(),
+});
+export type ArticleUpdateInput = z.infer<typeof articleUpdateInput>;
+
+/** Partial update of a news category. Omitted name or sortOrder keeps its value. */
+export const newsCategoryUpdateInput = z.strictObject({
+  slug: slugSchema,
+  name: z
+    .string()
+    .trim()
+    .min(1, 'name_required')
+    .max(NEWS_CATEGORY_NAME_MAX, 'name_too_long')
+    .optional(),
+  sortOrder: catalogSortOrderSchema.optional(),
+});
+export type NewsCategoryUpdateInput = z.infer<typeof newsCategoryUpdateInput>;
+
 export const newsListInput = z
-  .object({
+  .strictObject({
     categorySlug: slugSchema.optional(),
     cursor: z.string().min(1).max(NEWS_CURSOR_MAX).optional(),
     limit: z.number().int().min(1).max(NEWS_LIST_LIMIT_MAX).optional(),

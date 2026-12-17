@@ -460,4 +460,202 @@ describe('news articles and categories (CH-214)', () => {
     }
     expect(seen.slice(0, expected.length)).toEqual(expected);
   });
+
+  describe('partial update (review 6388286915)', () => {
+    const cover = 'https://cdn.example/cover.webp';
+    const source = 'https://example.com/source';
+    const catA = `${MARK}-pa`;
+    const catB = `${MARK}-pb`;
+
+    async function full(suffix: string, extra: Record<string, unknown> = {}) {
+      return createArticle(suffix, {
+        status: 'PUBLISHED',
+        coverUrl: cover,
+        categorySlug: catA,
+        sourceUrl: source,
+        ...extra,
+      });
+    }
+
+    async function update(input: Record<string, unknown>) {
+      return post('admin.news.update', input, adminToken);
+    }
+
+    async function stored(suffix: string) {
+      const row = await prisma.article.findUniqueOrThrow({
+        where: { slug: `${MARK}-${suffix}` },
+        select: {
+          slug: true,
+          title: true,
+          summary: true,
+          body: true,
+          coverUrl: true,
+          status: true,
+          publishedAt: true,
+          sourceUrl: true,
+          category: { select: { slug: true } },
+        },
+      });
+      return { ...row, publishedAt: row.publishedAt?.toISOString() ?? null };
+    }
+
+    beforeEach(async () => {
+      await post('admin.newsCategories.create', { slug: catA, name: 'A' }, adminToken);
+      await post('admin.newsCategories.create', { slug: catB, name: 'B' }, adminToken);
+    });
+
+    it('changing only the title keeps PUBLISHED, publishedAt, cover, category, and sourceUrl', async () => {
+      const created = await full('only-title');
+      const before = await stored('only-title');
+      const response = await update({ slug: `${MARK}-only-title`, title: '只改标题' });
+      expect(response.status).toBe(200);
+      expect(await stored('only-title')).toEqual({ ...before, title: '只改标题' });
+      expect(before).toMatchObject({
+        status: 'PUBLISHED',
+        coverUrl: cover,
+        sourceUrl: source,
+        category: { slug: catA },
+        publishedAt: created.publishedAt,
+      });
+      const publicView = await get('news.bySlug', { slug: `${MARK}-only-title` });
+      expect(publicView.status).toBe(200);
+      expect(await listSlugs()).toContain(`${MARK}-only-title`);
+    });
+
+    it('omitting status keeps PUBLISHED, and keeps DRAFT on a draft', async () => {
+      await full('keep-pub');
+      const pub = await update({
+        slug: `${MARK}-keep-pub`,
+        title: '标题',
+        summary: '摘要',
+        body: '正文',
+      });
+      expect(pub.status).toBe(200);
+      expect((await stored('keep-pub')).status).toBe('PUBLISHED');
+
+      await full('keep-draft', { status: 'DRAFT' });
+      const draft = await update({ slug: `${MARK}-keep-draft`, title: '草稿标题' });
+      expect(draft.status).toBe(200);
+      expect(await stored('keep-draft')).toMatchObject({ status: 'DRAFT', publishedAt: null });
+    });
+
+    it('writes publishedAt on the first DRAFT to PUBLISHED switch and keeps it afterwards', async () => {
+      await full('first-pub', { status: 'DRAFT' });
+      const published = await update({ slug: `${MARK}-first-pub`, status: 'PUBLISHED' });
+      expect(published.status).toBe(200);
+      const first = (await stored('first-pub')).publishedAt;
+      expect(typeof first).toBe('string');
+      await update({ slug: `${MARK}-first-pub`, status: 'DRAFT' });
+      await update({ slug: `${MARK}-first-pub`, title: '再改' });
+      const again = await update({ slug: `${MARK}-first-pub`, status: 'PUBLISHED' });
+      expect(again.status).toBe(200);
+      expect(await stored('first-pub')).toMatchObject({ status: 'PUBLISHED', publishedAt: first });
+    });
+
+    it('clears each nullable field with an explicit null, leaving the others alone', async () => {
+      await full('null-cover');
+      expect((await update({ slug: `${MARK}-null-cover`, coverUrl: null })).status).toBe(200);
+      expect(await stored('null-cover')).toMatchObject({
+        coverUrl: null,
+        sourceUrl: source,
+        category: { slug: catA },
+      });
+
+      await full('null-cat');
+      expect((await update({ slug: `${MARK}-null-cat`, categorySlug: null })).status).toBe(200);
+      expect(await stored('null-cat')).toMatchObject({
+        coverUrl: cover,
+        sourceUrl: source,
+        category: null,
+      });
+
+      await full('null-source');
+      expect((await update({ slug: `${MARK}-null-source`, sourceUrl: null })).status).toBe(200);
+      expect(await stored('null-source')).toMatchObject({
+        coverUrl: cover,
+        sourceUrl: null,
+        category: { slug: catA },
+      });
+
+      await full('empty-strings');
+      expect(
+        (
+          await update({
+            slug: `${MARK}-empty-strings`,
+            coverUrl: '',
+            sourceUrl: '',
+            categorySlug: '',
+          })
+        ).status,
+      ).toBe(200);
+      expect(await stored('empty-strings')).toMatchObject({
+        coverUrl: null,
+        sourceUrl: null,
+        category: null,
+      });
+    });
+
+    it('can move an article to another category without touching other fields', async () => {
+      await full('move-cat');
+      expect((await update({ slug: `${MARK}-move-cat`, categorySlug: catB })).status).toBe(200);
+      expect(await stored('move-cat')).toMatchObject({
+        category: { slug: catB },
+        coverUrl: cover,
+        sourceUrl: source,
+        status: 'PUBLISHED',
+      });
+      const unknown = await update({ slug: `${MARK}-move-cat`, categorySlug: `${MARK}-none` });
+      expect(unknown.status).toBe(404);
+      expect(adminCatalogCode(unknown.body)).toBe('NEWS_CATEGORY_NOT_FOUND');
+    });
+
+    it('rejects null on title, summary, body, and status with 400', async () => {
+      await full('non-null');
+      const before = await stored('non-null');
+      for (const field of ['title', 'summary', 'body', 'status']) {
+        const response = await update({ slug: `${MARK}-non-null`, [field]: null });
+        expect(response.status).toBe(400);
+        expect(errorData(response.body).appCode).toBe(APP_ERROR_CODES.VALIDATION);
+        expect(fieldErrors(response.body, field)).toEqual(
+          expect.arrayContaining([expect.any(String)]),
+        );
+        expectNoLeak(response.body);
+      }
+      expect(await stored('non-null')).toEqual(before);
+    });
+
+    it('still refuses a new slug and an unknown slug on update', async () => {
+      await full('slug-key');
+      const renamed = await update({ slug: `${MARK}-slug-key`, newSlug: `${MARK}-other` });
+      expect(renamed.status).toBe(400);
+      expect((await update({ slug: `${MARK}-missing`, title: 'x' })).status).toBe(404);
+    });
+
+    it('category update keeps an omitted name or sortOrder', async () => {
+      const slug = `${MARK}-sort`;
+      await post('admin.newsCategories.create', { slug, name: '原名', sortOrder: 7 }, adminToken);
+      const nameOnly = await post(
+        'admin.newsCategories.update',
+        { slug, name: '新名' },
+        adminToken,
+      );
+      expect(nameOnly.status).toBe(200);
+      expect(resultData(nameOnly.body)).toMatchObject({ name: '新名', sortOrder: 7 });
+      const sortOnly = await post(
+        'admin.newsCategories.update',
+        { slug, sortOrder: 2 },
+        adminToken,
+      );
+      expect(sortOnly.status).toBe(200);
+      expect(resultData(sortOnly.body)).toMatchObject({ name: '新名', sortOrder: 2 });
+      const none = await post('admin.newsCategories.update', { slug }, adminToken);
+      expect(resultData(none.body)).toMatchObject({ name: '新名', sortOrder: 2 });
+      expect(
+        (await post('admin.newsCategories.update', { slug, sortOrder: null }, adminToken)).status,
+      ).toBe(400);
+      expect(
+        (await post('admin.newsCategories.update', { slug: `${MARK}-nope` }, adminToken)).status,
+      ).toBe(404);
+    });
+  });
 });
