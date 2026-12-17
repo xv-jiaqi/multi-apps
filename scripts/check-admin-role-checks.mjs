@@ -18,7 +18,12 @@
  *   - comparisons after toLowerCase() or a similar conversion
  *   - role filters inside a Prisma `where`
  * An allowlist entry may set `requiresSiblingCall`; then the comparison is only
- * allowed when the same function (or middleware callback) also calls that function.
+ * allowed when the same function (or middleware callback) also calls that function
+ * as a bare identifier, uses the result to decide a throw
+ * (`if (!isActiveAdmin(ctx.user)) throw ...` or `if (isActiveAdmin(ctx.user)) ... else throw ...`),
+ * places that check before any `return next(...)`, and does not put it inside a
+ * branch whose condition is the literal `false` or `0`. Other dead code (constants,
+ * `1 === 2`, early returns) is not detected.
  *
  *   node scripts/check-admin-role-checks.mjs            # scan apps/cardhub/api
  *   node scripts/check-admin-role-checks.mjs <dir>      # scan another root (tests)
@@ -254,7 +259,6 @@ export function findRoleChecks(fileName, sourceText) {
         text: normalize(node.getText(sourceFile)),
         description,
         start: node.getStart(sourceFile),
-        sourceFile,
       });
     }
     ts.forEachChild(node, visit);
@@ -275,31 +279,95 @@ function isFunctionLike(node) {
   );
 }
 
-/** True when the function enclosing the comparison calls `required` (nested functions excluded). */
-function hasSiblingCall(hit, required) {
-  const node = findNodeAt(hit.sourceFile, hit.start, hit.text);
-  let fn = node?.parent;
+function isNeverExecutedBranch(statement, parent) {
+  if (!ts.isIfStatement(parent)) return false;
+  const condition = unwrap(parent.expression);
+  const falsy =
+    condition.kind === ts.SyntaxKind.FalseKeyword ||
+    (ts.isNumericLiteral(condition) && Number(condition.text) === 0);
+  return falsy && statement === parent.thenStatement;
+}
+
+/** True when node sits inside an if (false) / if (0) then-branch within fn. */
+function inDeadBranch(node, fn) {
+  let current = node;
+  while (current && current !== fn) {
+    if (current.parent && isNeverExecutedBranch(current, current.parent)) return true;
+    current = current.parent;
+  }
+  return false;
+}
+
+function containsThrow(node) {
+  if (!node) return false;
+  if (ts.isThrowStatement(node)) return true;
+  let found = false;
+  ts.forEachChild(node, (child) => {
+    if (!found && !isFunctionLike(child) && containsThrow(child)) found = true;
+  });
+  return found;
+}
+
+function isNextCall(node) {
+  const callee = ts.isCallExpression(node) ? unwrap(node.expression) : undefined;
+  return Boolean(callee && ts.isIdentifier(callee) && callee.text === 'next');
+}
+
+/** Earliest position of a next(...) call in fn, ignoring nested functions. */
+function firstNextPosition(fn) {
+  let first = Infinity;
+  const visit = (node) => {
+    if (node !== fn && isFunctionLike(node)) return;
+    if (isNextCall(node)) first = Math.min(first, node.getStart());
+    ts.forEachChild(node, visit);
+  };
+  visit(fn);
+  return first;
+}
+
+/**
+ * True when the function enclosing the comparison has an if whose condition is
+ * the bare call required.name(firstArgument) (optionally negated) and whose
+ * failing branch throws, located before any next() call and not in a dead branch.
+ */
+function hasSiblingCall(sourceFile, hit, required) {
+  const node = findNodeAt(sourceFile, hit.start, hit.text);
+  let fn = node ? node.parent : undefined;
   while (fn && !isFunctionLike(fn)) fn = fn.parent;
   if (!fn) return false;
+  const nextAt = firstNextPosition(fn);
   let found = false;
   const visit = (current) => {
     if (found) return;
     if (current !== fn && isFunctionLike(current)) return;
-    if (ts.isCallExpression(current)) {
-      const callee = unwrap(current.expression);
-      const name = ts.isIdentifier(callee)
-        ? callee.text
-        : ts.isPropertyAccessExpression(callee)
-          ? callee.name.text
-          : undefined;
+    if (ts.isIfStatement(current)) {
+      let condition = unwrap(current.expression);
+      let negated = false;
       if (
-        name === required.name &&
-        (!required.firstArgument ||
-          (current.arguments[0] &&
-            normalize(current.arguments[0].getText(hit.sourceFile)) === required.firstArgument))
+        ts.isPrefixUnaryExpression(condition) &&
+        condition.operator === ts.SyntaxKind.ExclamationToken
       ) {
-        found = true;
-        return;
+        negated = true;
+        condition = unwrap(condition.operand);
+      }
+      if (ts.isCallExpression(condition)) {
+        const callee = unwrap(condition.expression);
+        const arg = condition.arguments[0];
+        const nameMatches = ts.isIdentifier(callee) && callee.text === required.name;
+        const argMatches =
+          !required.firstArgument ||
+          (arg && normalize(arg.getText(sourceFile)) === required.firstArgument);
+        const failBranch = negated ? current.thenStatement : current.elseStatement;
+        if (
+          nameMatches &&
+          argMatches &&
+          containsThrow(failBranch) &&
+          current.getStart(sourceFile) < nextAt &&
+          !inDeadBranch(current, fn)
+        ) {
+          found = true;
+          return;
+        }
       }
     }
     ts.forEachChild(current, visit);
@@ -322,12 +390,19 @@ function findNodeAt(sourceFile, start, text) {
   return result;
 }
 
+/** Drops internal fields so a violation is plain data (file, line, column, text, description). */
+function plain(relative, hit, description = hit.description) {
+  return { file: relative, line: hit.line, column: hit.column, text: hit.text, description };
+}
+
 export function checkRoot(root, allowlist = ALLOWLIST) {
   const violations = [];
   const used = new Set();
   for (const file of listFiles(root)) {
     const relative = path.relative(root, file).split(path.sep).join('/');
-    const hits = findRoleChecks(file, readFileSync(file, 'utf8'));
+    const sourceText = readFileSync(file, 'utf8');
+    const hits = findRoleChecks(file, sourceText);
+    const sourceFile = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true);
     // An entry covers at most `count` (default 1) matching nodes in its file, so a
     // second copy of the same comparison in that file is still reported.
     const budget = new Map();
@@ -341,25 +416,26 @@ export function checkRoot(root, allowlist = ALLOWLIST) {
         if (left > 0) {
           budget.set(index, left - 1);
           const required = allowlist[index].requiresSiblingCall;
-          if (!required || hasSiblingCall(hit, required)) {
+          if (!required || hasSiblingCall(sourceFile, hit, required)) {
             continue;
           }
           const call = required.firstArgument
             ? required.name + '(' + required.firstArgument + ')'
             : required.name + '()';
-          violations.push({
-            file: relative,
-            ...hit,
-            description:
+          violations.push(
+            plain(
+              relative,
+              hit,
               hit.description +
-              '; allowlisted only if the same function also calls ' +
-              call +
-              ', which is missing here, so a banned admin would pass this check',
-          });
+                '; allowlisted only if the same function checks ' +
+                call +
+                ' before calling next(), with the result deciding a throw, outside if (false), which is missing here, so a banned admin would pass this check',
+            ),
+          );
           continue;
         }
       }
-      violations.push({ file: relative, ...hit });
+      violations.push(plain(relative, hit));
     }
   }
   const staleAllowlist = allowlist.filter((_, index) => !used.has(index));

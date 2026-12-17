@@ -72,7 +72,10 @@ const allowed = [
 
 for (const [name, code] of allowed) {
   test('does not flag ' + name, () => {
-    assert.deepEqual(findRoleChecks('sample.ts', code), []);
+    assert.deepEqual(
+      findRoleChecks('sample.ts', code).map(({ line, text }) => ({ line, text })),
+      [],
+    );
   });
 }
 
@@ -84,8 +87,15 @@ test('reports line and column', () => {
 
 test('the repository passes, and every allowlist entry is used', () => {
   const { violations: found, staleAllowlist } = checkRoot(apiRoot);
-  assert.deepEqual(found, []);
-  assert.deepEqual(staleAllowlist, []);
+  // Compare plain data only. Comparing raw records once expanded AST objects and ran out of memory.
+  assert.deepEqual(
+    found.map(({ file, line, text }) => ({ file, line, text })),
+    [],
+  );
+  assert.deepEqual(
+    staleAllowlist.map(({ file, text }) => ({ file, text })),
+    [],
+  );
   assert.equal(ALLOWLIST.length, 3);
   for (const entry of ALLOWLIST) assert.ok(entry.reason.length > 20, entry.file);
 });
@@ -187,7 +197,10 @@ test('requiresSiblingCall: allows the comparison when the same callback calls is
         '',
       ].join('\n'),
     );
-    assert.deepEqual(found, []);
+    assert.deepEqual(
+      found.map(({ file, line, text }) => ({ file, line, text })),
+      [],
+    );
   });
 });
 
@@ -204,7 +217,7 @@ test('requiresSiblingCall: reports the comparison when the same callback lost is
       ].join('\n'),
     );
     assert.equal(found.length, 1);
-    assert.match(found[0].description, /same function also calls isActiveAdmin\(ctx\.user\)/);
+    assert.match(found[0].description, /same function checks isActiveAdmin\(ctx\.user\)/);
   });
 });
 
@@ -258,5 +271,87 @@ test('requiresSiblingCall: isActiveAdmin with another argument does not count', 
       ].join('\n'),
     );
     assert.equal(found.length, 1);
+  });
+});
+
+const siblingCase = (lines) =>
+  [
+    'export const adminProcedure = trpc.procedure.use(({ ctx, next }) => {',
+    "  if (ctx.user.role !== 'admin') throw forbidden();",
+    ...lines,
+    '});',
+    '',
+  ].join('\n');
+
+const rejectedSiblingCases = {
+  'a bare statement isActiveAdmin(ctx.user);': ['  isActiveAdmin(ctx.user);', '  return next();'],
+  'the check after return next()': [
+    '  return next();',
+    '  if (!isActiveAdmin(ctx.user)) throw userBanned();',
+  ],
+  'the check inside if (false)': [
+    '  if (false) {',
+    '    if (!isActiveAdmin(ctx.user)) throw userBanned();',
+    '  }',
+    '  return next();',
+  ],
+  'the check inside if (0)': [
+    '  if (0) {',
+    '    if (!isActiveAdmin(ctx.user)) throw userBanned();',
+    '  }',
+    '  return next();',
+  ],
+  'a member call helpers.isActiveAdmin(ctx.user)': [
+    '  if (!helpers.isActiveAdmin(ctx.user)) throw userBanned();',
+    '  return next();',
+  ],
+  'a check whose result does not decide a throw': [
+    '  if (!isActiveAdmin(ctx.user)) log();',
+    '  return next();',
+  ],
+};
+
+for (const [name, lines] of Object.entries(rejectedSiblingCases)) {
+  test('requiresSiblingCall rejects ' + name, () => {
+    withTempApi((dir) => {
+      const { violations: found } = withTrpcBase(dir, siblingCase(lines));
+      assert.equal(found.length, 1);
+    });
+  });
+}
+
+test('requiresSiblingCall allows if (isActiveAdmin(ctx.user)) ... else throw before next()', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      siblingCase([
+        '  if (isActiveAdmin(ctx.user)) {',
+        '    log();',
+        '  } else {',
+        '    throw userBanned();',
+        '  }',
+        '  return next();',
+      ]),
+    );
+    assert.deepEqual(
+      found.map(({ file, line, text }) => ({ file, line, text })),
+      [],
+    );
+  });
+});
+
+test('violations are plain data without AST nodes', () => {
+  withTempApi((dir) => {
+    const { violations: found } = withTrpcBase(
+      dir,
+      siblingCase(['  isActiveAdmin(ctx.user);', '  return next();']),
+    );
+    assert.deepEqual(Object.keys(found[0]).sort(), [
+      'column',
+      'description',
+      'file',
+      'line',
+      'text',
+    ]);
   });
 });
