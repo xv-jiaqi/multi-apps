@@ -1,3 +1,4 @@
+import '../../lib/news-admin-copy';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link, useNavigate, useParams } from 'react-router';

@@ -1,3 +1,4 @@
+import '../../lib/news-admin-copy';
 import { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link } from 'react-router';
