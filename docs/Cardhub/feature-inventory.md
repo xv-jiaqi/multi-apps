@@ -270,6 +270,8 @@ CH-214（资讯，后端）：新表 `news_categories` 和 `articles`，枚举 `
 
 CH-214 评审 6388286915 后续：`admin.news.update` 和 `admin.newsCategories.update` 改为部分更新。这两个输入形状在契约发布前改动，不违反“只增不改”；create 的输入不变。
 
+CH-214 Web 批（规格 CH-214-news-web §9）只新增接口：`admin.news.list({ status?, cursor?, limit? })` 含草稿，按 `updatedAt desc, id desc` 游标分页，返回与 `news.list` 相同的列表项；公开 `news.categories.list()` 返回 `{ slug, name, sortOrder }[]`，按 `sortOrder, slug` 排；`admin.newsCategories.list()` 同序，多 `id` 和 `articleCount`。`news.bySlug` 的草稿预览改为只认未封禁的 admin（`bannedAt === null`，与 #362 `isActiveAdmin` 同规则），被封禁的 admin 看草稿得到 404。游标格式不变（排序时刻 + id 的 base64url），已有 `news.list` 的输入输出不变。
+
 `cards.body` 是可空 text，存 Markdown 长描述，上限 20000 个字符（trim 之后按字符数，不是字节）。`cards.bySlug`、`admin.cards.get`，以及后台创建和更新的返回值都带 `body`，没有时为 null。`admin.cards.create` / `admin.cards.update` 的入参增加可选 `body`：创建时省略存 null；更新时省略不改已存值；空串或 null 存 null。超过上限的字段码是 `card_body_too_long`。列表、搜索和 `series.bySlug` 的嵌套卡牌不返回这一列。迁移只加这一列，旧版本不读它。
 
 `admin.catalog.import` 的 tRPC 入参仍是 `{ data, dryRun }`。JSON 里每张卡可以多带 `parallelOf`（基础卡 slug；空串表示无；省略则不改已存链接）、`parallelName`、`printRun`。形状校验与单张录入共用同一套 zod：`printRun` 小于 1 为 `print_run_min`，大于 2147483647 为 `too_big`，非整数为 `invalid_type`。预览和正式导入都调用 `resolveParallelWrite`，一次列出全部出错行：`parallel_cross_series`、`parallel_chain`、`parallel_self`、`parallel_has_children`、`parallel_base_missing`、`parallel_name_required`。文件里的基础卡也算。没有基础卡时平行名存 null。正式导入失败时整批回滚，返回的行状态沿用预览（已有且未改的卡不是「新建」）。同一行多条错误按 parallelOf、parallelName、printRun 排序。
