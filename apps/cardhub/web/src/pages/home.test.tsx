@@ -63,6 +63,7 @@ const harness = vi.hoisted(() => {
     },
     seriesInputs: [] as Array<Record<string, unknown> | undefined>,
     releaseInputs: [] as Array<{ from: string; to: string }>,
+    newsInputs: [] as unknown[],
   };
 });
 
@@ -88,6 +89,7 @@ const heroState = queryState({ items: [] });
 const latestState = queryState({ items: [] });
 const categoriesState = queryState({ items: [] });
 const releasesState = queryState({ absent: true, items: [] });
+const newsState = queryState({ items: [], nextCursor: null });
 
 vi.mock('../lib/trpc', () => ({
   clearActiveQueryClient: vi.fn(),
@@ -119,6 +121,15 @@ vi.mock('../lib/trpc', () => ({
         useQuery: () => {
           useBus();
           return categoriesState;
+        },
+      },
+    },
+    news: {
+      list: {
+        useQuery: (input: unknown) => {
+          useBus();
+          harness.newsInputs.push(input);
+          return newsState;
         },
       },
     },
@@ -222,6 +233,8 @@ beforeEach(() => {
   ready(latestState, { items: [] });
   ready(categoriesState, { items: [] });
   ready(releasesState, { absent: true, items: [] });
+  ready(newsState, { items: [], nextCursor: null });
+  harness.newsInputs.length = 0;
 });
 
 describe('home hero', () => {
@@ -524,5 +537,70 @@ describe('home chrome', () => {
     expect(footer).toHaveTextContent(
       'Cardhub is an unofficial fan site, not affiliated with any card publisher.',
     );
+  });
+});
+
+function article(index: number) {
+  return {
+    id: '00000000-0000-4000-8000-00000000000' + index,
+    slug: 'news-' + index,
+    title: '资讯标题' + index,
+    summary: '摘要' + index,
+    coverUrl: null,
+    status: 'PUBLISHED',
+    publishedAt: '2026-12-16T18:00:00.000Z',
+    sourceUrl: null,
+    createdAt: '2026-12-16T18:00:00.000Z',
+    updatedAt: '2026-12-16T18:00:00.000Z',
+    category: index === 0 ? { slug: 'tour', name: '赛事' } : null,
+  };
+}
+
+describe('home news (CH-214 §5)', () => {
+  it('shows three articles under 最新资讯 with a link to /news', () => {
+    ready(newsState, { items: [0, 1, 2, 3].map(article), nextCursor: null });
+    renderHome();
+    expect(harness.newsInputs[0]).toEqual({ limit: 3 });
+    const heading = screen.getByRole('heading', { level: 2, name: '最新资讯' });
+    const section = heading.closest('section');
+    if (!section) throw new Error('section missing');
+    expect(section).toHaveAttribute('aria-labelledby', 'home-news-title');
+    expect(within(section).getByRole('link', { name: '资讯 →' })).toHaveAttribute('href', '/news');
+    const rows = within(section).getAllByRole('heading', { level: 3 });
+    expect(rows.map((row) => row.textContent)).toEqual(['资讯标题0', '资讯标题1', '资讯标题2']);
+    expect(rows[0]?.closest('a')).toHaveAttribute('href', '/news/news-0');
+    // 2026-12-16T18:00Z is Dec 17 in Asia/Shanghai.
+    expect(within(section).getAllByText('2026年12月17日')[0]?.tagName).toBe('TIME');
+    expect(within(section).getByText('赛事')).toBeInTheDocument();
+    expectNoDeadInternalLinks();
+  });
+
+  it.each([
+    ['no articles', () => ready(newsState, { items: [], nextCursor: null })],
+    ['loading', () => loading(newsState)],
+    ['NOT_FOUND', () => fail(newsState)],
+    ['a 500', () => fail(newsState)],
+  ])('leaves the whole block out of the DOM for %s', (_label, setup) => {
+    setup();
+    renderHome();
+    expect(screen.queryByText('最新资讯')).not.toBeInTheDocument();
+    expect(document.getElementById('home-news-title')).toBeNull();
+    expect(screen.queryByText(INJECTED)).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('keeps the rest of the page when news fails', () => {
+    fail(newsState);
+    ready(releasesState, { absent: false, items: [] });
+    renderHome();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+
+  it('uses the English title', () => {
+    rootStore.locale.setLocale('en-US');
+    ready(newsState, { items: [article(1)], nextCursor: null });
+    renderHome();
+    expect(screen.getByRole('heading', { level: 2, name: 'Latest news' })).toBeInTheDocument();
+    expect(screen.getByText('Dec 17, 2026')).toBeInTheDocument();
   });
 });
