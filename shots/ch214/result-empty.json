@@ -1,0 +1,122 @@
+[
+ {
+  "file": "news-empty_1440_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n共 0 篇\n\n还没有文章"
+ },
+ {
+  "file": "news-empty_1440_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\n0 articles\n\nNo articles yet."
+ },
+ {
+  "file": "news-empty_375_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n共 0 篇\n\n还没有文章"
+ },
+ {
+  "file": "news-empty_375_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\n0 articles\n\nNo articles yet."
+ },
+ {
+  "file": "admin-news-empty_1440_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n还没有文章\n栏目\n新建栏目\n\n还没有栏目"
+ },
+ {
+  "file": "admin-news-empty_1440_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nNo articles yet.\nCategories\nNew category\n\nNo categories yet."
+ },
+ {
+  "file": "admin-news-empty_375_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n还没有文章\n栏目\n新建栏目\n\n还没有栏目"
+ },
+ {
+  "file": "admin-news-empty_375_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nNo articles yet.\nCategories\nNew category\n\nNo categories yet."
+ },
+ {
+  "file": "home-no-news_1440_zh.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "欢迎来到 Cardhub\n\n权威、集中的卡牌知识分享平台\n\n浏览全部系列\n搜索卡牌\n\n最新收录\n\n错误码系列\n\n1 张卡牌\n\n最新收录\n全部系列 →\n通知公开系列\n\n1 张卡牌\n\n楼中楼可见性系列\n\n1 张卡牌\n\n通知可见性系列\n\n1 张卡牌\n\n回复系列\n\n2 张卡牌\n\nCH-250 系列\n\n1 张卡牌\n\n保留系列\n\n1 张卡牌\n\n删除原因系列\n\n1 张卡牌\n\n筛选\n\n4 张卡牌"
+ },
+ {
+  "file": "home-no-news_1440_en.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Welcome to Cardhub\n\nA central, authoritative card knowledge platform\n\nBrowse all series\nSearch cards\n\nNewly added\n\n错误码系列\n\n1 card\n\nNewly added\nAll series →\n通知公开系列\n\n1 card\n\n楼中楼可见性系列\n\n1 card\n\n通知可见性系列\n\n1 card\n\n回复系列\n\n2 cards\n\nCH-250 系列\n\n1 card\n\n保留系列\n\n1 card\n\n删除原因系列\n\n1 card\n\n筛选\n\n4 cards"
+ }
+]

@@ -1,0 +1,976 @@
+[
+ {
+  "file": "news-success_1440_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n共 20 篇\n\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/without/horizontal/scrolling 用来检查换行。\n\n2026年12月18日 · 店铺活动\n\n每周卡牌速报 第 1 期\n\n本期收录新卡评测、价格走势与社区热帖。\n\n"
+ },
+ {
+  "file": "news-success_1440_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\n20 articles\n\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/without/horizontal/scrolling 用来检查换行。\n\nDec 18, 2026 · 店铺活动\n\n每周卡牌速报 "
+ },
+ {
+  "file": "news-success_375_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n共 20 篇\n\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/without/horizontal/scrolling 用来检查换行。\n\n2026年12月18日 · 店铺活动\n\n每周卡牌速报 第 1 期\n\n本期收录新卡评测、价格走势与社区热帖。\n\n"
+ },
+ {
+  "file": "news-success_375_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\n20 articles\n\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/without/horizontal/scrolling 用来检查换行。\n\nDec 18, 2026 · 店铺活动\n\n每周卡牌速报 "
+ },
+ {
+  "file": "news-loading_1440_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目"
+ },
+ {
+  "file": "news-loading_1440_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories"
+ },
+ {
+  "file": "news-loading_375_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目"
+ },
+ {
+  "file": "news-loading_375_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories"
+ },
+ {
+  "file": "news-error_1440_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n资讯加载失败\n\n重试"
+ },
+ {
+  "file": "news-error_1440_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\nCouldn't load news.\n\nRetry"
+ },
+ {
+  "file": "news-error_375_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n资讯加载失败\n\n重试"
+ },
+ {
+  "file": "news-error_375_en.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\nAll categories\n\nCouldn't load news.\n\nRetry"
+ },
+ {
+  "file": "news-category-empty_1440_zh.png",
+  "url": "/news?category=rules",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n规则更新\n\n共 0 篇\n\n这个栏目还没有文章\n\n查看全部栏目"
+ },
+ {
+  "file": "news-category-empty_1440_en.png",
+  "url": "/news?category=rules",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\n规则更新\n\n0 articles\n\nNo articles in this category yet.\n\nShow all categories"
+ },
+ {
+  "file": "news-category-empty_375_zh.png",
+  "url": "/news?category=rules",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n规则更新\n\n共 0 篇\n\n这个栏目还没有文章\n\n查看全部栏目"
+ },
+ {
+  "file": "news-category-empty_375_en.png",
+  "url": "/news?category=rules",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nNews\nCategory\n规则更新\n\n0 articles\n\nNo articles in this category yet.\n\nShow all categories"
+ },
+ {
+  "file": "news-load-more_375_zh.png",
+  "url": "/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n资讯\n栏目\n全部栏目\n\n共 23 篇\n\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/without/horizontal/scrolling 用来检查换行。\n\n2026年12月18日 · 店铺活动\n\n每周卡牌速报 第 1 期\n\n本期收录新卡评测、价格走势与社区热帖。\n\n"
+ },
+ {
+  "file": "detail-success_1440_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n/\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n\n2026年12月17日 · 赛事\n\n春季杯分为线上预选和线下决赛两个阶段，本文汇总报名入口、分组规则和直播时间。\n\n赛程总览\n\n春季杯分为线上预选和线下决赛两个阶段。\n\n报名方式\n在官网填写报名表\n缴纳报名费\n分组规则\n组别\t人数\t时间\nA 组\t64\t3 月 2 日\nB 组\t64\t3 月 9 日\ndeck: aurora-knight x3\n\n\n详细规则见 官方公告\n（新窗口打开）\n。\n\n来源\n（新窗口打开）"
+ },
+ {
+  "file": "detail-success_1440_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\n/\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n\nDec 17, 2026 · 赛事\n\n春季杯分为线上预选和线下决赛两个阶段，本文汇总报名入口、分组规则和直播时间。\n\n赛程总览\n\n春季杯分为线上预选和线下决赛两个阶段。\n\n报名方式\n在官网填写报名表\n缴纳报名费\n分组规则\n组别\t人数\t时间\nA 组\t64\t3 月 2 日\nB 组\t64\t3 月 9 日\ndeck: aurora-knight x3\n\n\n详细规则见 官方公告\n(opens in new tab)\n。\n\nSource\n(opens in new "
+ },
+ {
+  "file": "detail-success_375_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n/\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n\n2026年12月17日 · 赛事\n\n春季杯分为线上预选和线下决赛两个阶段，本文汇总报名入口、分组规则和直播时间。\n\n赛程总览\n\n春季杯分为线上预选和线下决赛两个阶段。\n\n报名方式\n在官网填写报名表\n缴纳报名费\n分组规则\n组别\t人数\t时间\nA 组\t64\t3 月 2 日\nB 组\t64\t3 月 9 日\ndeck: aurora-knight x3\n\n\n详细规则见 官方公告\n（新窗口打开）\n。\n\n来源\n（新窗口打开）"
+ },
+ {
+  "file": "detail-success_375_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\n/\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n2027 春季杯赛程公布：报名、分组与直播安排一次看懂\n\nDec 17, 2026 · 赛事\n\n春季杯分为线上预选和线下决赛两个阶段，本文汇总报名入口、分组规则和直播时间。\n\n赛程总览\n\n春季杯分为线上预选和线下决赛两个阶段。\n\n报名方式\n在官网填写报名表\n缴纳报名费\n分组规则\n组别\t人数\t时间\nA 组\t64\t3 月 2 日\nB 组\t64\t3 月 9 日\ndeck: aurora-knight x3\n\n\n详细规则见 官方公告\n(opens in new tab)\n。\n\nSource\n(opens in new "
+ },
+ {
+  "file": "detail-404_1440_zh.png",
+  "url": "/news/does-not-exist",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n文章不存在或已下线\n返回资讯"
+ },
+ {
+  "file": "detail-404_1440_en.png",
+  "url": "/news/does-not-exist",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nThis article doesn't exist or is offline.\nBack to news"
+ },
+ {
+  "file": "detail-404_375_zh.png",
+  "url": "/news/does-not-exist",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n文章不存在或已下线\n返回资讯"
+ },
+ {
+  "file": "detail-404_375_en.png",
+  "url": "/news/does-not-exist",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nThis article doesn't exist or is offline.\nBack to news"
+ },
+ {
+  "file": "detail-loading_1440_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯"
+ },
+ {
+  "file": "detail-loading_1440_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews"
+ },
+ {
+  "file": "detail-loading_375_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯"
+ },
+ {
+  "file": "detail-loading_375_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews"
+ },
+ {
+  "file": "detail-error_1440_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n文章加载失败\n重试"
+ },
+ {
+  "file": "detail-error_1440_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nCouldn't load this article.\nRetry"
+ },
+ {
+  "file": "detail-error_375_zh.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n文章加载失败\n重试"
+ },
+ {
+  "file": "detail-error_375_en.png",
+  "url": "/news/spring-cup-2027",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\nCouldn't load this article.\nRetry"
+ },
+ {
+  "file": "detail-draft-admin_1440_zh.png",
+  "url": "/news/shop-anniversary-draft",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n/\n店铺周年庆活动预告（草稿）\n草稿预览，只有管理员能看到\n编辑\n店铺周年庆活动预告（草稿）\n\n草稿 · 店铺活动\n\n周年庆活动时间与优惠内容，待确认后发布。\n\n活动预告\n\n草稿内容。"
+ },
+ {
+  "file": "detail-draft-admin_1440_en.png",
+  "url": "/news/shop-anniversary-draft",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\n/\n店铺周年庆活动预告（草稿）\nDraft preview. Only admins can see this.\nEdit\n店铺周年庆活动预告（草稿）\n\nDraft · 店铺活动\n\n周年庆活动时间与优惠内容，待确认后发布。\n\n活动预告\n\n草稿内容。"
+ },
+ {
+  "file": "detail-draft-admin_375_zh.png",
+  "url": "/news/shop-anniversary-draft",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n/\n店铺周年庆活动预告（草稿）\n草稿预览，只有管理员能看到\n编辑\n店铺周年庆活动预告（草稿）\n\n草稿 · 店铺活动\n\n周年庆活动时间与优惠内容，待确认后发布。\n\n活动预告\n\n草稿内容。"
+ },
+ {
+  "file": "detail-draft-admin_375_en.png",
+  "url": "/news/shop-anniversary-draft",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\n/\n店铺周年庆活动预告（草稿）\nDraft preview. Only admins can see this.\nEdit\n店铺周年庆活动预告（草稿）\n\nDraft · 店铺活动\n\n周年庆活动时间与优惠内容，待确认后发布。\n\n活动预告\n\n草稿内容。"
+ },
+ {
+  "file": "detail-draft-user-404_1440_zh.png",
+  "url": "/news/shop-anniversary-draft",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n文章不存在或已下线\n返回资讯"
+ },
+ {
+  "file": "detail-longtitle_375_zh.png",
+  "url": "/news/long-title-wrap",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n资讯\n/\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n2026年12月18日 · 店铺活动\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/withou"
+ },
+ {
+  "file": "detail-longtitle_375_en.png",
+  "url": "/news/long-title-wrap",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nNews\n/\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\nDec 18, 2026 · 店铺活动\n\n摘要里有一个很长的网址 https://example.com/a/very/long/path/that/should/wrap/anywhere/on/narrow/screens/w"
+ },
+ {
+  "file": "home-news_1440_zh.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "欢迎来到 Cardhub\n\n权威、集中的卡牌知识分享平台\n\n浏览全部系列\n搜索卡牌\n\n最新收录\n\n错误码系列\n\n1 张卡牌\n\n最新收录\n全部系列 →\n通知公开系列\n\n1 张卡牌\n\n楼中楼可见性系列\n\n1 张卡牌\n\n通知可见性系列\n\n1 张卡牌\n\n回复系列\n\n2 张卡牌\n\nCH-250 系列\n\n1 张卡牌\n\n保留系列\n\n1 张卡牌\n\n删除原因系列\n\n1 张卡牌\n\n筛选\n\n4 张卡牌\n\n最新资讯\n资讯 →\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址"
+ },
+ {
+  "file": "home-news_1440_en.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Welcome to Cardhub\n\nA central, authoritative card knowledge platform\n\nBrowse all series\nSearch cards\n\nNewly added\n\n错误码系列\n\n1 card\n\nNewly added\nAll series →\n通知公开系列\n\n1 card\n\n楼中楼可见性系列\n\n1 card\n\n通知可见性系列\n\n1 card\n\n回复系列\n\n2 cards\n\nCH-250 系列\n\n1 card\n\n保留系列\n\n1 card\n\n删除原因系列\n\n1 card\n\n筛选\n\n4 cards\n\nLatest news\nNews "
+ },
+ {
+  "file": "home-news_375_zh.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "欢迎来到 Cardhub\n\n权威、集中的卡牌知识分享平台\n\n浏览全部系列\n搜索卡牌\n\n最新收录\n\n错误码系列\n\n1 张卡牌\n\n最新收录\n全部系列 →\n通知公开系列\n\n1 张卡牌\n\n楼中楼可见性系列\n\n1 张卡牌\n\n通知可见性系列\n\n1 张卡牌\n\n回复系列\n\n2 张卡牌\n\nCH-250 系列\n\n1 张卡牌\n\n保留系列\n\n1 张卡牌\n\n删除原因系列\n\n1 张卡牌\n\n筛选\n\n4 张卡牌\n\n最新资讯\n资讯 →\n超长标题换行测试AVeryLongEnglishWordWithoutSpacesToCheckWrapAnywhereBehaviourOnNarrowScreens\n\n摘要里有一个很长的网址"
+ },
+ {
+  "file": "home-news_375_en.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Welcome to Cardhub\n\nA central, authoritative card knowledge platform\n\nBrowse all series\nSearch cards\n\nNewly added\n\n错误码系列\n\n1 card\n\nNewly added\nAll series →\n通知公开系列\n\n1 card\n\n楼中楼可见性系列\n\n1 card\n\n通知可见性系列\n\n1 card\n\n回复系列\n\n2 cards\n\nCH-250 系列\n\n1 card\n\n保留系列\n\n1 card\n\n删除原因系列\n\n1 card\n\n筛选\n\n4 cards\n\nLatest news\nNews "
+ },
+ {
+  "file": "home-news-error_1440_zh.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "欢迎来到 Cardhub\n\n权威、集中的卡牌知识分享平台\n\n浏览全部系列\n搜索卡牌\n\n最新收录\n\n错误码系列\n\n1 张卡牌\n\n最新收录\n全部系列 →\n通知公开系列\n\n1 张卡牌\n\n楼中楼可见性系列\n\n1 张卡牌\n\n通知可见性系列\n\n1 张卡牌\n\n回复系列\n\n2 张卡牌\n\nCH-250 系列\n\n1 张卡牌\n\n保留系列\n\n1 张卡牌\n\n删除原因系列\n\n1 张卡牌\n\n筛选\n\n4 张卡牌"
+ },
+ {
+  "file": "home-news-error_1440_en.png",
+  "url": "/",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Welcome to Cardhub\n\nA central, authoritative card knowledge platform\n\nBrowse all series\nSearch cards\n\nNewly added\n\n错误码系列\n\n1 card\n\nNewly added\nAll series →\n通知公开系列\n\n1 card\n\n楼中楼可见性系列\n\n1 card\n\n通知可见性系列\n\n1 card\n\n回复系列\n\n2 cards\n\nCH-250 系列\n\n1 card\n\n保留系列\n\n1 card\n\n删除原因系列\n\n1 card\n\n筛选\n\n4 cards"
+ },
+ {
+  "file": "admin-news-success_1440_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n文章\n标题\t栏目\t状态\t发布日期\t更新时间\t操作\n店铺周年庆活动预告（草稿）\t店铺活动\t草稿\t\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n发布\n删除\n\n每周卡牌速报 第 21 期\t赛事\t已发布\t2026年12月17日\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n下线\n删除\n\n每周卡牌速报 第 20 期\t\t已发布\t2026年12月17日\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n下线\n删除\n\n每周卡牌速报 第 19 期\t赛事\t已发布\t2026年"
+ },
+ {
+  "file": "admin-news-success_1440_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nArticles\nTitle\tCategory\tStatus\tPublished\tUpdated\tActions\n店铺周年庆活动预告（草稿）\t店铺活动\tDraft\t\tDec 17, 2026, 8:12 PM\t\nEdit\nPreview\n(opens in new tab)\nPublish\nDelete\n\n每周卡牌速报 第 21 期\t赛事\tPublished\tDec 17, 2026\tDec 17, 20"
+ },
+ {
+  "file": "admin-news-success_375_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": false,
+   "scrollWidth": 583,
+   "clientWidth": 375,
+   "clipped": [
+    "DIV.",
+    "DIV.min-h-screen.bg-page.text-neutral-900",
+    "MAIN.app-safe-x.app-safe-bottom.relative"
+   ]
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n文章\n标题\t栏目\t状态\t发布日期\t更新时间\t操作\n店铺周年庆活动预告（草稿）\t店铺活动\t草稿\t\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n发布\n删除\n\n每周卡牌速报 第 21 期\t赛事\t已发布\t2026年12月17日\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n下线\n删除\n\n每周卡牌速报 第 20 期\t\t已发布\t2026年12月17日\t2026年12月17日 20:12\t\n编辑\n预览\n（新窗口打开）\n下线\n删除\n\n每周卡牌速报 第 19 期\t赛事\t已发布\t2026年"
+ },
+ {
+  "file": "admin-news-success_375_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": false,
+   "scrollWidth": 558,
+   "clientWidth": 375,
+   "clipped": [
+    "DIV.",
+    "DIV.min-h-screen.bg-page.text-neutral-900",
+    "MAIN.app-safe-x.app-safe-bottom.relative"
+   ]
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nArticles\nTitle\tCategory\tStatus\tPublished\tUpdated\tActions\n店铺周年庆活动预告（草稿）\t店铺活动\tDraft\t\tDec 17, 2026, 8:12 PM\t\nEdit\nPreview\n(opens in new tab)\nPublish\nDelete\n\n每周卡牌速报 第 21 期\t赛事\tPublished\tDec 17, 2026\tDec 17, 20"
+ },
+ {
+  "file": "admin-news-loading_1440_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n文章\n标题\t状态\t操作\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n栏目\n新建栏目\n\n栏目\n名称\t操作\n\n\t\n\n\n\t\n\n\n\t\n\n\n\t"
+ },
+ {
+  "file": "admin-news-loading_1440_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nArticles\nTitle\tStatus\tActions\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\nCategories\nNew category\n\nCategories\nName\tActions\n\n\t\n\n\n\t\n\n\n\t\n\n\n\t"
+ },
+ {
+  "file": "admin-news-loading_375_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n文章\n标题\t状态\t操作\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n栏目\n新建栏目\n\n栏目\n名称\t操作\n\n\t\n\n\n\t\n\n\n\t\n\n\n\t"
+ },
+ {
+  "file": "admin-news-loading_375_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nArticles\nTitle\tStatus\tActions\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\n\n\n\t\n\t\nCategories\nNew category\n\nCategories\nName\tActions\n\n\t\n\n\n\t\n\n\n\t\n\n\n\t"
+ },
+ {
+  "file": "admin-news-error_1440_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n资讯加载失败\n\n重试\n栏目\n新建栏目\n\n加载失败\n\n重试"
+ },
+ {
+  "file": "admin-news-error_1440_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nCouldn't load news.\n\nRetry\nCategories\nNew category\n\nFailed to load\n\nRetry"
+ },
+ {
+  "file": "admin-news-error_375_zh.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n资讯管理\n新建文章\n文章\n状态\n全部\n已发布\n草稿\n\n资讯加载失败\n\n重试\n栏目\n新建栏目\n\n加载失败\n\n重试"
+ },
+ {
+  "file": "admin-news-error_375_en.png",
+  "url": "/admin/news",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\nNews management\nNew article\nArticles\nStatus\nAll\nPublished\nDraft\n\nCouldn't load news.\n\nRetry\nCategories\nNew category\n\nFailed to load\n\nRetry"
+ },
+ {
+  "file": "admin-news-new_1440_zh.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n新建文章\n新建文章\n标题\n0/120\nslug\n\n小写字母、数字和连字符，例如 celestial-dawn。创建后不能修改。\n\n摘要\n0/300\n栏目\n不设栏目\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n0/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-new_1440_en.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nNew article\nNew article\nTitle\n0/120\nSlug\n\nLowercase letters, numbers and hyphens, e.g. celestial-dawn. Can't be changed later.\n\nSummary\n0/300\nCategory\nNo category\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// image link. Leave empty for the default gradient. "
+ },
+ {
+  "file": "admin-news-new_375_zh.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n新建文章\n新建文章\n标题\n0/120\nslug\n\n小写字母、数字和连字符，例如 celestial-dawn。创建后不能修改。\n\n摘要\n0/300\n栏目\n不设栏目\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n0/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-new_375_en.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nNew article\nNew article\nTitle\n0/120\nSlug\n\nLowercase letters, numbers and hyphens, e.g. celestial-dawn. Can't be changed later.\n\nSummary\n0/300\nCategory\nNo category\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// image link. Leave empty for the default gradient. "
+ },
+ {
+  "file": "admin-news-new-errors_1440_zh.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n新建文章\n新建文章\n标题\n\n标题不能为空\n\n0/120\nslug\n\n小写字母、数字和连字符，例如 celestial-dawn。创建后不能修改。\n\n必填\n\n摘要\n\n摘要不能为空\n\n0/300\n栏目\n不设栏目\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n\n正文不能为空\n\n0/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-new-errors_1440_en.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nNew article\nNew article\nTitle\n\nEnter a title.\n\n0/120\nSlug\n\nLowercase letters, numbers and hyphens, e.g. celestial-dawn. Can't be changed later.\n\nRequired\n\nSummary\n\nEnter a summary.\n\n0/300\nCategory\nNo category\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// imag"
+ },
+ {
+  "file": "admin-news-new-errors_375_zh.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n新建文章\n新建文章\n标题\n\n标题不能为空\n\n0/120\nslug\n\n小写字母、数字和连字符，例如 celestial-dawn。创建后不能修改。\n\n必填\n\n摘要\n\n摘要不能为空\n\n0/300\n栏目\n不设栏目\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n\n正文不能为空\n\n0/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-new-errors_375_en.png",
+  "url": "/admin/news/new",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nNew article\nNew article\nTitle\n\nEnter a title.\n\n0/120\nSlug\n\nLowercase letters, numbers and hyphens, e.g. celestial-dawn. Can't be changed later.\n\nRequired\n\nSummary\n\nEnter a summary.\n\n0/300\nCategory\nNo category\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// imag"
+ },
+ {
+  "file": "admin-news-edit_1440_zh.png",
+  "url": "/admin/news/spring-cup-2027/edit",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n编辑文章\n编辑文章\n标题\n27/120\nslug\n\n创建后不能修改\n\n摘要\n38/300\n栏目\n赛事\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n283/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-edit_1440_en.png",
+  "url": "/admin/news/spring-cup-2027/edit",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "clipped": []
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nEdit article\nEdit article\nTitle\n27/120\nSlug\n\nCan't be changed after creation.\n\nSummary\n38/300\nCategory\n赛事\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// image link. Leave empty for the default gradient. Recommended ratio 2:1.\n\nPreview\nBody\n283/20000\nPreview\nSo"
+ },
+ {
+  "file": "admin-news-edit_375_zh.png",
+  "url": "/admin/news/spring-cup-2027/edit",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": [
+    "INPUT.flex.h-10.w-full",
+    "INPUT.flex.h-10.w-full"
+   ]
+  },
+  "axe": [],
+  "text": "首页\n/\n管理\n/\n资讯管理\n/\n编辑文章\n编辑文章\n标题\n27/120\nslug\n\n创建后不能修改\n\n摘要\n38/300\n栏目\n赛事\n不设栏目\n赛事\n店铺活动\n规则更新\n封面图片链接\n\n填 https:// 开头的图片链接，留空则显示默认渐变。建议比例 2:1\n\n预览\n正文\n283/20000\n预览\n来源链接\n\n必须以 https:// 开头；服务器不会访问这个地址\n\n状态\n草稿\n已发布\n取消\n保存修改"
+ },
+ {
+  "file": "admin-news-edit_375_en.png",
+  "url": "/admin/news/spring-cup-2027/edit",
+  "overflow": {
+   "page_ok": true,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "clipped": [
+    "INPUT.flex.h-10.w-full",
+    "INPUT.flex.h-10.w-full"
+   ]
+  },
+  "axe": [],
+  "text": "Home\n/\nAdmin\n/\nNews management\n/\nEdit article\nEdit article\nTitle\n27/120\nSlug\n\nCan't be changed after creation.\n\nSummary\n38/300\nCategory\n赛事\nNo category\n赛事\n店铺活动\n规则更新\nCover image URL\n\nAn https:// image link. Leave empty for the default gradient. Recommended ratio 2:1.\n\nPreview\nBody\n283/20000\nPreview\nSo"
+ },
+ {
+  "file": "header_1024_zh_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 0,
+   "gap": Infinity,
+   "searchInputVisible": true,
+   "scrollW": 1024
+  }
+ },
+ {
+  "file": "header_1024_zh_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 0,
+   "gap": Infinity,
+   "searchInputVisible": true,
+   "scrollW": 1024
+  }
+ },
+ {
+  "file": "header_1024_en_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 0,
+   "gap": Infinity,
+   "searchInputVisible": true,
+   "scrollW": 1024
+  }
+ },
+ {
+  "file": "header_1024_en_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 0,
+   "gap": Infinity,
+   "searchInputVisible": true,
+   "scrollW": 1024
+  }
+ },
+ {
+  "file": "header_1280_zh_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 402,
+   "searchInputVisible": false,
+   "scrollW": 1280
+  }
+ },
+ {
+  "file": "header_1280_zh_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 336,
+   "searchInputVisible": false,
+   "scrollW": 1280
+  }
+ },
+ {
+  "file": "header_1280_en_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 208,
+   "searchInputVisible": false,
+   "scrollW": 1280
+  }
+ },
+ {
+  "file": "header_1280_en_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 181,
+   "searchInputVisible": false,
+   "scrollW": 1280
+  }
+ },
+ {
+  "file": "header_1440_zh_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 402,
+   "searchInputVisible": false,
+   "scrollW": 1440
+  }
+ },
+ {
+  "file": "header_1440_zh_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 336,
+   "searchInputVisible": false,
+   "scrollW": 1440
+  }
+ },
+ {
+  "file": "header_1440_en_anon.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 208,
+   "searchInputVisible": false,
+   "scrollW": 1440
+  }
+ },
+ {
+  "file": "header_1440_en_admin.png",
+  "header": {
+   "headerH": 65,
+   "navLinks": 7,
+   "gap": 181,
+   "searchInputVisible": false,
+   "scrollW": 1440
+  }
+ }
+]
