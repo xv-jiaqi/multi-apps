@@ -107,9 +107,14 @@ function main() {
   const args = process.argv.slice(2);
   const modeIndex = args.indexOf('--mode');
   const mode = modeIndex >= 0 ? args[modeIndex + 1] : 'production';
-  if (!EXPECTED_TAURI_TRPC_URL[mode]) {
-    console.log('tauri api url check: skipped for mode ' + mode);
-    return;
+  if (!Object.hasOwn(EXPECTED_TAURI_TRPC_URL, mode ?? '')) {
+    console.error(
+      'tauri api url check: unknown mode ' +
+        mode +
+        '; expected one of ' +
+        Object.keys(EXPECTED_TAURI_TRPC_URL).join(', '),
+    );
+    process.exit(1);
   }
   // Same precedence as Vite for the mode: process env overrides .env files,
   // .env.[mode].local > .env.[mode] > .env.local > .env.

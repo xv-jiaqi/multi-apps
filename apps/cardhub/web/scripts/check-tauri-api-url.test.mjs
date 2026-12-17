@@ -130,3 +130,27 @@ test('checkCsp false skips only the CSP comparison', () => {
   assert.deepEqual(check('https://api.card-hub.app/trpc', { csp: undefined, checkCsp: false }), []);
   assert.ok(check('/api/trpc', { csp: undefined, checkCsp: false }).length > 0);
 });
+
+for (const mode of ['development', 'prod', '']) {
+  test('the CLI rejects unknown mode ' + JSON.stringify(mode) + ' with exit 1', () => {
+    const result = spawnSync(
+      process.execPath,
+      [path.join(here, 'check-tauri-api-url.mjs'), '--mode', mode],
+      { encoding: 'utf8', env: repoEnv() },
+    );
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /unknown mode/);
+  });
+}
+
+test('the CLI rejects --mode without a value', () => {
+  const result = spawnSync(
+    process.execPath,
+    [path.join(here, 'check-tauri-api-url.mjs'), '--mode'],
+    {
+      encoding: 'utf8',
+      env: repoEnv(),
+    },
+  );
+  assert.equal(result.status, 1);
+});
