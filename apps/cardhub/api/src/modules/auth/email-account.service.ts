@@ -214,8 +214,8 @@ export class EmailAccountService {
       await limiter.refundEmailShortWindow(user.email);
       throw new TRPCError({
         code: 'SERVICE_UNAVAILABLE',
-        message: t('zh-CN', 'error.app.MAIL_NOT_CONFIGURED'),
-        cause: { appCode: APP_ERROR_CODES.MAIL_NOT_CONFIGURED },
+        message: t('zh-CN', 'error.app.MAIL_SEND_FAILED'),
+        cause: { appCode: APP_ERROR_CODES.MAIL_SEND_FAILED },
       });
     }
     await this.retireOlder(user.id, 'VERIFY_EMAIL', pending.id, now);

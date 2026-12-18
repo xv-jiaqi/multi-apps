@@ -57,7 +57,12 @@ export class MailRateLimiter {
     return this.hit(`${PREFIX}email1h:${key}`, MAIL_EMAIL_HOUR_LIMIT, MAIL_EMAIL_HOUR_WINDOW_MS);
   }
 
-  /** Gives back one hit of the per-email 60 s window, after a failed explicit send. */
+  /**
+   * Gives back one hit of the per-email 60 s window, after a failed explicit send.
+   * The 1-hour per-email and per-IP counters are deliberately not refunded: if
+   * someone makes sending fail on purpose, the hourly caps must still stop them
+   * and cannot be worn down by repeated failures.
+   */
   async refundEmailShortWindow(email: string): Promise<void> {
     const key = createHash('sha256').update(email.trim().toLowerCase(), 'utf8').digest('hex');
     try {

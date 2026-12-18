@@ -736,7 +736,7 @@ describe('CH-310 review follow-ups', () => {
       const failure = await failureOf(
         client({ token: registered.token }).auth.requestEmailVerification.mutate(),
       );
-      expect(failure.httpStatus).toBe(503);
+      expect(failure).toMatchObject({ httpStatus: 503, appCode: 'MAIL_SEND_FAILED' });
     } finally {
       spy.mockRestore();
     }
@@ -778,6 +778,82 @@ describe('CH-310 review follow-ups', () => {
       await expect(client().auth.register.mutate(identity)).resolves.toHaveProperty('token');
     } finally {
       spy.mockRestore();
+    }
+  });
+});
+
+describe('CH-310 MAIL_SEND_FAILED (real tRPC client over HTTP)', () => {
+  let app: INestApplication;
+  let redis: RedisService;
+  let baseUrl = '';
+
+  beforeAll(async () => {
+    app = await createApp();
+    await app.listen(0, '127.0.0.1');
+    const address = app.getHttpServer().address() as AddressInfo;
+    baseUrl = 'http://127.0.0.1:' + String(address.port);
+    redis = app.get(RedisService);
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('an explicit verification request whose mail fails returns 503 MAIL_SEND_FAILED without internal text', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('sendfailed');
+    const headers = { 'x-forwarded-for': nextIp() };
+    const anon = createTRPCClient<AppRouter>({
+      links: [httpLink({ url: baseUrl + '/trpc', headers })],
+    });
+    const registered = await anon.auth.register.mutate(identity);
+    const key = createHash('sha256').update(identity.email.toLowerCase(), 'utf8').digest('hex');
+    await redis.client.del('cardhub:mailrl:v1:email60:' + key, 'cardhub:mailrl:v1:email1h:' + key);
+    const authed = createTRPCClient<AppRouter>({
+      links: [
+        httpLink({
+          url: baseUrl + '/trpc',
+          headers: { ...headers, authorization: 'Bearer ' + registered.token },
+        }),
+      ],
+    });
+
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('SMTP_INTERNAL_MARKER connection refused'));
+    let caught: unknown;
+    try {
+      await authed.auth.requestEmailVerification.mutate();
+    } catch (error) {
+      caught = error;
+    } finally {
+      spy.mockRestore();
+    }
+    expect(caught).toBeInstanceOf(TRPCClientError);
+    expect(errorInfo(caught)).toMatchObject({ httpStatus: 503, appCode: 'MAIL_SEND_FAILED' });
+    // Check the bytes the server sent, not the client-side error object (which
+    // carries a stack only outside production).
+    const spy2 = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('SMTP_INTERNAL_MARKER connection refused'));
+    let rawFailed;
+    try {
+      rawFailed = await request(app.getHttpServer())
+        .post('/trpc/auth.requestEmailVerification')
+        .set('Authorization', 'Bearer ' + registered.token)
+        .set('X-Forwarded-For', nextIp())
+        .set('Content-Type', 'application/json')
+        .send({});
+    } finally {
+      spy2.mockRestore();
+    }
+    expect(rawFailed.status).toBe(503);
+    const text = rawFailed.text;
+    expect(text).toContain('MAIL_SEND_FAILED');
+    expect(text).not.toContain('MAIL_NOT_CONFIGURED');
+    // Outside production tRPC adds a stack of its own frames; the transport error never appears.
+    for (const leak of ['SMTP_INTERNAL_MARKER', 'connection refused', 'smtp down', 'prisma']) {
+      expect(text).not.toContain(leak);
     }
   });
 });

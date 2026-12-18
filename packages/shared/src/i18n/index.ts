@@ -980,6 +980,7 @@ const zhCN: Dictionary = {
   'error.app.WRONG_PASSWORD': '当前密码不正确',
   'error.app.SAME_PASSWORD': '新密码不能和当前密码相同',
   'error.app.MAIL_NOT_CONFIGURED': '邮件服务未配置，请稍后再试或联系管理员',
+  'error.app.MAIL_SEND_FAILED': '邮件发送失败，请稍后重试',
   'error.app.RESET_TOKEN_INVALID': '重置链接无效或已过期，请重新申请',
   'error.app.EMAIL_TOKEN_INVALID': '链接无效或已过期，请重新申请',
   'error.app.ALREADY_VERIFIED': '邮箱已验证',
@@ -2125,6 +2126,7 @@ const enUS: Dictionary = {
   'error.app.SAME_PASSWORD': 'The new password must be different from the current one.',
   'error.app.MAIL_NOT_CONFIGURED':
     'Mail is not configured. Try again later or contact an administrator.',
+  'error.app.MAIL_SEND_FAILED': 'The email could not be sent. Please try again later.',
   'error.app.RESET_TOKEN_INVALID': 'This reset link is invalid or has expired. Request a new one.',
   'error.app.EMAIL_TOKEN_INVALID': 'This link is invalid or has expired. Request a new one.',
   'error.app.ALREADY_VERIFIED': 'Your email is already verified.',
