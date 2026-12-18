@@ -15,6 +15,10 @@ const zodEsmEntry = path.join(path.dirname(require.resolve('zod/package.json')),
 // Point the web bundler at the TypeScript sources so unused CJS barrel
 // re-exports (admin schemas, catalog-import, …) can be tree-shaken. The API
 // still consumes the CJS `dist` build.
+const sharedNewsAdminCopy = path.resolve(
+  __dirname,
+  '../../../packages/shared/src/i18n/news-admin.ts',
+);
 const sharedSrcEntry = path.resolve(__dirname, '../../../packages/shared/src/index.ts');
 
 const enableVisualizer = process.env.BUNDLE_VISUALIZE === '1';
@@ -53,6 +57,7 @@ export default defineConfig({
       { find: '@', replacement: path.resolve(__dirname, 'src') },
       { find: /^zod$/, replacement: zodEsmEntry },
       { find: /^@repo\/shared$/, replacement: sharedSrcEntry },
+      { find: /^@repo\/shared\/i18n-news-admin$/, replacement: sharedNewsAdminCopy },
     ],
   },
   server: {
