@@ -1,0 +1,81 @@
+# AC32-2 Android emulator logcat excerpt (FATAL lines: 0)
+12-18 08:41:22.065 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{3ad09a0 com.android.settings.intelligence/10093} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{b5c0959 com.android.calendar/10099} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{4df491e com.android.internal.systemui.navbar.gestural_extra_wide_back/10012} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{68d75ff com.android.systemui.emulation.pixel_3/10048} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{6691fcc com.android.systemui.emulation.pixel_4/10049} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{63ae215 com.android.systemui.emulation.pixel_5/10046} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{932d92a com.android.systemui.emulation.pixel_6/10008} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{94d731b com.android.systemui.emulation.pixel_7/10036} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{ee6cb8 com.android.systemui.emulation.pixel_8/10043} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{8f48a91 com.android.printspooler/10077} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{f7d5df6 com.android.dreams.basic/10085} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{d4625f7 com.android.rkpdapp/10126} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{a799c64 com.android.internal.emulation.pixel_3/10011} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{cc63ecd com.android.internal.emulation.pixel_4/10022} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{7196382 com.android.internal.emulation.pixel_5/10009} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{aad2a93 com.android.internal.emulation.pixel_6/10017} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{f661ad0 com.android.internal.emulation.pixel_7/10003} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{784fac9 com.android.internal.emulation.pixel_8/10001} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{87e35ce com.android.musicfx/10074} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{d75dcef com.android.providers.settings.auto_generated_rro_vendor__/10051} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{45a13fc com.android.printservice.recommendation/10078} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{d597a85 com.android.dialer/10096} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{a4be0da com.android.gallery3d/10107} BLOCKED
+12-18 08:41:22.066 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{36d590b com.android.wifi.resources/10119} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{3273e8 com.android.theme.font.notoserifsource/10034} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{23c3a01 com.android.internal.display.cutout.emulation.waterfall/10042} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{b1730a6 com.android.nearby.halfsheet/10128} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{167ae7 com.android.inputmethod.latin/10109} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{8aee694 com.android.internal.systemui.navbar.transparent/10033} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{731753d org.chromium.webview_shell/10101} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{bf5b132 com.android.systemui.emulation.pixel_3a_xl/10028} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{245de83 com.android.systemui.emulation.pixel_6_pro/10050} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{dddd800 com.android.systemui.emulation.pixel_7_pro/10020} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{f452839 com.android.systemui.emulation.pixel_8_pro/10023} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{7c9ae7e com.android.dreams.phototable/10097} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{77ddfdf com.android.providers.partnerbookmarks/10084} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{48742c com.android.wallpaper.livepicker/10068} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{8470ef5 com.android.cellbroadcastreceiver.module/10125} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{34e348a com.android.phone.auto_generated_rro_vendor__/10054} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{90a9afb com.android.apps.tag/10071} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{ddea718 com.android.imsserviceentitlement/10094} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{346a571 com.android.internal.emulation.pixel_2_xl/10041} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{1e30f56 com.android.internal.emulation.pixel_3_xl/10007} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{eddebd7 com.android.internal.emulation.pixel_4_xl/10002} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{1a31cc4 com.android.internal.emulation.pixel_fold/10032} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{8cf27ad com.android.bookmarkprovider/10090} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{b18cae2 com.android.systemui.emulation.pixel_3a/10024} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{42b6e73 com.android.systemui.emulation.pixel_4a/10021} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{2174130 com.android.systemui.emulation.pixel_6a/10027} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{4e391a9 com.android.systemui.emulation.pixel_7a/10015} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{8d91aa9 com.android.cts.ctsshim/10139} BLOCKED
+12-18 08:41:22.067 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{cfcb32e com.android.connectivity.resources.goldfish.overlay/10055} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{9c47ecf com.android.music/10103} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{a67405c com.android.hotspot2.osulogin/10121} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{6ba9f65 com.android.internal.systemui.navbar.gestural/10014} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{724d43a com.android.deskclock/10106} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{23438eb com.android.bluetoothmidiservice/10087} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{a560648 com.android.wallpaperpicker/10100} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{3acce1 com.android.captiveportallogin/10082} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{a7bfa06 com.android.internal.systemui.navbar.gestural_narrow_back/10005} BLOCKED
+12-18 08:41:22.068 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{39b78c7 android.auto_generated_rro_vendor__/10053} BLOCKED
+12-18 08:41:22.171 W/com.cardhub.app( 2297): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-18 08:41:22.171 W/com.cardhub.app( 2297): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-18 08:41:22.171 W/com.cardhub.app( 2297): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-18 08:41:22.171 W/com.cardhub.app( 2297): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-18 08:41:22.171 W/com.cardhub.app( 2297): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-18 08:41:22.220 I/cr_VariationsUtils( 2297): Failed reading seed file "/data/user/0/com.cardhub.app/app_webview/variations_seed_new"
+12-18 08:41:22.220 I/cr_VariationsUtils( 2297): Failed reading seed file "/data/user/0/com.cardhub.app/app_webview/variations_seed"
+12-18 08:41:22.251 I/ActivityManager(  503): Start proc 2348:com.android.webview:webview_service/u0a102 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-18 08:41:22.270 I/ActivityManager(  503): Start proc 2354:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.cardhub.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-18 08:41:22.301 W/chromium( 2297): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-18 08:41:22.343 I/cr_WebViewApkApp( 2354): Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-18 08:41:22.389 I/ActivityManager(  503): Start proc 2399:com.android.webview:webview_apk/u0a102 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-18 08:41:22.518 I/ImeTracker(  503): com.cardhub.app:7c1fc728: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-18 08:41:22.519 I/ImeTracker(  503): com.cardhub.app:7c1fc728: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 08:41:22.539 W/chromium( 2297): [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-18 08:41:27.259 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{e303e34 com.android.camera2/10104} BLOCKED
+12-18 08:41:27.259 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{b5c0959 com.android.calendar/10099} BLOCKED
+12-18 08:41:27.259 I/AppsFilter(  503): interaction: PackageSetting{d0e2de6 com.cardhub.app/10141} -> PackageSetting{d4625f7 com.android.rkpdapp/10126} BLOCKED
+12-18 08:41:27.480 D/ProfileInstaller( 2297): Installing profile for com.cardhub.app
