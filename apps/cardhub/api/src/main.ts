@@ -14,6 +14,7 @@ import './configure-zod';
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createApp } from './bootstrap/create-app';
+import { uploadsProductionHttpsViolations } from './modules/uploads/uploads.config';
 import { installHttpDrain } from './bootstrap/graceful-shutdown';
 
 async function bootstrap(): Promise<void> {
@@ -22,6 +23,13 @@ async function bootstrap(): Promise<void> {
   // resource hooks. enableShutdownHooks() would re-send the signal on exit.
   installHttpDrain(app);
   const logger = new Logger('Bootstrap');
+  const uploadsHttpsViolations = uploadsProductionHttpsViolations(process.env);
+  if (uploadsHttpsViolations.length > 0) {
+    logger.warn(
+      'Uploads storage is not configured: with ENV_NAME=prod these must start with https://: ' +
+        uploadsHttpsViolations.join(', '),
+    );
+  }
 
   const config = app.get(ConfigService);
 
