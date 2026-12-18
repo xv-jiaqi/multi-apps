@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useRef, useState, type DragEvent, type Ref } from 'react';
+import { createPortal } from 'react-dom';
 import { observer } from 'mobx-react-lite';
 import { Button, cn } from '@repo/ui-web';
 import {
@@ -143,6 +144,11 @@ export type ImageUploadFieldProps = {
   urlEditCount?: number;
   /** Listing renders its own thumbnail row with replace / remove under each. */
   inlinePreviews?: boolean;
+  /**
+   * Admin (208-13): render replace / remove into this element, placed under the preview,
+   * instead of under the drop zone. Null while the host is not mounted yet.
+   */
+  actionsContainer?: HTMLElement | null;
   /** Heading above the inline preview list (existing trade preview heading). */
   previewHeading?: string;
   /** Text of the fallback link when an inline preview fails to load. */
@@ -165,6 +171,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
     onRemove,
     urlEditCount = 0,
     inlinePreviews = false,
+    actionsContainer,
     previewHeading,
     previewFallback,
     handleRef,
@@ -552,7 +559,10 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
           </ul>
         </div>
       ) : null}
-      {!inlinePreviews && urls.length > 0 ? actions(0) : null}
+      {!inlinePreviews && urls.length > 0 && actionsContainer === undefined ? actions(0) : null}
+      {!inlinePreviews && urls.length > 0 && actionsContainer
+        ? createPortal(actions(0), actionsContainer)
+        : null}
     </div>
   );
 });

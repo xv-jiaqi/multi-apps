@@ -57,6 +57,8 @@ export const ImageUrlField = observer(function ImageUrlField({
   const labelId = `${id}-label`;
   const [uploadDescribedBy, setUploadDescribedBy] = useState<string | undefined>();
   const [urlEditCount, setUrlEditCount] = useState(0);
+  // 208-13: admin replace / remove sit under the preview (right column at 1440, below at 375).
+  const [actionsHost, setActionsHost] = useState<HTMLDivElement | null>(null);
   const errorId = `${id}-error`;
   const warnId = `${id}-warn`;
   const trimmed = debounced.trim();
@@ -90,6 +92,7 @@ export const ImageUrlField = observer(function ImageUrlField({
             urlEditCount={urlEditCount}
             previewAlt={() => tt(kind === 'cover' ? 'upload.preview.cover' : 'upload.preview.card')}
             handleRef={upload.handleRef}
+            actionsContainer={actionsHost}
             onDescribedByChange={setUploadDescribedBy}
             onUploaded={(url) => onChange(url)}
             onRemove={() => onChange('')}
@@ -134,6 +137,7 @@ export const ImageUrlField = observer(function ImageUrlField({
             src={https ? trimmed : undefined}
             slug={slug}
             alt={upload ? tt('upload.preview.card') : undefined}
+            exactAlt={Boolean(upload)}
             onError={() => {
               if (trimmed.startsWith('https://')) setLoadFailed(true);
             }}
@@ -146,6 +150,7 @@ export const ImageUrlField = observer(function ImageUrlField({
             onError={() => setLoadFailed(true)}
           />
         )}
+        {upload ? <div ref={setActionsHost} className="empty:hidden" /> : null}
       </figure>
     </div>
   );
