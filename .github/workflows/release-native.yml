@@ -31,7 +31,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+      - shell: bash
+        run: node scripts/sync-tauri-version.mjs "$VERSION"
         env:
           VERSION: ${{ inputs.version }}
       - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
@@ -78,7 +79,8 @@ jobs:
           ls -ld "${SDK_ROOT}/platforms/android-34" "${SDK_ROOT}/build-tools/34.0.0" "${SDK_ROOT}/ndk/26.3.11579264"
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+      - shell: bash
+        run: node scripts/sync-tauri-version.mjs "$VERSION"
         env:
           VERSION: ${{ inputs.version }}
       - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
@@ -201,7 +203,8 @@ jobs:
           ls -l /dev/kvm
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+      - shell: bash
+        run: node scripts/sync-tauri-version.mjs "$VERSION"
         env:
           VERSION: ${{ inputs.version }}
 
