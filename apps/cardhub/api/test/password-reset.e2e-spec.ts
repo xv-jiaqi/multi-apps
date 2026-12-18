@@ -173,7 +173,11 @@ describe('password reset API', () => {
     expect(row.usedAt).toBeNull();
     expect(row.tokenHash).toBe(hashEmailToken(plaintext));
     expect(row.tokenHash).not.toBe(plaintext);
-    expect(JSON.stringify(row)).not.toContain(plaintext);
+    expect(
+      JSON.stringify(row, (_key, value: unknown) =>
+        typeof value === 'bigint' ? value.toString() : value,
+      ),
+    ).not.toContain(plaintext);
     const ttl = row.expiresAt.getTime() - started;
     expect(ttl).toBeGreaterThanOrEqual(14 * 60_000);
     expect(ttl).toBeLessThanOrEqual(16 * 60_000);

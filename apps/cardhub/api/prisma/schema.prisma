@@ -80,6 +80,8 @@ model EmailToken {
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime          @default(now())
+  /// Creation order, independent of clock resolution (CH-310 review round 2).
+  seq       BigInt            @unique @default(autoincrement())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

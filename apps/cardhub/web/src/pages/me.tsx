@@ -21,6 +21,7 @@ import { SignOutAllDialog } from '../components/sign-out-all-dialog';
 import { trpc } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
 import { CollectionSection } from './collection-section';
+import { MeEmailVerification } from './me-email-verification';
 import { SectionSkeleton } from './me-skeleton';
 
 type SectionId = 'me-listings' | 'me-topics' | 'me-comments' | 'me-security' | 'me-collection';
@@ -407,6 +408,7 @@ export const MePage = observer(function MePage() {
                         }),
                       })}
                     </p>
+                    <MeEmailVerification emailVerifiedAt={me.data.emailVerifiedAt} />
                   </div>
                   <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[

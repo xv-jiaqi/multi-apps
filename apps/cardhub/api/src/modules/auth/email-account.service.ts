@@ -86,27 +86,6 @@ export class EmailAccountService {
     });
   }
 
-  /** Issues a token, invalidating older unused tokens of the same purpose. */
-  private async issue(
-    userId: string,
-    purpose: EmailTokenPurpose,
-    now: Date,
-    newToken: () => string,
-  ) {
-    const token = newToken();
-    const expiresAt = emailTokenExpiresAt(now);
-    await this.prisma.$transaction(async (tx) => {
-      await tx.emailToken.updateMany({
-        where: { userId, purpose, usedAt: null },
-        data: { usedAt: now },
-      });
-      await tx.emailToken.create({
-        data: { userId, purpose, tokenHash: hashEmailToken(token), expiresAt },
-      });
-    });
-    return { token, expiresAt };
-  }
-
   private async deliver(
     transport: MailTransport,
     to: string,
@@ -149,10 +128,63 @@ export class EmailAccountService {
   }
 
   /** Marks older unused tokens of the same purpose as used, keeping the newly delivered one. */
-  private async retireOlder(userId: string, purpose: EmailTokenPurpose, keepId: string, now: Date) {
+  private async retireOlder(userId: string, purpose: EmailTokenPurpose, keepId: string) {
+    const keep = await this.prisma.emailToken.findUnique({
+      where: { id: keepId },
+      select: { seq: true },
+    });
+    if (!keep) return;
+    // Older means a smaller seq: seq comes from a database sequence and follows
+    // insertion order even when createdAt ties within one millisecond. A token
+    // created later is therefore never retired by an earlier send's outcome.
     await this.prisma.emailToken.updateMany({
-      where: { userId, purpose, usedAt: null, id: { not: keepId } },
-      data: { usedAt: now },
+      where: {
+        userId,
+        purpose,
+        usedAt: null,
+        id: { not: keepId },
+        seq: { lt: keep.seq },
+      },
+      data: { usedAt: new Date() },
+    });
+  }
+
+  /**
+   * AC310-9: after a successful send, older tokens of the same user and purpose
+   * are retired and this one stays valid. After a failed send only this token is
+   * retired, so an older link that was delivered keeps working until it expires.
+   * Tokens created after this request are left alone, so a slower earlier send
+   * cannot retire a newer link.
+   */
+  private async settleDelivery(
+    pending: { id: string },
+    userId: string,
+    purpose: EmailTokenPurpose,
+    delivered: boolean,
+  ): Promise<void> {
+    // Both writes are idempotent, so one retry covers a transient database error.
+    // If the retry fails too, the error propagates to the caller, which logs it.
+    try {
+      await this.settleDeliveryOnce(pending, userId, purpose, delivered);
+    } catch {
+      this.logger.warn(`mail token bookkeeping failed, retrying once: purpose=${purpose}`);
+      await this.settleDeliveryOnce(pending, userId, purpose, delivered);
+    }
+  }
+
+  private async settleDeliveryOnce(
+    pending: { id: string },
+    userId: string,
+    purpose: EmailTokenPurpose,
+    delivered: boolean,
+  ): Promise<void> {
+    if (delivered) {
+      await this.retireOlder(userId, purpose, pending.id);
+      return;
+    }
+    await this.prisma.emailToken.updateMany({
+      where: { id: pending.id, usedAt: null },
+      data: { usedAt: new Date() },
     });
   }
 
@@ -210,7 +242,7 @@ export class EmailAccountService {
       env,
     );
     if (!delivered) {
-      await this.prisma.emailToken.deleteMany({ where: { id: pending.id } });
+      await this.settleDelivery(pending, user.id, 'VERIFY_EMAIL', false);
       await limiter.refundEmailShortWindow(user.email);
       throw new TRPCError({
         code: 'SERVICE_UNAVAILABLE',
@@ -218,7 +250,7 @@ export class EmailAccountService {
         cause: { appCode: APP_ERROR_CODES.MAIL_SEND_FAILED },
       });
     }
-    await this.retireOlder(user.id, 'VERIFY_EMAIL', pending.id, now);
+    await this.settleDelivery(pending, user.id, 'VERIFY_EMAIL', true);
     return { ok: true };
   }
 
@@ -257,23 +289,28 @@ export class EmailAccountService {
       return { ok: true };
     }
 
-    const issued = await this.issue(
+    const pending = await this.createPending(
       user.id,
       'RESET_PASSWORD',
       now,
       deps.newToken ?? createEmailToken,
     );
     // Not awaited: delivery time must not reveal whether the account exists.
-    // deliver() catches transport errors itself.
+    // deliver() catches transport errors itself. Older tokens are retired only
+    // in the completion callback, after the send succeeded (AC310-9).
     void this.deliver(
       deps.transport ?? this.logTransport,
       user.email,
       'RESET_PASSWORD',
-      issued.token,
-      issued.expiresAt,
+      pending.token,
+      pending.expiresAt,
       mailLocaleFromAcceptLanguage(input.acceptLanguage),
       env,
-    );
+    )
+      .then((delivered) => this.settleDelivery(pending, user.id, 'RESET_PASSWORD', delivered))
+      .catch(() => {
+        this.logger.warn('password reset token bookkeeping failed after delivery');
+      });
     return { ok: true };
   }
 
@@ -297,21 +334,22 @@ export class EmailAccountService {
         this.logger.warn(`verification mail after register not sent: email limit ${emailVerdict}`);
         return;
       }
-      const issued = await this.issue(
+      const pending = await this.createPending(
         input.userId,
         'VERIFY_EMAIL',
         now,
         deps.newToken ?? createEmailToken,
       );
-      await this.deliver(
+      const delivered = await this.deliver(
         deps.transport ?? this.logTransport,
         input.email,
         'VERIFY_EMAIL',
-        issued.token,
-        issued.expiresAt,
+        pending.token,
+        pending.expiresAt,
         mailLocaleFromAcceptLanguage(input.acceptLanguage),
         env,
       );
+      await this.settleDelivery(pending, input.userId, 'VERIFY_EMAIL', delivered);
     } catch {
       this.logger.warn('verification mail after register not sent: unexpected error');
     }

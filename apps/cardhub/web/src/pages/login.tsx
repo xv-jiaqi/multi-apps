@@ -22,7 +22,9 @@ export const LoginPage = observer(function LoginPage() {
   const incoming = location.state as { from?: unknown; notice?: string } | null;
   const incomingNotice = incoming?.notice;
   const [notice] = useState(
-    incomingNotice === 'signedOutAll' || incomingNotice === 'sessionExpired'
+    incomingNotice === 'signedOutAll' ||
+      incomingNotice === 'sessionExpired' ||
+      incomingNotice === 'passwordReset'
       ? incomingNotice
       : null,
   );
@@ -33,7 +35,9 @@ export const LoginPage = observer(function LoginPage() {
       ? tt('auth.notice.signedOutAll')
       : notice === 'sessionExpired'
         ? tt('auth.notice.sessionExpired')
-        : null;
+        : notice === 'passwordReset'
+          ? tt('auth.notice.passwordReset')
+          : null;
 
   useEffect(() => {
     if (!notice || clearedNotice.current) return;
@@ -96,7 +100,7 @@ export const LoginPage = observer(function LoginPage() {
                 role="status"
                 tabIndex={-1}
                 className={
-                  notice === 'signedOutAll'
+                  notice === 'signedOutAll' || notice === 'passwordReset'
                     ? 'mb-4 rounded-md border border-success-border bg-success-soft px-3 py-2 text-sm text-success focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
                     : 'mb-4 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
                 }
@@ -146,6 +150,14 @@ export const LoginPage = observer(function LoginPage() {
                 {mutation.isPending ? tt('auth.actions.submitting') : tt('auth.actions.login')}
               </Button>
 
+              <p className="text-center text-xs text-muted">
+                <Link
+                  to="/forgot-password"
+                  className="inline-flex min-h-6 items-center rounded-sm text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  {tt('auth.forgot.link')}
+                </Link>
+              </p>
               <p className="text-center text-xs text-muted">
                 <Link
                   to="/register"

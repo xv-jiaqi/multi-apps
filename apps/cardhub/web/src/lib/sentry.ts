@@ -1,4 +1,5 @@
 import type * as SentryClientModule from './sentry-client';
+import { redactSentryBreadcrumb, redactSentryEvent } from './sentry-redact';
 
 /**
  * CH-255 B: @sentry/react (about 27 KB gzip with the exports the app uses) is
@@ -89,6 +90,9 @@ function ensureSentryLoaded(): Promise<void> {
         environment: readSentryEnvironment(),
         release: readSentryRelease(),
         tracesSampleRate: Number(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
+        beforeSend: (event) => redactSentryEvent(event),
+        beforeSendTransaction: (event) => redactSentryEvent(event),
+        beforeBreadcrumb: (breadcrumb) => redactSentryBreadcrumb(breadcrumb),
       });
       // Sentry's own global handlers take over from here.
       removeGlobalListeners?.();

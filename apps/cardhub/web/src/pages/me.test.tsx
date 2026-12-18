@@ -164,6 +164,12 @@ vi.mock('../lib/trpc', () => ({
           isPending: false,
         }),
       },
+      requestEmailVerification: {
+        useMutation: () => ({
+          mutate: vi.fn(),
+          isPending: false,
+        }),
+      },
     },
     search: {
       global: {

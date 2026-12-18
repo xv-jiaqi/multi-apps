@@ -31,6 +31,15 @@ const CardDetailPage = lazy(() =>
 );
 const SearchPage = lazy(() => import('./pages/search').then((m) => ({ default: m.SearchPage })));
 const LoginPage = lazy(() => import('./pages/login').then((m) => ({ default: m.LoginPage })));
+const VerifyEmailPage = lazy(() =>
+  import('./pages/verify-email').then((m) => ({ default: m.VerifyEmailPage })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import('./pages/forgot-password').then((m) => ({ default: m.ForgotPasswordPage })),
+);
+const ResetPasswordPage = lazy(() =>
+  import('./pages/reset-password').then((m) => ({ default: m.ResetPasswordPage })),
+);
 const RegisterPage = lazy(() =>
   import('./pages/register').then((m) => ({ default: m.RegisterPage })),
 );
@@ -218,6 +227,9 @@ export const appRoutes: RouteObject[] = [
       { path: '/search', element: lazyPage('/search', <SearchPage />) },
       { path: '/login', element: lazyPage('/login', <LoginPage />) },
       { path: '/register', element: lazyPage('/register', <RegisterPage />) },
+      { path: '/verify-email', element: lazyPage('/verify-email', <VerifyEmailPage />) },
+      { path: '/forgot-password', element: lazyPage('/forgot-password', <ForgotPasswordPage />) },
+      { path: '/reset-password', element: lazyPage('/reset-password', <ResetPasswordPage />) },
       { path: '/forum', element: lazyPage('/forum', <ForumListPage />) },
       { path: '/forum/new', element: lazyPage('/forum/new', <ForumNewPage />) },
       { path: '/forum/:slug/edit', element: lazyPage('/forum/:slug/edit', <ForumEditPage />) },

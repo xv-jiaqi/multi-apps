@@ -21,7 +21,7 @@ type PasswordError = {
   };
 };
 
-function PasswordField({
+export function PasswordField({
   id,
   label,
   value,
