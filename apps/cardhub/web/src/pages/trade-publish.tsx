@@ -95,6 +95,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [price, setPrice] = useState('');
   const [currency, setCurrency] = useState<TradeCurrency>('CNY');
   const [imageUrlsRaw, setImageUrlsRaw] = useState('');
+  const [imageUrlEditCount, setImageUrlEditCount] = useState(0);
   const [contact, setContact] = useState('');
   const [note, setNote] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -466,7 +467,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     previewFallback={(index) =>
                       tt('trade.list.photoFallback', { index: index + 1 })
                     }
-                    urlValue={imageUrlsRaw}
+                    urlEditCount={imageUrlEditCount}
                     previewAlt={(index) => tt('upload.preview.listing', { n: index + 1 })}
                     handleRef={uploadRef}
                     onDescribedByChange={setUploadDescribedBy}
@@ -485,7 +486,10 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     id="trade-image-urls"
                     ref={imageRef}
                     value={imageUrlsRaw}
-                    onChange={(event) => setImageUrlsRaw(event.target.value)}
+                    onChange={(event) => {
+                      setImageUrlsRaw(event.target.value);
+                      setImageUrlEditCount((count) => count + 1);
+                    }}
                     rows={3}
                     placeholder={'https://...\nhttps://...'}
                     aria-invalid={Boolean(fieldErrors.imageUrls || imageError)}

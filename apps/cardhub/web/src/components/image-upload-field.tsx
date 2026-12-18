@@ -135,8 +135,12 @@ export type ImageUploadFieldProps = {
   previewAlt: (index: number) => string;
   onUploaded: (publicUrl: string, replaceIndex: number | null) => void;
   onRemove: (index: number) => void;
-  /** Raw URL input value; a change clears the upload error (208-24). */
-  urlValue: string;
+  /**
+   * Bumped by the URL input's own onChange (a user edit). A change clears the upload
+   * error and the too-many notice (208-24), except the session-long not-configured
+   * notice (208-23). Write-backs from this component never bump it.
+   */
+  urlEditCount?: number;
   /** Listing renders its own thumbnail row with replace / remove under each. */
   inlinePreviews?: boolean;
   /** Heading above the inline preview list (existing trade preview heading). */
@@ -159,7 +163,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
     previewAlt,
     onUploaded,
     onRemove,
-    urlValue,
+    urlEditCount = 0,
     inlinePreviews = false,
     previewHeading,
     previewFallback,
@@ -185,20 +189,20 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
   const presign = trpc.uploads.createPresignedPut.useMutation();
   const presentError = useAppMutationError();
   const uploading = phase.kind === 'uploading';
-  const lastUrlValue = useRef(urlValue);
+  const lastUrlEditCount = useRef(urlEditCount);
 
   const nextNotice = (text: string): Notice => {
     noticeSeq.current += 1;
     return { id: noticeSeq.current, text };
   };
 
+  // 208-24: only an explicit user edit of the URL clears these; the component's own
+  // write-back of publicUrl changes the value but not urlEditCount.
   useEffect(() => {
-    if (lastUrlValue.current !== urlValue) {
-      lastUrlValue.current = urlValue;
-      setError(null);
-      setTooMany(null);
-    }
-  }, [urlValue]);
+    if (lastUrlEditCount.current === urlEditCount) return;
+    lastUrlEditCount.current = urlEditCount;
+    clearOnUserUrlChange();
+  }, [urlEditCount]);
 
   // 208-63: after the DOM settles, return focus to the choose or replace button.
   useEffect(() => {
@@ -241,15 +245,27 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
     [uploading, locale.locale],
   );
 
+  const clearOnUserUrlChange = () => {
+    setError((current) => (current?.kind === 'notConfigured' ? current : null));
+    setTooMany(null);
+  };
+
   const fail = (text: string, retry: RetryTarget | null) => {
     setError({ kind: 'message', notice: nextNotice(text), retry });
   };
 
-  const uploadOne = async (
-    file: File,
-    contentType: UploadContentType,
-    replaceIndex: number | null,
-  ): Promise<boolean> => {
+  const uploadOne = async ({
+    file,
+    contentType,
+    replaceIndex,
+    retryFiles,
+  }: {
+    file: File;
+    contentType: UploadContentType;
+    replaceIndex: number | null;
+    /** The failed file followed by the queued files not uploaded yet. */
+    retryFiles: File[];
+  }): Promise<boolean> => {
     setPhase({ kind: 'uploading', name: file.name, percent: 0 });
     setStarted(nextNotice(tt('upload.uploading', { name: file.name, percent: 0 })));
     let signed;
@@ -269,10 +285,10 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
         return false;
       }
       if (appCode === APP_ERROR_CODES.TOO_MANY_REQUESTS) {
-        fail(tt('error.app.TOO_MANY_REQUESTS'), { files: [file], replaceIndex });
+        fail(tt('error.app.TOO_MANY_REQUESTS'), { files: retryFiles, replaceIndex });
         return false;
       }
-      fail(tt('upload.error.failed'), { files: [file], replaceIndex });
+      fail(tt('upload.error.failed'), { files: retryFiles, replaceIndex });
       return false;
     }
     const outcome = await putWithProgress({
@@ -283,7 +299,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
         setPhase((current) => (current.kind === 'uploading' ? { ...current, percent } : current)),
     });
     if (outcome === 'failed') {
-      fail(tt('upload.error.failed'), { files: [file], replaceIndex });
+      fail(tt('upload.error.failed'), { files: retryFiles, replaceIndex });
       return false;
     }
     onUploaded(signed.publicUrl, replaceIndex);
@@ -321,10 +337,15 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
       }
     }
     let allOk = true;
-    for (const file of queue) {
+    for (const [index, file] of queue.entries()) {
       const contentType = acceptedContentType(file);
       if (contentType === null) break;
-      const ok = await uploadOne(file, contentType, replaceIndex);
+      const ok = await uploadOne({
+        file,
+        contentType,
+        replaceIndex,
+        retryFiles: queue.slice(index),
+      });
       if (!ok) {
         allOk = false;
         break;
@@ -385,7 +406,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
         onClick={() => {
           if (uploading) return;
           onRemove(index);
-          setError(null);
+          clearOnUserUrlChange();
           pendingFocus.current = { kind: 'choose' };
         }}
       >

@@ -11,6 +11,7 @@ SENTRY_ENVIRONMENT_VALUE=${SENTRY_ENVIRONMENT:-}
 GIT_SHA_VALUE=${GIT_SHA:-}
 PUBLIC_WEB_ORIGIN_VALUE=${PUBLIC_WEB_ORIGIN:-}
 UPLOAD_ORIGIN_VALUE=${CARDHUB_UPLOAD_ORIGIN:-}
+ENV_NAME_VALUE=${ENV_NAME:-}
 
 reject_control_chars() {
   name=$1
@@ -114,12 +115,29 @@ fi
 
 # CH-208 §208-72: the browser PUTs the image straight to object storage, so its
 # origin must be in connect-src. Empty adds nothing. Only a plain origin is
-# accepted, so the value cannot inject other CSP directives.
+# accepted, so the value cannot inject other CSP directives. The variable is
+# optional: a malformed value, or an http value when ENV_NAME=prod, is left
+# out with one warning that names the variable only, and the container still
+# starts.
 if [ -n "$UPLOAD_ORIGIN_VALUE" ]; then
-  reject_control_chars "CARDHUB_UPLOAD_ORIGIN" "$UPLOAD_ORIGIN_VALUE"
-  if ! printf '%s' "$UPLOAD_ORIGIN_VALUE" | grep -Eq '^https?://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?$'; then
-    echo "ERROR: CARDHUB_UPLOAD_ORIGIN must be an absolute http(s) origin without a path, query, or trailing slash." >&2
-    exit 1
+  upload_origin_valid=1
+  if [ "$(printf '%s' "$UPLOAD_ORIGIN_VALUE" | LC_ALL=C tr -d '\000-\037\177')" != "$UPLOAD_ORIGIN_VALUE" ]; then
+    upload_origin_valid=0
+  elif ! printf '%s' "$UPLOAD_ORIGIN_VALUE" | grep -Eq '^https?://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?$'; then
+    upload_origin_valid=0
+  fi
+  # Production (ENV_NAME=prod after trimming, the same rule as the api's
+  # isProdEnvName) only accepts an https upload origin.
+  upload_env_name=$(printf '%s' "$ENV_NAME_VALUE" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  if [ "$upload_origin_valid" -eq 1 ] && [ "$upload_env_name" = "prod" ]; then
+    case "$UPLOAD_ORIGIN_VALUE" in
+      https://*) ;;
+      *) upload_origin_valid=0 ;;
+    esac
+  fi
+  if [ "$upload_origin_valid" -eq 0 ]; then
+    echo "WARNING: CARDHUB_UPLOAD_ORIGIN is not an allowed upload origin; it is not added to the CSP." >&2
+    UPLOAD_ORIGIN_VALUE=
   fi
 fi
 

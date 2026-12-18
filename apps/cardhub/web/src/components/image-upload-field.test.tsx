@@ -47,6 +47,8 @@ class FakeXhr {
   static status = 200;
   static mode: 'ok' | 'network' = 'ok';
   static hold = false;
+  /** Status codes for the next PUTs, in order; falls back to `status`. */
+  static statuses: number[] = [];
   static pending: FakeXhr[] = [];
   upload: {
     onprogress:
@@ -83,7 +85,7 @@ class FakeXhr {
       return;
     }
     this.upload.onprogress?.({ lengthComputable: true, loaded: 1, total: 2 });
-    this.status = FakeXhr.status;
+    this.status = FakeXhr.statuses.shift() ?? FakeXhr.status;
     this.onload?.();
   }
 }
@@ -111,6 +113,7 @@ function png(name = 'a.png', size = 1000, type = 'image/png') {
 
 function ListingHarness({ initial = '' }: { initial?: string }) {
   const [raw, setRaw] = useState(initial);
+  const [editCount, setEditCount] = useState(0);
   const urls = listingImageLines(raw);
   return (
     <div>
@@ -123,7 +126,7 @@ function ListingHarness({ initial = '' }: { initial?: string }) {
         multiple
         maxCount={4}
         inlinePreviews
-        urlValue={raw}
+        urlEditCount={editCount}
         previewAlt={(index) => '实物图 ' + (index + 1)}
         onUploaded={(url, replaceIndex) =>
           setRaw((current) =>
@@ -134,13 +137,21 @@ function ListingHarness({ initial = '' }: { initial?: string }) {
         }
         onRemove={(index) => setRaw((current) => removeListingImageUrl(current, index))}
       />
-      <textarea aria-label="urls" value={raw} onChange={(event) => setRaw(event.target.value)} />
+      <textarea
+        aria-label="urls"
+        value={raw}
+        onChange={(event) => {
+          setRaw(event.target.value);
+          setEditCount((count) => count + 1);
+        }}
+      />
     </div>
   );
 }
 
 function AdminHarness({ initial = '', onSubmit }: { initial?: string; onSubmit?: () => void }) {
   const [value, setValue] = useState(initial);
+  const [editCount, setEditCount] = useState(0);
   const handle = useRef<ImageUploadHandle | null>(null);
   return (
     <form
@@ -156,13 +167,20 @@ function AdminHarness({ initial = '', onSubmit }: { initial?: string; onSubmit?:
         purpose="series"
         labelId="lbl"
         urls={value.trim() ? [value.trim()] : []}
-        urlValue={value}
+        urlEditCount={editCount}
         previewAlt={() => '封面预览'}
         handleRef={handle}
         onUploaded={(url) => setValue(url)}
         onRemove={() => setValue('')}
       />
-      <input aria-label="cover" value={value} onChange={(event) => setValue(event.target.value)} />
+      <input
+        aria-label="cover"
+        value={value}
+        onChange={(event) => {
+          setValue(event.target.value);
+          setEditCount((count) => count + 1);
+        }}
+      />
       <button type="submit">save</button>
     </form>
   );
@@ -184,6 +202,7 @@ beforeEach(() => {
   FakeXhr.status = 200;
   FakeXhr.mode = 'ok';
   FakeXhr.hold = false;
+  FakeXhr.statuses = [];
   FakeXhr.pending = [];
   vi.stubGlobal('XMLHttpRequest', FakeXhr);
   rootStore.locale.setLocale('zh-CN');
@@ -409,6 +428,66 @@ describe('ImageUploadField', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('最多 4 张图片');
     await waitFor(() => expect(harness.presign).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(screen.getByRole('button', { name: /选择图片/ })).toBeDisabled());
+  });
+
+  it('keeps the too-many notice after the kept images finish uploading (208-24)', async () => {
+    harness.presign.mockImplementation(async () => signed(FakeXhr.calls.length + 1));
+    const { container } = render(
+      <MemoryRouter>
+        <ListingHarness
+          initial={'https://cdn.test/1.png\nhttps://cdn.test/2.png\nhttps://cdn.test/3.png'}
+        />
+      </MemoryRouter>,
+    );
+    await pick(container, [png('a.png'), png('b.png')]);
+    await waitFor(() =>
+      expect(screen.getByLabelText('urls')).toHaveValue(
+        'https://cdn.test/1.png\nhttps://cdn.test/2.png\nhttps://cdn.test/3.png\nhttps://cdn.test/listing/u/1.png',
+      ),
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent('最多 4 张图片');
+    await userEvent.type(screen.getByLabelText('urls'), ' ');
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+  });
+
+  it('keeps the not-configured notice when the user pastes a URL (208-23)', async () => {
+    harness.presign.mockRejectedValue(trpcError('PRECONDITION_FAILED', 'UPLOADS_NOT_CONFIGURED'));
+    const { container } = render(
+      <MemoryRouter>
+        <AdminHarness />
+      </MemoryRouter>,
+    );
+    await pick(container, [png()]);
+    expect(await screen.findByRole('alert')).toHaveTextContent('上传暂不可用，请粘贴图片链接');
+    await userEvent.click(screen.getByLabelText('cover'));
+    await userEvent.paste('https://cdn.test/x.png');
+    expect(screen.getByLabelText('cover')).toHaveValue('https://cdn.test/x.png');
+    expect(screen.getByRole('alert')).toHaveTextContent('上传暂不可用，请粘贴图片链接');
+    expect(screen.getByRole('button', { name: /选择图片/ })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+  });
+
+  it('retries the failed file and the files queued after it in a multi-select', async () => {
+    harness.presign.mockImplementation(async () => signed(harness.presign.mock.calls.length));
+    FakeXhr.statuses = [200, 403];
+    const { container } = render(
+      <MemoryRouter>
+        <ListingHarness />
+      </MemoryRouter>,
+    );
+    await pick(container, [png('a.png'), png('b.png'), png('c.png')]);
+    expect(await screen.findByRole('alert')).toHaveTextContent('上传失败，请重试或粘贴图片链接');
+    expect(FakeXhr.calls).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: '重试' }));
+    await waitFor(() => expect(FakeXhr.calls).toHaveLength(4));
+    await waitFor(() =>
+      expect(screen.getByLabelText('urls')).toHaveValue(
+        'https://cdn.test/listing/u/1.png\nhttps://cdn.test/listing/u/3.png\nhttps://cdn.test/listing/u/4.png',
+      ),
+    );
+    expect(harness.presign).toHaveBeenCalledTimes(4);
   });
 
   it('removes only the matching listing line', async () => {

@@ -890,7 +890,7 @@ settings (`WEB_SENTRY_DSN`, `SENTRY_ENVIRONMENT`, and the image `GIT_SHA`) via
 the nginx entrypoint. The generated `/config.js` is uncached and validated at
 container startup; a missing required field or malformed value makes the web
 container exit and names the field (for example `TRPC_URL`) instead of
-silently falling back to another API URL. CH-208: optional `CARDHUB_UPLOAD_ORIGIN` (a plain `scheme://host[:port]` origin, passed through by compose) is appended to the CSP `connect-src` so the browser can PUT images straight to object storage; empty or unset adds nothing, and a value with a path, trailing slash, whitespace or quotes makes the container exit. The production web
+silently falling back to another API URL. CH-208: optional `CARDHUB_UPLOAD_ORIGIN` (a plain `scheme://host[:port]` origin, passed through by compose) is appended to the CSP `connect-src` so the browser can PUT images straight to object storage; empty or unset adds nothing, and a malformed value (a path, trailing slash, whitespace, quotes or control characters) is left out with one startup warning that names the variable only; the container still starts. When `ENV_NAME=prod` (passed to the web service by compose), an `http://` value is treated the same way. The production web
 image still does not ship source maps, and nginx answers `/assets/*.map`
 with 404. CI uploads maps to Sentry when `SENTRY_AUTH_TOKEN` is set, and
 skips without failing when it is not. See "Sentry source maps" below.

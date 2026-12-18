@@ -56,6 +56,7 @@ export const ImageUrlField = observer(function ImageUrlField({
   const hintId = `${id}-hint`;
   const labelId = `${id}-label`;
   const [uploadDescribedBy, setUploadDescribedBy] = useState<string | undefined>();
+  const [urlEditCount, setUrlEditCount] = useState(0);
   const errorId = `${id}-error`;
   const warnId = `${id}-warn`;
   const trimmed = debounced.trim();
@@ -86,7 +87,7 @@ export const ImageUrlField = observer(function ImageUrlField({
             purpose={upload.purpose}
             labelId={labelId}
             urls={value.trim() ? [value.trim()] : []}
-            urlValue={value}
+            urlEditCount={urlEditCount}
             previewAlt={() => tt(kind === 'cover' ? 'upload.preview.cover' : 'upload.preview.card')}
             handleRef={upload.handleRef}
             onDescribedByChange={setUploadDescribedBy}
@@ -105,7 +106,10 @@ export const ImageUrlField = observer(function ImageUrlField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className="font-mono"
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value);
+            setUrlEditCount((count) => count + 1);
+          }}
           onBlur={onBlur}
         />
         <p id={hintId} className="text-xs text-neutral-600">

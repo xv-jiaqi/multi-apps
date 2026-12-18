@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -35,7 +35,7 @@ function runScript(
   if (index !== null) writeFileSync(indexPath, index);
   if (hashes !== null) writeFileSync(hashesPath, hashes);
   try {
-    execFileSync('sh', [scriptPath], {
+    const run = spawnSync('sh', [scriptPath], {
       env: {
         ...process.env,
         CARDHUB_CONFIG_FILE: configPath,
@@ -49,11 +49,15 @@ function runScript(
         GIT_SHA: '',
         PUBLIC_WEB_ORIGIN: '',
         CARDHUB_UPLOAD_ORIGIN: '',
+        ENV_NAME: '',
         ...extraEnv,
       },
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     });
+    if (run.status !== 0) {
+      return { ok: false as const, stderr: run.stderr };
+    }
     return {
       ok: true as const,
       config: readFileSync(configPath, 'utf8'),
@@ -61,14 +65,7 @@ function runScript(
       preconnect: readFileSync(preconnectPath, 'utf8'),
       robots: existsSync(robotsPath) ? readFileSync(robotsPath, 'utf8') : undefined,
       index: readFileSync(indexPath, 'utf8'),
-    };
-  } catch (error) {
-    return {
-      ok: false as const,
-      stderr:
-        error instanceof Error && 'stderr' in error
-          ? String((error as Error & { stderr: unknown }).stderr)
-          : String(error),
+      stderr: run.stderr,
     };
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -409,11 +406,73 @@ describe('runtime config entrypoint: inline early-start (CH-255 A)', () => {
       'https://bucket.example.com/path',
       'https://bucket.example.com; script-src *',
       'bucket.example.com',
-    ])('rejects an invalid CARDHUB_UPLOAD_ORIGIN: %s', (value) => {
+      'https://bucket.example.com\nhttps://evil.example.com',
+    ])('leaves a malformed CARDHUB_UPLOAD_ORIGIN out of the CSP and still starts: %s', (value) => {
+      const empty = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: '' });
       const result = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: value });
-      expect(result.ok).toBe(false);
-      if (result.ok) return;
-      expect(result.stderr).toContain('CARDHUB_UPLOAD_ORIGIN');
+      expect(empty.ok && result.ok).toBe(true);
+      if (!empty.ok || !result.ok) return;
+      expect(result.headers).toBe(empty.headers);
+      expect(cspOf(result.headers)).toContain("connect-src 'self' https://api.card-hub.app;");
+      expect(result.stderr).toBe(
+        'WARNING: CARDHUB_UPLOAD_ORIGIN is not an allowed upload origin; it is not added to the CSP.\n',
+      );
+      expect(result.stderr).not.toContain('bucket.example.com');
+    });
+
+    it('leaves an http CARDHUB_UPLOAD_ORIGIN out of the CSP when ENV_NAME=prod and still starts', () => {
+      const empty = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: '' });
+      const result = runScript('https://api.card-hub.app/trpc', {
+        CARDHUB_UPLOAD_ORIGIN: 'http://bucket.example.com',
+        ENV_NAME: ' prod ',
+      });
+      expect(empty.ok && result.ok).toBe(true);
+      if (!empty.ok || !result.ok) return;
+      expect(result.headers).toBe(empty.headers);
+      expect(result.stderr).toBe(
+        'WARNING: CARDHUB_UPLOAD_ORIGIN is not an allowed upload origin; it is not added to the CSP.\n',
+      );
+      expect(result.stderr).not.toContain('bucket.example.com');
+    });
+
+    it('adds an https CARDHUB_UPLOAD_ORIGIN when ENV_NAME=prod', () => {
+      const result = runScript('https://api.card-hub.app/trpc', {
+        CARDHUB_UPLOAD_ORIGIN: 'https://cardhub-uploads.oss-cn-hongkong.aliyuncs.com',
+        ENV_NAME: 'prod',
+      });
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(cspOf(result.headers)).toContain(
+        "connect-src 'self' https://api.card-hub.app https://cardhub-uploads.oss-cn-hongkong.aliyuncs.com;",
+      );
+      expect(result.stderr).toBe('');
+    });
+
+    it.each(['staging', 'development', 'PROD', ''])(
+      'adds an http CARDHUB_UPLOAD_ORIGIN when ENV_NAME is %s',
+      (envName) => {
+        const result = runScript('https://api.card-hub.app/trpc', {
+          CARDHUB_UPLOAD_ORIGIN: 'http://127.0.0.1:9000',
+          ENV_NAME: envName,
+        });
+        expect(result.ok).toBe(true);
+        if (!result.ok) return;
+        expect(cspOf(result.headers)).toContain(
+          "connect-src 'self' https://api.card-hub.app http://127.0.0.1:9000;",
+        );
+        expect(result.stderr).toBe('');
+      },
+    );
+
+    it('does not warn when CARDHUB_UPLOAD_ORIGIN is empty or a plain origin', () => {
+      const empty = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: '' });
+      const valid = runScript('https://api.card-hub.app/trpc', {
+        CARDHUB_UPLOAD_ORIGIN: 'https://cardhub-uploads.oss-cn-hongkong.aliyuncs.com',
+      });
+      expect(empty.ok && valid.ok).toBe(true);
+      if (!empty.ok || !valid.ok) return;
+      expect(empty.stderr).toBe('');
+      expect(valid.stderr).toBe('');
     });
   });
 });
