@@ -19,4 +19,8 @@ export const REDACTED_QUERY_KEYS: readonly string[] = [
   'timestamp',
   'nonce',
   'echostr',
+  // S3 presigned URL query (CH-208). Matched case-insensitively.
+  'x-amz-signature',
+  'x-amz-credential',
+  'x-amz-security-token',
 ];

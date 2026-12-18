@@ -52,6 +52,7 @@ services:
       # Upload presign credentials (CH-245). Empty keeps the procedure on
       # UPLOADS_NOT_CONFIGURED. Not the backup offsite.env keys.
       OSS_ENDPOINT: ${OSS_ENDPOINT:-}
+      OSS_REGION: ${OSS_REGION:-}
       OSS_BUCKET: ${OSS_BUCKET:-}
       OSS_ACCESS_KEY_ID: ${OSS_ACCESS_KEY_ID:-}
       OSS_ACCESS_KEY_SECRET: ${OSS_ACCESS_KEY_SECRET:-}

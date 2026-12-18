@@ -19,6 +19,8 @@ export type CreatePresignedPutInput = z.infer<typeof createPresignedPutInput>;
 export const createPresignedPutResult = z.object({
   uploadUrl: z.string().min(1),
   publicUrl: z.string().min(1),
+  /** ISO 8601 instant when uploadUrl stops working (CH-208). */
+  expiresAt: z.string().datetime(),
   method: z.literal('PUT'),
   headers: z.object({ 'Content-Type': z.enum(UPLOAD_CONTENT_TYPES) }).optional(),
   objectKey: z.string().min(1),

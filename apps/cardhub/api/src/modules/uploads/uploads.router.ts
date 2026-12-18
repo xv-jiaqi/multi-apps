@@ -9,6 +9,11 @@ import {
   type UploadContentType,
 } from '@repo/shared';
 import { TrpcBase } from '../../trpc/trpc-base';
+import {
+  PRESIGNED_PUT_EXPIRES_SECONDS,
+  S3ObjectStorage,
+  type ObjectStorage,
+} from './object-storage';
 import { readUploadsConfig, type UploadsConfig } from './uploads.config';
 import { buildPresignedPutResult, buildUploadObjectKey } from './uploads.object-key';
 
@@ -18,10 +23,13 @@ export type PresignPutFn = (input: {
   config: UploadsConfig;
   objectKey: string;
   contentType: UploadContentType;
-}) => Promise<{ uploadUrl: string }>;
+  contentLength: number;
+  expiresInSeconds: number;
+}) => Promise<{ uploadUrl: string; expiresAt: Date }>;
 
 export type UploadsRouterDeps = {
   env?: () => EnvMap;
+  /** Test seam. Production builds an S3ObjectStorage from the env config. */
   presign?: PresignPutFn;
   now?: () => Date;
   newId?: () => string;
@@ -43,12 +51,11 @@ function forbidden(): TRPCError {
   });
 }
 
-function signingNotWired(): TRPCError {
-  return new TRPCError({
-    code: 'NOT_IMPLEMENTED',
-    message: t('zh-CN', 'error.app.NOT_IMPLEMENTED'),
-    cause: { appCode: APP_ERROR_CODES.NOT_IMPLEMENTED },
-  });
+function storagePresign(now: () => Date): PresignPutFn {
+  return async ({ config, objectKey, contentType, contentLength, expiresInSeconds }) => {
+    const storage: ObjectStorage = new S3ObjectStorage(config, now);
+    return storage.presignPut({ objectKey, contentType, contentLength, expiresInSeconds });
+  };
 }
 
 @Injectable()
@@ -60,6 +67,8 @@ export class UploadsRouter {
     const env = deps.env ?? (() => process.env);
     const now = deps.now ?? (() => new Date());
     const newId = deps.newId ?? (() => randomUUID());
+    const presign = deps.presign ?? storagePresign(now);
+    // activeUserProcedure rejects banned callers, banned admins included.
     const procedure = t.activeUserProcedure.use(t.userRateLimit('uploadCreatePresignedPut'));
 
     return t.router({
@@ -79,10 +88,6 @@ export class UploadsRouter {
           if (!config) {
             throw notConfigured();
           }
-          if (!deps.presign) {
-            // Credentials may be present, but this cut does not talk to a bucket.
-            throw signingNotWired();
-          }
           const objectKey = buildUploadObjectKey({
             purpose: input.purpose,
             userId: ctx.user.sub,
@@ -90,16 +95,19 @@ export class UploadsRouter {
             now: now(),
             id: newId(),
           });
-          const signed = await deps.presign({
+          const signed = await presign({
             config,
             objectKey,
             contentType: input.contentType,
+            contentLength: input.size,
+            expiresInSeconds: PRESIGNED_PUT_EXPIRES_SECONDS,
           });
           return buildPresignedPutResult({
             uploadUrl: signed.uploadUrl,
             publicBaseUrl: config.publicBaseUrl,
             objectKey,
             contentType: input.contentType,
+            expiresAt: signed.expiresAt,
           });
         }),
     });
