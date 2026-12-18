@@ -146,16 +146,18 @@ Once `ANDROID_HOME` + JDK 17 + NDK are installed, run `pnpm --filter @cardhub/na
 
 The Android project directory (`src-tauri/gen/android/`) stays gitignored and is generated on demand in CI via `tauri android init --ci --skip-targets-install` (see `.github/workflows/release-native.yml`).
 
-| Tool / Component        | Verified version                                    | Notes                                                                     |
-| ----------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
-| Runner OS               | `ubuntu-latest` (GitHub Actions)                    | KVM enabled for API 34 x86_64 emulator                                    |
-| JDK                     | Eclipse Temurin 17.0.21.1 (`actions/setup-java@v5`) | `JAVA_HOME` set by action                                                 |
-| Android SDK Platform    | `platforms;android-34` (API 34)                     | Installed via `sdkmanager`                                                |
-| Android SDK Build-Tools | `build-tools;34.0.0`                                | Installed via `sdkmanager`                                                |
-| Android NDK             | `ndk;26.3.11579264` (r26d)                          | `NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264`                                |
-| Rust targets            | `aarch64-linux-android`, `x86_64-linux-android`     | `dtolnay/rust-toolchain@stable`                                           |
-| Tauri CLI               | `@tauri-apps/cli` 2.12.x                            | `tauri android build --debug --apk --split-per-abi`                       |
-| Emulator image          | API 34, `x86_64`, `default` (`pixel_6`)             | `reactivecircus/android-emulator-runner@v2`, local API on `10.0.2.2:4000` |
+| Tool / Component        | Verified version                                                                                    | Notes                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Runner OS               | `ubuntu-latest` (GitHub Actions)                                                                    | KVM enabled for API 34 x86_64 emulator                                                                       |
+| JDK                     | Eclipse Temurin 17.0.21.1 (`actions/setup-java@v5`)                                                 | `JAVA_HOME` set by action                                                                                    |
+| Android SDK Platform    | `platforms;android-34` (API 34)                                                                     | Installed via `sdkmanager`                                                                                   |
+| Android SDK Build-Tools | `build-tools;34.0.0`                                                                                | Installed via `sdkmanager`                                                                                   |
+| Android NDK             | `ndk;26.3.11579264` (r26d)                                                                          | `NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264`                                                                   |
+| Rust toolchain          | 1.100.1 (pinned)                                                                                    | dtolnay/rust-toolchain@1.100.1 and src-tauri/rust-toolchain.toml; the stable release used by run 50263488778 |
+| Rust targets            | `aarch64-linux-android`, `x86_64-linux-android`                                                     | `dtolnay/rust-toolchain@1.100.1`                                                                             |
+| Tauri versions          | Rust tauri 2.12.4, tauri-plugin-sql 2.6.0; npm @tauri-apps/api 2.12.4, @tauri-apps/plugin-sql 2.6.0 | Same minor versions, so the Tauri version-mismatch check passes without --ignore-version-mismatches          |
+| Tauri CLI               | `@tauri-apps/cli` 2.12.x                                                                            | `tauri android build --debug --apk --split-per-abi`                                                          |
+| Emulator image          | API 34, `x86_64`, `default` (`pixel_6`)                                                             | `reactivecircus/android-emulator-runner@v2`, local API on `10.0.2.2:4000`                                    |
 
 CI jobs in `.github/workflows/release-native.yml`:
 

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version tag (e.g. 0.1.0)'
+        description: 'Version tag (e.g. 0.1.0). Default 0.0.1 is a placeholder for debug builds: Android rejects 0.0.0. Release builds pass the release tag.'
         required: true
         default: '0.0.1'
 
@@ -22,7 +22,7 @@ jobs:
         with: { version: 10.18.2, run_install: false }
       - uses: actions/setup-node@v5
         with: { node-version: '22', cache: 'pnpm' }
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
 
       - name: Install Linux deps
         if: matrix.os == 'ubuntu-latest'
@@ -31,10 +31,12 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "${{ inputs.version }}"
+      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
       - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
       - run: pnpm exec turbo run build --filter=@cardhub/web...
-      - run: pnpm --filter @cardhub/native --fail-if-no-match exec tauri build --ignore-version-mismatches
+      - run: pnpm --filter @cardhub/native --fail-if-no-match exec tauri build
 
       - uses: actions/upload-artifact@v4
         with:
@@ -50,7 +52,7 @@ jobs:
         with: { version: 10.18.2, run_install: false }
       - uses: actions/setup-node@v5
         with: { node-version: '22', cache: 'pnpm' }
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
         with:
           targets: aarch64-linux-android,x86_64-linux-android
       - uses: actions/setup-java@v5
@@ -76,7 +78,9 @@ jobs:
           ls -ld "${SDK_ROOT}/platforms/android-34" "${SDK_ROOT}/build-tools/34.0.0" "${SDK_ROOT}/ndk/26.3.11579264"
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "${{ inputs.version }}"
+      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
       - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
       - run: pnpm exec turbo run build --filter=@cardhub/web...
 
@@ -101,7 +105,7 @@ jobs:
         run: >-
           pnpm --filter @cardhub/native --fail-if-no-match exec
           tauri android build --debug --apk --split-per-abi
-          --target aarch64 --target x86_64 --ci --ignore-version-mismatches
+          --target aarch64 --target x86_64 --ci
 
       - name: Collect APKs and record sizes (AC32-1)
         run: |
@@ -167,7 +171,7 @@ jobs:
         with: { version: 10.18.2, run_install: false }
       - uses: actions/setup-node@v5
         with: { node-version: '22', cache: 'pnpm' }
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
         with:
           targets: x86_64-linux-android
       - uses: actions/setup-java@v5
@@ -197,7 +201,9 @@ jobs:
           ls -l /dev/kvm
 
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/sync-tauri-version.mjs "${{ inputs.version }}"
+      - run: node scripts/sync-tauri-version.mjs "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
 
       - name: Build and seed local API for 10.0.2.2 smoke test
         run: |
@@ -211,7 +217,7 @@ jobs:
         run: |
           set -euo pipefail
           pnpm --filter @cardhub/native --fail-if-no-match exec tauri android init --ci --skip-targets-install
-          pnpm --filter @cardhub/native --fail-if-no-match exec tauri android build --debug --apk --split-per-abi --target x86_64 --ci --ignore-version-mismatches --config src-tauri/tauri.android-smoke.conf.json
+          pnpm --filter @cardhub/native --fail-if-no-match exec tauri android build --debug --apk --split-per-abi --target x86_64 --ci --config src-tauri/tauri.android-smoke.conf.json
           APK_ROOT="apps/cardhub/native/src-tauri/gen/android/app/build/outputs/apk"
           X86_64_APK="$(find "${APK_ROOT}" -type f -name '*x86_64*debug*.apk' | head -n 1)"
           test -n "${X86_64_APK}" -a -f "${X86_64_APK}"
