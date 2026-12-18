@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isProdEnvName } from '../../config/env-name';
 
 export const UPLOAD_OSS_ENV_KEYS = [
   'OSS_ENDPOINT',
@@ -37,24 +38,20 @@ const uploadsEnvSchema = z.object({
   OSS_PUBLIC_BASE_URL: nonEmpty,
 });
 
-/** In production both public-facing URLs must be https (CH-208). */
+/** When ENV_NAME=prod both public-facing URLs must be https (CH-208). */
 const productionUploadsEnvSchema = uploadsEnvSchema.extend({
   OSS_ENDPOINT: httpsUrl,
   OSS_PUBLIC_BASE_URL: httpsUrl,
 });
 
-function isProduction(env: EnvMap): boolean {
-  return env.ENV_NAME?.trim() === 'production';
-}
-
 /**
- * The https-only variables that fail in production, by name only. Empty when
+ * The https-only variables that fail when ENV_NAME=prod, by name only. Empty when
  * storage is fine or simply unset. Safe to log: names, never values.
  */
 export function uploadsProductionHttpsViolations(
   env: EnvMap,
 ): Array<'OSS_ENDPOINT' | 'OSS_PUBLIC_BASE_URL'> {
-  if (!isProduction(env)) return [];
+  if (!isProdEnvName(env.ENV_NAME)) return [];
   if (!uploadsEnvSchema.safeParse(env).success) return [];
   return (['OSS_ENDPOINT', 'OSS_PUBLIC_BASE_URL'] as const).filter(
     (key) => !httpsUrl.safeParse(env[key]).success,
@@ -63,12 +60,12 @@ export function uploadsProductionHttpsViolations(
 
 /**
  * All six placeholders must be non-empty. A missing or blank value means
- * uploads are not configured. With ENV_NAME=production, OSS_ENDPOINT and
+ * uploads are not configured. With ENV_NAME=prod, OSS_ENDPOINT and
  * OSS_PUBLIC_BASE_URL must start with https://, otherwise uploads are not
  * configured either. Callers must not put the key names in client errors.
  */
 export function readUploadsConfig(env: EnvMap): UploadsConfig | undefined {
-  const schema = isProduction(env) ? productionUploadsEnvSchema : uploadsEnvSchema;
+  const schema = isProdEnvName(env.ENV_NAME) ? productionUploadsEnvSchema : uploadsEnvSchema;
   const parsed = schema.safeParse(env);
   if (!parsed.success) return undefined;
   const value = parsed.data;

@@ -36,40 +36,40 @@ describe('readUploadsConfig', () => {
     OSS_PUBLIC_BASE_URL: 'https://cdn.example.com',
   };
 
-  it('production with http OSS_PUBLIC_BASE_URL or OSS_ENDPOINT is not configured', () => {
+  it('prod with http OSS_PUBLIC_BASE_URL or OSS_ENDPOINT is not configured', () => {
     expect(
       readUploadsConfig({
         ...httpsEnv,
-        ENV_NAME: 'production',
+        ENV_NAME: 'prod',
         OSS_PUBLIC_BASE_URL: 'http://cdn.example.com',
       }),
     ).toBeUndefined();
     expect(
       readUploadsConfig({
         ...httpsEnv,
-        ENV_NAME: 'production',
+        ENV_NAME: 'prod',
         OSS_ENDPOINT: 'http://oss-cn-hongkong.aliyuncs.com',
       }),
     ).toBeUndefined();
     expect(
       uploadsProductionHttpsViolations({
         ...httpsEnv,
-        ENV_NAME: 'production',
+        ENV_NAME: 'prod',
         OSS_PUBLIC_BASE_URL: 'http://cdn.example.com',
         OSS_ENDPOINT: 'http://oss-cn-hongkong.aliyuncs.com',
       }),
     ).toEqual(['OSS_ENDPOINT', 'OSS_PUBLIC_BASE_URL']);
   });
 
-  it('production with https on both URLs is configured', () => {
-    expect(readUploadsConfig({ ...httpsEnv, ENV_NAME: 'production' })).toMatchObject({
+  it('prod with https on both URLs is configured', () => {
+    expect(readUploadsConfig({ ...httpsEnv, ENV_NAME: 'prod' })).toMatchObject({
       endpoint: 'https://oss-cn-hongkong.aliyuncs.com',
       publicBaseUrl: 'https://cdn.example.com',
     });
-    expect(uploadsProductionHttpsViolations({ ...httpsEnv, ENV_NAME: 'production' })).toEqual([]);
+    expect(uploadsProductionHttpsViolations({ ...httpsEnv, ENV_NAME: 'prod' })).toEqual([]);
   });
 
-  it('non-production allows http URLs (MinIO)', () => {
+  it('non-prod ENV_NAME allows http URLs (MinIO)', () => {
     const httpEnv = {
       ...httpsEnv,
       OSS_ENDPOINT: 'http://127.0.0.1:9000',

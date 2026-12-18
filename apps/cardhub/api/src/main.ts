@@ -26,7 +26,7 @@ async function bootstrap(): Promise<void> {
   const uploadsHttpsViolations = uploadsProductionHttpsViolations(process.env);
   if (uploadsHttpsViolations.length > 0) {
     logger.warn(
-      'Uploads storage is not configured: with ENV_NAME=production these must start with https://: ' +
+      'Uploads storage is not configured: with ENV_NAME=prod these must start with https://: ' +
         uploadsHttpsViolations.join(', '),
     );
   }
