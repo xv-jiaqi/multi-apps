@@ -27,6 +27,11 @@ const OSS_KEYS = [
 
 type OssKey = (typeof OSS_KEYS)[number];
 
+// Locally without MinIO the suite is skipped. In CI it must run, so a missing
+// MINIO_ENDPOINT fails instead of silently skipping the MinIO checks.
+if (!MINIO_ENDPOINT && process.env.CI) {
+  throw new Error('MINIO_ENDPOINT is required in CI for the uploads MinIO e2e');
+}
 const describeMinio = MINIO_ENDPOINT ? describe : describe.skip;
 
 function client(app: INestApplication, token?: string) {
