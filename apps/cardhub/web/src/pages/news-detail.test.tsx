@@ -159,6 +159,29 @@ describe('/news/:slug (CH-214 §4)', () => {
     expect(screen.queryByRole('link', { name: /来源/ })).not.toBeInTheDocument();
   });
 
+  it('shows the draft preview edit link when the page loads directly, without admin copy registered', async () => {
+    // After the admin copy split, admin.* copy is registered only by admin
+    // routes. A direct load or refresh of the draft preview has never visited
+    // an admin page, so the link must get its copy from this page's own chunk.
+    vi.resetModules();
+    const { dictionaries } = await import('@repo/shared');
+    for (const locale of ['zh-CN', 'en-US'] as const) {
+      delete dictionaries[locale]['admin.action.edit'];
+    }
+    const { NewsDetailPage: FreshDetailPage } = await import('./news-detail');
+    state.data = article({ status: 'DRAFT', publishedAt: null, sourceUrl: null });
+    const router = createMemoryRouter([{ path: '/news/:slug', element: <FreshDetailPage /> }], {
+      initialEntries: ['/news/spring-cup'],
+    });
+    render(<RouterProvider router={router} />);
+    const bar = screen.getByRole('status');
+    expect(within(bar).getByRole('link', { name: '编辑' })).toHaveAttribute(
+      'href',
+      '/admin/news/spring-cup/edit',
+    );
+    expect(document.body.textContent).not.toContain('admin.action.edit');
+  });
+
   it('shows the 404 copy as the h1 with a way back and no retry', () => {
     state.errorCode = 'NOT_FOUND';
     renderDetail();
