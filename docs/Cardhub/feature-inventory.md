@@ -434,7 +434,7 @@ erDiagram
 需要知道的建模约定：
 
 - `User.role` 是自由字符串（`user` / `admin`），新增角色不需要迁移。
-- `User.emailVerifiedAt` 可空，为验证邮件预留（CH-310）；本期接口不读不写。CH-310 新增 `email_tokens`（模型 `EmailToken`，迁移 `20261218120000_add_email_tokens`，只新增）：`purpose` 枚举 `VERIFY_EMAIL | RESET_PASSWORD`、`tokenHash` 唯一、`expiresAt`、`usedAt`，`userId` 级联删除。`users.me` 新增返回 `emailVerifiedAt`（ISO 字符串或 null），`auth.me` 不变。`password_reset_tokens`（模型 `PasswordResetToken`）只存 `tokenHash`，`userId` 级联删除，索引 `(userId, createdAt)`，`tokenHash` 唯一。迁移 `20261118120000_add_password_reset_tokens_and_email_verified_at` 只加可空列和新表。
+- `User.emailVerifiedAt` 可空，为验证邮件预留（CH-310）；本期接口不读不写。CH-310 新增 `email_tokens`（模型 `EmailToken`，迁移 `20261218120000_add_email_tokens`，只新增）：`purpose` 枚举 `VERIFY_EMAIL | RESET_PASSWORD`、`tokenHash` 唯一、`expiresAt`、`usedAt`，`userId` 级联删除。复审第二轮追加 `seq`（`BIGSERIAL`，唯一，迁移 `20261218140000_add_email_token_seq`，只新增）：按插入顺序递增，发信成功后只作废 `seq` 更小的同用户同用途令牌，同一毫秒内后创建的令牌不会被更早发出的邮件作废。`users.me` 新增返回 `emailVerifiedAt`（ISO 字符串或 null），`auth.me` 不变。`password_reset_tokens`（模型 `PasswordResetToken`）只存 `tokenHash`，`userId` 级联删除，索引 `(userId, createdAt)`，`tokenHash` 唯一。迁移 `20261118120000_add_password_reset_tokens_and_email_verified_at` 只加可空列和新表。
 - `Listing.cardSlug` 是**软指针**，不是外键：目录重建或改名时不会连带删除用户发布的意向。
 - `Listing.contact` 在数据库里是非空字符串；`listings.list` / `listings.byCard` / `listings.mine` 对未登录或被封禁的调用方返回 `contact: null` 与 `note: null`，不把原文下发（CH-250、CH-252；备注里常有微信号，所以一并收口）。
 - `Comment` 通过可空的 `cardId` / `seriesId` 指向卡牌或系列；数据库 CHECK 约束保证两者恰好有一个非空。

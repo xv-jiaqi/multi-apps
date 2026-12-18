@@ -4,10 +4,31 @@
  * URL into `request.url` and navigation / fetch / xhr breadcrumbs, so the token
  * value is replaced before anything leaves the browser.
  */
-const TOKEN_PARAM = /(^|[?&#;])(token=)[^&#\s"']*/gi;
+const PARAM_SEPARATOR = /([?&#;])/;
+
+/** Decodes %xx and + in a parameter name. A malformed % sequence is left as written. */
+function decodeParamName(name: string): string {
+  try {
+    return decodeURIComponent(name.replace(/\+/g, '%20'));
+  } catch {
+    return name;
+  }
+}
+
+function redactParam(param: string): string {
+  const eq = param.indexOf('=');
+  if (eq < 0) return param;
+  const name = decodeParamName(param.slice(0, eq)).trim().toLowerCase();
+  if (name !== 'token') return param;
+  return param.slice(0, eq + 1) + '[Redacted]';
+}
 
 export function redactUrlTokens(value: string): string {
-  return value.replace(TOKEN_PARAM, '$1$2[Redacted]');
+  // Odd parts are the separators kept by the split.
+  return value
+    .split(PARAM_SEPARATOR)
+    .map((part, index) => (index % 2 === 1 ? part : redactParam(part)))
+    .join('');
 }
 
 function redactDeep(value: unknown, depth: number, seen: WeakSet<object>): unknown {

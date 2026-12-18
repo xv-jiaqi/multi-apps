@@ -19,6 +19,35 @@ describe('Sentry URL token redaction', () => {
     expect(redactUrlTokens('/cards?tokenish=1')).toBe('/cards?tokenish=1');
   });
 
+  it('decodes encoded parameter names in the query and the hash before matching', () => {
+    expect(redactUrlTokens('/reset-password?%74oken=' + RESET_TOKEN)).toBe(
+      '/reset-password?%74oken=[Redacted]',
+    );
+    expect(redactUrlTokens('/verify-email?a=1&%74%6F%6B%65%6E=' + VERIFY_TOKEN)).toBe(
+      '/verify-email?a=1&%74%6F%6B%65%6E=[Redacted]',
+    );
+    expect(redactUrlTokens('/reset-password#%74oken=' + RESET_TOKEN)).toBe(
+      '/reset-password#%74oken=[Redacted]',
+    );
+    expect(redactUrlTokens('/reset-password#/x?tok%65n=' + RESET_TOKEN + '&b=2')).toBe(
+      '/reset-password#/x?tok%65n=[Redacted]&b=2',
+    );
+    expect(redactUrlTokens('/reset-password?TOKEN=' + RESET_TOKEN)).toBe(
+      '/reset-password?TOKEN=[Redacted]',
+    );
+    expect(redactUrlTokens('/cards?%74okenish=1')).toBe('/cards?%74okenish=1');
+  });
+
+  it('does not throw on a malformed % encoding and still redacts other token params', () => {
+    expect(() => redactUrlTokens('/reset-password?%E0%A4%A=1&%zz=2')).not.toThrow();
+    expect(redactUrlTokens('/reset-password?%E0%A4%A=1&token=' + RESET_TOKEN)).toBe(
+      '/reset-password?%E0%A4%A=1&token=[Redacted]',
+    );
+    expect(redactUrlTokens('/verify-email?%&%74oken=' + VERIFY_TOKEN)).toBe(
+      '/verify-email?%&%74oken=[Redacted]',
+    );
+  });
+
   it('redacts navigation, fetch and xhr breadcrumbs only', () => {
     const nav = redactSentryBreadcrumb({
       category: 'navigation',

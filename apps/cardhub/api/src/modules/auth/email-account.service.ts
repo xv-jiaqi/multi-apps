@@ -131,23 +131,19 @@ export class EmailAccountService {
   private async retireOlder(userId: string, purpose: EmailTokenPurpose, keepId: string) {
     const keep = await this.prisma.emailToken.findUnique({
       where: { id: keepId },
-      select: { createdAt: true },
+      select: { seq: true },
     });
     if (!keep) return;
-    // Older means created earlier, or in the same millisecond (createdAt is
-    // TIMESTAMP(3)) with a smaller id. The order is total, so of two tokens
-    // created in the same millisecond exactly one can retire the other, and a
-    // slower send never retires a token created after it.
+    // Older means a smaller seq: seq comes from a database sequence and follows
+    // insertion order even when createdAt ties within one millisecond. A token
+    // created later is therefore never retired by an earlier send's outcome.
     await this.prisma.emailToken.updateMany({
       where: {
         userId,
         purpose,
         usedAt: null,
         id: { not: keepId },
-        OR: [
-          { createdAt: { lt: keep.createdAt } },
-          { createdAt: keep.createdAt, id: { lt: keepId } },
-        ],
+        seq: { lt: keep.seq },
       },
       data: { usedAt: new Date() },
     });

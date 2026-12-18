@@ -9,7 +9,7 @@ import { PageMeta } from '../components/page-meta';
 import { ErrorBox, dataErrorRetryClassName } from '../components/error-box';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
-import { readTrpcErrorField, useNoReferrer } from '../lib/email-links';
+import { readTrpcErrorField } from '../lib/email-links';
 
 type VerifyView =
   | { kind: 'checking' }
@@ -44,7 +44,6 @@ export const VerifyEmailPage = observer(function VerifyEmailPage() {
   const token = params.get('token');
   const verifiedFlag = params.get('verified') === '1';
   const tokenRef = useRef(token);
-  useNoReferrer();
 
   const [view, setView] = useState<VerifyView>(() => {
     if (token) return { kind: 'checking' };

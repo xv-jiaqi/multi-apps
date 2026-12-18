@@ -156,7 +156,11 @@ describe('CH-310 email verification and password reset (real tRPC client over HT
     const rows = await prisma.emailToken.findMany({ where: { userId: registered.user.id } });
     expect(rows).toHaveLength(1);
     expect(rows[0]?.tokenHash).toBe(hashEmailToken(first));
-    expect(JSON.stringify(rows)).not.toContain(first);
+    expect(
+      JSON.stringify(rows, (_key, value: unknown) =>
+        typeof value === 'bigint' ? value.toString() : value,
+      ),
+    ).not.toContain(first);
     const ttl = (rows[0]?.expiresAt.getTime() ?? 0) - (rows[0]?.createdAt.getTime() ?? 0);
     expect(ttl).toBeGreaterThan(15 * 60_000 - 5_000);
     expect(ttl).toBeLessThanOrEqual(15 * 60_000);
@@ -1021,69 +1025,117 @@ describe('CH-310 AC310-9: older tokens are retired only after the mail is sent',
     ).resolves.toEqual({ ok: true });
   });
 
-  it('review #1: two reset tokens created in the same millisecond leave exactly one usable link', async () => {
+  it('round 2 #2: in the same millisecond, an earlier reset send that succeeds later never invalidates the newer token (40 rounds)', async () => {
     const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
-    const identity = nextIdentity('ac9tie');
-    const registered = await client().auth.register.mutate(identity);
-    const uid = registered.user.id;
-    await clearEmailLimit(identity.email);
-    let releaseFirst: () => void = () => undefined;
-    let releaseSecond: () => void = () => undefined;
-    const first = new Promise<void>((resolve) => {
-      releaseFirst = resolve;
-    });
-    const second = new Promise<void>((resolve) => {
-      releaseSecond = resolve;
-    });
-    const spy = jest
-      .spyOn(LogMailTransport.prototype, 'send')
-      .mockImplementationOnce(() => first)
-      .mockImplementationOnce(() => second);
-    try {
-      await accounts.requestPasswordReset({
-        email: identity.email,
-        ip: nextIp(),
-        acceptLanguage: undefined,
-        deps: { newToken: () => 'tie-reset-token-1-' + identity.email },
-      });
+    const failures: number[] = [];
+    for (let round = 0; round < 40; round += 1) {
+      const identity = nextIdentity('tie' + String(round));
+      const registered = await client().auth.register.mutate(identity);
+      const uid = registered.user.id;
       await clearEmailLimit(identity.email);
-      await accounts.requestPasswordReset({
-        email: identity.email,
-        ip: nextIp(),
-        acceptLanguage: undefined,
-        deps: { newToken: () => 'tie-reset-token-2-' + identity.email },
+      const earlier = 'tie-earlier-' + identity.email;
+      const newer = 'tie-newer-' + identity.email;
+      let releaseFirst: () => void = () => undefined;
+      let releaseSecond: () => void = () => undefined;
+      const first = new Promise<void>((resolve) => {
+        releaseFirst = resolve;
       });
-      const same = new Date();
-      await prisma.emailToken.updateMany({
-        where: {
-          userId: uid,
-          tokenHash: {
-            in: [
-              hashEmailToken('tie-reset-token-1-' + identity.email),
-              hashEmailToken('tie-reset-token-2-' + identity.email),
-            ],
+      const second = new Promise<void>((resolve) => {
+        releaseSecond = resolve;
+      });
+      const spy = jest
+        .spyOn(LogMailTransport.prototype, 'send')
+        .mockImplementationOnce(() => first)
+        .mockImplementationOnce(() => second);
+      try {
+        await accounts.requestPasswordReset({
+          email: identity.email,
+          ip: nextIp(),
+          acceptLanguage: undefined,
+          deps: { newToken: () => earlier },
+        });
+        await clearEmailLimit(identity.email);
+        await accounts.requestPasswordReset({
+          email: identity.email,
+          ip: nextIp(),
+          acceptLanguage: undefined,
+          deps: { newToken: () => newer },
+        });
+        // Force the createdAt tie the millisecond clock allows.
+        await prisma.emailToken.updateMany({
+          where: {
+            userId: uid,
+            tokenHash: { in: [hashEmailToken(earlier), hashEmailToken(newer)] },
           },
-        },
-        data: { createdAt: same },
-      });
-      // The later request finishes first, then the earlier one.
-      releaseSecond();
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      releaseFirst();
-      await new Promise((resolve) => setTimeout(resolve, 300));
+          data: { createdAt: new Date() },
+        });
+        // The later request finishes first, then the earlier one.
+        releaseSecond();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+        releaseFirst();
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      } finally {
+        spy.mockRestore();
+      }
+      const rows = await tokens(uid, 'RESET_PASSWORD');
+      const newerRow = rows.find((row) => row.tokenHash === hashEmailToken(newer));
+      const earlierRow = rows.find((row) => row.tokenHash === hashEmailToken(earlier));
+      if (!newerRow || newerRow.usedAt !== null || !earlierRow || earlierRow.usedAt === null) {
+        failures.push(round);
+      }
+    }
+    expect(failures).toEqual([]);
+  }, 120_000);
+
+  function failBookkeepingWrites(times: number) {
+    const original = prisma.emailToken.updateMany.bind(prisma.emailToken);
+    let left = times;
+    return jest.spyOn(prisma.emailToken, 'updateMany').mockImplementation(((
+      args: Parameters<typeof original>[0],
+    ) => {
+      // Bookkeeping retires tokens by setting usedAt; fail only those writes.
+      if (left > 0 && args?.data && 'usedAt' in args.data && args.data.usedAt !== null) {
+        left -= 1;
+        return Promise.reject(new Error('db write failed'));
+      }
+      return original(args);
+    }) as typeof original);
+  }
+
+  it('round 2 #3: bookkeeping retry succeeds after the first write fails', async () => {
+    const identity = nextIdentity('retry1');
+    const registered = await client().auth.register.mutate(identity);
+    const oldToken = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    await clearEmailLimit(identity.email);
+    const spy = failBookkeepingWrites(1);
+    try {
+      await expect(
+        client({ token: registered.token }).auth.requestEmailVerification.mutate(),
+      ).resolves.toEqual({ ok: true });
     } finally {
       spy.mockRestore();
     }
-    const rows = await tokens(uid, 'RESET_PASSWORD');
-    const live = rows.filter(
-      (row) =>
-        row.usedAt === null &&
-        [
-          hashEmailToken('tie-reset-token-1-' + identity.email),
-          hashEmailToken('tie-reset-token-2-' + identity.email),
-        ].includes(row.tokenHash),
-    );
-    expect(live).toHaveLength(1);
+    const rows = await tokens(registered.user.id, 'VERIFY_EMAIL');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]?.tokenHash).toBe(hashEmailToken(oldToken));
+    expect(rows[0]?.usedAt).not.toBeNull();
+    expect(rows[1]?.usedAt).toBeNull();
+  });
+
+  it('round 2 #3: when both bookkeeping writes fail the error reaches the caller', async () => {
+    const identity = nextIdentity('retry2');
+    const registered = await client().auth.register.mutate(identity);
+    await clearEmailLimit(identity.email);
+    const spy = failBookkeepingWrites(2);
+    let failure: { httpStatus: unknown; appCode: unknown; code: unknown };
+    try {
+      failure = await failureOf(
+        client({ token: registered.token }).auth.requestEmailVerification.mutate(),
+      );
+    } finally {
+      spy.mockRestore();
+    }
+    expect(failure.httpStatus).toBe(500);
   });
 
   it('review #3: registration auto-send retires the new token when it fails and older ones when it succeeds', async () => {

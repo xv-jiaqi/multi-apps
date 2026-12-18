@@ -8,7 +8,7 @@ import { Breadcrumbs } from '../components/breadcrumbs';
 import { PageMeta } from '../components/page-meta';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
-import { readTrpcErrorField, useNoReferrer } from '../lib/email-links';
+import { readTrpcErrorField } from '../lib/email-links';
 import { PasswordField } from './me-password';
 
 type Notice = { id: number; text: string };
@@ -22,7 +22,6 @@ export const ResetPasswordPage = observer(function ResetPasswordPage() {
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [params] = useSearchParams();
   const token = params.get('token')?.trim() ?? '';
-  useNoReferrer();
 
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
