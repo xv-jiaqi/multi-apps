@@ -91,11 +91,16 @@ function readVersionsFromText(text, file) {
 test('Cargo.toml dependency versions are not touched', () => {
   withCopy((dir) => {
     const file = path.join(dir, 'apps/cardhub/native/src-tauri/Cargo.toml');
-    const depsBefore = readFileSync(file, 'utf8').split('\n').filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l));
+    const depsBefore = readFileSync(file, 'utf8')
+      .split('\n')
+      .filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l));
     assert.equal(depsBefore.length, 3);
     run(dir, 'v9.9.9');
     const toml = readFileSync(file, 'utf8');
-    assert.deepEqual(toml.split('\n').filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l)), depsBefore);
+    assert.deepEqual(
+      toml.split('\n').filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l)),
+      depsBefore,
+    );
     assert.match(toml, /rust-version = "1.77"/);
   });
 });
