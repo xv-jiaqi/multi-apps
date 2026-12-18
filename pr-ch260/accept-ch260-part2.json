@@ -1,0 +1,562 @@
+{
+ "260-3_1440_zh": {
+  "pickerCount": 1,
+  "afterPickFocus": "INPUT#_r_5_-input ",
+  "afterPickValue": "CH-250 卡",
+  "reopen": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "reopenActive": null,
+  "down1": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "down2": [
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ]
+ },
+ "259-22_1440_zh": {
+  "retryVisible": 1,
+  "afterRetryFocus": "BUTTON# 更换",
+  "changeVisible": 1,
+  "retryGone": true,
+  "afterChangeFocus": "INPUT#trade-card ",
+  "afterChangeValue": ""
+ },
+ "260-3_1440_en": {
+  "pickerCount": 1,
+  "afterPickFocus": "INPUT#_r_4_-input ",
+  "afterPickValue": "CH-250 卡",
+  "reopen": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "reopenActive": null,
+  "down1": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "down2": [
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ]
+ },
+ "259-22_1440_en": {
+  "retryVisible": 1,
+  "afterRetryFocus": "BUTTON# Change",
+  "changeVisible": 1,
+  "retryGone": true,
+  "afterChangeFocus": "INPUT#trade-card ",
+  "afterChangeValue": ""
+ },
+ "260-3_375_zh": {
+  "pickerCount": 1,
+  "afterPickFocus": "INPUT#_r_4_-input ",
+  "afterPickValue": "CH-250 卡",
+  "reopen": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "reopenActive": null,
+  "down1": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "down2": [
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ]
+ },
+ "259-22_375_zh": {
+  "retryVisible": 1,
+  "afterRetryFocus": "BUTTON# 更换",
+  "changeVisible": 1,
+  "retryGone": true,
+  "afterChangeFocus": "INPUT#trade-card ",
+  "afterChangeValue": ""
+ },
+ "260-3_375_en": {
+  "pickerCount": 1,
+  "afterPickFocus": "INPUT#_r_4_-input ",
+  "afterPickValue": "CH-250 卡",
+  "reopen": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "reopenActive": null,
+  "down1": [
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ],
+  "down2": [
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    "true"
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "true",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ],
+   [
+    "CH-250 卡CH-250 系列",
+    "false",
+    null
+   ]
+  ]
+ },
+ "259-22_375_en": {
+  "retryVisible": 1,
+  "afterRetryFocus": "BUTTON# Change",
+  "changeVisible": 1,
+  "retryGone": true,
+  "afterChangeFocus": "INPUT#trade-card ",
+  "afterChangeValue": ""
+ }
+}

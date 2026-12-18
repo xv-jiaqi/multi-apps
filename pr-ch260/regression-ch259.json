@@ -1,0 +1,444 @@
+{
+ "1440_zh": {
+  "34_initial_status": [
+   ""
+  ],
+  "05_kbd_pick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "更换",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "05_pass": true,
+  "34_after_kbd": [
+   "已选择 CH-250 卡"
+  ],
+  "08_after_change": {
+   "tag": "INPUT",
+   "id": "trade-card",
+   "text": "",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+  },
+  "34_after_change_status": [
+   ""
+  ],
+  "08_repick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "更换",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "34_after_repick": [
+   "已选择 CH-250 卡"
+  ],
+  "34_lang_switch": {
+   "lang": "en-US",
+   "status": [
+    ""
+   ]
+  },
+  "06_07_pointer": {
+   "after": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "shadow": "none"
+   },
+   "afterKey": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "pass": true
+  },
+  "34_after_pointer": [
+   "已选择 CH-250 卡"
+  ],
+  "09_prefill": {
+   "active": {
+    "tag": "BODY",
+    "id": "",
+    "text": "跳到主内容CCardhub首页分类系列发",
+    "fv": false,
+    "shadow": "none"
+   },
+   "changeVisible": 1
+  },
+  "10_scroll": {
+   "text": "更换",
+   "top": 96,
+   "headerBottom": 65,
+   "hitSelf": true,
+   "pass": true
+  },
+  "32_radio": {
+   "count": 5,
+   "names": [
+    "想出（卖）",
+    "想求（买）",
+    "跟随系统",
+    "浅色",
+    "深色"
+   ],
+   "checked": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "group": "意向类型",
+   "tab_active": "radio:SELL",
+   "label_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "after_arrow": "BUY checked=true",
+   "label_heights": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "radio_top_before": 30,
+   "obscured": {
+    "top": 290,
+    "headerBottom": 65
+   },
+   "axe": []
+  }
+ },
+ "1440_en": {
+  "34_initial_status": [
+   ""
+  ],
+  "05_kbd_pick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "Change",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "05_pass": true,
+  "34_after_kbd": [
+   "Selected CH-250 卡"
+  ],
+  "08_after_change": {
+   "tag": "INPUT",
+   "id": "trade-card",
+   "text": "",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+  },
+  "34_after_change_status": [
+   ""
+  ],
+  "08_repick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "Change",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "34_after_repick": [
+   "Selected CH-250 卡"
+  ],
+  "34_lang_switch": {
+   "lang": "zh-CN",
+   "status": [
+    ""
+   ]
+  },
+  "06_07_pointer": {
+   "after": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "shadow": "none"
+   },
+   "afterKey": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "pass": true
+  },
+  "34_after_pointer": [
+   "Selected CH-250 卡"
+  ],
+  "09_prefill": {
+   "active": {
+    "tag": "BODY",
+    "id": "",
+    "text": "Skip to main content",
+    "fv": false,
+    "shadow": "none"
+   },
+   "changeVisible": 1
+  },
+  "10_scroll": {
+   "text": "Change",
+   "top": 96,
+   "headerBottom": 65,
+   "hitSelf": true,
+   "pass": true
+  },
+  "32_radio": {
+   "count": 5,
+   "names": [
+    "Selling",
+    "Buying",
+    "System",
+    "Light",
+    "Dark"
+   ],
+   "checked": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "group": "Listing type",
+   "tab_active": "radio:SELL",
+   "label_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "after_arrow": "BUY checked=true",
+   "label_heights": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "radio_top_before": 30,
+   "obscured": {
+    "top": 306,
+    "headerBottom": 65
+   },
+   "axe": []
+  }
+ },
+ "375_zh": {
+  "34_initial_status": [
+   ""
+  ],
+  "05_kbd_pick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "更换",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "05_pass": true,
+  "34_after_kbd": [
+   "已选择 CH-250 卡"
+  ],
+  "08_after_change": {
+   "tag": "INPUT",
+   "id": "trade-card",
+   "text": "",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+  },
+  "34_after_change_status": [
+   ""
+  ],
+  "08_repick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "更换",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "34_after_repick": [
+   "已选择 CH-250 卡"
+  ],
+  "34_lang_switch": "no header lang button at this width",
+  "06_07_pointer": {
+   "after": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": false,
+    "shadow": "none"
+   },
+   "afterKey": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "更换",
+    "fv": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "pass": true
+  },
+  "34_after_pointer": [
+   "已选择 CH-250 卡"
+  ],
+  "09_prefill": {
+   "active": {
+    "tag": "BODY",
+    "id": "",
+    "text": "跳到主内容CCardhub首页分类系列发",
+    "fv": false,
+    "shadow": "none"
+   },
+   "changeVisible": 1
+  },
+  "10_scroll": {
+   "text": "更换",
+   "top": 96,
+   "headerBottom": 65,
+   "hitSelf": true,
+   "pass": true
+  },
+  "32_radio": {
+   "count": 5,
+   "names": [
+    "想出（卖）",
+    "想求（买）",
+    "跟随系统",
+    "浅色",
+    "深色"
+   ],
+   "checked": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "group": "意向类型",
+   "tab_active": "radio:SELL",
+   "label_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "after_arrow": "BUY checked=true",
+   "label_heights": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "radio_top_before": 30,
+   "obscured": {
+    "top": 306,
+    "headerBottom": 65
+   },
+   "axe": []
+  }
+ },
+ "375_en": {
+  "34_initial_status": [
+   ""
+  ],
+  "05_kbd_pick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "Change",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "05_pass": true,
+  "34_after_kbd": [
+   "Selected CH-250 卡"
+  ],
+  "08_after_change": {
+   "tag": "INPUT",
+   "id": "trade-card",
+   "text": "",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px"
+  },
+  "34_after_change_status": [
+   ""
+  ],
+  "08_repick": {
+   "tag": "BUTTON",
+   "id": "",
+   "text": "Change",
+   "fv": true,
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "34_after_repick": [
+   "Selected CH-250 卡"
+  ],
+  "34_lang_switch": "no header lang button at this width",
+  "06_07_pointer": {
+   "after": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": false,
+    "shadow": "none"
+   },
+   "afterKey": {
+    "tag": "BUTTON",
+    "id": "",
+    "text": "Change",
+    "fv": true,
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+   },
+   "pass": true
+  },
+  "34_after_pointer": [
+   "Selected CH-250 卡"
+  ],
+  "09_prefill": {
+   "active": {
+    "tag": "BODY",
+    "id": "",
+    "text": "Skip to main content",
+    "fv": false,
+    "shadow": "none"
+   },
+   "changeVisible": 1
+  },
+  "10_scroll": {
+   "text": "Change",
+   "top": 96,
+   "headerBottom": 65,
+   "hitSelf": true,
+   "pass": true
+  },
+  "32_radio": {
+   "count": 5,
+   "names": [
+    "Selling",
+    "Buying",
+    "System",
+    "Light",
+    "Dark"
+   ],
+   "checked": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "group": "Listing type",
+   "tab_active": "radio:SELL",
+   "label_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "after_arrow": "BUY checked=true",
+   "label_heights": [
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "radio_top_before": 30,
+   "obscured": {
+    "top": 338,
+    "headerBottom": 65
+   },
+   "axe": []
+  }
+ }
+}
