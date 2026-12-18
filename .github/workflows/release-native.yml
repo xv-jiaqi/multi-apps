@@ -228,22 +228,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: |
-            set -euo pipefail
-            mkdir -p android-smoke-artifacts
-            NODE_ENV=development node apps/cardhub/api/dist/main.js > android-smoke-artifacts/api.log 2>&1 &
-            API_PID=$!
-            trap 'kill "$API_PID" 2>/dev/null || true' EXIT
-            for i in $(seq 1 30); do
-              if curl -sf http://127.0.0.1:4000/health >/dev/null; then
-                echo "Local API ready on :4000"
-                break
-              fi
-              sleep 1
-            done
-            curl -sf http://127.0.0.1:4000/health
-            node scripts/android-emulator-smoke.mjs apk-smoke/cardhub-x86_64-smoke-debug.apk android-smoke-artifacts
-
+          script: node scripts/android-emulator-smoke.mjs apk-smoke/cardhub-x86_64-smoke-debug.apk android-smoke-artifacts --start-api
       - uses: actions/upload-artifact@v4
         if: always()
         with:

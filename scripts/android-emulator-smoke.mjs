@@ -6,10 +6,10 @@
  * renders seeded series within 30 s, opens a series page and verifies cards
  * load, captures two emulator screenshots, and asserts logcat has no FATAL.
  *
- *   node scripts/android-emulator-smoke.mjs <apk-path> <out-dir>
+ *   node scripts/android-emulator-smoke.mjs <apk-path> <out-dir> [--start-api]
  */
-import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { createWriteStream, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,6 +64,35 @@ function sleep(ms) {
 function captureScreenshot(filePath) {
   const png = adbRaw(['exec-out', 'screencap', '-p']);
   writeFileSync(filePath, png);
+}
+
+async function startLocalApi(outDir) {
+  const logStream = createWriteStream(path.join(outDir, 'api.log'));
+  const child = spawn(process.execPath, ['apps/cardhub/api/dist/main.js'], {
+    env: { ...process.env, NODE_ENV: 'development' },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  child.stdout.pipe(logStream);
+  child.stderr.pipe(logStream);
+
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    if (child.exitCode !== null) {
+      throw new Error(`Local API exited early with code ${child.exitCode}`);
+    }
+    try {
+      const res = await fetch('http://127.0.0.1:4000/health');
+      if (res.ok) {
+        console.info('Local API ready on http://127.0.0.1:4000/health');
+        return child;
+      }
+    } catch {
+      // Wait for Nest to finish listening.
+    }
+    await sleep(500);
+  }
+  child.kill('SIGTERM');
+  throw new Error('Timed out waiting for local API /health on :4000');
 }
 
 async function connectCdp(wsUrl) {
@@ -152,17 +181,27 @@ async function waitForPageTarget(deadlineMs) {
 }
 
 async function main() {
-  const [apkPath, outDir] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const startApi = args.includes('--start-api');
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const [apkPath, outDir] = positional;
   if (!apkPath || !outDir) {
-    console.error('Usage: node scripts/android-emulator-smoke.mjs <apk-path> <out-dir>');
+    console.error(
+      'Usage: node scripts/android-emulator-smoke.mjs <apk-path> <out-dir> [--start-api]',
+    );
     process.exit(1);
   }
 
   mkdirSync(outDir, { recursive: true });
   let cdp = null;
   let forwarded = false;
+  let apiChild = null;
 
   try {
+    if (startApi) {
+      apiChild = await startLocalApi(outDir);
+    }
+
     adb(['wait-for-device']);
     adb(['logcat', '-c']);
     console.info('Installing APK:', apkPath);
@@ -308,6 +347,9 @@ async function main() {
       } catch {
         // Ignore remove error.
       }
+    }
+    if (apiChild && apiChild.exitCode === null) {
+      apiChild.kill('SIGTERM');
     }
   }
 }
