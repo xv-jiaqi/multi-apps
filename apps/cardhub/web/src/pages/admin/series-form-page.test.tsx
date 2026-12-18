@@ -29,6 +29,11 @@ const { invalidateAdminSeriesList, invalidateSeriesList, invalidateSeriesBySlug 
 vi.mock('../../lib/trpc', () => ({
   clearActiveQueryClient: vi.fn(),
   trpc: {
+    uploads: {
+      createPresignedPut: {
+        useMutation: () => ({ mutateAsync: vi.fn(() => new Promise(() => undefined)) }),
+      },
+    },
     admin: {
       series: {
         list: {

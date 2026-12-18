@@ -58,6 +58,11 @@ const cardState = {
 vi.mock('../../lib/trpc', () => ({
   clearActiveQueryClient: vi.fn(),
   trpc: {
+    uploads: {
+      createPresignedPut: {
+        useMutation: () => ({ mutateAsync: vi.fn(() => new Promise(() => undefined)) }),
+      },
+    },
     admin: {
       series: {
         list: {
@@ -723,7 +728,12 @@ describe('card form parallels', () => {
     await user.type(screen.getByRole('textbox', { name: '平行名称' }), '金箔');
     await user.click(screen.getByRole('combobox', { name: '所属系列' }));
     await user.click(screen.getByRole('option', { name: '泰坦熔炉' }));
-    expect(screen.getByRole('status')).toHaveTextContent('已清空基础卡：系列已更改');
+    expect(
+      screen
+        .getAllByRole('status')
+        .filter((node) => !node.hasAttribute('data-upload-status'))
+        .map((node) => node.textContent),
+    ).toContain('已清空基础卡：系列已更改');
     expect(screen.queryByRole('textbox', { name: '平行名称' })).not.toBeInTheDocument();
   });
 });

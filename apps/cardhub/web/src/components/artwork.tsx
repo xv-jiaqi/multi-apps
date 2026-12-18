@@ -148,6 +148,8 @@ type ArtworkProps = {
   name: string;
   fit?: ArtFit;
   decorative?: boolean;
+  /** Announce the image with `name` as given, without artwork.cardAlt / seriesAlt. */
+  exactAlt?: boolean;
   priority?: boolean;
   placeholderInitial?: 'none' | 'center' | 'bottom-left';
   onError?: () => void;
@@ -196,6 +198,7 @@ export function Artwork({
   name,
   fit = 'cover',
   decorative,
+  exactAlt = false,
   priority,
   placeholderInitial = 'none',
   onError,
@@ -204,9 +207,11 @@ export function Artwork({
   const { locale } = useStores();
   const alt = decorative
     ? ''
-    : kind === 'card'
-      ? t(locale.locale, 'artwork.cardAlt', { name })
-      : t(locale.locale, 'artwork.seriesAlt', { title: name });
+    : exactAlt
+      ? name
+      : kind === 'card'
+        ? t(locale.locale, 'artwork.cardAlt', { name })
+        : t(locale.locale, 'artwork.seriesAlt', { title: name });
   const { mode, imgProps } = useArtImage({ src, alt, fit, priority, onError });
 
   return (

@@ -39,7 +39,16 @@ import { BannedNotice } from '../components/banned-notice';
 import { useStores } from '../stores/root-store';
 import { trpc } from '../lib/trpc';
 import { CardPicker, type CardPickerItem } from '../components/card-picker';
-import { CardThumb, isHttpsImageUrl } from '../components/card-thumb';
+import { CardThumb } from '../components/card-thumb';
+import {
+  ImageUploadField,
+  appendListingImageUrl,
+  listingImageLines,
+  removeListingImageUrl,
+  replaceListingImageUrl,
+  type ImageUploadHandle,
+} from '../components/image-upload-field';
+import { LISTING_IMAGE_MAX_COUNT } from '@repo/shared';
 import { RarityBadge } from '../components/rarity-badge';
 
 type FieldErrors = Partial<
@@ -49,40 +58,6 @@ type FieldErrors = Partial<
 function isKnownRarity(rarity: string | null): rarity is 'common' | 'rare' | 'epic' | 'legendary' {
   return rarity === 'common' || rarity === 'rare' || rarity === 'epic' || rarity === 'legendary';
 }
-function PublishImagePreview({ url, fallback }: { url: string; fallback: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!isHttpsImageUrl(url) || failed) {
-    const className =
-      'flex size-full items-center justify-center px-2 text-xs text-link hover:underline';
-    if (failed && isHttpsImageUrl(url)) {
-      return (
-        <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
-          {fallback}
-        </a>
-      );
-    }
-    return (
-      <span className="flex size-full items-center justify-center px-2 text-xs text-link">
-        {fallback}
-      </span>
-    );
-  }
-  return (
-    <img
-      ref={(img) => {
-        if (img?.complete && img.naturalWidth === 0) setFailed(true);
-      }}
-      src={url}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      className="size-full object-cover"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
 function toPickerItem(card: {
   slug: string;
   name: string;
@@ -120,6 +95,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const [price, setPrice] = useState('');
   const [currency, setCurrency] = useState<TradeCurrency>('CNY');
   const [imageUrlsRaw, setImageUrlsRaw] = useState('');
+  const [imageUrlEditCount, setImageUrlEditCount] = useState(0);
   const [contact, setContact] = useState('');
   const [note, setNote] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -130,6 +106,8 @@ export const TradePublishPage = observer(function TradePublishPage() {
   const priceRef = useRef<HTMLInputElement | null>(null);
   const currencyRef = useRef<HTMLButtonElement | null>(null);
   const imageRef = useRef<HTMLTextAreaElement | null>(null);
+  const uploadRef = useRef<ImageUploadHandle | null>(null);
+  const [uploadDescribedBy, setUploadDescribedBy] = useState<string | undefined>();
   const contactRef = useRef<HTMLInputElement | null>(null);
   const prefillSlug = searchParams.get('cardSlug') ?? '';
   const prefillQuery = trpc.cards.bySlug.useQuery(
@@ -181,10 +159,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
     );
   }
 
-  const imageUrls = imageUrlsRaw
-    .split('\n')
-    .map((value) => value.trim())
-    .filter(Boolean);
+  const imageUrls = listingImageLines(imageUrlsRaw);
   const imageError =
     imageUrls.length > 4
       ? tt('trade.publish.error.tooManyImages')
@@ -206,6 +181,7 @@ export const TradePublishPage = observer(function TradePublishPage() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (uploadRef.current?.blockSubmitWhileUploading()) return;
     setFormError(null);
     const errors: FieldErrors = {};
     if (!selectedCard) errors.card = tt('trade.publish.error.cardRequired');
@@ -472,20 +448,54 @@ export const TradePublishPage = observer(function TradePublishPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="trade-image-urls">
-                    <span className="text-xs font-medium text-neutral-600">
-                      {tt('trade.publish.imageUrls')}
-                    </span>
+                  <label
+                    id="trade-image-urls-label"
+                    htmlFor="trade-image-urls"
+                    className="block text-xs font-medium text-neutral-600"
+                  >
+                    {tt('trade.publish.imageUrls')}
                   </label>
+                  <ImageUploadField
+                    id="trade-images"
+                    purpose="listing"
+                    labelId="trade-image-urls-label"
+                    urls={imageUrls}
+                    multiple
+                    maxCount={LISTING_IMAGE_MAX_COUNT}
+                    inlinePreviews
+                    previewHeading={tt('trade.publish.imagePreview')}
+                    previewFallback={(index) =>
+                      tt('trade.list.photoFallback', { index: index + 1 })
+                    }
+                    urlEditCount={imageUrlEditCount}
+                    previewAlt={(index) => tt('upload.preview.listing', { n: index + 1 })}
+                    handleRef={uploadRef}
+                    onDescribedByChange={setUploadDescribedBy}
+                    onUploaded={(url, replaceIndex) =>
+                      setImageUrlsRaw((raw) =>
+                        replaceIndex === null
+                          ? appendListingImageUrl(raw, url)
+                          : replaceListingImageUrl(raw, replaceIndex, url),
+                      )
+                    }
+                    onRemove={(index) =>
+                      setImageUrlsRaw((raw) => removeListingImageUrl(raw, index))
+                    }
+                  />
                   <textarea
                     id="trade-image-urls"
                     ref={imageRef}
                     value={imageUrlsRaw}
-                    onChange={(event) => setImageUrlsRaw(event.target.value)}
+                    onChange={(event) => {
+                      setImageUrlsRaw(event.target.value);
+                      setImageUrlEditCount((count) => count + 1);
+                    }}
                     rows={3}
                     placeholder={'https://...\nhttps://...'}
                     aria-invalid={Boolean(fieldErrors.imageUrls || imageError)}
-                    aria-describedby="trade-images-hint trade-images-error"
+                    aria-describedby={['trade-images-hint', 'trade-images-error', uploadDescribedBy]
+                      .filter(Boolean)
+                      .join(' ')}
                     className="w-full resize-y rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line"
                   />
                   <p id="trade-images-hint" className="text-xs text-muted">
@@ -495,26 +505,6 @@ export const TradePublishPage = observer(function TradePublishPage() {
                     <p id="trade-images-error" className="text-xs text-danger">
                       {fieldErrors.imageUrls ?? imageError}
                     </p>
-                  ) : null}
-                  {imageUrls.length > 0 ? (
-                    <div>
-                      <p className="mb-2 text-xs font-medium text-neutral-600">
-                        {tt('trade.publish.imagePreview')}
-                      </p>
-                      <ul className="flex flex-wrap gap-2">
-                        {imageUrls.slice(0, 4).map((url, index) => (
-                          <li
-                            key={`${url}-${index}`}
-                            className="size-16 overflow-hidden rounded-md bg-neutral-100 ring-1 ring-black/5"
-                          >
-                            <PublishImagePreview
-                              url={url}
-                              fallback={tt('trade.list.photoFallback', { index: index + 1 })}
-                            />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
                   ) : null}
                 </div>
                 <div className="space-y-1">

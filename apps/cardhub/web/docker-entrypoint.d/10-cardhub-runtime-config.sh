@@ -10,6 +10,8 @@ SENTRY_DSN_VALUE=${SENTRY_DSN:-}
 SENTRY_ENVIRONMENT_VALUE=${SENTRY_ENVIRONMENT:-}
 GIT_SHA_VALUE=${GIT_SHA:-}
 PUBLIC_WEB_ORIGIN_VALUE=${PUBLIC_WEB_ORIGIN:-}
+UPLOAD_ORIGIN_VALUE=${CARDHUB_UPLOAD_ORIGIN:-}
+ENV_NAME_VALUE=${ENV_NAME:-}
 
 reject_control_chars() {
   name=$1
@@ -111,6 +113,34 @@ if [ -n "$PUBLIC_WEB_ORIGIN_VALUE" ]; then
   fi
 fi
 
+# CH-208 §208-72: the browser PUTs the image straight to object storage, so its
+# origin must be in connect-src. Empty adds nothing. Only a plain origin is
+# accepted, so the value cannot inject other CSP directives. The variable is
+# optional: a malformed value, or an http value when ENV_NAME=prod, is left
+# out with one warning that names the variable only, and the container still
+# starts.
+if [ -n "$UPLOAD_ORIGIN_VALUE" ]; then
+  upload_origin_valid=1
+  if [ "$(printf '%s' "$UPLOAD_ORIGIN_VALUE" | LC_ALL=C tr -d '\000-\037\177')" != "$UPLOAD_ORIGIN_VALUE" ]; then
+    upload_origin_valid=0
+  elif ! printf '%s' "$UPLOAD_ORIGIN_VALUE" | grep -Eq '^https?://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?$'; then
+    upload_origin_valid=0
+  fi
+  # Production (ENV_NAME=prod after trimming, the same rule as the api's
+  # isProdEnvName) only accepts an https upload origin.
+  upload_env_name=$(printf '%s' "$ENV_NAME_VALUE" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  if [ "$upload_origin_valid" -eq 1 ] && [ "$upload_env_name" = "prod" ]; then
+    case "$UPLOAD_ORIGIN_VALUE" in
+      https://*) ;;
+      *) upload_origin_valid=0 ;;
+    esac
+  fi
+  if [ "$upload_origin_valid" -eq 0 ]; then
+    echo "WARNING: CARDHUB_UPLOAD_ORIGIN is not an allowed upload origin; it is not added to the CSP." >&2
+    UPLOAD_ORIGIN_VALUE=
+  fi
+fi
+
 printf 'window.__CARDHUB_CONFIG__ = {\n' > "$CONFIG_FILE"
 first_config_pair=true
 write_config_pair "TRPC_URL" "$TRPC_URL_VALUE"
@@ -199,6 +229,9 @@ if [ -n "$headers_file" ]; then
   if [ -n "$SENTRY_DSN_VALUE" ]; then
     sentry_origin=$(printf '%s' "$SENTRY_DSN_VALUE" | sed -E 's#^(https?)://([^@/]+@)?([^/]+).*#\1://\3#')
     connect_src="${connect_src} ${sentry_origin}"
+  fi
+  if [ -n "$UPLOAD_ORIGIN_VALUE" ]; then
+    connect_src="${connect_src} $UPLOAD_ORIGIN_VALUE"
   fi
   csp="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'${script_hashes}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src ${connect_src}; form-action 'self'"
   cat > "$headers_file" <<EOF

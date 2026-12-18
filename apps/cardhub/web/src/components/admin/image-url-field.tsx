@@ -1,4 +1,6 @@
 import { observer } from 'mobx-react-lite';
+import type { UploadPurpose } from '@repo/shared';
+import { ImageUploadField, type ImageUploadHandle } from '../image-upload-field';
 import { useEffect, useState, type Ref } from 'react';
 import { LISTING_IMAGE_URL_MAX, t } from '@repo/shared';
 import { cn } from '@repo/ui-web';
@@ -29,6 +31,7 @@ export const ImageUrlField = observer(function ImageUrlField({
   kind,
   slug,
   inputRef,
+  upload,
 }: {
   id: string;
   label: string;
@@ -40,18 +43,33 @@ export const ImageUrlField = observer(function ImageUrlField({
   kind: 'card' | 'cover';
   slug: string;
   inputRef?: Ref<HTMLInputElement>;
+  /** CH-208: adds the upload drop zone above the URL input. */
+  upload?: {
+    purpose: UploadPurpose;
+    handleRef: Ref<ImageUploadHandle>;
+  };
 }) {
   const { locale } = useStores();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const debounced = useDebounced(value, 400);
   const [loadFailed, setLoadFailed] = useState(false);
   const hintId = `${id}-hint`;
+  const labelId = `${id}-label`;
+  const [uploadDescribedBy, setUploadDescribedBy] = useState<string | undefined>();
+  const [urlEditCount, setUrlEditCount] = useState(0);
+  // 208-13: admin replace / remove sit under the preview (right column at 1440, below at 375).
+  const [actionsHost, setActionsHost] = useState<HTMLDivElement | null>(null);
   const errorId = `${id}-error`;
   const warnId = `${id}-warn`;
   const trimmed = debounced.trim();
   const https = trimmed.startsWith('https://');
   const showWarning = https && loadFailed;
-  const describedBy = [hintId, error ? errorId : undefined, showWarning ? warnId : undefined]
+  const describedBy = [
+    hintId,
+    error ? errorId : undefined,
+    showWarning ? warnId : undefined,
+    upload ? uploadDescribedBy : undefined,
+  ]
     .filter(Boolean)
     .join(' ');
 
@@ -62,9 +80,24 @@ export const ImageUrlField = observer(function ImageUrlField({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
       <div className="min-w-0 flex-1 space-y-1">
-        <label htmlFor={id} className="text-sm font-medium text-neutral-800">
+        <label id={labelId} htmlFor={id} className="text-sm font-medium text-neutral-800">
           {label}
         </label>
+        {upload ? (
+          <ImageUploadField
+            id={id}
+            purpose={upload.purpose}
+            labelId={labelId}
+            urls={value.trim() ? [value.trim()] : []}
+            urlEditCount={urlEditCount}
+            previewAlt={() => tt(kind === 'cover' ? 'upload.preview.cover' : 'upload.preview.card')}
+            handleRef={upload.handleRef}
+            actionsContainer={actionsHost}
+            onDescribedByChange={setUploadDescribedBy}
+            onUploaded={(url) => onChange(url)}
+            onRemove={() => onChange('')}
+          />
+        ) : null}
         <Input
           ref={inputRef}
           id={id}
@@ -76,7 +109,10 @@ export const ImageUrlField = observer(function ImageUrlField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className="font-mono"
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value);
+            setUrlEditCount((count) => count + 1);
+          }}
           onBlur={onBlur}
         />
         <p id={hintId} className="text-xs text-neutral-600">
@@ -100,6 +136,8 @@ export const ImageUrlField = observer(function ImageUrlField({
             width="w-32"
             src={https ? trimmed : undefined}
             slug={slug}
+            alt={upload ? tt('upload.preview.card') : undefined}
+            exactAlt={Boolean(upload)}
             onError={() => {
               if (trimmed.startsWith('https://')) setLoadFailed(true);
             }}
@@ -108,15 +146,27 @@ export const ImageUrlField = observer(function ImageUrlField({
           <CoverPreview
             src={https ? trimmed : undefined}
             slug={slug}
+            alt={upload ? tt('upload.preview.cover') : ''}
             onError={() => setLoadFailed(true)}
           />
         )}
+        {upload ? <div ref={setActionsHost} className="empty:hidden" /> : null}
       </figure>
     </div>
   );
 });
 
-function CoverPreview({ src, slug, onError }: { src?: string; slug: string; onError: () => void }) {
+function CoverPreview({
+  src,
+  slug,
+  onError,
+  alt = '',
+}: {
+  src?: string;
+  slug: string;
+  onError: () => void;
+  alt?: string;
+}) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const failed = Boolean(src) && failedSrc === src;
   return (
@@ -129,7 +179,7 @@ function CoverPreview({ src, slug, onError }: { src?: string; slug: string; onEr
       {src && !failed ? (
         <img
           src={src}
-          alt=""
+          alt={alt}
           className="absolute inset-0 size-full object-cover"
           onError={() => {
             setFailedSrc(src);

@@ -8,7 +8,10 @@ import type * as SentryClientModule from './sentry-client';
  * short queue, including uncaught errors and rejections, and sent right after
  * `init`, so AC7-18/AC8-6 still see an envelope within a second.
  */
-type SentryClient = typeof SentryClientModule;
+type SentryClient = Pick<typeof SentryClientModule, 'init' | 'captureException'> & {
+  redactBreadcrumb?: typeof SentryClientModule.redactBreadcrumb;
+  redactEvent?: typeof SentryClientModule.redactEvent;
+};
 export type SentryLoader = () => Promise<SentryClient>;
 
 type PendingCapture = {
@@ -89,6 +92,9 @@ function ensureSentryLoaded(): Promise<void> {
         environment: readSentryEnvironment(),
         release: readSentryRelease(),
         tracesSampleRate: Number(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE ?? 0.1),
+        // CH-208: presigned upload URLs (XHR breadcrumbs, error text) lose their query.
+        beforeBreadcrumb: sentry.redactBreadcrumb,
+        beforeSend: sentry.redactEvent,
       });
       // Sentry's own global handlers take over from here.
       removeGlobalListeners?.();
