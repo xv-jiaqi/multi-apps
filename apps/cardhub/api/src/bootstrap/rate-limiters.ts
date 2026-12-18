@@ -70,6 +70,8 @@ const AUTH_WRITE_PROCEDURES = new Set([
   'auth.changePassword',
   'auth.requestPasswordReset',
   'auth.resetPassword',
+  'auth.requestEmailVerification',
+  'auth.verifyEmail',
 ]);
 
 /**

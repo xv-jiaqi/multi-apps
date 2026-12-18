@@ -177,3 +177,48 @@ describe('Sentry events with the CH-254 options', () => {
     expect(sent).not.toContain(TOKEN);
   });
 });
+
+describe('CH-310 review: Sentry redaction of quoted and keyed secrets', () => {
+  it('redacts a whole newPassword that contains a single quote, at every escaping depth', () => {
+    const secret = "abc'SuperSecretPass999";
+    let body = JSON.stringify({ token: 'tok-123', newPassword: secret });
+    for (let depth = 0; depth < 3; depth += 1) {
+      const redacted = redactSensitiveParams(body);
+      expect(redacted).not.toContain('SuperSecretPass999');
+      expect(redacted).not.toContain("abc'");
+      body = JSON.stringify({ data: body });
+    }
+  });
+
+  it('redacts a whole token that contains a double quote inside single-quoted JSON', () => {
+    const redacted = redactSensitiveParams("{'token': 'aa\"bbTAILSECRET', 'x': 1}");
+    expect(redacted).not.toContain('TAILSECRET');
+  });
+
+  it('redacts sensitive object keys by name, including nested ones', () => {
+    const event = {
+      extra: {
+        token: 'KEYEDTOKEN',
+        newPassword: 'KEYEDNEW',
+        password: 'KEYEDPW',
+        currentPassword: 'KEYEDCUR',
+        email: 'keyed@example.com',
+        nested: [{ Password: 'KEYEDUPPER' }],
+      },
+      keep: 'visible',
+    };
+    redactDeep(event);
+    const text = JSON.stringify(event);
+    for (const leak of [
+      'KEYEDTOKEN',
+      'KEYEDNEW',
+      'KEYEDPW',
+      'KEYEDCUR',
+      'keyed@example.com',
+      'KEYEDUPPER',
+    ]) {
+      expect(text).not.toContain(leak);
+    }
+    expect(event.keep).toBe('visible');
+  });
+});

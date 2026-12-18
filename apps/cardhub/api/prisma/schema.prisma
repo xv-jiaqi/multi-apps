@@ -58,10 +58,33 @@ model User {
   bannedBy   User?  @relation("UserBannedBy", fields: [bannedById], references: [id], onDelete: SetNull)
   bannedUsers User[] @relation("UserBannedBy")
   passwordResetTokens PasswordResetToken[]
+  emailTokens     EmailToken[]
   contentSafetyChecks ContentSafetyCheck[]
 
   @@index([bannedAt])
   @@map("users")
+}
+
+enum EmailTokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+// One-time email verification and password-reset tokens (CH-310). Only the
+// sha256 hash is stored. Old servers ignore the table.
+model EmailToken {
+  id        String            @id @default(uuid())
+  userId    String
+  purpose   EmailTokenPurpose
+  tokenHash String            @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime          @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@map("email_tokens")
 }
 
 // One-time password-reset tokens. Only the hash is stored. Old servers
