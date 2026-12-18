@@ -87,6 +87,19 @@ async function close(app: INestApplication | undefined): Promise<void> {
 describe('auth account rate limit', () => {
   jest.setTimeout(60_000);
 
+  // express-rate-limit counts in fixed windows aligned to the clock. A burst
+  // that straddles a window boundary starts counting again, so the attempt
+  // that should be blocked gets 401 instead of 429. Start each test early in
+  // a window so the whole burst lands in one window.
+  beforeEach(async () => {
+    const windowMs = 60_000;
+    const marginMs = 20_000;
+    const intoWindow = Date.now() % windowMs;
+    if (intoWindow > windowMs - marginMs) {
+      await new Promise((resolve) => setTimeout(resolve, windowMs - intoWindow + 100));
+    }
+  });
+
   it('returns 429 for one email when every attempt comes from a new client IP', async () => {
     const prefix = `cardhub:rl:test:${randomUUID()}:`;
     const app = await createApp({ rateLimitPrefix: prefix });

@@ -115,7 +115,7 @@ export class EmailAccountService {
     expiresAt: Date,
     locale: ReturnType<typeof mailLocaleFromAcceptLanguage>,
     env: EnvMap,
-  ): Promise<void> {
+  ): Promise<boolean> {
     try {
       await transport.send({
         to,
@@ -124,10 +124,36 @@ export class EmailAccountService {
         expiresAt,
         locale,
       });
+      return true;
     } catch {
       // Never include the link or the address in the error path.
       this.logger.warn(`mail delivery failed: purpose=${purpose}`);
+      return false;
     }
+  }
+
+  /** Stores a new token without touching older ones. Committed only after the mail is sent. */
+  private async createPending(
+    userId: string,
+    purpose: EmailTokenPurpose,
+    now: Date,
+    newToken: () => string,
+  ) {
+    const token = newToken();
+    const expiresAt = emailTokenExpiresAt(now);
+    const row = await this.prisma.emailToken.create({
+      data: { userId, purpose, tokenHash: hashEmailToken(token), expiresAt },
+      select: { id: true },
+    });
+    return { id: row.id, token, expiresAt };
+  }
+
+  /** Marks older unused tokens of the same purpose as used, keeping the newly delivered one. */
+  private async retireOlder(userId: string, purpose: EmailTokenPurpose, keepId: string, now: Date) {
+    await this.prisma.emailToken.updateMany({
+      where: { userId, purpose, usedAt: null, id: { not: keepId } },
+      data: { usedAt: now },
+    });
   }
 
   async requestEmailVerification(input: {
@@ -166,21 +192,33 @@ export class EmailAccountService {
     const emailVerdict = await limiter.hitEmail(user.email);
     if (emailVerdict !== 'allowed') throw tooManyRequests();
 
-    const issued = await this.issue(
+    // Explicit request: the mail must be sent before anything is committed.
+    // On failure the older token stays valid and the 60 s slot is given back.
+    const pending = await this.createPending(
       user.id,
       'VERIFY_EMAIL',
       now,
       deps.newToken ?? createEmailToken,
     );
-    await this.deliver(
+    const delivered = await this.deliver(
       deps.transport ?? this.logTransport,
       user.email,
       'VERIFY_EMAIL',
-      issued.token,
-      issued.expiresAt,
+      pending.token,
+      pending.expiresAt,
       mailLocaleFromAcceptLanguage(input.acceptLanguage),
       env,
     );
+    if (!delivered) {
+      await this.prisma.emailToken.deleteMany({ where: { id: pending.id } });
+      await limiter.refundEmailShortWindow(user.email);
+      throw new TRPCError({
+        code: 'SERVICE_UNAVAILABLE',
+        message: t('zh-CN', 'error.app.MAIL_NOT_CONFIGURED'),
+        cause: { appCode: APP_ERROR_CODES.MAIL_NOT_CONFIGURED },
+      });
+    }
+    await this.retireOlder(user.id, 'VERIFY_EMAIL', pending.id, now);
     return { ok: true };
   }
 
@@ -225,7 +263,9 @@ export class EmailAccountService {
       now,
       deps.newToken ?? createEmailToken,
     );
-    await this.deliver(
+    // Not awaited: delivery time must not reveal whether the account exists.
+    // deliver() catches transport errors itself.
+    void this.deliver(
       deps.transport ?? this.logTransport,
       user.email,
       'RESET_PASSWORD',

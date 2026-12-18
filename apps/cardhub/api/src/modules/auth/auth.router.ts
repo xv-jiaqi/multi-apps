@@ -214,14 +214,22 @@ export class AuthRouter {
           }
 
           const hashed = await hashPassword(input.newPassword, { prehash: prehashWrite });
-          const updated = await prisma.user.update({
-            where: { id: user.id },
-            data: {
-              password: hashed,
-              tokenVersion: { increment: 1 },
-              passwordChangeRecommended: false,
-            },
-            select: { id: true, username: true, tokenVersion: true },
+          // A reset link mailed before this change must not overwrite the new password.
+          const changedAt = new Date();
+          const updated = await prisma.$transaction(async (tx) => {
+            await tx.emailToken.updateMany({
+              where: { userId: user.id, purpose: 'RESET_PASSWORD', usedAt: null },
+              data: { usedAt: changedAt },
+            });
+            return tx.user.update({
+              where: { id: user.id },
+              data: {
+                password: hashed,
+                tokenVersion: { increment: 1 },
+                passwordChangeRecommended: false,
+              },
+              select: { id: true, username: true, tokenVersion: true },
+            });
           });
           const token = auth.sign({
             sub: updated.id,

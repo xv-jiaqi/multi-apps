@@ -14,6 +14,26 @@ export type MailRateLimitVerdict = 'allowed' | 'limited' | 'unavailable';
 const PREFIX = 'cardhub:mailrl:v1:';
 
 /**
+ * INCR and PEXPIRE in one step, so a failure between them cannot leave a key
+ * without expiry. A key that somehow has no expiry gets one too.
+ */
+const HIT_SCRIPT = [
+  "local count = redis.call('INCR', KEYS[1])",
+  "if count == 1 or redis.call('PTTL', KEYS[1]) < 0 then",
+  "  redis.call('PEXPIRE', KEYS[1], ARGV[1])",
+  'end',
+  'return count',
+].join('\n');
+
+const REFUND_SCRIPT = [
+  "local count = tonumber(redis.call('GET', KEYS[1]) or '0')",
+  'if count > 0 then',
+  "  redis.call('DECR', KEYS[1])",
+  'end',
+  'return count',
+].join('\n');
+
+/**
  * Fixed windows in Redis (INCR, PEXPIRE on the first hit). Email buckets are
  * shared by verification and reset for the same address and store only a
  * hash of the address. Redis errors return `unavailable`; callers do not send.
@@ -37,11 +57,20 @@ export class MailRateLimiter {
     return this.hit(`${PREFIX}email1h:${key}`, MAIL_EMAIL_HOUR_LIMIT, MAIL_EMAIL_HOUR_WINDOW_MS);
   }
 
+  /** Gives back one hit of the per-email 60 s window, after a failed explicit send. */
+  async refundEmailShortWindow(email: string): Promise<void> {
+    const key = createHash('sha256').update(email.trim().toLowerCase(), 'utf8').digest('hex');
+    try {
+      await this.redis.sendCommand(['EVAL', REFUND_SCRIPT, '1', PREFIX + 'email60:' + key]);
+    } catch {
+      // Best effort: the window expires on its own within 60 s.
+    }
+  }
+
   private async hit(key: string, limit: number, windowMs: number): Promise<MailRateLimitVerdict> {
     try {
-      const count = await this.redis.sendCommand(['INCR', key]);
+      const count = await this.redis.sendCommand(['EVAL', HIT_SCRIPT, '1', key, String(windowMs)]);
       if (typeof count !== 'number') return 'unavailable';
-      if (count === 1) await this.redis.sendCommand(['PEXPIRE', key, String(windowMs)]);
       return count > limit ? 'limited' : 'allowed';
     } catch {
       return 'unavailable';

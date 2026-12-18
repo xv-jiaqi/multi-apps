@@ -114,20 +114,28 @@ export function redactSensitiveParams(text: string): string {
  * itself escaped inside another string.
  */
 // A JSON key at any escaping depth: optional backslashes, a quote, the key, the same closer.
-const SENSITIVE_JSON_KEY = /(\\*)(["'])(token|newPassword)\\*\2/gi;
+const SENSITIVE_JSON_KEY = /(\\*)(["'])(token|newPassword|password|email|currentPassword)\\*\2/gi;
 
 function isJsonSpace(ch: string | undefined): boolean {
   return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r';
 }
 
-/** Length of the JSON string value starting at `start` (the opening quote), escapes included, or null. */
-function jsonStringValueLength(text: string, start: number, slashes: string): number | null {
+/**
+ * Length of the JSON string value starting at `start` (the opening quote), escapes included, or null.
+ * Only the same quote character as the opening one can close the value.
+ */
+function jsonStringValueLength(
+  text: string,
+  start: number,
+  slashes: string,
+  quote: string,
+): number | null {
   let i = start + slashes.length + 1;
   while (i < text.length) {
     let run = 0;
     while (text[i + run] === '\\') run += 1;
     const quoteAt = i + run;
-    if (text[quoteAt] === '"' || text[quoteAt] === "'") {
+    if (text[quoteAt] === quote) {
       const period = 2 * (slashes.length + 1);
       if (run >= slashes.length && (run - slashes.length) % period === 0) {
         return quoteAt + 1 - start;
@@ -138,7 +146,7 @@ function jsonStringValueLength(text: string, start: number, slashes: string): nu
   return null;
 }
 
-/** Replaces the string values of the JSON fields `token` and `newPassword`, at any escaping depth. */
+/** Replaces the string values of the sensitive JSON fields listed in SENSITIVE_JSON_KEY, at any escaping depth. */
 export function redactSensitiveJsonFields(text: string): string {
   let out = '';
   let cursor = 0;
@@ -154,7 +162,7 @@ export function redactSensitiveJsonFields(text: string): string {
     const quoteAt = i + slashes.length;
     const opensWithSlashes = text.slice(i, quoteAt) === slashes;
     if (!opensWithSlashes || (text[quoteAt] !== '"' && text[quoteAt] !== "'")) continue;
-    const length = jsonStringValueLength(text, i, slashes);
+    const length = jsonStringValueLength(text, i, slashes, text[quoteAt] ?? '"');
     if (length === null) continue;
     const closer = slashes + (text[quoteAt] ?? '"');
     out += text.slice(cursor, i) + closer + '[Redacted]' + closer;
@@ -163,7 +171,16 @@ export function redactSensitiveJsonFields(text: string): string {
   return out + text.slice(cursor);
 }
 
-/** Walks objects and arrays and rewrites every string in place. Cycle-safe. */
+/** Object keys whose value is replaced wherever it appears in a Sentry envelope. */
+const SENSITIVE_FIELD_NAMES: ReadonlySet<string> = new Set([
+  'token',
+  'newpassword',
+  'password',
+  'currentpassword',
+  'email',
+]);
+
+/** Walks objects and arrays, redacts sensitive keys by name, and rewrites every string. Cycle-safe. */
 export function redactDeep(root: unknown): void {
   const seen = new WeakSet<object>();
   const visit = (node: unknown): void => {
@@ -178,6 +195,10 @@ export function redactDeep(root: unknown): void {
     }
     if (ArrayBuffer.isView(node)) return;
     for (const [key, value] of Object.entries(node)) {
+      if (SENSITIVE_FIELD_NAMES.has(key.toLowerCase()) && value !== null && value !== undefined) {
+        Reflect.set(node, key, '[Redacted]');
+        continue;
+      }
       if (typeof value === 'string') Reflect.set(node, key, redactSensitiveParams(value));
       else visit(value);
     }

@@ -54,7 +54,11 @@ function makeRouter(
     update: jest.fn(),
     updateMany: jest.fn(),
   };
-  const tx = { user: userMock, passwordResetToken: resetTokenMock };
+  const tx = {
+    user: userMock,
+    passwordResetToken: resetTokenMock,
+    emailToken: { updateMany: jest.fn() },
+  };
   const prisma = {
     user: userMock,
     passwordResetToken: resetTokenMock,

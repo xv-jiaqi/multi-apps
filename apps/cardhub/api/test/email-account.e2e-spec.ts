@@ -628,3 +628,156 @@ describe('CH-310 Sentry envelopes (AC310-6)', () => {
     expect(envelope).not.toContain(NEXT_PASSWORD);
   });
 });
+
+describe('CH-310 review follow-ups', () => {
+  let app: INestApplication;
+  let prisma: PrismaService;
+  let redis: RedisService;
+  let accounts: EmailAccountService;
+  let baseUrl = '';
+
+  function client(options: { token?: string } = {}): Client {
+    const headers: Record<string, string> = { 'x-forwarded-for': nextIp() };
+    if (options.token) headers.authorization = 'Bearer ' + options.token;
+    return createTRPCClient<AppRouter>({ links: [httpLink({ url: baseUrl + '/trpc', headers })] });
+  }
+
+  function mailsTo(email: string, purpose?: 'VERIFY_EMAIL' | 'RESET_PASSWORD') {
+    return accounts
+      .recordedMails()
+      .filter((mail) => mail.to === email && (purpose === undefined || mail.purpose === purpose));
+  }
+
+  async function clearEmailLimit(email: string) {
+    const key = createHash('sha256').update(email.trim().toLowerCase(), 'utf8').digest('hex');
+    await redis.client.del('cardhub:mailrl:v1:email60:' + key, 'cardhub:mailrl:v1:email1h:' + key);
+  }
+
+  beforeAll(async () => {
+    app = await createApp();
+    await app.listen(0, '127.0.0.1');
+    const address = app.getHttpServer().address() as AddressInfo;
+    baseUrl = 'http://127.0.0.1:' + String(address.port);
+    prisma = app.get(PrismaService);
+    redis = app.get(RedisService);
+    accounts = app.get(EmailAccountService);
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('changePassword invalidates outstanding reset tokens', async () => {
+    const identity = nextIdentity('chpw');
+    const registered = await client().auth.register.mutate(identity);
+    await clearEmailLimit(identity.email);
+    await client().auth.requestPasswordReset.mutate({ email: identity.email });
+    const resetToken = tokenFromLink(mailsTo(identity.email, 'RESET_PASSWORD')[0]?.link ?? '');
+
+    const changed = await client({ token: registered.token }).auth.changePassword.mutate({
+      currentPassword: PASSWORD,
+      newPassword: 'changed-horse-310',
+    });
+    expect(typeof changed.token).toBe('string');
+
+    expect(
+      await failureOf(
+        client().auth.resetPassword.mutate({ token: resetToken, newPassword: NEXT_PASSWORD }),
+      ),
+    ).toMatchObject({ httpStatus: 400, appCode: 'EMAIL_TOKEN_INVALID' });
+    await expect(
+      client().auth.login.mutate({ identifier: identity.username, password: 'changed-horse-310' }),
+    ).resolves.toHaveProperty('token');
+    expect(
+      await failureOf(
+        client().auth.login.mutate({ identifier: identity.username, password: NEXT_PASSWORD }),
+      ),
+    ).toMatchObject({ httpStatus: 401 });
+  });
+
+  it('a verification token cannot reset the password, and a reset token cannot verify the email', async () => {
+    const identity = nextIdentity('cross');
+    const registered = await client().auth.register.mutate(identity);
+    const verifyToken = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    await clearEmailLimit(identity.email);
+    await client().auth.requestPasswordReset.mutate({ email: identity.email });
+    const resetToken = tokenFromLink(mailsTo(identity.email, 'RESET_PASSWORD')[0]?.link ?? '');
+
+    expect(
+      await failureOf(
+        client().auth.resetPassword.mutate({ token: verifyToken, newPassword: NEXT_PASSWORD }),
+      ),
+    ).toMatchObject({ httpStatus: 400, appCode: 'EMAIL_TOKEN_INVALID' });
+    expect(await failureOf(client().auth.verifyEmail.mutate({ token: resetToken }))).toMatchObject({
+      httpStatus: 400,
+      appCode: 'EMAIL_TOKEN_INVALID',
+    });
+    // Neither token was consumed by the cross-purpose attempt.
+    await expect(client().auth.verifyEmail.mutate({ token: verifyToken })).resolves.toEqual({
+      ok: true,
+    });
+    await expect(
+      client().auth.resetPassword.mutate({ token: resetToken, newPassword: NEXT_PASSWORD }),
+    ).resolves.toEqual({ ok: true });
+    expect(registered.user.id).toBeTruthy();
+  });
+
+  it('explicit requestEmailVerification reports a delivery failure, keeps the old token and refunds the 60 s slot', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('sendfail');
+    const registered = await client().auth.register.mutate(identity);
+    const oldToken = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    await clearEmailLimit(identity.email);
+
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('smtp down'));
+    try {
+      const failure = await failureOf(
+        client({ token: registered.token }).auth.requestEmailVerification.mutate(),
+      );
+      expect(failure.httpStatus).toBe(503);
+    } finally {
+      spy.mockRestore();
+    }
+
+    // Old token still works.
+    await expect(client().auth.verifyEmail.mutate({ token: oldToken })).resolves.toEqual({
+      ok: true,
+    });
+  });
+
+  it('after a failed explicit send the user can retry immediately', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('retry');
+    const registered = await client().auth.register.mutate(identity);
+    await clearEmailLimit(identity.email);
+
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('smtp down'));
+    try {
+      await failureOf(client({ token: registered.token }).auth.requestEmailVerification.mutate());
+    } finally {
+      spy.mockRestore();
+    }
+    const before = mailsTo(identity.email, 'VERIFY_EMAIL').length;
+    await expect(
+      client({ token: registered.token }).auth.requestEmailVerification.mutate(),
+    ).resolves.toEqual({ ok: true });
+    expect(mailsTo(identity.email, 'VERIFY_EMAIL')).toHaveLength(before + 1);
+  });
+
+  it('registration still succeeds when the automatic verification mail fails', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('regfail');
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('smtp down'));
+    try {
+      await expect(client().auth.register.mutate(identity)).resolves.toHaveProperty('token');
+    } finally {
+      spy.mockRestore();
+    }
+  });
+});
