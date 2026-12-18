@@ -104,7 +104,63 @@ const SENSITIVE_PARAM = new RegExp(
 );
 
 export function redactSensitiveParams(text: string): string {
-  return text.replace(SENSITIVE_PARAM, '$1$2$3REDACTED');
+  return redactSensitiveJsonFields(text.replace(SENSITIVE_PARAM, '$1$2$3REDACTED'));
+}
+
+/**
+ * CH-310: tRPC POST bodies carry `token` and `newPassword` for
+ * auth.verifyEmail and auth.resetPassword. Replace the string value of those
+ * JSON fields wherever a serialized body appears, including when the JSON is
+ * itself escaped inside another string.
+ */
+// A JSON key at any escaping depth: optional backslashes, a quote, the key, the same closer.
+const SENSITIVE_JSON_KEY = /(\\*)(["'])(token|newPassword)\\*\2/gi;
+
+function isJsonSpace(ch: string | undefined): boolean {
+  return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r';
+}
+
+/** Length of the JSON string value starting at `start` (the opening quote), escapes included, or null. */
+function jsonStringValueLength(text: string, start: number, slashes: string): number | null {
+  let i = start + slashes.length + 1;
+  while (i < text.length) {
+    let run = 0;
+    while (text[i + run] === '\\') run += 1;
+    const quoteAt = i + run;
+    if (text[quoteAt] === '"' || text[quoteAt] === "'") {
+      const period = 2 * (slashes.length + 1);
+      if (run >= slashes.length && (run - slashes.length) % period === 0) {
+        return quoteAt + 1 - start;
+      }
+    }
+    i = quoteAt + 1;
+  }
+  return null;
+}
+
+/** Replaces the string values of the JSON fields `token` and `newPassword`, at any escaping depth. */
+export function redactSensitiveJsonFields(text: string): string {
+  let out = '';
+  let cursor = 0;
+  for (const match of text.matchAll(SENSITIVE_JSON_KEY)) {
+    const keyStart = match.index;
+    if (keyStart < cursor) continue;
+    const slashes = match[1] ?? '';
+    let i = keyStart + match[0].length;
+    while (isJsonSpace(text[i])) i += 1;
+    if (text[i] !== ':') continue;
+    i += 1;
+    while (isJsonSpace(text[i])) i += 1;
+    const quoteAt = i + slashes.length;
+    const opensWithSlashes = text.slice(i, quoteAt) === slashes;
+    if (!opensWithSlashes || (text[quoteAt] !== '"' && text[quoteAt] !== "'")) continue;
+    const length = jsonStringValueLength(text, i, slashes);
+    if (length === null) continue;
+    const closer = slashes + (text[quoteAt] ?? '"');
+    out += text.slice(cursor, i) + closer + '[Redacted]' + closer;
+    cursor = i + length;
+  }
+  return out + text.slice(cursor);
 }
 
 /** Walks objects and arrays and rewrites every string in place. Cycle-safe. */

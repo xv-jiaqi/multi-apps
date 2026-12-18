@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthService } from './auth.service';
 import { JwtStrategy } from './jwt.strategy';
 import { AuthRouter } from './auth.router';
+import { EmailAccountService } from './email-account.service';
 import { TrpcBaseModule } from '../../trpc/trpc-base.module';
 
 @Module({
@@ -28,7 +29,7 @@ import { TrpcBaseModule } from '../../trpc/trpc-base.module';
       },
     }),
   ],
-  providers: [AuthService, JwtStrategy, AuthRouter],
+  providers: [AuthService, JwtStrategy, AuthRouter, EmailAccountService],
   exports: [AuthService, AuthRouter, JwtModule],
 })
 export class AuthModule {}

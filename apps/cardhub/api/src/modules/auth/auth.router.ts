@@ -10,6 +10,7 @@ import {
   requestPasswordResetInput,
   resetPasswordInput,
   t,
+  verifyEmailInput,
 } from '@repo/shared';
 import { passwordPrehashWriteEnabled } from '../../config/env.validation';
 import { TrpcBase } from '../../trpc/trpc-base';
@@ -26,46 +27,21 @@ import {
   type ClearLoginAccountLimit,
 } from '../../bootstrap/rate-limiters';
 import type { TrpcContext } from '../../trpc/context';
-import { isMailConfigured } from './mail.config';
-import { resolvePasswordResetMailer, type PasswordResetMailer } from './password-reset-mailer';
-import {
-  createPasswordResetToken,
-  hashPasswordResetToken,
-  passwordResetExpiresAt,
-} from './password-reset-token';
+import { EmailAccountService } from './email-account.service';
+import type { MailTransport } from './mail-transport';
 
 type EnvMap = Readonly<Record<string, string | undefined>>;
 
+function headerValue(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
 export type AuthRouterDeps = {
   env?: () => EnvMap;
-  mailer?: PasswordResetMailer;
+  transport?: MailTransport;
   now?: () => Date;
   newToken?: () => string;
 };
-
-function mailNotConfigured(): TRPCError {
-  return new TRPCError({
-    code: 'PRECONDITION_FAILED',
-    message: t('zh-CN', 'error.app.MAIL_NOT_CONFIGURED'),
-    cause: { appCode: APP_ERROR_CODES.MAIL_NOT_CONFIGURED },
-  });
-}
-
-function mailNotImplemented(): TRPCError {
-  return new TRPCError({
-    code: 'NOT_IMPLEMENTED',
-    message: t('zh-CN', 'error.app.NOT_IMPLEMENTED'),
-    cause: { appCode: APP_ERROR_CODES.NOT_IMPLEMENTED },
-  });
-}
-
-function resetTokenInvalid(): TRPCError {
-  return new TRPCError({
-    code: 'BAD_REQUEST',
-    message: t('zh-CN', 'error.app.RESET_TOKEN_INVALID'),
-    cause: { appCode: APP_ERROR_CODES.RESET_TOKEN_INVALID },
-  });
-}
 
 function sessionRejected(): TRPCError {
   return new TRPCError({
@@ -83,6 +59,7 @@ export class AuthRouter {
     private readonly t: TrpcBase,
     private readonly prisma: PrismaService,
     private readonly auth: AuthService,
+    private readonly emailAccount: EmailAccountService,
   ) {}
 
   /** Drop the account bucket after a correct password. A failed reset must not turn the login into a 500. */
@@ -101,16 +78,13 @@ export class AuthRouter {
     const t = this.t;
     const prisma = this.prisma;
     const auth = this.auth;
-    const env = deps.env ?? (() => process.env);
-    const now = deps.now ?? (() => new Date());
-    const newToken = deps.newToken ?? createPasswordResetToken;
     // Read at router build (process start), not from the ConfigModule snapshot.
     // forRoot() validates once per process; tests start a second app after
     // flipping PASSWORD_PREHASH_WRITE.
     const prehashWrite = passwordPrehashWriteEnabled(process.env);
 
     return t.router({
-      register: t.procedure.input(registerInput).mutation(async ({ input }) => {
+      register: t.procedure.input(registerInput).mutation(async ({ ctx, input }) => {
         const existing = await prisma.user.findFirst({
           where: { OR: [{ email: input.email }, { username: input.username }] },
           select: { id: true, email: true, username: true },
@@ -129,6 +103,13 @@ export class AuthRouter {
             password: hashed,
           },
           select: { id: true, email: true, username: true, role: true, tokenVersion: true },
+        });
+
+        await this.emailAccount.sendVerificationAfterRegister({
+          userId: user.id,
+          email: user.email,
+          acceptLanguage: headerValue(ctx.req?.headers?.['accept-language']),
+          deps,
         });
 
         const token = auth.sign({ sub: user.id, username: user.username, ver: user.tokenVersion });
@@ -287,69 +268,34 @@ export class AuthRouter {
 
       requestPasswordReset: t.procedure
         .input(requestPasswordResetInput)
-        .mutation(async ({ input }) => {
-          const mailEnv = env();
-          if (!isMailConfigured(mailEnv)) {
-            throw mailNotConfigured();
-          }
-          const mailer = resolvePasswordResetMailer(mailEnv, deps.mailer);
-          if (!mailer) {
-            throw mailNotImplemented();
-          }
-          const user = await prisma.user.findUnique({
-            where: { email: input.email },
-            select: { id: true, email: true },
-          });
-          if (!user) {
-            return { ok: true };
-          }
-          const token = newToken();
-          const expiresAt = passwordResetExpiresAt(now());
-          await prisma.passwordResetToken.create({
-            data: {
-              userId: user.id,
-              tokenHash: hashPasswordResetToken(token),
-              expiresAt,
-            },
-          });
-          await mailer.sendPasswordReset({ to: user.email, token, expiresAt });
-          return { ok: true };
-        }),
+        .mutation(({ ctx, input }) =>
+          this.emailAccount.requestPasswordReset({
+            email: input.email,
+            ip: ctx.req.ip ?? 'unknown',
+            acceptLanguage: headerValue(ctx.req?.headers?.['accept-language']),
+            deps,
+          }),
+        ),
 
-      resetPassword: t.procedure.input(resetPasswordInput).mutation(async ({ input }) => {
-        const tokenHash = hashPasswordResetToken(input.token);
-        const hashed = await hashPassword(input.newPassword, { prehash: prehashWrite });
-        const claimedAt = now();
-        await prisma.$transaction(async (tx) => {
-          const claimed = await tx.passwordResetToken.updateMany({
-            where: {
-              tokenHash,
-              usedAt: null,
-              expiresAt: { gt: claimedAt },
-            },
-            data: { usedAt: claimedAt },
-          });
-          if (claimed.count !== 1) {
-            throw resetTokenInvalid();
-          }
-          const row = await tx.passwordResetToken.findUnique({
-            where: { tokenHash },
-            select: { userId: true },
-          });
-          if (!row) {
-            throw resetTokenInvalid();
-          }
-          await tx.user.update({
-            where: { id: row.userId },
-            data: {
-              password: hashed,
-              tokenVersion: { increment: 1 },
-              passwordChangeRecommended: false,
-            },
-          });
+      resetPassword: t.procedure
+        .input(resetPasswordInput)
+        .mutation(({ input }) =>
+          this.emailAccount.resetPassword(input.token, input.newPassword, deps),
+        ),
+
+      requestEmailVerification: t.authedProcedure.mutation(({ ctx }) => {
+        if (!ctx.user) throw sessionRejected();
+        return this.emailAccount.requestEmailVerification({
+          userId: ctx.user.sub,
+          ip: ctx.req.ip ?? 'unknown',
+          acceptLanguage: headerValue(ctx.req?.headers?.['accept-language']),
+          deps,
         });
-        return { ok: true };
       }),
+
+      verifyEmail: t.procedure
+        .input(verifyEmailInput)
+        .mutation(({ input }) => this.emailAccount.verifyEmail(input.token, deps)),
     });
   }
 }

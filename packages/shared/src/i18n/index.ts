@@ -981,6 +981,8 @@ const zhCN: Dictionary = {
   'error.app.SAME_PASSWORD': '新密码不能和当前密码相同',
   'error.app.MAIL_NOT_CONFIGURED': '邮件服务未配置，请稍后再试或联系管理员',
   'error.app.RESET_TOKEN_INVALID': '重置链接无效或已过期，请重新申请',
+  'error.app.EMAIL_TOKEN_INVALID': '链接无效或已过期，请重新申请',
+  'error.app.ALREADY_VERIFIED': '邮箱已验证',
   'error.app.USER_BANNED': '你的账号已被封禁，这次操作没有完成。',
   'error.app.CANNOT_BAN_ADMIN': '不能封禁管理员',
   'error.app.CANNOT_BAN_SELF': '不能封禁自己',
@@ -2124,6 +2126,8 @@ const enUS: Dictionary = {
   'error.app.MAIL_NOT_CONFIGURED':
     'Mail is not configured. Try again later or contact an administrator.',
   'error.app.RESET_TOKEN_INVALID': 'This reset link is invalid or has expired. Request a new one.',
+  'error.app.EMAIL_TOKEN_INVALID': 'This link is invalid or has expired. Request a new one.',
+  'error.app.ALREADY_VERIFIED': 'Your email is already verified.',
   'error.app.USER_BANNED': "Your account is banned. This action wasn't completed.",
   'error.app.CANNOT_BAN_ADMIN': "Admins can't be banned",
   'error.app.CANNOT_BAN_SELF': "You can't ban yourself",

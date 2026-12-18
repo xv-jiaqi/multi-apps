@@ -71,6 +71,12 @@ export const resetPasswordInput = z.object({
 
 export type ResetPasswordInput = z.infer<typeof resetPasswordInput>;
 
+export const verifyEmailInput = z.object({
+  token: z.string().trim().min(1).max(256),
+});
+
+export type VerifyEmailInput = z.infer<typeof verifyEmailInput>;
+
 export type RegisterInput = z.infer<typeof registerInput>;
 export type LoginInput = z.infer<typeof loginInput>;
 

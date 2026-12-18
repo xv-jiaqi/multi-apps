@@ -137,7 +137,14 @@ export class UsersRouter {
         if (!ctx.user) throw new TRPCError({ code: 'UNAUTHORIZED' });
         const user = await prisma.user.findUnique({
           where: { id: ctx.user.sub },
-          select: { id: true, email: true, username: true, role: true, createdAt: true },
+          select: {
+            id: true,
+            email: true,
+            username: true,
+            role: true,
+            createdAt: true,
+            emailVerifiedAt: true,
+          },
         });
         if (!user) throw new TRPCError({ code: 'UNAUTHORIZED' });
 
@@ -160,6 +167,7 @@ export class UsersRouter {
           username: user.username,
           role: user.role,
           createdAt: user.createdAt.toISOString(),
+          emailVerifiedAt: user.emailVerifiedAt?.toISOString() ?? null,
           listingCount,
           listingTotalCount,
           topicCount,
