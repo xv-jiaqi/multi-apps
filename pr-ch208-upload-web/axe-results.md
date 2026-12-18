@@ -90,3 +90,18 @@
 | trade-wrongtype-1440-zh.png | 0 | 否 | zh-CN |
 | trade-wrongtype-375-en.png | 0 | 否 | en-US |
 | trade-wrongtype-375-zh.png | 0 | 否 | zh-CN |
+
+## 设计修复后重拍（head 646283c0）
+
+后台系列、卡牌表单成功态 8 张（1440/375、zh/en）已覆盖同名文件。违规合计 0，无横向滚动。
+
+| 截图 | 违规数 | 横向滚动 | html lang | 预览 alt | 替换/移除在预览下方 |
+|---|---|---|---|---|---|
+| series-success-1440-zh.png | 0 | 否 | zh-CN | 封面预览 | 是 |
+| series-success-1440-en.png | 0 | 否 | en-US | Cover preview | 是 |
+| series-success-375-zh.png | 0 | 否 | zh-CN | 封面预览 | 是 |
+| series-success-375-en.png | 0 | 否 | en-US | Cover preview | 是 |
+| card-success-1440-zh.png | 0 | 否 | zh-CN | 卡图预览 | 是 |
+| card-success-1440-en.png | 0 | 否 | en-US | Card art preview | 是 |
+| card-success-375-zh.png | 0 | 否 | zh-CN | 卡图预览 | 是 |
+| card-success-375-en.png | 0 | 否 | en-US | Card art preview | 是 |
