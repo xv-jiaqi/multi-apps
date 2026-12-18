@@ -179,6 +179,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
   const [error, setError] = useState<UploadError | null>(null);
   const [tooMany, setTooMany] = useState<Notice | null>(null);
   const [success, setSuccess] = useState<Notice | null>(null);
+  const [started, setStarted] = useState<Notice | null>(null);
   const [blocked, setBlocked] = useState<Notice | null>(null);
   const [notConfigured, setNotConfigured] = useState(false);
   const presign = trpc.uploads.createPresignedPut.useMutation();
@@ -250,6 +251,7 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
     replaceIndex: number | null,
   ): Promise<boolean> => {
     setPhase({ kind: 'uploading', name: file.name, percent: 0 });
+    setStarted(nextNotice(tt('upload.uploading', { name: file.name, percent: 0 })));
     let signed;
     try {
       signed = await presign.mutateAsync({ purpose, contentType, size: file.size });
@@ -502,7 +504,11 @@ export const ImageUploadField = observer(function ImageUploadField(props: ImageU
         </p>
       ) : null}
       <p role="status" data-upload-status="" className="sr-only">
-        {success ? <span key={success.id}>{success.text}</span> : null}
+        {success ? (
+          <span key={success.id}>{success.text}</span>
+        ) : started && uploading ? (
+          <span key={started.id}>{started.text}</span>
+        ) : null}
       </p>
       {inlinePreviews && urls.length > 0 ? (
         <div>
