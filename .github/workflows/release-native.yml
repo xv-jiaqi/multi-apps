@@ -31,7 +31,8 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @cardhub/web --fail-if-no-match exec pnpm run build
+      - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
+      - run: pnpm exec turbo run build --filter=@cardhub/web...
       - run: pnpm --filter @cardhub/native --fail-if-no-match exec pnpm run build
 
       - uses: actions/upload-artifact@v4
@@ -55,19 +56,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
 
       - name: Install Android SDK 34 and NDK 26.3.11579264
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
-          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "${SDKMANAGER}" ]; then
+            SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -maxdepth 3 -type f -name sdkmanager | sort -V | tail -n 1)"
+          fi
+          echo "Using SDK_ROOT=${SDK_ROOT}, SDKMANAGER=${SDKMANAGER}"
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses >/dev/null || true
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "NDK_HOME=${SDK_ROOT}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+          echo "${SDK_ROOT}/platform-tools" >> "${GITHUB_PATH}"
           java -version
-          echo "ANDROID_HOME=${ANDROID_HOME}"
-          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264"
+          ls -ld "${SDK_ROOT}/platforms/android-34" "${SDK_ROOT}/build-tools/34.0.0" "${SDK_ROOT}/ndk/26.3.11579264"
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
+      - run: pnpm exec turbo run build --filter=@cardhub/web...
 
       - name: Verify Tauri production API URL check (AC32-3)
         run: |
@@ -164,14 +173,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
 
       - name: Install Android SDK 34 and NDK 26.3.11579264
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
-          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "${SDKMANAGER}" ]; then
+            SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -maxdepth 3 -type f -name sdkmanager | sort -V | tail -n 1)"
+          fi
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses >/dev/null || true
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "NDK_HOME=${SDK_ROOT}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+          echo "${SDK_ROOT}/platform-tools" >> "${GITHUB_PATH}"
 
       - name: Enable KVM group permissions
         run: |
@@ -187,7 +202,7 @@ jobs:
           set -euo pipefail
           pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
           pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:migrate:deploy
-          pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run build
+          pnpm exec turbo run build --filter=@cardhub/api... --filter=@cardhub/web...
           pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run seed:catalog
 
       - name: Initialize Android project and build x86_64 smoke APK (10.0.2.2:4000)
