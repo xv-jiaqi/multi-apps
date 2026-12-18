@@ -782,6 +782,177 @@ describe('CH-310 review follow-ups', () => {
   });
 });
 
+describe('CH-310 AC310-9: older tokens are retired only after the mail is sent', () => {
+  let app: INestApplication;
+  let prisma: PrismaService;
+  let redis: RedisService;
+  let accounts: EmailAccountService;
+  let baseUrl = '';
+
+  function client(options: { token?: string } = {}): Client {
+    const headers: Record<string, string> = { 'x-forwarded-for': nextIp() };
+    if (options.token) headers.authorization = 'Bearer ' + options.token;
+    return createTRPCClient<AppRouter>({ links: [httpLink({ url: baseUrl + '/trpc', headers })] });
+  }
+
+  function mailsTo(email: string, purpose: 'VERIFY_EMAIL' | 'RESET_PASSWORD') {
+    return accounts.recordedMails().filter((mail) => mail.to === email && mail.purpose === purpose);
+  }
+
+  async function clearEmailLimit(email: string) {
+    const key = createHash('sha256').update(email.trim().toLowerCase(), 'utf8').digest('hex');
+    await redis.client.del('cardhub:mailrl:v1:email60:' + key, 'cardhub:mailrl:v1:email1h:' + key);
+  }
+
+  async function tokens(userId: string, purpose: 'VERIFY_EMAIL' | 'RESET_PASSWORD') {
+    return prisma.emailToken.findMany({
+      where: { userId, purpose },
+      orderBy: { createdAt: 'asc' },
+    });
+  }
+
+  /** Reset delivery is asynchronous; wait until the newest token has been settled. */
+  async function waitForSettled(
+    userId: string,
+    purpose: 'VERIFY_EMAIL' | 'RESET_PASSWORD',
+    count: number,
+  ) {
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline) {
+      const rows = await tokens(userId, purpose);
+      const newest = rows[rows.length - 1];
+      const older = rows.slice(0, -1);
+      if (
+        rows.length === count &&
+        newest &&
+        (newest.usedAt !== null || older.every((row) => row.usedAt !== null))
+      ) {
+        // Give the bookkeeping one more tick so a wrong retire would show up.
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        return tokens(userId, purpose);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    throw new Error('token bookkeeping did not settle');
+  }
+
+  async function withFailingMail<T>(run: () => Promise<T>): Promise<T> {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('smtp down'));
+    try {
+      return await run();
+    } finally {
+      spy.mockRestore();
+    }
+  }
+
+  beforeAll(async () => {
+    app = await createApp();
+    await app.listen(0, '127.0.0.1');
+    const address = app.getHttpServer().address() as AddressInfo;
+    baseUrl = 'http://127.0.0.1:' + String(address.port);
+    prisma = app.get(PrismaService);
+    redis = app.get(RedisService);
+    accounts = app.get(EmailAccountService);
+  });
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('AC310-9 reset: a failed second send keeps A usable and retires only the new token', async () => {
+    const identity = nextIdentity('ac9rf');
+    const registered = await client().auth.register.mutate(identity);
+    await clearEmailLimit(identity.email);
+    await client().auth.requestPasswordReset.mutate({ email: identity.email });
+    await waitForSettled(registered.user.id, 'RESET_PASSWORD', 1);
+    const tokenA = tokenFromLink(mailsTo(identity.email, 'RESET_PASSWORD')[0]?.link ?? '');
+
+    await clearEmailLimit(identity.email);
+    await withFailingMail(() =>
+      client().auth.requestPasswordReset.mutate({ email: identity.email }),
+    );
+    const rows = await waitForSettled(registered.user.id, 'RESET_PASSWORD', 2);
+    expect(rows[0]?.tokenHash).toBe(hashEmailToken(tokenA));
+    expect(rows[0]?.usedAt).toBeNull();
+    expect(rows[1]?.usedAt).not.toBeNull();
+    expect(mailsTo(identity.email, 'RESET_PASSWORD')).toHaveLength(1);
+
+    await expect(
+      client().auth.resetPassword.mutate({ token: tokenA, newPassword: NEXT_PASSWORD }),
+    ).resolves.toEqual({ ok: true });
+  });
+
+  it('AC310-9 reset: a successful second send retires A and the new token works', async () => {
+    const identity = nextIdentity('ac9rs');
+    const registered = await client().auth.register.mutate(identity);
+    await clearEmailLimit(identity.email);
+    await client().auth.requestPasswordReset.mutate({ email: identity.email });
+    await waitForSettled(registered.user.id, 'RESET_PASSWORD', 1);
+    const tokenA = tokenFromLink(mailsTo(identity.email, 'RESET_PASSWORD')[0]?.link ?? '');
+
+    await clearEmailLimit(identity.email);
+    await client().auth.requestPasswordReset.mutate({ email: identity.email });
+    const rows = await waitForSettled(registered.user.id, 'RESET_PASSWORD', 2);
+    const tokenB = tokenFromLink(mailsTo(identity.email, 'RESET_PASSWORD')[1]?.link ?? '');
+    expect(rows[0]?.usedAt).not.toBeNull();
+    expect(rows[1]?.usedAt).toBeNull();
+
+    expect(
+      await failureOf(
+        client().auth.resetPassword.mutate({ token: tokenA, newPassword: NEXT_PASSWORD }),
+      ),
+    ).toMatchObject({ httpStatus: 400, appCode: 'EMAIL_TOKEN_INVALID' });
+    await expect(
+      client().auth.resetPassword.mutate({ token: tokenB, newPassword: NEXT_PASSWORD }),
+    ).resolves.toEqual({ ok: true });
+  });
+
+  it('AC310-9 verify: a failed explicit send keeps the registration token usable and retires the new token', async () => {
+    const identity = nextIdentity('ac9vf');
+    const registered = await client().auth.register.mutate(identity);
+    const tokenA = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    await clearEmailLimit(identity.email);
+
+    const failure = await withFailingMail(() =>
+      failureOf(client({ token: registered.token }).auth.requestEmailVerification.mutate()),
+    );
+    expect(failure).toMatchObject({ httpStatus: 503, appCode: 'MAIL_SEND_FAILED' });
+
+    // The token of the failed send is retired (周扒皮 non-blocking item).
+    const rows = await tokens(registered.user.id, 'VERIFY_EMAIL');
+    expect(rows).toHaveLength(2);
+    expect(rows[0]?.tokenHash).toBe(hashEmailToken(tokenA));
+    expect(rows[0]?.usedAt).toBeNull();
+    expect(rows[1]?.usedAt).not.toBeNull();
+
+    await expect(client().auth.verifyEmail.mutate({ token: tokenA })).resolves.toEqual({
+      ok: true,
+    });
+  });
+
+  it('AC310-9 verify: a successful explicit send retires the registration token', async () => {
+    const identity = nextIdentity('ac9vs');
+    const registered = await client().auth.register.mutate(identity);
+    const tokenA = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    await clearEmailLimit(identity.email);
+    await expect(
+      client({ token: registered.token }).auth.requestEmailVerification.mutate(),
+    ).resolves.toEqual({ ok: true });
+    const tokenB = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[1]?.link ?? '');
+
+    expect(await failureOf(client().auth.verifyEmail.mutate({ token: tokenA }))).toMatchObject({
+      httpStatus: 400,
+      appCode: 'EMAIL_TOKEN_INVALID',
+    });
+    await expect(client().auth.verifyEmail.mutate({ token: tokenB })).resolves.toEqual({
+      ok: true,
+    });
+  });
+});
+
 describe('CH-310 MAIL_SEND_FAILED (real tRPC client over HTTP)', () => {
   let app: INestApplication;
   let redis: RedisService;
