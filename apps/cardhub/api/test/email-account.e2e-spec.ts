@@ -804,6 +804,29 @@ describe('CH-310 AC310-9: older tokens are retired only after the mail is sent',
     await redis.client.del('cardhub:mailrl:v1:email60:' + key, 'cardhub:mailrl:v1:email1h:' + key);
   }
 
+  /** Waits until the token with this plaintext is retired or has retired older ones. */
+  async function waitForHashSettled(userId: string, plain: string) {
+    const deadline = Date.now() + 5000;
+    const hash = hashEmailToken(plain);
+    while (Date.now() < deadline) {
+      const rows = await tokens(userId, 'RESET_PASSWORD');
+      const mine = rows.find((row) => row.tokenHash === hash);
+      if (
+        mine &&
+        (mine.usedAt !== null ||
+          rows.some(
+            (row) =>
+              row.tokenHash !== hash && row.createdAt <= mine.createdAt && row.usedAt !== null,
+          ))
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    throw new Error('token bookkeeping did not settle');
+  }
+
   async function tokens(userId: string, purpose: 'VERIFY_EMAIL' | 'RESET_PASSWORD') {
     return prisma.emailToken.findMany({
       where: { userId, purpose },
@@ -950,6 +973,147 @@ describe('CH-310 AC310-9: older tokens are retired only after the mail is sent',
     await expect(client().auth.verifyEmail.mutate({ token: tokenB })).resolves.toEqual({
       ok: true,
     });
+  });
+
+  it('review #3: a slower earlier reset send that succeeds does not retire the newer delivered token (createdAt order)', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('ac9slow');
+    const registered = await client().auth.register.mutate(identity);
+    const uid = registered.user.id;
+    await clearEmailLimit(identity.email);
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const spy = jest.spyOn(LogMailTransport.prototype, 'send').mockImplementationOnce(() => gate);
+    try {
+      await accounts.requestPasswordReset({
+        email: identity.email,
+        ip: nextIp(),
+        acceptLanguage: undefined,
+        deps: { newToken: () => 'slow-earlier-reset-token-' + identity.email },
+      });
+      // Make sure the newer token is strictly later.
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await clearEmailLimit(identity.email);
+      await accounts.requestPasswordReset({
+        email: identity.email,
+        ip: nextIp(),
+        acceptLanguage: undefined,
+        deps: { newToken: () => 'newer-reset-token-' + identity.email },
+      });
+      await waitForHashSettled(uid, 'newer-reset-token-' + identity.email);
+      release();
+      await waitForHashSettled(uid, 'slow-earlier-reset-token-' + identity.email);
+    } finally {
+      spy.mockRestore();
+    }
+    const rows = await tokens(uid, 'RESET_PASSWORD');
+    const newer = rows.find(
+      (row) => row.tokenHash === hashEmailToken('newer-reset-token-' + identity.email),
+    );
+    expect(newer?.usedAt).toBeNull();
+    await expect(
+      client().auth.resetPassword.mutate({
+        token: 'newer-reset-token-' + identity.email,
+        newPassword: NEXT_PASSWORD,
+      }),
+    ).resolves.toEqual({ ok: true });
+  });
+
+  it('review #1: two reset tokens created in the same millisecond leave exactly one usable link', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('ac9tie');
+    const registered = await client().auth.register.mutate(identity);
+    const uid = registered.user.id;
+    await clearEmailLimit(identity.email);
+    let releaseFirst: () => void = () => undefined;
+    let releaseSecond: () => void = () => undefined;
+    const first = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+    const second = new Promise<void>((resolve) => {
+      releaseSecond = resolve;
+    });
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockImplementationOnce(() => first)
+      .mockImplementationOnce(() => second);
+    try {
+      await accounts.requestPasswordReset({
+        email: identity.email,
+        ip: nextIp(),
+        acceptLanguage: undefined,
+        deps: { newToken: () => 'tie-reset-token-1-' + identity.email },
+      });
+      await clearEmailLimit(identity.email);
+      await accounts.requestPasswordReset({
+        email: identity.email,
+        ip: nextIp(),
+        acceptLanguage: undefined,
+        deps: { newToken: () => 'tie-reset-token-2-' + identity.email },
+      });
+      const same = new Date();
+      await prisma.emailToken.updateMany({
+        where: {
+          userId: uid,
+          tokenHash: {
+            in: [
+              hashEmailToken('tie-reset-token-1-' + identity.email),
+              hashEmailToken('tie-reset-token-2-' + identity.email),
+            ],
+          },
+        },
+        data: { createdAt: same },
+      });
+      // The later request finishes first, then the earlier one.
+      releaseSecond();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      releaseFirst();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    } finally {
+      spy.mockRestore();
+    }
+    const rows = await tokens(uid, 'RESET_PASSWORD');
+    const live = rows.filter(
+      (row) =>
+        row.usedAt === null &&
+        [
+          hashEmailToken('tie-reset-token-1-' + identity.email),
+          hashEmailToken('tie-reset-token-2-' + identity.email),
+        ].includes(row.tokenHash),
+    );
+    expect(live).toHaveLength(1);
+  });
+
+  it('review #3: registration auto-send retires the new token when it fails and older ones when it succeeds', async () => {
+    const { LogMailTransport } = await import('../src/modules/auth/mail-transport');
+    const identity = nextIdentity('ac9reg');
+    const spy = jest
+      .spyOn(LogMailTransport.prototype, 'send')
+      .mockRejectedValueOnce(new Error('smtp down'));
+    let registered;
+    try {
+      registered = await client().auth.register.mutate(identity);
+    } finally {
+      spy.mockRestore();
+    }
+    const afterFailure = await tokens(registered.user.id, 'VERIFY_EMAIL');
+    expect(afterFailure).toHaveLength(1);
+    expect(afterFailure[0]?.usedAt).not.toBeNull();
+
+    // Existing older token from the failed send stays retired; a new delivered one is live.
+    await clearEmailLimit(identity.email);
+    await accounts.sendVerificationAfterRegister({
+      userId: registered.user.id,
+      email: identity.email,
+      acceptLanguage: undefined,
+    });
+    const afterSuccess = await tokens(registered.user.id, 'VERIFY_EMAIL');
+    expect(afterSuccess).toHaveLength(2);
+    expect(afterSuccess[1]?.usedAt).toBeNull();
+    const delivered = tokenFromLink(mailsTo(identity.email, 'VERIFY_EMAIL')[0]?.link ?? '');
+    expect(afterSuccess[1]?.tokenHash).toBe(hashEmailToken(delivered));
   });
 });
 

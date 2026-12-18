@@ -131,3 +131,35 @@ describe('Sentry loaded off the entry chunk', () => {
     expect(sentry.captureException).not.toHaveBeenCalled();
   });
 });
+
+describe('Sentry init wires the token redaction', () => {
+  it('passes beforeSend, beforeSendTransaction and beforeBreadcrumb that redact tokens', async () => {
+    vi.useFakeTimers();
+    window.__CARDHUB_CONFIG__ = { SENTRY_DSN: 'https://public@example.invalid/1' };
+    const sentry = fakeSentry();
+    resetSentryForTests({ load: sentry.load });
+    const started = startSentry();
+    await vi.advanceTimersByTimeAsync(SENTRY_LOAD_DELAY_MS);
+    sentry.finish();
+    await started;
+    vi.useRealTimers();
+    const options: unknown = sentry.init.mock.calls[0]?.[0];
+    if (typeof options !== 'object' || options === null) throw new Error('init not called');
+    const beforeSend: unknown = Reflect.get(options, 'beforeSend');
+    const beforeSendTransaction: unknown = Reflect.get(options, 'beforeSendTransaction');
+    const beforeBreadcrumb: unknown = Reflect.get(options, 'beforeBreadcrumb');
+    if (
+      typeof beforeSend !== 'function' ||
+      typeof beforeSendTransaction !== 'function' ||
+      typeof beforeBreadcrumb !== 'function'
+    ) {
+      throw new Error('redaction hooks missing from Sentry.init');
+    }
+    const event = { request: { url: 'http://x/reset-password?token=SECRET_RESET' } };
+    expect(JSON.stringify(beforeSend(event, {}))).not.toContain('SECRET_RESET');
+    const tx = { request: { url: 'http://x/verify-email?token=SECRET_VERIFY' } };
+    expect(JSON.stringify(beforeSendTransaction(tx, {}))).not.toContain('SECRET_VERIFY');
+    const crumb = { category: 'navigation', data: { to: '/verify-email?token=SECRET_NAV' } };
+    expect(JSON.stringify(beforeBreadcrumb(crumb, {}))).not.toContain('SECRET_NAV');
+  });
+});

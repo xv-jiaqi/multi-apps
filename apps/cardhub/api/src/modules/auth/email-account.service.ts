@@ -134,13 +134,20 @@ export class EmailAccountService {
       select: { createdAt: true },
     });
     if (!keep) return;
+    // Older means created earlier, or in the same millisecond (createdAt is
+    // TIMESTAMP(3)) with a smaller id. The order is total, so of two tokens
+    // created in the same millisecond exactly one can retire the other, and a
+    // slower send never retires a token created after it.
     await this.prisma.emailToken.updateMany({
       where: {
         userId,
         purpose,
         usedAt: null,
         id: { not: keepId },
-        createdAt: { lte: keep.createdAt },
+        OR: [
+          { createdAt: { lt: keep.createdAt } },
+          { createdAt: keep.createdAt, id: { lt: keepId } },
+        ],
       },
       data: { usedAt: new Date() },
     });
@@ -154,6 +161,22 @@ export class EmailAccountService {
    * cannot retire a newer link.
    */
   private async settleDelivery(
+    pending: { id: string },
+    userId: string,
+    purpose: EmailTokenPurpose,
+    delivered: boolean,
+  ): Promise<void> {
+    // Both writes are idempotent, so one retry covers a transient database error.
+    // If the retry fails too, the error propagates to the caller, which logs it.
+    try {
+      await this.settleDeliveryOnce(pending, userId, purpose, delivered);
+    } catch {
+      this.logger.warn(`mail token bookkeeping failed, retrying once: purpose=${purpose}`);
+      await this.settleDeliveryOnce(pending, userId, purpose, delivered);
+    }
+  }
+
+  private async settleDeliveryOnce(
     pending: { id: string },
     userId: string,
     purpose: EmailTokenPurpose,
