@@ -71,6 +71,11 @@ vi.mock('@repo/shared', async (importOriginal) => {
 vi.mock('../lib/trpc', () => ({
   clearActiveQueryClient: vi.fn(),
   trpc: {
+    uploads: {
+      createPresignedPut: {
+        useMutation: () => ({ mutateAsync: vi.fn(() => new Promise(() => undefined)) }),
+      },
+    },
     useUtils: () => ({
       listings: {
         list: { invalidate: vi.fn() },

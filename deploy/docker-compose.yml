@@ -129,6 +129,9 @@ services:
       PUBLIC_WEB_ORIGIN: ${PUBLIC_WEB_ORIGIN:-https://${WEB_DOMAIN:?WEB_DOMAIN is required}}
       SENTRY_DSN: ${WEB_SENTRY_DSN:-}
       SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-${ENV_NAME:-}}
+      # CH-208 208-72: object storage origin added to the CSP connect-src.
+      # Empty or unset adds nothing.
+      CARDHUB_UPLOAD_ORIGIN: ${CARDHUB_UPLOAD_ORIGIN:-}
     depends_on:
       api:
         condition: service_healthy

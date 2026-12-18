@@ -20,6 +20,7 @@ import { AdminGate, useReportForbidden } from '../../components/admin/admin-gate
 import { AdminEmpty, AdminErrorBox } from '../../components/admin/admin-table';
 import { queryFallback, useFocusOnRecovery } from '../../components/retry-button';
 import { ImageUrlField, imageUrlError } from '../../components/admin/image-url-field';
+import type { ImageUploadHandle } from '../../components/image-upload-field';
 import {
   useRedirectOnSessionExpiry,
   useUnsavedChanges,
@@ -110,6 +111,7 @@ const SeriesFormBody = observer(function SeriesFormBody({ mode }: { mode: 'creat
   const titleRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const coverRef = useRef<HTMLInputElement>(null);
+  const uploadRef = useRef<ImageUploadHandle | null>(null);
   const saving = create.isPending || update.isPending;
   const revoked = list.isError && isAccessRevoked(list.error);
   const editView = queryFallback(list);
@@ -177,6 +179,7 @@ const SeriesFormBody = observer(function SeriesFormBody({ mode }: { mode: 'creat
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (uploadRef.current?.blockSubmitWhileUploading()) return;
     setFormError(null);
     const next = validate();
     setErrors(next);
@@ -382,6 +385,7 @@ const SeriesFormBody = observer(function SeriesFormBody({ mode }: { mode: 'creat
             </AdminField>
             <ImageUrlField
               id="series-cover"
+              upload={{ purpose: 'series', handleRef: uploadRef }}
               label={tt('admin.field.coverUrl')}
               value={coverUrl}
               onChange={setCoverUrl}

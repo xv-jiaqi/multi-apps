@@ -48,6 +48,7 @@ function runScript(
         SENTRY_ENVIRONMENT: '',
         GIT_SHA: '',
         PUBLIC_WEB_ORIGIN: '',
+        CARDHUB_UPLOAD_ORIGIN: '',
         ...extraEnv,
       },
       encoding: 'utf8',
@@ -374,5 +375,45 @@ describe('runtime config entrypoint: inline early-start (CH-255 A)', () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.stderr).toContain('exactly one <meta name="cardhub-trpc-url"> placeholder');
+  });
+
+  describe('CH-208 upload origin in CSP (208-72)', () => {
+    const cspOf = (headers: string) =>
+      headers.split('\n').find((line) => line.startsWith('add_header Content-Security-Policy')) ??
+      '';
+
+    it('adds nothing to connect-src when CARDHUB_UPLOAD_ORIGIN is empty or unset', () => {
+      const empty = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: '' });
+      const unset = runScript('https://api.card-hub.app/trpc', {
+        CARDHUB_UPLOAD_ORIGIN: undefined,
+      });
+      expect(empty.ok && unset.ok).toBe(true);
+      if (!empty.ok || !unset.ok) return;
+      expect(cspOf(empty.headers)).toContain("connect-src 'self' https://api.card-hub.app;");
+      expect(unset.headers).toBe(empty.headers);
+    });
+
+    it('appends the upload origin to connect-src when set', () => {
+      const result = runScript('https://api.card-hub.app/trpc', {
+        CARDHUB_UPLOAD_ORIGIN: 'https://cardhub-uploads.oss-cn-hongkong.aliyuncs.com',
+      });
+      expect(result.ok).toBe(true);
+      if (!result.ok) return;
+      expect(cspOf(result.headers)).toContain(
+        "connect-src 'self' https://api.card-hub.app https://cardhub-uploads.oss-cn-hongkong.aliyuncs.com;",
+      );
+    });
+
+    it.each([
+      'https://bucket.example.com/',
+      'https://bucket.example.com/path',
+      'https://bucket.example.com; script-src *',
+      'bucket.example.com',
+    ])('rejects an invalid CARDHUB_UPLOAD_ORIGIN: %s', (value) => {
+      const result = runScript('https://api.card-hub.app/trpc', { CARDHUB_UPLOAD_ORIGIN: value });
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.stderr).toContain('CARDHUB_UPLOAD_ORIGIN');
+    });
   });
 });

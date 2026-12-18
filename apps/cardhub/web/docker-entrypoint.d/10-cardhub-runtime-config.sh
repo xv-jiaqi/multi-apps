@@ -10,6 +10,7 @@ SENTRY_DSN_VALUE=${SENTRY_DSN:-}
 SENTRY_ENVIRONMENT_VALUE=${SENTRY_ENVIRONMENT:-}
 GIT_SHA_VALUE=${GIT_SHA:-}
 PUBLIC_WEB_ORIGIN_VALUE=${PUBLIC_WEB_ORIGIN:-}
+UPLOAD_ORIGIN_VALUE=${CARDHUB_UPLOAD_ORIGIN:-}
 
 reject_control_chars() {
   name=$1
@@ -111,6 +112,17 @@ if [ -n "$PUBLIC_WEB_ORIGIN_VALUE" ]; then
   fi
 fi
 
+# CH-208 §208-72: the browser PUTs the image straight to object storage, so its
+# origin must be in connect-src. Empty adds nothing. Only a plain origin is
+# accepted, so the value cannot inject other CSP directives.
+if [ -n "$UPLOAD_ORIGIN_VALUE" ]; then
+  reject_control_chars "CARDHUB_UPLOAD_ORIGIN" "$UPLOAD_ORIGIN_VALUE"
+  if ! printf '%s' "$UPLOAD_ORIGIN_VALUE" | grep -Eq '^https?://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?$'; then
+    echo "ERROR: CARDHUB_UPLOAD_ORIGIN must be an absolute http(s) origin without a path, query, or trailing slash." >&2
+    exit 1
+  fi
+fi
+
 printf 'window.__CARDHUB_CONFIG__ = {\n' > "$CONFIG_FILE"
 first_config_pair=true
 write_config_pair "TRPC_URL" "$TRPC_URL_VALUE"
@@ -199,6 +211,9 @@ if [ -n "$headers_file" ]; then
   if [ -n "$SENTRY_DSN_VALUE" ]; then
     sentry_origin=$(printf '%s' "$SENTRY_DSN_VALUE" | sed -E 's#^(https?)://([^@/]+@)?([^/]+).*#\1://\3#')
     connect_src="${connect_src} ${sentry_origin}"
+  fi
+  if [ -n "$UPLOAD_ORIGIN_VALUE" ]; then
+    connect_src="${connect_src} $UPLOAD_ORIGIN_VALUE"
   fi
   csp="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'${script_hashes}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src ${connect_src}; form-action 'self'"
   cat > "$headers_file" <<EOF

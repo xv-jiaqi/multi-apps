@@ -22,6 +22,7 @@ import { AdminEmpty, AdminErrorBox } from '../../components/admin/admin-table';
 import { queryFallback, useFocusOnRecovery } from '../../components/retry-button';
 import { AttributesEditor } from '../../components/admin/attributes-editor';
 import { ImageUrlField, imageUrlError } from '../../components/admin/image-url-field';
+import type { ImageUploadHandle } from '../../components/image-upload-field';
 import {
   attributeSnapshots,
   sameAttributeRows,
@@ -269,6 +270,7 @@ const CardFormBody = observer(function CardFormBody({ mode }: { mode: 'create' |
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const imageRef = useRef<HTMLInputElement>(null);
+  const uploadRef = useRef<ImageUploadHandle | null>(null);
   const saving = create.isPending || update.isPending;
   const revoked =
     (seriesQuery.isError && isAccessRevoked(seriesQuery.error)) ||
@@ -374,6 +376,7 @@ const CardFormBody = observer(function CardFormBody({ mode }: { mode: 'create' |
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (uploadRef.current?.blockSubmitWhileUploading()) return;
     setFormError(null);
     const next: Record<string, string> = {};
     if (!seriesSlug) next.series = tt('admin.error.required');
@@ -860,6 +863,7 @@ const CardFormBody = observer(function CardFormBody({ mode }: { mode: 'create' |
             </AdminField>
             <ImageUrlField
               id="card-image"
+              upload={{ purpose: 'card', handleRef: uploadRef }}
               label={tt('admin.field.imageUrl')}
               value={imageUrl}
               onChange={setImageUrl}
