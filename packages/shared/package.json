@@ -11,6 +11,12 @@
       "require": "./dist/index.js",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./i18n-news-admin": {
+      "types": "./dist/i18n/news-admin.d.ts",
+      "require": "./dist/i18n/news-admin.js",
+      "import": "./dist/i18n/news-admin.js",
+      "default": "./dist/i18n/news-admin.js"
     }
   },
   "files": [

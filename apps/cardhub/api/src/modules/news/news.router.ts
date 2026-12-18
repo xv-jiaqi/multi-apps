@@ -4,6 +4,7 @@ import { TRPCError } from '@trpc/server';
 import {
   APP_ERROR_CODES,
   NEWS_LIST_LIMIT_DEFAULT,
+  adminNewsListInput,
   articleSlugInput,
   articleUpdateInput,
   articleUpsertInput,
@@ -119,11 +120,26 @@ function formatCategory(row: NewsCategoryRow) {
 /** Published rows strictly after the cursor in publishedAt desc, id desc order. */
 function beforeCursor(point: NewsCursorPoint): Prisma.ArticleWhereInput {
   return {
-    OR: [
-      { publishedAt: { lt: point.publishedAt } },
-      { publishedAt: point.publishedAt, id: { lt: point.id } },
-    ],
+    OR: [{ publishedAt: { lt: point.at } }, { publishedAt: point.at, id: { lt: point.id } }],
   };
+}
+
+/** Rows strictly after the cursor in updatedAt desc, id desc order (admin list). */
+function beforeUpdatedCursor(point: NewsCursorPoint): Prisma.ArticleWhereInput {
+  return {
+    OR: [{ updatedAt: { lt: point.at } }, { updatedAt: point.at, id: { lt: point.id } }],
+  };
+}
+
+function readCursor(cursor: string | undefined): NewsCursorPoint | undefined {
+  if (cursor === undefined) return undefined;
+  const decoded = decodeNewsCursor(cursor);
+  if (!decoded) throw badCursor();
+  return decoded;
+}
+
+function formatPublicCategory(row: { slug: string; name: string; sortOrder: number }) {
+  return { slug: row.slug, name: row.name, sortOrder: row.sortOrder };
 }
 
 /**
@@ -157,12 +173,7 @@ export class NewsRouter {
     return t.router({
       list: t.procedure.input(newsListInput).query(async ({ input }) => {
         const limit = input?.limit ?? NEWS_LIST_LIMIT_DEFAULT;
-        let point: NewsCursorPoint | undefined;
-        if (input?.cursor !== undefined) {
-          const decoded = decodeNewsCursor(input.cursor);
-          if (!decoded) throw badCursor();
-          point = decoded;
-        }
+        const point = readCursor(input?.cursor);
         const filters: Prisma.ArticleWhereInput[] = [
           { status: 'PUBLISHED', publishedAt: { not: null } },
         ];
@@ -181,21 +192,33 @@ export class NewsRouter {
           items: page.map(formatListItem),
           nextCursor:
             hasMore && last?.publishedAt
-              ? encodeNewsCursor({ publishedAt: last.publishedAt, id: last.id })
+              ? encodeNewsCursor({ at: last.publishedAt, id: last.id })
               : null,
         };
       }),
 
-      // ctx.user.role is read from the users row on every request (trpc/context.ts),
-      // so a demoted admin loses draft preview on the next call.
+      // ctx.user.role and bannedAt are read from the users row on every request
+      // (trpc/context.ts), so a demoted or banned admin loses draft preview on
+      // the next call. Same rule as #362 isActiveAdmin; switch to it once #362
+      // is merged into this branch.
       bySlug: t.procedure.input(articleSlugInput).query(async ({ ctx, input }) => {
-        const canPreview = ctx.user?.role === 'admin';
+        const canPreview = ctx.user?.role === 'admin' && ctx.user.bannedAt === null;
         const row = await prisma.article.findFirst({
           where: canPreview ? { slug: input.slug } : { slug: input.slug, status: 'PUBLISHED' },
           select: articleDetailSelect,
         });
         if (!row) throw notFound('文章不存在');
         return formatArticle(row);
+      }),
+
+      categories: t.router({
+        list: t.procedure.query(async () => {
+          const rows = await prisma.newsCategory.findMany({
+            orderBy: [{ sortOrder: 'asc' }, { slug: 'asc' }],
+            select: { slug: true, name: true, sortOrder: true },
+          });
+          return rows.map(formatPublicCategory);
+        }),
       }),
     });
   }
@@ -235,6 +258,29 @@ export class NewsRouter {
     });
 
     return t.router({
+      // Drafts included, newest edit first (CH-214 §9-1).
+      list: t.adminProcedure.input(adminNewsListInput).query(async ({ input }) => {
+        const limit = input?.limit ?? NEWS_LIST_LIMIT_DEFAULT;
+        const point = readCursor(input?.cursor);
+        const filters: Prisma.ArticleWhereInput[] = [];
+        if (input?.status) filters.push({ status: input.status });
+        if (point) filters.push(beforeUpdatedCursor(point));
+        const rows = await prisma.article.findMany({
+          where: { AND: filters },
+          orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+          select: articleListSelect,
+          take: limit + 1,
+        });
+        const hasMore = rows.length > limit;
+        const page = hasMore ? rows.slice(0, limit) : rows;
+        const last = page[page.length - 1];
+        return {
+          items: page.map(formatListItem),
+          nextCursor:
+            hasMore && last ? encodeNewsCursor({ at: last.updatedAt, id: last.id }) : null,
+        };
+      }),
+
       create: t.adminProcedure.input(articleUpsertInput).mutation(async ({ ctx, input }) => {
         if (!ctx.user) throw new TRPCError({ code: 'UNAUTHORIZED' });
         const categoryId = await categoryIdFor(input.categorySlug);
@@ -319,6 +365,15 @@ export class NewsRouter {
     const prisma = this.prisma;
 
     return t.router({
+      // Same order as news.categories.list, plus the id and articleCount.
+      list: t.adminProcedure.query(async () => {
+        const rows = await prisma.newsCategory.findMany({
+          orderBy: [{ sortOrder: 'asc' }, { slug: 'asc' }],
+          select: newsCategoryRowSelect,
+        });
+        return rows.map(formatCategory);
+      }),
+
       create: t.adminProcedure.input(newsCategoryUpsertInput).mutation(async ({ input }) => {
         try {
           const row = await prisma.newsCategory.create({

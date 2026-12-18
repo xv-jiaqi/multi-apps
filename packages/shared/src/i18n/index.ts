@@ -1086,6 +1086,24 @@ const zhCN: Dictionary = {
   'forum.reply.postedRefreshFailed': '已发出，列表暂未更新',
   'trade.list.loadFailed': '交易意向加载失败',
   'trade.publish.success': '意向已发布',
+  // CH-214 news (Web)
+  'nav.news': '资讯',
+  'nav.adminNews': '资讯管理',
+  'news.empty': '还没有文章',
+  'news.emptyCategory': '这个栏目还没有文章',
+  'news.showAllCategories': '查看全部栏目',
+  'news.loadError': '资讯加载失败',
+  'news.status': '共 {count} 篇',
+  'news.filter.category': '栏目',
+  'news.filter.all': '全部栏目',
+  'news.detail.notFound': '文章不存在或已下线',
+  'news.detail.back': '返回资讯',
+  'news.detail.loadError': '文章加载失败',
+  'news.detail.draftPreview': '草稿预览，只有管理员能看到',
+  'home.news.title': '最新资讯',
+  'home.news.all': '资讯',
+  'news.status_one': '共 {count} 篇',
+  'news.status_other': '共 {count} 篇',
 };
 
 const enUS: Dictionary = {
@@ -2230,6 +2248,24 @@ const enUS: Dictionary = {
   'forum.reply.postedRefreshFailed': "Posted. The list hasn't refreshed yet.",
   'trade.list.loadFailed': "Couldn't load listings",
   'trade.publish.success': 'Listing posted',
+  // CH-214 news (Web)
+  'nav.news': 'News',
+  'nav.adminNews': 'News management',
+  'news.empty': 'No articles yet.',
+  'news.emptyCategory': 'No articles in this category yet.',
+  'news.showAllCategories': 'Show all categories',
+  'news.loadError': "Couldn't load news.",
+  'news.status_one': '{count} article',
+  'news.status_other': '{count} articles',
+  'news.status': '{count} articles',
+  'news.filter.category': 'Category',
+  'news.filter.all': 'All categories',
+  'news.detail.notFound': "This article doesn't exist or is offline.",
+  'news.detail.back': 'Back to news',
+  'news.detail.loadError': "Couldn't load this article.",
+  'news.detail.draftPreview': 'Draft preview. Only admins can see this.',
+  'home.news.title': 'Latest news',
+  'home.news.all': 'News',
 };
 
 export const dictionaries: Record<Locale, Dictionary> = {

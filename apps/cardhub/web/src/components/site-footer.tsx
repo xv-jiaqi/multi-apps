@@ -10,6 +10,7 @@ export const FOOTER_LINKS: ReadonlyArray<{ href: string; labelKey: string }> = [
   { href: '/categories', labelKey: 'nav.categories' },
   { href: '/series', labelKey: 'nav.series' },
   { href: '/calendar', labelKey: 'nav.calendar' },
+  { href: '/news', labelKey: 'nav.news' },
   { href: '/forum', labelKey: 'nav.forum' },
   { href: '/trade', labelKey: 'nav.trade' },
 ];

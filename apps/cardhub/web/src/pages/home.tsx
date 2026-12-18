@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Button } from '@repo/ui-web';
 import { t, type Locale } from '@repo/shared';
 import { Artwork } from '../components/artwork';
+import { NewsRow } from '../components/news-row';
 import { dataErrorRetryClassName, ErrorBox } from '../components/error-box';
 import { PageMeta } from '../components/page-meta';
 import { PageShell } from '../components/page-shell';
@@ -446,6 +447,32 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
   );
 }
 
+/**
+ * CH-214 §5: a secondary block. Only rendered with at least one published
+ * article; loading, NOT_FOUND, and any other error leave it out of the DOM.
+ */
+function HomeNews({ tt, locale }: { tt: Translate; locale: Locale }) {
+  const query = trpc.news.list.useQuery({ limit: 3 }, { retry: false });
+  const items = query.data?.items.slice(0, 3) ?? [];
+  if (query.isError || items.length === 0) return null;
+  return (
+    <section aria-labelledby="home-news-title" className="space-y-4">
+      <SectionTitle
+        id="home-news-title"
+        title={tt('home.news.title')}
+        action={{ to: '/news', label: tt('home.news.all') }}
+      />
+      <ul className="divide-y divide-neutral-200">
+        {items.map((item) => (
+          <li key={item.id}>
+            <NewsRow item={item} locale={locale} titleLevel="h3" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export const HomePage = observer(function HomePage() {
   const { locale } = useStores();
   const tt: Translate = (key, vars) => t(locale.locale, key, vars);
@@ -476,6 +503,7 @@ export const HomePage = observer(function HomePage() {
         <HomeCategories tt={tt} query={categoriesQuery} />
         <HomeLatest tt={tt} today={today} heroQuery={heroQuery} latestQuery={latestQuery} />
         <HomeUpcoming tt={tt} query={releasesQuery} />
+        <HomeNews tt={tt} locale={locale.locale} />
       </div>
     </PageShell>
   );

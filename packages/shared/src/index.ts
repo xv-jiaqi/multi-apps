@@ -1,4 +1,12 @@
 import './configure-zod';
+import { SUPPORTED_LOCALES } from './constants';
+import { dictionaries } from './i18n';
+import { newsAdminCopy } from './i18n/news-admin';
+
+// Full entry: the news admin copy is registered on import (see ./i18n/news-admin.ts).
+for (const locale of SUPPORTED_LOCALES) {
+  Object.assign(dictionaries[locale], newsAdminCopy[locale]);
+}
 
 export * from './constants';
 export * from './zod';

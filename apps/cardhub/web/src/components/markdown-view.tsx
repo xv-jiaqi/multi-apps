@@ -18,9 +18,12 @@ interface MarkdownViewProps {
    * new-tab rule. Both variants share `MarkdownImage`: only https images
    * render, with no-referrer + lazy (CH-206, CH-223). Card headings map # and ## to h3,
    * ### to h4, #### to h5, ##### and ###### to h6 (CH-222 §2-1); classes
-   * follow the source level, so only the tag changes.
+   * follow the source level, so only the tag changes. `news` is the CH-214
+   * article body: the card rules, but headings start at h2 (# and ## to h2,
+   * ### to h3, then one level each up to h6), since the article title is the
+   * page's h1 and a card-style h3 would skip h2 (CH-214 §4-2).
    */
-  variant?: 'forum' | 'card';
+  variant?: 'forum' | 'card' | 'news';
   /** Screen-reader suffix for links that open a new tab (`a11y.newTab`). */
   newTabLabel?: string;
   /**
@@ -118,9 +121,33 @@ const markdownImg = ({ node: _node, src, alt }: ComponentProps<'img'> & ExtraPro
   <MarkdownImage src={src} alt={alt} />
 );
 
-function cardComponents(newTabLabel: string | undefined): Components {
+type HeadingTag = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+type SourceHeading = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
+const CARD_HEADINGS: Record<SourceHeading, HeadingTag> = {
+  h1: 'h3',
+  h2: 'h3',
+  h3: 'h4',
+  h4: 'h5',
+  h5: 'h6',
+  h6: 'h6',
+};
+
+const NEWS_HEADINGS: Record<SourceHeading, HeadingTag> = {
+  h1: 'h2',
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+};
+
+function cardComponents(
+  newTabLabel: string | undefined,
+  tags: Record<SourceHeading, HeadingTag>,
+): Components {
   const heading =
-    (Tag: 'h3' | 'h4' | 'h5' | 'h6', className: string) =>
+    (Tag: HeadingTag, className: string) =>
     ({ node: _node, ...props }: ComponentProps<'h1'> & ExtraProps) => (
       <InMarkdownHeading.Provider value={true}>
         <Tag {...props} className={className} />
@@ -137,12 +164,12 @@ function cardComponents(newTabLabel: string | undefined): Components {
         <MarkdownTable {...props} />
       </div>
     ),
-    h1: heading('h3', 'mt-6 text-lg font-semibold text-neutral-900'),
-    h2: heading('h3', 'mt-5 text-base font-semibold text-neutral-900'),
-    h3: heading('h4', 'mt-4 text-base font-medium text-neutral-900'),
-    h4: heading('h5', 'mt-4 text-sm font-medium text-neutral-900'),
-    h5: heading('h6', 'mt-4 text-sm font-medium text-neutral-900'),
-    h6: heading('h6', 'mt-4 text-sm font-medium text-neutral-900'),
+    h1: heading(tags.h1, 'mt-6 text-lg font-semibold text-neutral-900'),
+    h2: heading(tags.h2, 'mt-5 text-base font-semibold text-neutral-900'),
+    h3: heading(tags.h3, 'mt-4 text-base font-medium text-neutral-900'),
+    h4: heading(tags.h4, 'mt-4 text-sm font-medium text-neutral-900'),
+    h5: heading(tags.h5, 'mt-4 text-sm font-medium text-neutral-900'),
+    h6: heading(tags.h6, 'mt-4 text-sm font-medium text-neutral-900'),
     p: ({ node: _node, ...props }: ComponentProps<'p'> & ExtraProps) => (
       <p {...props} className="mt-3 first:mt-0" />
     ),
@@ -227,7 +254,8 @@ export const MarkdownView = memo(function MarkdownView({
   newTabLabel,
   tableRegionPrefix,
 }: MarkdownViewProps) {
-  const card = variant === 'card';
+  // news shares every card rule except the heading levels.
+  const card = variant === 'card' || variant === 'news';
   return (
     <TableRegionPrefix.Provider value={tableRegionPrefix}>
       <div
@@ -246,7 +274,11 @@ export const MarkdownView = memo(function MarkdownView({
               ? [rehypeSanitize, rehypeScrollTables]
               : [rehypeSanitize, rehypeMentions, rehypeScrollTables]
           }
-          components={card ? cardComponents(newTabLabel) : forumComponents}
+          components={
+            card
+              ? cardComponents(newTabLabel, variant === 'news' ? NEWS_HEADINGS : CARD_HEADINGS)
+              : forumComponents
+          }
         >
           {body}
         </ReactMarkdown>

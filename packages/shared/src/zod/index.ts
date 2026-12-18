@@ -761,6 +761,17 @@ export const newsListInput = z
   .optional();
 export type NewsListInput = z.infer<typeof newsListInput>;
 
+/** Admin article list (CH-214 §9-1): drafts included, newest edit first. */
+export const adminNewsListInput = z
+  .strictObject({
+    status: z.enum(ARTICLE_STATUS_VALUES).optional(),
+    direction: infiniteDirection,
+    cursor: z.string().min(1).max(NEWS_CURSOR_MAX).optional(),
+    limit: z.number().int().min(1).max(NEWS_LIST_LIMIT_MAX).optional(),
+  })
+  .optional();
+export type AdminNewsListInput = z.infer<typeof adminNewsListInput>;
+
 export const adminSubsetListInput = z.object({
   seriesSlug: slugSchema,
 });
