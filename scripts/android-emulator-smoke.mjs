@@ -61,9 +61,27 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function dismissSystemDialogs() {
+  try {
+    adb(['shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
+  } catch {
+    // Ignore on API levels restricting CLOSE_SYSTEM_DIALOGS.
+  }
+  try {
+    const focus = adb(['shell', 'dumpsys', 'window']);
+    if (/Application Not Responding|isn't responding/i.test(focus)) {
+      adb(['shell', 'input', 'keyevent', 'KEYCODE_ENTER']);
+    }
+  } catch {
+    // Ignore dumpsys errors.
+  }
+}
+
 function captureScreenshot(filePath) {
+  dismissSystemDialogs();
   const png = adbRaw(['exec-out', 'screencap', '-p']);
   writeFileSync(filePath, png);
+  return png;
 }
 
 async function startLocalApi(outDir) {
@@ -248,7 +266,7 @@ async function main() {
     }
     console.info(`Home page ready in ${homeReadyMs} ms (${homeState.seriesCount} series links)`);
     await sleep(1000);
-    captureScreenshot(path.join(outDir, '01-home.png'));
+    const homePng = captureScreenshot(path.join(outDir, '01-home.png'));
 
     const clickedHref = await cdp.evaluate(`(() => {
       const link = document.querySelector('a[href^="/series/"]');
@@ -284,7 +302,10 @@ async function main() {
     }
     console.info(`Series page ${seriesState.pathname} loaded ${seriesState.cardCount} cards`);
     await sleep(1000);
-    captureScreenshot(path.join(outDir, '02-series.png'));
+    const seriesPng = captureScreenshot(path.join(outDir, '02-series.png'));
+    if (homePng.equals(seriesPng)) {
+      throw new Error('02-series.png is byte-identical to 01-home.png; UI surface did not update');
+    }
 
     const logcatText = adb(['logcat', '-d', '-v', 'time']);
     writeFileSync(path.join(outDir, 'logcat.txt'), logcatText, 'utf8');

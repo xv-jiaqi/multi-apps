@@ -155,7 +155,7 @@ The Android project directory (`src-tauri/gen/android/`) stays gitignored and is
 | Android NDK             | `ndk;26.3.11579264` (r26d)                          | `NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264`                                |
 | Rust targets            | `aarch64-linux-android`, `x86_64-linux-android`     | `dtolnay/rust-toolchain@stable`                                           |
 | Tauri CLI               | `@tauri-apps/cli` 2.12.x                            | `tauri android build --debug --apk --split-per-abi`                       |
-| Emulator image          | API 34, `x86_64`, `google_apis` (`pixel_6`)         | `reactivecircus/android-emulator-runner@v2`, local API on `10.0.2.2:4000` |
+| Emulator image          | API 34, `x86_64`, `default` (`pixel_6`)             | `reactivecircus/android-emulator-runner@v2`, local API on `10.0.2.2:4000` |
 
 CI jobs in `.github/workflows/release-native.yml`:
 
