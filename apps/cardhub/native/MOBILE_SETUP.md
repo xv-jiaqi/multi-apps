@@ -142,6 +142,28 @@ Once `ANDROID_HOME` + JDK 17 + NDK are installed, run `pnpm --filter @cardhub/na
 
 ---
 
+## Verified Android CI toolchain (CH-304, 2026-12-18)
+
+The Android project directory (`src-tauri/gen/android/`) stays gitignored and is generated on demand in CI via `tauri android init --ci --skip-targets-install` (see `.github/workflows/release-native.yml`).
+
+| Tool / Component        | Verified version                                | Notes                                                                     |
+| ----------------------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
+| Runner OS               | `ubuntu-latest` (GitHub Actions)                | KVM enabled for API 34 x86_64 emulator                                    |
+| JDK                     | Eclipse Temurin 17 (`actions/setup-java@v4`)    | `JAVA_HOME` set by action                                                 |
+| Android SDK Platform    | `platforms;android-34` (API 34)                 | Installed via `sdkmanager`                                                |
+| Android SDK Build-Tools | `build-tools;34.0.0`                            | Installed via `sdkmanager`                                                |
+| Android NDK             | `ndk;26.3.11579264` (r26d)                      | `NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264`                                |
+| Rust targets            | `aarch64-linux-android`, `x86_64-linux-android` | `dtolnay/rust-toolchain@stable`                                           |
+| Tauri CLI               | `@tauri-apps/cli` 2.12.x                        | `tauri android build --debug --apk --split-per-abi`                       |
+| Emulator image          | API 34, `x86_64`, `google_apis` (`pixel_6`)     | `reactivecircus/android-emulator-runner@v2`, local API on `10.0.2.2:4000` |
+
+CI jobs in `.github/workflows/release-native.yml`:
+
+- `android`: verifies `check-tauri-api-url.mjs --mode production` (including non-zero exit on wrong URLs), runs `tauri android init --ci --skip-targets-install`, builds split debug APKs (`arm64-v8a` and `x86_64`), and uploads both as artifacts.
+- `android-smoke`: boots Postgres + Redis services, builds and seeds the local Cardhub API on `:4000` (CORS allowing `http://tauri.localhost`), builds an `x86_64` debug APK with `src-tauri/tauri.android-smoke.conf.json` pointing at `http://10.0.2.2:4000/trpc`, runs `scripts/android-emulator-smoke.mjs` on the API 34 `x86_64` emulator, and uploads screenshots + `logcat` as artifacts.
+
+---
+
 ## Common failure modes
 
 | Symptom                                                          | Fix                                                                           |

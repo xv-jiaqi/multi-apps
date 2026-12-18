@@ -6,6 +6,7 @@ on:
       version:
         description: 'Version tag (e.g. 0.1.0)'
         required: true
+        default: '0.0.0-debug'
 
 jobs:
   desktop:
@@ -38,5 +39,198 @@ jobs:
           name: cardhub-desktop-${{ matrix.os }}
           path: apps/cardhub/native/src-tauri/target/release/bundle/**
 
-  # iOS / Android matrices are placeholders; signing secrets must be configured
-  # before enabling them in production.
+  android:
+    name: Android · Debug APKs (arm64-v8a + x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.18.2, run_install: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'pnpm' }
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34 and NDK 26.3.11579264
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+          java -version
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Verify Tauri production API URL check (AC32-3)
+        run: |
+          set -euo pipefail
+          node apps/cardhub/web/scripts/check-tauri-api-url.mjs --mode production
+          if VITE_TRPC_URL_TAURI=http://10.0.2.2:4000/trpc node apps/cardhub/web/scripts/check-tauri-api-url.mjs --mode production; then
+            echo "Expected check-tauri-api-url.mjs to fail for 10.0.2.2 in production mode"
+            exit 1
+          fi
+          if VITE_TRPC_URL_TAURI=https://wrong.example/trpc node apps/cardhub/web/scripts/check-tauri-api-url.mjs --mode production; then
+            echo "Expected check-tauri-api-url.mjs to fail for wrong URL in production mode"
+            exit 1
+          fi
+          echo "check-tauri-api-url negative checks passed"
+
+      - name: Initialize Android project (CI-generated)
+        run: pnpm --filter @cardhub/native --fail-if-no-match exec tauri android init --ci --skip-targets-install
+
+      - name: Build arm64-v8a and x86_64 debug APKs
+        run: >-
+          pnpm --filter @cardhub/native --fail-if-no-match exec
+          tauri android build --debug --apk --split-per-abi
+          --target aarch64 --target x86_64 --ci
+
+      - name: Collect APKs and record sizes (AC32-1)
+        run: |
+          set -euo pipefail
+          APK_ROOT="apps/cardhub/native/src-tauri/gen/android/app/build/outputs/apk"
+          find "${APK_ROOT}" -name '*.apk' -exec ls -la {} +
+          ARM64_APK="$(find "${APK_ROOT}" -type f -name '*arm64*debug*.apk' | head -n 1)"
+          X86_64_APK="$(find "${APK_ROOT}" -type f -name '*x86_64*debug*.apk' | head -n 1)"
+          test -n "${ARM64_APK}" -a -f "${ARM64_APK}"
+          test -n "${X86_64_APK}" -a -f "${X86_64_APK}"
+          mkdir -p apk-out/arm64-v8a apk-out/x86_64
+          cp "${ARM64_APK}" apk-out/arm64-v8a/cardhub-arm64-v8a-debug.apk
+          cp "${X86_64_APK}" apk-out/x86_64/cardhub-x86_64-debug.apk
+          stat -c '%s bytes  %n' apk-out/arm64-v8a/cardhub-arm64-v8a-debug.apk apk-out/x86_64/cardhub-x86_64-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cardhub-android-arm64-v8a-debug
+          path: apk-out/arm64-v8a/cardhub-arm64-v8a-debug.apk
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cardhub-android-x86_64-debug
+          path: apk-out/x86_64/cardhub-x86_64-debug.apk
+          if-no-files-found: error
+
+  android-smoke:
+    name: Android · Emulator Smoke (API 34 x86_64)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cardhub
+          POSTGRES_PASSWORD: cardhub
+          POSTGRES_DB: cardhub_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U cardhub -d cardhub_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://cardhub:cardhub@localhost:5432/cardhub_test?schema=public
+      JWT_SECRET: ci-smoke-secret
+      JWT_EXPIRES_IN: 1h
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+      PORT: 4000
+      NODE_ENV: development
+      CORS_ORIGIN: http://localhost:5173,http://tauri.localhost,https://tauri.localhost,tauri://localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.18.2, run_install: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'pnpm' }
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34 and NDK 26.3.11579264
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/26.3.11579264" >> "${GITHUB_ENV}"
+
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build and seed local API for 10.0.2.2 smoke test
+        run: |
+          set -euo pipefail
+          pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:generate
+          pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:migrate:deploy
+          pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run build
+          pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run seed:catalog
+
+      - name: Initialize Android project and build x86_64 smoke APK (10.0.2.2:4000)
+        run: |
+          set -euo pipefail
+          pnpm --filter @cardhub/native --fail-if-no-match exec tauri android init --ci --skip-targets-install
+          pnpm --filter @cardhub/native --fail-if-no-match exec tauri android build --debug --apk --split-per-abi --target x86_64 --ci --config src-tauri/tauri.android-smoke.conf.json
+          APK_ROOT="apps/cardhub/native/src-tauri/gen/android/app/build/outputs/apk"
+          X86_64_APK="$(find "${APK_ROOT}" -type f -name '*x86_64*debug*.apk' | head -n 1)"
+          test -n "${X86_64_APK}" -a -f "${X86_64_APK}"
+          mkdir -p apk-smoke
+          cp "${X86_64_APK}" apk-smoke/cardhub-x86_64-smoke-debug.apk
+          stat -c '%s bytes  %n' apk-smoke/cardhub-x86_64-smoke-debug.apk
+
+      - name: Run API 34 x86_64 emulator smoke test (AC32-2)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            mkdir -p android-smoke-artifacts
+            node apps/cardhub/api/dist/main.js > android-smoke-artifacts/api.log 2>&1 &
+            API_PID=$!
+            trap 'kill "$API_PID" 2>/dev/null || true' EXIT
+            for i in $(seq 1 30); do
+              if curl -sf http://127.0.0.1:4000/health >/dev/null; then
+                echo "Local API ready on :4000"
+                break
+              fi
+              sleep 1
+            done
+            curl -sf http://127.0.0.1:4000/health
+            node scripts/android-emulator-smoke.mjs apk-smoke/cardhub-x86_64-smoke-debug.apk android-smoke-artifacts
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cardhub-android-emulator-smoke
+          path: android-smoke-artifacts/
+
+  # iOS matrix remains a placeholder; Apple Developer signing secrets are out of scope (CH-304).
