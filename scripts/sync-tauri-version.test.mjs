@@ -129,3 +129,22 @@ test('missing tag exits non-zero', () => {
     assert.notEqual(run(dir, '--check').status, 0);
   });
 });
+
+test('CRLF checkouts (Windows) sync all four files and keep CRLF line endings', () => {
+  withCopy((dir) => {
+    for (const file of FILES) {
+      const p = path.join(dir, file);
+      writeFileSync(p, readFileSync(p, 'utf8').replace(/\r?\n/g, '\r\n'));
+    }
+    const result = run(dir, '0.0.1');
+    assert.equal(result.status, 0, result.stderr);
+    for (const file of FILES) {
+      const text = readFileSync(path.join(dir, file), 'utf8');
+      assert.equal(text.replace(/\r\n/g, '').includes('\n'), false, file + ' keeps CRLF');
+      assert.equal(text.replace(/\r\n/g, '').includes('\r'), false, file + ' keeps CRLF');
+    }
+    const toml = readFileSync(path.join(dir, 'apps/cardhub/native/src-tauri/Cargo.toml'), 'utf8');
+    assert.match(toml, /^version = "0\.0\.1"\r$/m);
+    assert.equal(run(dir, '--check', '0.0.1').status, 0);
+  });
+});

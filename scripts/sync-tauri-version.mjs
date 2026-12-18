@@ -48,13 +48,14 @@ function cargoPackageVersion(text) {
   const lines = text.split('\n');
   let inPackage = false;
   for (let i = 0; i < lines.length; i += 1) {
-    const header = /^\s*\[([^\]]+)\]\s*$/.exec(lines[i]);
+    // Windows checkouts use CRLF; compare without the trailing \r and keep it on rewrite.
+    const header = /^\s*\[([^\]]+)\]\s*$/.exec(lines[i].replace(/\r$/, ''));
     if (header) {
       inPackage = header[1].trim() === 'package';
       continue;
     }
     if (!inPackage) continue;
-    const match = /^(\s*version\s*=\s*")([^"]*)(".*)$/.exec(lines[i]);
+    const match = /^(\s*version\s*=\s*")([^"]*)(".*?)(\r?)$/.exec(lines[i]);
     if (match) return { value: match[2], line: i, match };
   }
   return undefined;
@@ -65,7 +66,7 @@ function replaceCargoPackageVersion(text, version) {
   if (!found) throw new Error('no [package] version in Cargo.toml');
   const lines = text.split('\n');
   const { match } = found;
-  lines[found.line] = match[1] + version + match[3];
+  lines[found.line] = match[1] + version + match[3] + match[4];
   return lines.join('\n');
 }
 
