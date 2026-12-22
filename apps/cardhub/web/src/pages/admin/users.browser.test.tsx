@@ -66,7 +66,12 @@ function box(node: Element) {
 beforeEach(async () => {
   resetUsersMock();
   rootStore.locale.setLocale('zh-CN');
-  rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'admin',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   await commands.setViewport(375, 900);
 });
 

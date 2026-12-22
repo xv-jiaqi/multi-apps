@@ -109,7 +109,7 @@ const ReleaseForm = observer(function ReleaseForm({ mode }: { mode: 'create' | '
   const tt = (key: string) => t(locale.locale, key);
   const title = mode === 'create' ? tt('admin.releases.new') : tt('admin.releases.edit');
   useRedirectOnSessionExpiry();
-  const outsideTitle = session.isAuthenticated && !(session.isAdmin && !session.isBanned);
+  const outsideTitle = session.isAuthenticated && !session.isActiveAdmin;
 
   return (
     <PageShell>

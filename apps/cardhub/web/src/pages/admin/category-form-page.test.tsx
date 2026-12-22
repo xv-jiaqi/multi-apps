@@ -62,7 +62,12 @@ function renderNew() {
 
 beforeEach(() => {
   rootStore.locale.setLocale('zh-CN');
-  rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'admin',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   createImpl.current = async (input) => input;
 });
 

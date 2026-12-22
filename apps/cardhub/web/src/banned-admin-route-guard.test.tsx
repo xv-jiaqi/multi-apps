@@ -97,3 +97,52 @@ describe('banned admin sees what a non-admin sees (#362 regression)', () => {
     expect(bannedAdmin).toBe(nonAdmin);
   });
 });
+
+const REPORTS_ADMIN_ONLY = '仅管理员可查看举报队列';
+const GUARDED = [
+  ...ROUTES.map(([path]) => [path, ADMIN_ONLY] as const),
+  ['/reports', REPORTS_ADMIN_ONLY] as const,
+];
+
+// Sessions whose bannedAt is unknown: written by auth.register before it
+// returned bannedAt, left over from an older version, or an empty string.
+const UNKNOWN_BAN_SESSIONS = [
+  ['without bannedAt', undefined],
+  ['with an empty bannedAt', ''],
+] as const;
+
+describe('admin session without a known ban state is not an active admin (#376)', () => {
+  it.each(
+    UNKNOWN_BAN_SESSIONS.flatMap(([label, bannedAt]) =>
+      GUARDED.map(([path, notice]) => [label, bannedAt, path, notice] as const),
+    ),
+  )(
+    'shows the no-permission notice on %3$s to an admin %s',
+    async (_label, bannedAt, path, notice) => {
+      const user =
+        bannedAt === undefined
+          ? { id: 'a3', username: 'qa_admin_unknown', role: 'admin' }
+          : { id: 'a3', username: 'qa_admin_unknown', role: 'admin', bannedAt };
+      rootStore.session.signIn('token', user);
+      renderRoute(path);
+      expect(await screen.findByText(notice)).toBeInTheDocument();
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(GUARDED)(
+    'still lets an admin with bannedAt null past the guard on %s',
+    async (path, notice) => {
+      rootStore.session.signIn('token', {
+        id: 'a1',
+        username: 'qa_admin',
+        role: 'admin',
+        bannedAt: null,
+      });
+      renderRoute(path);
+      await screen.findByRole('main');
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(screen.queryByText(notice)).not.toBeInTheDocument();
+    },
+  );
+});

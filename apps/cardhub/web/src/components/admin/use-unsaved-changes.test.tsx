@@ -227,7 +227,12 @@ describe('useUnsavedChanges', () => {
 
   it('lets a permission-loss or session-expiry redirect through and still asks while the admin session is intact', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const router = createMemoryRouter(
       [
         { path: '/form', element: <SessionRedirectHarness /> },
@@ -255,7 +260,12 @@ describe('useUnsavedChanges', () => {
 
   it('lets a session-expiry redirect through without asking', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const router = createMemoryRouter(
       [
         { path: '/form', element: <SessionRedirectHarness /> },

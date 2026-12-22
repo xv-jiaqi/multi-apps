@@ -30,7 +30,7 @@ export const AdminGate = observer(function AdminGate({ children }: { children: R
   }
 
   // Item 29 / #362: a banned admin has no admin rights, same as a non-admin.
-  const activeAdmin = session.isAdmin && !session.isBanned;
+  const activeAdmin = session.isActiveAdmin;
 
   if (!activeAdmin || revoked) {
     return (

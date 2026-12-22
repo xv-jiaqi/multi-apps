@@ -87,7 +87,7 @@ export const ReportsListPage = observer(function ReportsListPage() {
   const query = trpc.reports.list.useInfiniteQuery(
     { limit: 20, status: statusFilter === 'all' ? undefined : statusFilter },
     {
-      enabled: session.isAuthenticated && session.isAdmin && !session.isBanned,
+      enabled: session.isAuthenticated && session.isActiveAdmin,
       getNextPageParam: (last) => last.nextCursor ?? undefined,
     },
   );
@@ -123,7 +123,7 @@ export const ReportsListPage = observer(function ReportsListPage() {
               {tt('reports.loginRequired')}
             </Link>
           </p>
-        ) : !(session.isAdmin && !session.isBanned) ? (
+        ) : !session.isActiveAdmin ? (
           <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
             {tt('reports.adminOnly')}
           </p>
