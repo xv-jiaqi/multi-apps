@@ -44,6 +44,15 @@ export class SessionStore {
     return this.user?.role === 'admin';
   }
 
+  /**
+   * Same rule as the API isActiveAdmin: the admin role and bannedAt exactly
+   * null. A session without bannedAt (written by an older version, or by a
+   * response that omitted it) is not an active admin.
+   */
+  get isActiveAdmin(): boolean {
+    return this.user?.role === 'admin' && this.user.bannedAt === null;
+  }
+
   get isBanned(): boolean {
     return typeof this.user?.bannedAt === 'string' && this.user.bannedAt.length > 0;
   }

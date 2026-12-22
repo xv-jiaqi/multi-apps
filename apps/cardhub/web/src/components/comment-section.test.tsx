@@ -618,7 +618,12 @@ describe('CommentSection (authenticated)', () => {
     expect(screen.getByRole('button', { name: '删除 @alice 的评论' })).toBeInTheDocument();
     unmount();
 
-    rootStore.session.signIn('jwt.token', { id: 'u2', username: 'bob', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'u2',
+      username: 'bob',
+      role: 'admin',
+      bannedAt: null,
+    });
     const adminRender = renderShell();
     expect(screen.getByRole('button', { name: '删除 @alice 的评论' })).toBeInTheDocument();
     adminRender.unmount();
@@ -717,7 +722,12 @@ describe('CommentSection (authenticated)', () => {
   });
 
   it('asks an admin for a reason, tabs reason then delete then cancel, and keeps it on failure', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'u2', username: 'bob', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'u2',
+      username: 'bob',
+      role: 'admin',
+      bannedAt: null,
+    });
     const user = userEvent.setup();
     queryState.data = [
       {
@@ -1170,7 +1180,12 @@ describe('CommentSection replies', () => {
   });
 
   it('sizes delete with the other actions and wraps a reply author instead of truncating it', () => {
-    rootStore.session.signIn('jwt.token', { id: 'u2', username: 'bob', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'u2',
+      username: 'bob',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderShell();
     expect(screen.getByRole('button', { name: '删除 @bob 的评论' })).toHaveClass(
       'text-xs',
@@ -1431,7 +1446,12 @@ describe('CommentSection replies', () => {
   });
 
   it('asks an admin for a reason before deleting someone else’s reply', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const user = userEvent.setup();
     renderShell();
     await user.click(screen.getByRole('button', { name: '删除 @cara 的评论' }));

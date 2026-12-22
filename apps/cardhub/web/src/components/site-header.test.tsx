@@ -57,7 +57,12 @@ function renderAt(path = '/') {
 describe('SiteHeader account menu (CH-218 §5)', () => {
   it('shows only an avatar, and opens an admin section with separator, heading and 6 items', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt();
 
     expect(screen.queryByText('@admin')).not.toBeInTheDocument();
@@ -116,7 +121,12 @@ describe('SiteHeader account menu (CH-218 §5)', () => {
 
   it('marks the current page and rings the avatar inside the account area', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt('/reports');
     const avatar = screen.getByRole('button', { name: '@admin 的个人中心' });
     expect(avatar).toHaveClass('ring-2', 'ring-brand-500');
@@ -150,7 +160,12 @@ describe('SiteHeader collapsing row (CH-218 §3 §4 §6)', () => {
 
   it('hamburger lists the main nav then locale and logout, and Esc returns focus', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt('/series');
     const toggle = screen.getByRole('button', { name: '打开导航菜单' });
     expect(toggle).toHaveClass('size-11', 'xl:hidden');
