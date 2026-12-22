@@ -23,6 +23,10 @@ export const ADMIN_CATALOG_ERROR_CODES = [
   'INVALID_DATE',
   /** Import: the series would hold more than `SUBSETS_PER_SERIES_MAX` subsets. Row-level. */
   'TOO_MANY_SUBSETS',
+  /** CH-214: delete refused while the news category still has articles. */
+  'NEWS_CATEGORY_HAS_ARTICLES',
+  /** CH-214: an article names a news category that does not exist. */
+  'NEWS_CATEGORY_NOT_FOUND',
   'print_run_min',
   'too_big',
   'invalid_type',
