@@ -11,7 +11,9 @@ const listingInput = {
 };
 
 const configuredEnv = {
+  ENV_NAME: 'test',
   OSS_ENDPOINT: 'oss-cn-hongkong.aliyuncs.com',
+  OSS_REGION: 'cn-hongkong',
   OSS_BUCKET: 'cardhub-uploads',
   OSS_ACCESS_KEY_ID: 'id',
   OSS_ACCESS_KEY_SECRET: 'secret',
@@ -163,7 +165,8 @@ describe('uploads.createPresignedPut', () => {
   });
 
   it('returns the contracted success shape when a signer is injected', async () => {
-    const presign: PresignPutFn = async ({ objectKey, contentType }) => ({
+    const presign: PresignPutFn = async ({ objectKey, contentType, contentLength }) => ({
+      expiresAt: new Date(Date.UTC(2026, 10, 18, 0, 10) + contentLength * 0),
       uploadUrl: `https://oss.example/put?key=${objectKey}&type=${contentType}`,
     });
     const caller = makeCaller({
@@ -180,17 +183,41 @@ describe('uploads.createPresignedPut', () => {
       method: 'PUT',
       headers: { 'Content-Type': 'image/png' },
       objectKey: 'listing/user-1/202611/11111111-2222-4333-8444-555555555555.png',
+      expiresAt: '2026-11-18T00:10:00.000Z',
     });
   });
 
-  it('does not call a cloud SDK when credentials are set but signing is not wired', async () => {
-    const caller = makeCaller({ env: configuredEnv })(member());
-    const error = await caller.createPresignedPut(listingInput).catch((thrown: unknown) => thrown);
-    expect(error).toMatchObject({
-      code: 'NOT_IMPLEMENTED',
-      cause: { appCode: APP_ERROR_CODES.NOT_IMPLEMENTED },
-    });
-    const message = error instanceof Error ? error.message : '';
-    expect(message).not.toMatch(/OSS_|ACCESS_KEY|secret|endpoint/i);
+  it('signs with the S3-compatible storage when credentials are set and no signer is injected', async () => {
+    const caller = makeCaller({
+      env: configuredEnv,
+      now: () => new Date('2026-11-18T00:00:00.000Z'),
+      newId: () => '11111111-2222-4333-8444-555555555555',
+    })(member());
+    const result = await caller.createPresignedPut(listingInput);
+    const url = new URL(result.uploadUrl);
+    expect(url.searchParams.get('X-Amz-Expires')).toBe('600');
+    expect(url.searchParams.get('X-Amz-SignedHeaders')?.split(';')).toEqual(
+      expect.arrayContaining(['content-length', 'content-type']),
+    );
+    expect(url.pathname).toBe(
+      '/cardhub-uploads/listing/user-1/202611/11111111-2222-4333-8444-555555555555.png',
+    );
+    expect(result.expiresAt).toBe('2026-11-18T00:10:00.000Z');
+    expect(JSON.stringify(result)).not.toContain('secret');
+  });
+
+  it('rejects a banned admin asking for card or series with USER_BANNED', async () => {
+    const caller = makeCaller({ env: configuredEnv })(
+      member({ role: 'admin', bannedAt: new Date('2026-01-01T00:00:00.000Z') }),
+    );
+    for (const purpose of ['card', 'series'] as const) {
+      const error = await caller
+        .createPresignedPut({ ...listingInput, purpose })
+        .catch((thrown: unknown) => thrown);
+      expect(error).toMatchObject({
+        code: 'FORBIDDEN',
+        cause: { appCode: APP_ERROR_CODES.USER_BANNED },
+      });
+    }
   });
 });
