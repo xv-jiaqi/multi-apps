@@ -90,10 +90,19 @@ function readVersionsFromText(text, file) {
 
 test('Cargo.toml dependency versions are not touched', () => {
   withCopy((dir) => {
+    const file = path.join(dir, 'apps/cardhub/native/src-tauri/Cargo.toml');
+    const depsBefore = readFileSync(file, 'utf8')
+      .split('\n')
+      .filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l));
+    assert.equal(depsBefore.length, 3);
     run(dir, 'v9.9.9');
-    const toml = readFileSync(path.join(dir, 'apps/cardhub/native/src-tauri/Cargo.toml'), 'utf8');
+    const toml = readFileSync(file, 'utf8');
+    assert.deepEqual(
+      toml.split('\n').filter((l) => /^(tauri|tauri-plugin-sql|tauri-build) = /.test(l)),
+      depsBefore,
+    );
     assert.match(toml, /rust-version = "1.77"/);
-    assert.match(toml, /tauri = \{ version = "2"/);
+    assert.match(toml, /tauri = \{ version = "=?2/);
   });
 });
 
@@ -127,5 +136,24 @@ test('write mode refuses an invalid tag and changes nothing', () => {
 test('missing tag exits non-zero', () => {
   withCopy((dir) => {
     assert.notEqual(run(dir, '--check').status, 0);
+  });
+});
+
+test('CRLF checkouts (Windows) sync all four files and keep CRLF line endings', () => {
+  withCopy((dir) => {
+    for (const file of FILES) {
+      const p = path.join(dir, file);
+      writeFileSync(p, readFileSync(p, 'utf8').replace(/\r?\n/g, '\r\n'));
+    }
+    const result = run(dir, '0.0.1');
+    assert.equal(result.status, 0, result.stderr);
+    for (const file of FILES) {
+      const text = readFileSync(path.join(dir, file), 'utf8');
+      assert.equal(text.replace(/\r\n/g, '').includes('\n'), false, file + ' keeps CRLF');
+      assert.equal(text.replace(/\r\n/g, '').includes('\r'), false, file + ' keeps CRLF');
+    }
+    const toml = readFileSync(path.join(dir, 'apps/cardhub/native/src-tauri/Cargo.toml'), 'utf8');
+    assert.match(toml, /^version = "0\.0\.1"\r$/m);
+    assert.equal(run(dir, '--check', '0.0.1').status, 0);
   });
 });
