@@ -52,6 +52,78 @@ describe('routeAssets', () => {
     ]);
   });
 
+  const windowsChunks = graph([
+    {
+      fileName: 'assets/index-1.js',
+      imports: [],
+      isEntry: true,
+      facadeModuleId: 'C:\\w\\src\\main.tsx',
+    },
+    {
+      fileName: 'assets/series-detail-3.js',
+      imports: ['assets/comments-4.js'],
+      isEntry: false,
+      facadeModuleId: 'C:\\w\\src\\pages\\series-detail.tsx',
+    },
+    { fileName: 'assets/comments-4.js', imports: [], isEntry: false, facadeModuleId: null },
+  ]);
+
+  it('finds the route chunk when Windows module ids and the page use backslashes', () => {
+    expect(
+      routeAssets({
+        chunks: windowsChunks,
+        page: 'src\\pages\\series-detail.tsx',
+        base: '/',
+      }),
+    ).toEqual(['/assets/series-detail-3.js', '/assets/comments-4.js']);
+  });
+
+  it('finds the route chunk when the page uses backslashes but module ids use forward slashes', () => {
+    expect(routeAssets({ chunks, page: 'src\\pages\\series-detail.tsx', base: '/' })).toEqual([
+      '/assets/series-detail-3.js',
+      '/assets/comments-4.js',
+      '/assets/mentions-5.js',
+    ]);
+  });
+
+  it('finds the route chunk when module ids use backslashes but the page uses forward slashes', () => {
+    expect(
+      routeAssets({
+        chunks: windowsChunks,
+        page: 'src/pages/series-detail.tsx',
+        base: '/',
+      }),
+    ).toEqual(['/assets/series-detail-3.js', '/assets/comments-4.js']);
+  });
+
+  it('finds the route chunk for POSIX module ids and page paths', () => {
+    expect(routeAssets({ chunks, page: 'src/pages/series-detail.tsx', base: '/' })).toEqual([
+      '/assets/series-detail-3.js',
+      '/assets/comments-4.js',
+      '/assets/mentions-5.js',
+    ]);
+  });
+
+  it('does not match a different file whose name only ends with the page path', () => {
+    const lookalike = graph([
+      {
+        fileName: 'assets/index-1.js',
+        imports: [],
+        isEntry: true,
+        facadeModuleId: '/w/src/main.tsx',
+      },
+      {
+        fileName: 'assets/lookalike.js',
+        imports: [],
+        isEntry: false,
+        facadeModuleId: '/w/other-src/pages/series-detail.tsx',
+      },
+    ]);
+    expect(() =>
+      routeAssets({ chunks: lookalike, page: 'src/pages/series-detail.tsx', base: '/' }),
+    ).toThrow('early-start: no chunk for src/pages/series-detail.tsx');
+  });
+
   it('fails the build when a route page has no chunk', () => {
     expect(() => routeAssets({ chunks, page: 'src/pages/search.tsx', base: '/' })).toThrow(
       'early-start: no chunk for src/pages/search.tsx',

@@ -8,6 +8,7 @@ import {
   t as translate,
 } from '@repo/shared';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
 import { writeReportResolve } from '../audit/content-delete';
@@ -30,7 +31,7 @@ type ReportWithReporter = Prisma.ReportGetPayload<{
   };
 }>;
 
-type AdminRequester = { id: string; role: string } | null;
+type AdminRequester = { id: string; role: string; bannedAt: Date | null } | null;
 
 async function assertReportTargetExists(
   prisma: Prisma.TransactionClient,
@@ -83,12 +84,12 @@ async function assertReportTargetExists(
 async function getAdminRequester(prisma: PrismaService, userId: string): Promise<AdminRequester> {
   return prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, role: true },
+    select: { id: true, role: true, bannedAt: true },
   });
 }
 
 function assertAdmin(requester: AdminRequester, message: string) {
-  if (requester?.role !== 'admin') {
+  if (!isActiveAdmin(requester)) {
     throw new TRPCError({ code: 'FORBIDDEN', message });
   }
 }
@@ -205,6 +206,7 @@ export class ReportsRouter {
           targetType: 'REPORT',
           targetId: created.id,
           scene: 4,
+          currentStatus: created.safetyStatus,
         });
         return {
           id: created.id,

@@ -121,6 +121,11 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check Tauri production and staging API URL against tauri.conf.json CSP
+        run: |
+          node apps/cardhub/web/scripts/check-tauri-api-url.mjs --mode production
+          node apps/cardhub/web/scripts/check-tauri-api-url.mjs --mode staging
+
       - name: Install Playwright Chromium
         run: pnpm --filter @cardhub/web --fail-if-no-match exec playwright install --with-deps chromium
 

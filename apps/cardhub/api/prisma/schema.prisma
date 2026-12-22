@@ -59,6 +59,7 @@ model User {
   bannedUsers User[] @relation("UserBannedBy")
   passwordResetTokens PasswordResetToken[]
   contentSafetyChecks ContentSafetyCheck[]
+  articles            Article[]
 
   @@index([bannedAt])
   @@map("users")
@@ -605,4 +606,56 @@ model Release {
   @@index([releaseDate, id])
   @@index([categoryId, releaseDate, id])
   @@map("releases")
+}
+
+// CH-214 news (D10: only admins publish). Expand-only: old servers ignore
+// these tables. Rolling the app back leaves them; dropping them has to be a
+// later forward migration (docs/Cardhub/development-backlog.md §1.3).
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model NewsCategory {
+  id        String @id @default(uuid())
+  slug      String @unique
+  name      String
+  sortOrder Int    @default(0)
+
+  articles Article[]
+
+  @@map("news_categories")
+}
+
+model Article {
+  id         String        @id @default(uuid())
+  // Fixed after create.
+  slug       String        @unique
+  title      String
+  summary    String
+  // Markdown. The web renders it with the existing sanitizing MarkdownView.
+  body       String
+  coverUrl   String?
+  // Null means no category. The API refuses to delete a category that still
+  // has articles; SetNull only covers a delete that bypasses the API.
+  categoryId String?
+  status     ArticleStatus @default(DRAFT)
+  // Set on the first publish and kept afterwards, also across DRAFT and back.
+  publishedAt DateTime?
+  // Restrict: deleting a user must not drop published articles.
+  authorId   String
+  // Display-only https link.
+  sourceUrl  String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  category NewsCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  author   User          @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  // news.list orders by publishedAt desc, id desc among PUBLISHED rows,
+  // optionally inside one category.
+  @@index([status, publishedAt, id])
+  @@index([categoryId, status, publishedAt, id])
+  @@index([authorId])
+  @@map("articles")
 }
