@@ -5,7 +5,9 @@ import { z } from 'zod';
 export const SITEMAP_PAGE_SIZE = 500;
 export const SITEMAP_MAX_PAGES = 100;
 
-const sitemapPathSchema = z.string().regex(/^\/(?:series|cards|forum)\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const sitemapPathSchema = z
+  .string()
+  .regex(/^\/(?:series|cards|forum|news)\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
 export const sitemapRowSchema = z.object({
   slug: slugSchema,
@@ -49,7 +51,7 @@ export function sitemapLastMod(updatedAt: Date): string | undefined {
 
 /**
  * One urlset. Invalid paths are dropped so a bad slug cannot break the
- * document or point outside the public series, card, and topic routes.
+ * document or point outside the public series, card, topic, and article routes.
  */
 export function renderSitemap(origin: string, urls: readonly SitemapUrl[]): string {
   const lines: string[] = [];
