@@ -1,0 +1,791 @@
+{
+ "cases": {
+  "1440_zh": {
+   "status_initial": [
+    ""
+   ],
+   "259-5": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 407.7
+    },
+    "ring": true,
+    "status": [
+     "已选择 Aurora Knight 极光骑士"
+    ]
+   },
+   "259-8": {
+    "afterChange": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 366
+    },
+    "statusAfterChange": [
+     ""
+    ],
+    "inputAfterChange": "",
+    "repick": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 407.7
+    },
+    "ringOnInput": true
+   },
+   "259-34": {
+    "selectedText": "Blaze Dragon 烈焰龙",
+    "status": [
+     "已选择 Blaze Dragon 烈焰龙"
+    ],
+    "lang": "zh-CN",
+    "langBtnVisible": 2,
+    "afterLangSwitch": {
+     "lang": "en-US",
+     "status": [
+      ""
+     ]
+    }
+   },
+   "259-6": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": false,
+     "shadow": "none",
+     "top": 407.7
+    },
+    "ringAfterPointer": false,
+    "afterShift": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 407.7
+    },
+    "ringAfterShift": true,
+    "status": [
+     "已选择 Blaze Dragon 烈焰龙"
+    ]
+   },
+   "259-9": {
+    "active": {
+     "tag": "BODY",
+     "id": "",
+     "text": "跳到主内容CCardhub首页分类系列发",
+     "fv": false,
+     "shadow": "none",
+     "top": 0
+    },
+    "changeVisible": 1
+   },
+   "259-10": {
+    "text": "更换",
+    "top": 95.7,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "pass": true
+   },
+   "259-32": {
+    "count": 2,
+    "group": {
+     "role": null,
+     "name": "意向类型"
+    },
+    "radios": [
+     {
+      "name": "想出（卖）",
+      "checked": true,
+      "labelH": 32
+     },
+     {
+      "name": "想求（买）",
+      "checked": false,
+      "labelH": 32
+     }
+    ],
+    "tabToRadio": {
+     "checked": true,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r",
+     "fv": true
+    },
+    "afterArrow": {
+     "checked": [
+      false,
+      true
+     ],
+     "focusIdx": 1,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r"
+    },
+    "obscured": {
+     "top": 80,
+     "headerBottom": 65,
+     "focusedRadio": true,
+     "hitLabel": true,
+     "topBefore": 30
+    }
+   }
+  },
+  "retry_1440_zh": {
+   "alertsBefore": [
+    "卡牌加载失败，服务暂时没有响应"
+   ],
+   "cardErrBefore": "请选择一张卡牌",
+   "retryButtons": 1,
+   "afterRetry": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": false,
+     "shadow": "none",
+     "top": 407.7
+    },
+    "cardErr": null,
+    "alerts": [],
+    "change": 1,
+    "status": [
+     ""
+    ]
+   },
+   "afterChange": {
+    "active": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 366
+    },
+    "value": ""
+   }
+  },
+  "1440_en": {
+   "status_initial": [
+    ""
+   ],
+   "259-5": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ring": true,
+    "status": [
+     "Selected Aurora Knight 极光骑士"
+    ]
+   },
+   "259-8": {
+    "afterChange": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 382
+    },
+    "statusAfterChange": [
+     ""
+    ],
+    "inputAfterChange": "",
+    "repick": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ringOnInput": true
+   },
+   "259-34": {
+    "selectedText": "Blaze Dragon 烈焰龙",
+    "status": [
+     "Selected Blaze Dragon 烈焰龙"
+    ],
+    "lang": "en-US",
+    "langBtnVisible": 1,
+    "afterLangSwitch": {
+     "lang": "zh-CN",
+     "status": [
+      ""
+     ]
+    }
+   },
+   "259-6": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": false,
+     "shadow": "none",
+     "top": 423.7
+    },
+    "ringAfterPointer": false,
+    "afterShift": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ringAfterShift": true,
+    "status": [
+     "Selected Blaze Dragon 烈焰龙"
+    ]
+   },
+   "259-9": {
+    "active": {
+     "tag": "BODY",
+     "id": "",
+     "text": "Skip to main content",
+     "fv": false,
+     "shadow": "none",
+     "top": 0
+    },
+    "changeVisible": 1
+   },
+   "259-10": {
+    "text": "Change",
+    "top": 95.7,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "pass": true
+   },
+   "259-32": {
+    "count": 2,
+    "group": {
+     "role": null,
+     "name": "Listing type"
+    },
+    "radios": [
+     {
+      "name": "Selling",
+      "checked": true,
+      "labelH": 32
+     },
+     {
+      "name": "Buying",
+      "checked": false,
+      "labelH": 32
+     }
+    ],
+    "tabToRadio": {
+     "checked": true,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r",
+     "fv": true
+    },
+    "afterArrow": {
+     "checked": [
+      false,
+      true
+     ],
+     "focusIdx": 1,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r"
+    },
+    "obscured": {
+     "top": 80,
+     "headerBottom": 65,
+     "focusedRadio": true,
+     "hitLabel": true,
+     "topBefore": 30
+    }
+   }
+  },
+  "retry_1440_en": {
+   "alertsBefore": [
+    "Couldn't load this card. The service isn't responding."
+   ],
+   "cardErrBefore": "Pick a card",
+   "retryButtons": 1,
+   "afterRetry": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": false,
+     "shadow": "none",
+     "top": 423.7
+    },
+    "cardErr": null,
+    "alerts": [],
+    "change": 1,
+    "status": [
+     ""
+    ]
+   },
+   "afterChange": {
+    "active": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 382
+    },
+    "value": ""
+   }
+  },
+  "375_zh": {
+   "status_initial": [
+    ""
+   ],
+   "259-5": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ring": true,
+    "status": [
+     "已选择 Aurora Knight 极光骑士"
+    ]
+   },
+   "259-8": {
+    "afterChange": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 382
+    },
+    "statusAfterChange": [
+     ""
+    ],
+    "inputAfterChange": "",
+    "repick": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ringOnInput": true
+   },
+   "259-34": {
+    "selectedText": "Blaze Dragon 烈焰龙",
+    "status": [
+     "已选择 Blaze Dragon 烈焰龙"
+    ],
+    "lang": "zh-CN",
+    "langBtnVisible": 1,
+    "afterLangSwitch": {
+     "lang": "en-US",
+     "status": [
+      ""
+     ]
+    }
+   },
+   "259-7": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": false,
+     "shadow": "none",
+     "top": 423.7
+    },
+    "ringAfterPointer": false,
+    "afterShift": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 423.7
+    },
+    "ringAfterShift": true,
+    "status": [
+     "已选择 Blaze Dragon 烈焰龙"
+    ]
+   },
+   "259-9": {
+    "active": {
+     "tag": "BODY",
+     "id": "",
+     "text": "跳到主内容CCardhub首页分类系列发",
+     "fv": false,
+     "shadow": "none",
+     "top": 0
+    },
+    "changeVisible": 1
+   },
+   "259-10": {
+    "text": "更换",
+    "top": 95.7,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "pass": true
+   },
+   "259-32": {
+    "count": 2,
+    "group": {
+     "role": null,
+     "name": "意向类型"
+    },
+    "radios": [
+     {
+      "name": "想出（卖）",
+      "checked": true,
+      "labelH": 32
+     },
+     {
+      "name": "想求（买）",
+      "checked": false,
+      "labelH": 32
+     }
+    ],
+    "tabToRadio": {
+     "checked": true,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r",
+     "fv": true
+    },
+    "afterArrow": {
+     "checked": [
+      false,
+      true
+     ],
+     "focusIdx": 1,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r"
+    },
+    "obscured": {
+     "top": 80,
+     "headerBottom": 65,
+     "focusedRadio": true,
+     "hitLabel": true,
+     "topBefore": 30
+    }
+   }
+  },
+  "retry_375_zh": {
+   "alertsBefore": [
+    "卡牌加载失败，服务暂时没有响应"
+   ],
+   "cardErrBefore": "请选择一张卡牌",
+   "retryButtons": 1,
+   "afterRetry": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "更换",
+     "fv": false,
+     "shadow": "none",
+     "top": 423.7
+    },
+    "cardErr": null,
+    "alerts": [],
+    "change": 1,
+    "status": [
+     ""
+    ]
+   },
+   "afterChange": {
+    "active": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 382
+    },
+    "value": ""
+   }
+  },
+  "375_en": {
+   "status_initial": [
+    ""
+   ],
+   "259-5": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 455.7
+    },
+    "ring": true,
+    "status": [
+     "Selected Aurora Knight 极光骑士"
+    ]
+   },
+   "259-8": {
+    "afterChange": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 414
+    },
+    "statusAfterChange": [
+     ""
+    ],
+    "inputAfterChange": "",
+    "repick": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 455.7
+    },
+    "ringOnInput": true
+   },
+   "259-34": {
+    "selectedText": "Blaze Dragon 烈焰龙",
+    "status": [
+     "Selected Blaze Dragon 烈焰龙"
+    ],
+    "lang": "en-US",
+    "langBtnVisible": 1,
+    "afterLangSwitch": {
+     "lang": "zh-CN",
+     "status": [
+      ""
+     ]
+    }
+   },
+   "259-7": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": false,
+     "shadow": "none",
+     "top": 455.7
+    },
+    "ringAfterPointer": false,
+    "afterShift": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px ",
+     "top": 455.7
+    },
+    "ringAfterShift": true,
+    "status": [
+     "Selected Blaze Dragon 烈焰龙"
+    ]
+   },
+   "259-9": {
+    "active": {
+     "tag": "BODY",
+     "id": "",
+     "text": "Skip to main content",
+     "fv": false,
+     "shadow": "none",
+     "top": 0
+    },
+    "changeVisible": 1
+   },
+   "259-10": {
+    "text": "Change",
+    "top": 95.7,
+    "headerBottom": 65,
+    "hitSelf": true,
+    "pass": true
+   },
+   "259-32": {
+    "count": 2,
+    "group": {
+     "role": null,
+     "name": "Listing type"
+    },
+    "radios": [
+     {
+      "name": "Selling",
+      "checked": true,
+      "labelH": 32
+     },
+     {
+      "name": "Buying",
+      "checked": false,
+      "labelH": 32
+     }
+    ],
+    "tabToRadio": {
+     "checked": true,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r",
+     "fv": true
+    },
+    "afterArrow": {
+     "checked": [
+      false,
+      true
+     ],
+     "focusIdx": 1,
+     "labelShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, r"
+    },
+    "obscured": {
+     "top": 80,
+     "headerBottom": 65,
+     "focusedRadio": true,
+     "hitLabel": true,
+     "topBefore": 30
+    }
+   }
+  },
+  "retry_375_en": {
+   "alertsBefore": [
+    "Couldn't load this card. The service isn't responding."
+   ],
+   "cardErrBefore": "Pick a card",
+   "retryButtons": 1,
+   "afterRetry": {
+    "active": {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "Change",
+     "fv": false,
+     "shadow": "none",
+     "top": 455.7
+    },
+    "cardErr": null,
+    "alerts": [],
+    "change": 1,
+    "status": [
+     ""
+    ]
+   },
+   "afterChange": {
+    "active": {
+     "tag": "INPUT",
+     "id": "trade-card",
+     "text": "",
+     "fv": true,
+     "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, rgb(59, 130, 246) 0px 0px 0px 4px, rgba(0, 0, 0, 0.1) 0p",
+     "top": 414
+    },
+    "value": ""
+   }
+  }
+ },
+ "overflow": {
+  "tradenew_1440_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "trade_1440_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "search_1440_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "calendar_1440_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "tradenew_1440_en": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "trade_1440_en": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "search_1440_en": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "calendar_1440_en": {
+   "pageOverflow": false,
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": []
+  },
+  "tradenew_375_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "trade_375_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "search_375_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "calendar_375_zh": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "tradenew_375_en": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "trade_375_en": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "search_375_en": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  },
+  "calendar_375_en": {
+   "pageOverflow": false,
+   "scrollWidth": 375,
+   "clientWidth": 375,
+   "offenders": []
+  }
+ },
+ "axe": {
+  "radio_1440_zh": [],
+  "radio_1440_en": [],
+  "radio_375_zh": [],
+  "radio_375_en": []
+ },
+ "leakedWrites": [],
+ "unmocked": [],
+ "fakedWrites": []
+}
