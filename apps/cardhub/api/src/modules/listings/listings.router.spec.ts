@@ -464,7 +464,7 @@ describe('ListingsRouter.close', () => {
       status: 'OPEN',
       cardSlug: 'aurora-knight',
     });
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     listingUpdate.mockResolvedValueOnce({ id: 'l1', status: 'CLOSED' });
 
     const result = await caller({

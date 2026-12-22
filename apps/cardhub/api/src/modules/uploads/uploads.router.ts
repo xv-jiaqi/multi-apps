@@ -9,6 +9,7 @@ import {
   type UploadContentType,
 } from '@repo/shared';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { readUploadsConfig, type UploadsConfig } from './uploads.config';
 import { buildPresignedPutResult, buildUploadObjectKey } from './uploads.object-key';
 
@@ -72,7 +73,7 @@ export class UploadsRouter {
               cause: { appCode: APP_ERROR_CODES.UNAUTHORIZED },
             });
           }
-          if (input.purpose !== 'listing' && ctx.user.role !== 'admin') {
+          if (input.purpose !== 'listing' && !isActiveAdmin(ctx.user)) {
             throw forbidden();
           }
           const config = readUploadsConfig(env());

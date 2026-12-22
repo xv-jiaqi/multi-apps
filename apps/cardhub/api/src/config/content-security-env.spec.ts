@@ -128,6 +128,43 @@ describe('callback mode and EncodingAESKey (CH-257)', () => {
     ).toBe(FAKE_KEY);
   });
 
+  it('fails startup on a set but malformed EncodingAESKey in secure mode, without echoing it (CH-257 B)', () => {
+    const error = 'WECHAT_MEDIA_CHECK_ENCODING_AES_KEY must be 43 base64 characters (32 bytes)';
+    for (const key of ['A'.repeat(42), 'A'.repeat(44), 'A'.repeat(42) + '-']) {
+      const message = contentSecurityEnvError(
+        readContentSecurityEnv({
+          WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'secure',
+          WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: key,
+        }),
+      );
+      expect(message).toBe(error);
+      expect(message).not.toContain(key);
+    }
+    expect(() =>
+      validateEnv({
+        NODE_ENV: 'development',
+        WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'secure',
+        WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: 'short',
+      }),
+    ).toThrow(error);
+  });
+
+  it('never fails startup for a missing key, or for any key in plain mode', () => {
+    for (const source of [
+      {},
+      { WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'plain', WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: 'junk' },
+      { WECHAT_MEDIA_CHECK_CALLBACK_MODE: '', WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: 'junk' },
+      { WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'secure' },
+      { WECHAT_MEDIA_CHECK_CALLBACK_MODE: 'secure', WECHAT_MEDIA_CHECK_ENCODING_AES_KEY: FAKE_KEY },
+    ]) {
+      expect(
+        contentSecurityEnvError(
+          readContentSecurityEnv({ NODE_ENV: 'production', ENV_NAME: 'prod', ...source }),
+        ),
+      ).toBeUndefined();
+    }
+  });
+
   it('leaves the other settings and the production check untouched', () => {
     const base = readContentSecurityEnv({ NODE_ENV: 'production', ENV_NAME: 'prod' });
     const secure = readContentSecurityEnv({

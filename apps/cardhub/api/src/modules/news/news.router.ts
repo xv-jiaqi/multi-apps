@@ -16,6 +16,7 @@ import {
 } from '@repo/shared';
 import { writeContentDelete } from '../audit/content-delete';
 import { PrismaService } from '../prisma/prisma.service';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { TrpcBase } from '../../trpc/trpc-base';
 import { decodeNewsCursor, encodeNewsCursor, type NewsCursorPoint } from './news-cursor';
 
@@ -186,10 +187,10 @@ export class NewsRouter {
         };
       }),
 
-      // ctx.user.role is read from the users row on every request (trpc/context.ts),
-      // so a demoted admin loses draft preview on the next call.
+      // ctx.user is read from the users row on every request (trpc/context.ts),
+      // so a demoted or banned admin loses draft preview on the next call (item 29).
       bySlug: t.procedure.input(articleSlugInput).query(async ({ ctx, input }) => {
-        const canPreview = ctx.user?.role === 'admin';
+        const canPreview = isActiveAdmin(ctx.user);
         const row = await prisma.article.findFirst({
           where: canPreview ? { slug: input.slug } : { slug: input.slug, status: 'PUBLISHED' },
           select: articleDetailSelect,
