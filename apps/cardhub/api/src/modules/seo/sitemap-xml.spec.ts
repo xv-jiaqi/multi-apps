@@ -41,6 +41,18 @@ describe('sitemap xml', () => {
     expect(xml).not.toContain('evil.example');
   });
 
+  it('renders article URLs under /news and drops a bad article slug (CH-214)', () => {
+    const xml = renderSitemap(ORIGIN, [
+      { path: '/news/pack-review', updatedAt: UPDATED },
+      { path: '/news/Bad_Slug', updatedAt: UPDATED },
+      { path: '/news/a/b', updatedAt: UPDATED },
+    ]);
+
+    expect(xml).toContain('<loc>https://card-hub.app/news/pack-review</loc>');
+    expect(xml).not.toContain('Bad_Slug');
+    expect(xml).not.toContain('/news/a/b');
+  });
+
   it('omits lastmod when the timestamp is outside the W3C year range', () => {
     expect(sitemapLastMod(new Date('2026-10-29T00:00:00.000Z'))).toBe('2026-10-29');
     expect(sitemapLastMod(new Date(Number.NaN))).toBeUndefined();

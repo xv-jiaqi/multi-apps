@@ -6,6 +6,13 @@
 	import cardhub_access_log
 	import cardhub_web_headers
 	import cardhub_sitemap {$ENV_NAME}-api:4000
+	# Same-origin API path (backlog item 19): the web domain forwards only
+	# /api/trpc/* to the API and strips /api, so the API still sees /trpc/...
+	# handle_path would strip /api/trpc and the API would answer 404.
+	handle /api/trpc/* {
+		uri strip_prefix /api
+		import cardhub_upstream {$ENV_NAME}-api:4000
+	}
 	handle {
 		import cardhub_upstream {$ENV_NAME}-web:8080
 	}

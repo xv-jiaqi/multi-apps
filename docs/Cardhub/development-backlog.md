@@ -38,7 +38,7 @@
 ### 1.2 并行开发的冲突热点
 
 - `apps/cardhub/api/prisma/schema.prisma` 和迁移目录：合并前 rebase 到最新 `main`；解决 schema 冲突后运行 `prisma migrate dev --create-only --name check`，确认没有生成多余的 diff 再删掉这个临时迁移。
-- `packages/shared/src/i18n/index.ts`：按模块分组插入新 key。
+- `packages/shared/src/i18n/zh-cn.ts` 和 `en-us.ts`：按模块分组插入新 key；只在 admin 页面用的 `admin.*` key 放 `admin.ts`（两种语言都要有，`split.test.ts` 检查）。
 - `rate-limiters.ts`、`trpc.service.ts`、`trpc.module.ts`、`apps/cardhub/web/src/app.tsx`、`site-header.tsx`：只追加自己的条目，不要顺手重排。
 
 ### 1.3 Prisma 迁移只增不删
@@ -87,7 +87,7 @@
 | CH-211 | API 错误信息国际化                              | P2     | M    | —                     | ✅ PR #119、#177                                                                                                                                                                                                                                           |
 | CH-212 | 会话安全：token 吊销、修改密码、`auth.me` 改造  | P2     | M    | CH-102                | ✅ PR #117、#120                                                                                                                                                                                                                                           |
 | CH-213 | 平行版本与限量编号                              | P2     | L    | CH-201                | 已完成 https://github.com/xv-jiaqi/multi-apps/pull/224、https://github.com/xv-jiaqi/multi-apps/pull/226                                                                                                                                                    |
-| CH-214 | 资讯文章与分类                                  | P2     | L    | CH-107                | 待领取                                                                                                                                                                                                                                                     |
+| CH-214 | 资讯文章与分类                                  | P2     | L    | CH-107                | 后端 PR（MERGE_HOLD）；Web、i18n 等规格                                                                                                                                                                                                                    |
 | CH-215 | 发售日历                                        | P2     | M    | CH-201                | 已完成 https://github.com/xv-jiaqi/multi-apps/pull/201、https://github.com/xv-jiaqi/multi-apps/pull/209                                                                                                                                                    |
 | CH-216 | 元数据文字对比度                                | P2     | S    | —                     | 已由 #159 完成                                                                                                                                                                                                                                             |
 | CH-236 | 批量导入：只填空白按清空，每系列最多 20 个子集  | P2     | S    | CH-234                | ✅ #279、#282                                                                                                                                                                                                                                              |

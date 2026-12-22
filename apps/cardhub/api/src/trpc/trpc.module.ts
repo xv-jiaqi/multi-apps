@@ -18,6 +18,7 @@ import { NotificationsModule } from '../modules/notifications/notifications.modu
 import { ReleasesModule } from '../modules/releases/releases.module';
 import { UploadsModule } from '../modules/uploads/uploads.module';
 import { ContentSecurityModule } from '../modules/content-security/content-security.module';
+import { NewsModule } from '../modules/news/news.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { ContentSecurityModule } from '../modules/content-security/content-secur
     ReleasesModule,
     UploadsModule,
     ContentSecurityModule,
+    NewsModule,
   ],
   providers: [TrpcService],
   exports: [TrpcService],

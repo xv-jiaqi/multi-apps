@@ -1,6 +1,8 @@
 import { createTRPCClient, httpBatchLink } from '@trpc/client';
 import type { AppRouter } from '@repo/trpc-contract';
 import {
+  EARLY_LAZY_LOCALE,
+  EARLY_LOCALE_KEY,
   EARLY_SERIES_PAGE_SIZE,
   EARLY_SESSION_KEY,
   bootEarlyStart,
@@ -12,11 +14,12 @@ import {
 } from './early-start';
 import { seriesCardListInput, seriesDetailInput } from '../lib/series-detail-queries';
 import { parseSeriesListParams, SERIES_LIST_PAGE_SIZE } from '../lib/series-list-params';
-import { SESSION_KEY } from '../stores/root-store';
+import { LOCALE_KEY, SESSION_KEY } from '../stores/root-store';
 
 const ROUTES: EarlyRouteAssets = {
   seriesDetail: ['/assets/series-detail-a.js', '/assets/comment-section-b.js'],
   search: ['/assets/search-c.js'],
+  enUS: ['/assets/en-us-d.js'],
 };
 
 /** URLs the real tRPC client sends for SeriesDetailPrefetch's two prefetches. */
@@ -55,6 +58,7 @@ function env(overrides: Partial<EarlyEnv> = {}) {
     search: '',
     trpcUrl: 'https://api.example.test/trpc',
     hasSession: false,
+    storedLocale: null,
     isTauri: false,
     store: {},
     now: () => 42,
@@ -73,6 +77,14 @@ describe('early-start copies of app values', () => {
   it('uses the session key and series page size the app uses', () => {
     expect(EARLY_SESSION_KEY).toBe(SESSION_KEY);
     expect(EARLY_SERIES_PAGE_SIZE).toBe(SERIES_LIST_PAGE_SIZE);
+  });
+
+  it('uses the locale key the app stores and the one locale the entry does not bundle', async () => {
+    expect(EARLY_LOCALE_KEY).toBe(LOCALE_KEY);
+    const { DEFAULT_LOCALE, SUPPORTED_LOCALES } = await import('@repo/shared');
+    expect(SUPPORTED_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE)).toEqual([
+      EARLY_LAZY_LOCALE,
+    ]);
   });
 
   it.each(['ptcg-sc-csv10', 'celestial-dawn', '共逐荣光 2026'])(
@@ -141,8 +153,20 @@ describe('runEarlyStart', () => {
     expect(fetched).toEqual([]);
   });
 
+  it('preloads the en-US copy before the route chunk when en-US is stored', () => {
+    const series = env({ storedLocale: 'en-US' });
+    runEarlyStart(series.value, ROUTES);
+    expect(series.preloaded).toEqual([...ROUTES.enUS, ...ROUTES.seriesDetail]);
+    const home = env({ pathname: '/', storedLocale: 'en-US' });
+    runEarlyStart(home.value, ROUTES);
+    expect(home.preloaded).toEqual(ROUTES.enUS);
+    const chinese = env({ pathname: '/', storedLocale: 'zh-CN' });
+    runEarlyStart(chinese.value, ROUTES);
+    expect(chinese.preloaded).toEqual([]);
+  });
+
   it('does nothing on other pages and inside Tauri', () => {
-    for (const overrides of [{ pathname: '/' }, { isTauri: true }]) {
+    for (const overrides of [{ pathname: '/' }, { isTauri: true, storedLocale: 'en-US' }]) {
       const { value, fetched, preloaded } = env(overrides);
       runEarlyStart(value, ROUTES);
       expect(preloaded).toEqual([]);
@@ -190,6 +214,13 @@ describe('bootEarlyStart', () => {
     fetchSpy.mockClear();
     bootEarlyStart(window, ROUTES, null);
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('reads the stored locale and preloads the en-US copy', () => {
+    window.localStorage.setItem(LOCALE_KEY, 'en-US');
+    bootEarlyStart(window, ROUTES, null);
+    const links = [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"]')];
+    expect(links.map((link) => new URL(link.href).pathname)).toEqual([...ROUTES.enUS]);
   });
 
   it('never throws when fetch throws synchronously', () => {

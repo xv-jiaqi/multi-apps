@@ -137,6 +137,21 @@ The API server side already permits the Tauri custom protocol origins via `CORS_
 
 ---
 
+## Version and git tag (CH-303)
+
+`scripts/sync-tauri-version.mjs` keeps four versions equal to a semver tag (`v0.1.0` or `0.1.0`):
+`native/package.json`, `src-tauri/tauri.conf.json`, the `[package]` version in `src-tauri/Cargo.toml`,
+and the `cardhub` entry in `src-tauri/Cargo.lock`.
+
+```bash
+node scripts/sync-tauri-version.mjs v0.1.0          # write
+node scripts/sync-tauri-version.mjs --check v0.1.0  # exit 1 on any mismatch or invalid tag
+```
+
+The production Tauri API URL is checked by `pnpm --filter @cardhub/native check:tauri-api-url`, which runs from `beforeBuildCommand`
+in `src-tauri/tauri.conf.json` after the web build, so every `tauri build` checks it without affecting the web Docker image: `VITE_TRPC_URL_TAURI` must be `https://api.card-hub.app/trpc`, and that origin
+must be listed exactly in the `connect-src` of `src-tauri/tauri.conf.json`.
+
 ## Troubleshooting
 
 - **"command not found: tauri"** — never invoke `tauri` directly; always use the workspace script `pnpm --filter @cardhub/native exec tauri ...` or one of the npm scripts above.
