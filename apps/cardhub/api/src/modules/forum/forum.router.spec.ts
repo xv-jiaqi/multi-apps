@@ -310,7 +310,7 @@ describe('ForumRouter.topics.update', () => {
 describe('ForumRouter.topics.setPinned', () => {
   it('lets admins pin a topic without marking it edited', async () => {
     const { caller, topicFindUnique, topicUpdate, userFindUnique } = makeRouter();
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     topicFindUnique.mockResolvedValueOnce({ id: 't-pin' });
     topicUpdate.mockResolvedValueOnce(
       makeTopicRow({
@@ -366,7 +366,7 @@ describe('ForumRouter.topics.delete', () => {
       title: 'spam',
       createdAt: new Date(),
     });
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     topicDelete.mockResolvedValueOnce({});
 
     const result = await caller({

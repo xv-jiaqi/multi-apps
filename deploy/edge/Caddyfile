@@ -57,6 +57,8 @@
 	request>uri regexp "(?i)([?&])((?:t|%74|%54)(?:i|%69|%49)(?:m|%6d|%4d)(?:e|%65|%45)(?:s|%73|%53)(?:t|%74|%54)(?:a|%61|%41)(?:m|%6d|%4d)(?:p|%70|%50)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 	request>uri regexp "(?i)([?&])((?:n|%6e|%4e)(?:o|%6f|%4f)(?:n|%6e|%4e)(?:c|%63|%43)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 	request>uri regexp "(?i)([?&])((?:e|%65|%45)(?:c|%63|%43)(?:h|%68|%48)(?:o|%6f|%4f)(?:s|%73|%53)(?:t|%74|%54)(?:r|%72|%52)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:m|%6d|%4d)(?:s|%73|%53)(?:g|%67|%47)(?:_|%5f)(?:s|%73|%53)(?:i|%69|%49)(?:g|%67|%47)(?:n|%6e|%4e)(?:a|%61|%41)(?:t|%74|%54)(?:u|%75|%55)(?:r|%72|%52)(?:e|%65|%45)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
+	request>uri regexp "(?i)([?&])((?:o|%6f|%4f)(?:p|%70|%50)(?:e|%65|%45)(?:n|%6e|%4e)(?:i|%69|%49)(?:d|%64|%44)(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"
 	request>uri regexp "&{2,}" "&"
 	request>uri regexp "[?]&+" "?"
 	request>uri regexp "([^?&])[?&]$" "$1"
@@ -169,6 +171,13 @@ import optional/root-web.caddy
 	import cardhub_access_log
 	import cardhub_web_headers
 	import cardhub_sitemap staging-api:4000
+	# Same-origin API path (backlog item 19): the web domain forwards only
+	# /api/trpc/* to the API and strips /api, so the API still sees /trpc/...
+	# handle_path would strip /api/trpc and the API would answer 404.
+	handle /api/trpc/* {
+		uri strip_prefix /api
+		import cardhub_upstream staging-api:4000
+	}
 	handle {
 		import cardhub_upstream staging-web:8080
 	}

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseEncodingAesKey } from '../modules/content-security/wechat-crypto';
 
 export const CONTENT_SECURITY_TEST_RESULTS = ['pass', 'review', 'risky'] as const;
 export type ContentSecurityTestResult = (typeof CONTENT_SECURITY_TEST_RESULTS)[number];
@@ -14,6 +15,21 @@ export const CONTENT_SECURITY_TEST_FAULTS = [
   'media_submit_failed',
 ] as const;
 export type ContentSecurityTestFault = (typeof CONTENT_SECURITY_TEST_FAULTS)[number];
+
+/**
+ * How WeChat's message push is configured in the mini-program console (CH-257).
+ * Chosen by config, never by the request: a secure deployment never falls back
+ * to the plain signature, and a plain one refuses security-mode requests.
+ */
+export const CALLBACK_MODES = ['plain', 'secure'] as const;
+export type CallbackMode = (typeof CALLBACK_MODES)[number];
+
+const callbackModeSchema = z.preprocess((value) => {
+  if (value === undefined || value === null) return 'plain';
+  if (typeof value !== 'string') return value;
+  const trimmed = value.trim().toLowerCase();
+  return trimmed === '' ? 'plain' : trimmed;
+}, z.enum(CALLBACK_MODES));
 
 const testSwitchSchema = z.preprocess(
   (value) => {
@@ -40,6 +56,13 @@ export interface ContentSecurityEnv {
   appId: string;
   appSecret: string;
   callbackToken: string;
+  /** `WECHAT_MEDIA_CHECK_CALLBACK_MODE`: empty or unset is `plain`. */
+  callbackMode: CallbackMode;
+  /**
+   * `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY`, the EncodingAESKey of the message
+   * push settings. A secret: never log it, send it to Sentry or commit it.
+   */
+  encodingAesKey: string;
   testResult: ContentSecurityTestResult | null;
   /** Injected failure; `media_submit_failed` also sets `testResult` to `pass`. */
   testFault: ContentSecurityTestFault | null;
@@ -55,6 +78,11 @@ export function readContentSecurityEnv(
       'CONTENT_SECURITY_TEST_RESULT must be empty or one of: pass, review, risky, ' +
         'text_timeout, text_errcode, media_submit_failed',
     );
+  }
+  const parsedMode = callbackModeSchema.safeParse(source.WECHAT_MEDIA_CHECK_CALLBACK_MODE);
+  if (!parsedMode.success) {
+    // The rejected value is not echoed back.
+    throw new Error('WECHAT_MEDIA_CHECK_CALLBACK_MODE must be empty, plain or secure');
   }
   const testSwitch = parsedTest.data;
   const testResult: ContentSecurityTestResult | null =
@@ -76,6 +104,8 @@ export function readContentSecurityEnv(
     appId,
     appSecret,
     callbackToken: envString(source.WECHAT_MEDIA_CHECK_CALLBACK_TOKEN),
+    callbackMode: parsedMode.data,
+    encodingAesKey: envString(source.WECHAT_MEDIA_CHECK_ENCODING_AES_KEY),
     testResult,
     testFault,
     credentialsConfigured: appId.length > 0 && appSecret.length > 0,
@@ -90,6 +120,15 @@ export function contentSecurityEnvError(config: ContentSecurityEnv): string | un
     config.envName !== 'staging'
   ) {
     return 'CONTENT_SECURITY_TEST_RESULT must not be set when NODE_ENV=production';
+  }
+  // CH-257: a key that is set must be usable in secure mode. A missing key is not a
+  // startup error (secure callbacks then get 401), so a default plain deploy never fails here.
+  if (
+    config.callbackMode === 'secure' &&
+    config.encodingAesKey !== '' &&
+    parseEncodingAesKey(config.encodingAesKey) === null
+  ) {
+    return 'WECHAT_MEDIA_CHECK_ENCODING_AES_KEY must be 43 base64 characters (32 bytes)';
   }
   return undefined;
 }

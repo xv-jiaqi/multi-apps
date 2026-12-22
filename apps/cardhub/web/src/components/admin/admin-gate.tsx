@@ -2,6 +2,7 @@ import { observer } from 'mobx-react-lite';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { t } from '@repo/shared';
+import '../../lib/admin-i18n';
 import { useStores } from '../../stores/root-store';
 
 const AdminAccessContext = createContext<(() => void) | null>(null);

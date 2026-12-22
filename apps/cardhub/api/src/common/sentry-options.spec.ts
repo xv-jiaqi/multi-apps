@@ -145,6 +145,9 @@ describe('redactSensitiveParams and redactDeep', () => {
       '/a?signature=REDACTED&timestamp=REDACTED&nonce=REDACTED&echostr=REDACTED&keep=1',
     );
     expect(redactSensitiveParams('nonce=N&x=1')).toBe('nonce=REDACTED&x=1');
+    expect(
+      redactSensitiveParams('/a?openid=O&msg_signature=M&encrypt_type=aes&Msg_Signature=M2'),
+    ).toBe('/a?openid=REDACTED&msg_signature=REDACTED&encrypt_type=aes&Msg_Signature=REDACTED');
     expect(redactSensitiveParams('GET /t?batch=1&INPUT=%7B%7D')).toBe(
       'GET /t?batch=1&INPUT=REDACTED',
     );
@@ -213,6 +216,32 @@ describe('Sentry events with the CH-254 options', () => {
     expect(sent).toContain('?size=2');
     expect(sent).not.toContain(SECRET);
     expect(sent).not.toContain(TOKEN);
+  });
+});
+
+describe('callback request body in Sentry events (CH-257 AC257-5)', () => {
+  const body = '{"ToUserName":"gh_test","Encrypt":"CIPHERTEXT_MARKER_257"}';
+  const callbackVariants = [
+    '/internal/wechat/media-check',
+    '/internal/wechat/media-check/',
+    '/internal/wechat/media-check//',
+    '/INTERNAL/wechat/media-check',
+    '/INTERNAL/wechat/Media-Check/',
+  ];
+
+  describe.each(callbackVariants)('callback path %s', (path) => {
+    it('is dropped from error and transaction events', () => {
+      const url = 'http://api.test' + path + '?msg_signature=abc';
+      const error = scrubErrorEvent({ type: undefined, request: { url, data: body } });
+      const transaction = scrubTransactionEvent({
+        type: 'transaction' as const,
+        request: { url, data: body },
+      });
+      for (const event of [error, transaction]) {
+        expect(event.request).not.toHaveProperty('data');
+        expect(JSON.stringify(event)).not.toContain('CIPHERTEXT_MARKER_257');
+      }
+    });
   });
 });
 

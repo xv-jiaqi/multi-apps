@@ -21,6 +21,7 @@ import { commentHref } from '../notifications/href';
 import { notificationExcerpt } from '../notifications/plan';
 import { contentMayNotify, notifyAfterCommit, notifyContent } from '../notifications/notify';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
 import {
@@ -482,9 +483,9 @@ export class CommentsRouter {
           if (!isSelf) {
             const requester = await prisma.user.findUnique({
               where: { id: actor.sub },
-              select: { role: true },
+              select: { role: true, bannedAt: true },
             });
-            if (requester?.role !== 'admin') {
+            if (!isActiveAdmin(requester)) {
               throw new TRPCError({ code: 'FORBIDDEN', message: '没有删除权限' });
             }
           }
