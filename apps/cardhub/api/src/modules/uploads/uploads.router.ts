@@ -44,6 +44,13 @@ function notConfigured(): TRPCError {
   });
 }
 
+function storageFailure(): TRPCError {
+  return new TRPCError({
+    code: 'INTERNAL_SERVER_ERROR',
+    message: t('zh-CN', 'error.internal'),
+  });
+}
+
 function forbidden(): TRPCError {
   return new TRPCError({
     code: 'FORBIDDEN',
@@ -96,13 +103,20 @@ export class UploadsRouter {
             now: now(),
             id: newId(),
           });
-          const signed = await presign({
-            config,
-            objectKey,
-            contentType: input.contentType,
-            contentLength: input.size,
-            expiresInSeconds: PRESIGNED_PUT_EXPIRES_SECONDS,
-          });
+          let signed: Awaited<ReturnType<PresignPutFn>>;
+          try {
+            signed = await presign({
+              config,
+              objectKey,
+              contentType: input.contentType,
+              contentLength: input.size,
+              expiresInSeconds: PRESIGNED_PUT_EXPIRES_SECONDS,
+            });
+          } catch {
+            // A malformed OSS_ENDPOINT fails inside the storage SDK. Answer 500
+            // with the generic message so SDK error text never reaches the client.
+            throw storageFailure();
+          }
           return buildPresignedPutResult({
             uploadUrl: signed.uploadUrl,
             publicBaseUrl: config.publicBaseUrl,

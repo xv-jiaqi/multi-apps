@@ -172,6 +172,26 @@ describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
     expect(Buffer.from(await get.arrayBuffer()).equals(bytes)).toBe(true);
   });
 
+  it('a presigned URL can be PUT again while it is still valid', async () => {
+    const bytes = Buffer.alloc(1000, 3);
+    const signed = await client(app, member.token).uploads.createPresignedPut.mutate({
+      purpose: 'listing',
+      contentType: 'image/webp',
+      size: bytes.length,
+    });
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const put = await fetch(signed.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'image/webp' },
+        body: bytes,
+      });
+      expect(put.status).toBe(200);
+    }
+    const get = await fetch(signed.publicUrl);
+    expect(get.status).toBe(200);
+    expect(Buffer.from(await get.arrayBuffer()).equals(bytes)).toBe(true);
+  });
+
   it('AC33-2: a PUT with a different size or type is rejected with 403', async () => {
     const signed = await client(app, member.token).uploads.createPresignedPut.mutate({
       purpose: 'listing',
@@ -353,5 +373,60 @@ describe('uploads.createPresignedPut without storage env', () => {
       code: 'PRECONDITION_FAILED',
       appCode: APP_ERROR_CODES.UPLOADS_NOT_CONFIGURED,
     });
+  });
+});
+
+describe('uploads.createPresignedPut with a malformed OSS_ENDPOINT', () => {
+  const previous = new Map<OssKey, string | undefined>();
+  let app: INestApplication;
+
+  beforeAll(async () => {
+    const values: Record<OssKey, string> = {
+      OSS_ENDPOINT: 'http://[bad',
+      OSS_REGION: 'us-east-1',
+      OSS_BUCKET: BUCKET,
+      OSS_ACCESS_KEY_ID: 'probe-access-key',
+      OSS_ACCESS_KEY_SECRET: 'probe-secret-value',
+      OSS_PUBLIC_BASE_URL: 'http://127.0.0.1:9000/' + BUCKET,
+    };
+    for (const key of OSS_KEYS) {
+      previous.set(key, process.env[key]);
+      process.env[key] = values[key];
+    }
+    app = await createApp({ rateLimitPrefix: 'cardhub:rl:test:' + randomUUID() + ':' });
+    await app.init();
+    await app.listen(0);
+  });
+
+  afterAll(async () => {
+    await app?.close();
+    for (const key of OSS_KEYS) {
+      const value = previous.get(key);
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+
+  it('returns 500 INTERNAL_SERVER_ERROR without the endpoint, credentials or parser text', async () => {
+    const user = await createSignedUser(app);
+    // Production responses carry no stack; assert the client-visible error there.
+    const previousNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      const res = await request(app.getHttpServer())
+        .post('/trpc/uploads.createPresignedPut')
+        .set('Content-Type', 'application/json')
+        .set('Authorization', 'Bearer ' + user.token)
+        .send({ purpose: 'listing', contentType: 'image/png', size: 1000 });
+      expect(res.status).toBe(500);
+      const body = JSON.stringify(res.body);
+      expect(body).toContain('INTERNAL_SERVER_ERROR');
+      expect(body).not.toMatch(
+        /Invalid URL|\[bad|probe-access-key|probe-secret-value|TypeError|stack|at .*\.ts/,
+      );
+    } finally {
+      if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = previousNodeEnv;
+    }
   });
 });

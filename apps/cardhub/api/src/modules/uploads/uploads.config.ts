@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { isProdEnvName } from '../../config/env-name';
 
 export const UPLOAD_OSS_ENV_KEYS = [
   'OSS_ENDPOINT',
@@ -38,20 +37,30 @@ const uploadsEnvSchema = z.object({
   OSS_PUBLIC_BASE_URL: nonEmpty,
 });
 
-/** When ENV_NAME=prod both public-facing URLs must be https (CH-208). */
+/**
+ * http is allowed only for these ENV_NAME values (after trimming). Any other
+ * value, including prod, PROD, production and unknown names, requires https.
+ */
+const HTTP_ALLOWED_ENV_NAMES: ReadonlySet<string> = new Set(['', 'staging', 'development', 'test']);
+
+export function allowsHttpUploadUrls(envName: string | undefined): boolean {
+  return HTTP_ALLOWED_ENV_NAMES.has(envName?.trim() ?? '');
+}
+
+/** Unless ENV_NAME is staging, development, test or empty, both public-facing URLs must be https (CH-208). */
 const productionUploadsEnvSchema = uploadsEnvSchema.extend({
   OSS_ENDPOINT: httpsUrl,
   OSS_PUBLIC_BASE_URL: httpsUrl,
 });
 
 /**
- * The https-only variables that fail when ENV_NAME=prod, by name only. Empty when
+ * The variables that must be https unless ENV_NAME allows http, by name only. Empty when
  * storage is fine or simply unset. Safe to log: names, never values.
  */
 export function uploadsProductionHttpsViolations(
   env: EnvMap,
 ): Array<'OSS_ENDPOINT' | 'OSS_PUBLIC_BASE_URL'> {
-  if (!isProdEnvName(env.ENV_NAME)) return [];
+  if (allowsHttpUploadUrls(env.ENV_NAME)) return [];
   if (!uploadsEnvSchema.safeParse(env).success) return [];
   return (['OSS_ENDPOINT', 'OSS_PUBLIC_BASE_URL'] as const).filter(
     (key) => !httpsUrl.safeParse(env[key]).success,
@@ -60,12 +69,12 @@ export function uploadsProductionHttpsViolations(
 
 /**
  * All six placeholders must be non-empty. A missing or blank value means
- * uploads are not configured. With ENV_NAME=prod, OSS_ENDPOINT and
- * OSS_PUBLIC_BASE_URL must start with https://, otherwise uploads are not
- * configured either. Callers must not put the key names in client errors.
+ * uploads are not configured. Unless ENV_NAME is staging, development, test
+ * or empty, OSS_ENDPOINT and OSS_PUBLIC_BASE_URL must start with https://,
+ * otherwise uploads are not configured either. Callers must not put the key names in client errors.
  */
 export function readUploadsConfig(env: EnvMap): UploadsConfig | undefined {
-  const schema = isProdEnvName(env.ENV_NAME) ? productionUploadsEnvSchema : uploadsEnvSchema;
+  const schema = allowsHttpUploadUrls(env.ENV_NAME) ? uploadsEnvSchema : productionUploadsEnvSchema;
   const parsed = schema.safeParse(env);
   if (!parsed.success) return undefined;
   const value = parsed.data;

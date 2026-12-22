@@ -205,16 +205,18 @@ describe('uploads.createPresignedPut', () => {
     expect(JSON.stringify(result)).not.toContain('secret');
   });
 
-  it('rejects a banned admin asking for card with USER_BANNED', async () => {
+  it('rejects a banned admin asking for card or series with USER_BANNED', async () => {
     const caller = makeCaller({ env: configuredEnv })(
       member({ role: 'admin', bannedAt: new Date('2026-01-01T00:00:00.000Z') }),
     );
-    const error = await caller
-      .createPresignedPut({ ...listingInput, purpose: 'card' })
-      .catch((thrown: unknown) => thrown);
-    expect(error).toMatchObject({
-      code: 'FORBIDDEN',
-      cause: { appCode: APP_ERROR_CODES.USER_BANNED },
-    });
+    for (const purpose of ['card', 'series'] as const) {
+      const error = await caller
+        .createPresignedPut({ ...listingInput, purpose })
+        .catch((thrown: unknown) => thrown);
+      expect(error).toMatchObject({
+        code: 'FORBIDDEN',
+        cause: { appCode: APP_ERROR_CODES.USER_BANNED },
+      });
+    }
   });
 });
