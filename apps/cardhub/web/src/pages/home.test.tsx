@@ -557,10 +557,12 @@ function article(index: number) {
 }
 
 describe('home news (CH-214 §5)', () => {
-  it('shows three articles under 最新资讯 with a link to /news', () => {
+  it('shows three articles under 最新资讯 with a link to /news', async () => {
     ready(newsState, { items: [0, 1, 2, 3].map(article), nextCursor: null });
     renderHome();
     expect(harness.newsInputs[0]).toEqual({ limit: 3 });
+    // The rows load as their own chunk (first-load JS), so wait for them.
+    await screen.findByRole('heading', { level: 3, name: '资讯标题0' });
     const heading = screen.getByRole('heading', { level: 2, name: '最新资讯' });
     const section = heading.closest('section');
     if (!section) throw new Error('section missing');
@@ -596,11 +598,11 @@ describe('home news (CH-214 §5)', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
   });
 
-  it('uses the English title', () => {
+  it('uses the English title', async () => {
     rootStore.locale.setLocale('en-US');
     ready(newsState, { items: [article(1)], nextCursor: null });
     renderHome();
+    expect(await screen.findByText('Dec 17, 2026')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Latest news' })).toBeInTheDocument();
-    expect(screen.getByText('Dec 17, 2026')).toBeInTheDocument();
   });
 });

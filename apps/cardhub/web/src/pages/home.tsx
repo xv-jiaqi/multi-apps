@@ -1,10 +1,11 @@
-import { useRef, type FocusEvent, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useRef, type FocusEvent, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link } from 'react-router';
 import { Button } from '@repo/ui-web';
 import { t, type Locale } from '@repo/shared';
 import { Artwork } from '../components/artwork';
-import { NewsRow } from '../components/news-row';
+import type { NewsRow as NewsRowComponent } from '../components/news-row';
+import type { NewsListItem } from '../lib/news';
 import { dataErrorRetryClassName, ErrorBox } from '../components/error-box';
 import { PageMeta } from '../components/page-meta';
 import { PageShell } from '../components/page-shell';
@@ -447,6 +448,54 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
   );
 }
 
+// CH-214 §5 home block: NewsRow (and the date/artwork code only it needs) loads
+// after the home entry, so it stays out of the first-load JS.
+const NewsRow = lazy(() => import('../components/news-row').then((m) => ({ default: m.NewsRow })));
+
+type NewsRowProps = Parameters<typeof NewsRowComponent>[0];
+
+/**
+ * Placeholder while the NewsRow chunk loads. It repeats the row's layout and
+ * text, with the text made invisible, so the row keeps its final height and
+ * nothing moves when the real row replaces it. Hidden from assistive tech.
+ */
+function NewsRowPlaceholder({ item, titleLevel }: Pick<NewsRowProps, 'item' | 'titleLevel'>) {
+  const Title = titleLevel;
+  return (
+    <div aria-hidden className="flex gap-4 py-4">
+      {item.coverUrl ? (
+        <div className="aspect-[2/1] w-24 shrink-0 self-start rounded-md bg-neutral-200 sm:w-40" />
+      ) : null}
+      <div className="invisible min-w-0 flex-1 space-y-1">
+        <Title className="text-lg font-semibold wrap-anywhere">{item.title}</Title>
+        <p className="line-clamp-2 text-sm wrap-anywhere">{item.summary}</p>
+        <p className="text-sm">
+          {item.publishedAt ? <time dateTime={item.publishedAt}>0000-00-00</time> : null}
+          {item.publishedAt && item.category ? <span> · </span> : null}
+          {item.category ? <span>{item.category.name}</span> : null}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The home news block is secondary (CH-214 §5-4): if its chunk fails to load,
+ * drop the whole block instead of letting the route error boundary replace
+ * the home page.
+ */
+class HomeNewsBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  override render(): ReactNode {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 /**
  * CH-214 §5: a secondary block. Only rendered with at least one published
  * article; loading, NOT_FOUND, and any other error leave it out of the DOM.
@@ -454,22 +503,29 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
 function HomeNews({ tt, locale }: { tt: Translate; locale: Locale }) {
   const query = trpc.news.list.useQuery({ limit: 3 }, { retry: false });
   const items = query.data?.items.slice(0, 3) ?? [];
-  if (query.isError || items.length === 0) return null;
+  // Error first, then loading: both, like an empty list, leave the block out.
+  if (query.isError) return null;
+  if (query.isPending) return null;
+  if (items.length === 0) return null;
   return (
-    <section aria-labelledby="home-news-title" className="space-y-4">
-      <SectionTitle
-        id="home-news-title"
-        title={tt('home.news.title')}
-        action={{ to: '/news', label: tt('home.news.all') }}
-      />
-      <ul className="divide-y divide-neutral-200">
-        {items.map((item) => (
-          <li key={item.id}>
-            <NewsRow item={item} locale={locale} titleLevel="h3" />
-          </li>
-        ))}
-      </ul>
-    </section>
+    <HomeNewsBoundary>
+      <section aria-labelledby="home-news-title" className="space-y-4">
+        <SectionTitle
+          id="home-news-title"
+          title={tt('home.news.title')}
+          action={{ to: '/news', label: tt('home.news.all') }}
+        />
+        <ul className="divide-y divide-neutral-200">
+          {items.map((item: NewsListItem) => (
+            <li key={item.id}>
+              <Suspense fallback={<NewsRowPlaceholder item={item} titleLevel="h3" />}>
+                <NewsRow item={item} locale={locale} titleLevel="h3" />
+              </Suspense>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </HomeNewsBoundary>
   );
 }
 
