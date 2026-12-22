@@ -352,7 +352,7 @@ export function Combobox<T>({
               setFocused(false);
               setActiveIndex(-1);
             }}
-            className={cn(controlBase, size === 'sm' && 'h-8 text-sm', 'pl-9 pr-9')}
+            className={cn(controlBase, size === 'sm' && 'h-8 text-sm', 'scroll-mt-24 pl-9 pr-9')}
           />
           <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center">
             {status === 'loading' ? (
@@ -428,7 +428,9 @@ export function Combobox<T>({
                             key={compositeKey}
                             id={flatItem?.optionId}
                             role="option"
-                            aria-selected={selected}
+                            aria-selected={
+                              highlighted || (mode === 'select' && selected && activeIndex < 0)
+                            }
                             data-highlighted={highlighted ? '' : undefined}
                             data-selected={selected ? 'true' : undefined}
                             className={cn(optionBase, 'pl-2')}
