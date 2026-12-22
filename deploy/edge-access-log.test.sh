@@ -165,7 +165,7 @@ def enc(ch):
         return "(?:_|%5f)"
     return "(?:%s|%%%x|%%%x)" % (ch, ord(ch), ord(ch.upper()))
 missing = []
-for key in ("signature", "timestamp", "nonce", "echostr"):
+for key in ("signature", "timestamp", "nonce", "echostr", "msg_signature", "openid"):
     rx = ('request>uri regexp "(?i)([?&])(' + "".join(enc(c) for c in key)
           + '(?:(?:[[]|]|%5b|%5d)[^&=]*)?)(?:=[^&]*)?(&|$)" "$1$2=REDACTED$3"')
     if rx not in text:
@@ -175,9 +175,9 @@ if missing:
     sys.exit(1)
 PY
 then
-  ok "WeChat callback signature, timestamp, nonce and echostr are redacted"
+  ok "WeChat callback signature, timestamp, nonce, echostr, msg_signature and openid are redacted"
 else
-  bad "Caddyfile does not redact the WeChat callback signature, timestamp, nonce and echostr"
+  bad "Caddyfile does not redact the WeChat callback signature, timestamp, nonce, echostr, msg_signature and openid"
 fi
 
 if grep -q 'request>body\|request>headers>.*body' "${caddyfile}"; then
@@ -502,7 +502,7 @@ EOF
     "http://127.0.0.1:${caddy_port}/trpc/gap/amp?token[a&b]=GAPAMP&keep=1"
   curl -g -sS -o /dev/null \
     -H 'X-Callback-Token: LEAKCBTOKEN200' \
-    "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&keep=1"
+    "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&openid=LEAKWXOPENID&encrypt_type=aes&msg_signature=LEAKWXMSGSIG&Msg_Signature=LEAKWXMSGUPPER&%6Fpenid=LEAKWXOPENENC&msg%5Fsignature=LEAKWXMSGENC&OPENID[]=LEAKWXOPENARR&keep=1"
   # A 502 is logged by Caddy's default logger (stderr), not by the access
   # logger: the callback's signed query, openid and token must not be there.
   status502="$(curl -g -sS -o /dev/null -w '%{http_code}' \
@@ -759,8 +759,24 @@ expect_exact(
 expect_exact("/trpc/gap/amp", "token[a=REDACTED&b]=GAPAMP&keep=1")
 expect_case(
     "/internal/wechat/media-check",
-    ["signature=REDACTED", "timestamp=REDACTED", "nonce=REDACTED", "echostr=REDACTED", "keep=1"],
-    ["LEAKWXSIG", "LEAKWXTS", "LEAKWXNONCE", "LEAKWXECHO", "LEAKWXUPPER", "LEAKWXENC"],
+    [
+        "signature=REDACTED",
+        "timestamp=REDACTED",
+        "nonce=REDACTED",
+        "echostr=REDACTED",
+        "openid=REDACTED",
+        "encrypt_type=aes",
+        "msg_signature=REDACTED",
+        "Msg_Signature=REDACTED",
+        "msg%5Fsignature=REDACTED",
+        "OPENID[]=REDACTED",
+        "keep=1",
+    ],
+    [
+        "LEAKWXSIG", "LEAKWXTS", "LEAKWXNONCE", "LEAKWXECHO", "LEAKWXUPPER", "LEAKWXENC",
+        "LEAKWXOPENID", "LEAKWXMSGSIG", "LEAKWXMSGUPPER", "LEAKWXOPENENC", "LEAKWXMSGENC",
+        "LEAKWXOPENARR",
+    ],
 )
 frag = one("/trpc/frag")
 if frag is None:
@@ -810,11 +826,17 @@ for logger, uri in error_502:
     if access_502 and uri != access_502[0][1]:
         problems.append(f"stderr {logger} logged {uri}, the access log logged {access_502[0][1]}")
     print("PROOF stderr " + str(logger) + " uri=" + uri)
-# openid and msg_signature are redacted once the access log redacts them
-# (CH-257 PR A adds the keys): whatever it hides, the error log must hide.
+# openid and msg_signature (CH-257 PR A) are in cardhub_log_filter, so
+# neither logger may hold their values, and both must keep the redacted key.
 for needle in ("LEAK502OPENID", "LEAK502MSGSIG"):
-    if needle not in blob and needle in err:
-        problems.append(f"stderr contains {needle}, which the access log hides")
+    if needle in blob:
+        problems.append(f"log contains {needle}")
+    if needle in err:
+        problems.append(f"stderr contains {needle}")
+for logger, uri in access_502 + error_502:
+    for kept in ("msg_signature=REDACTED", "openid=REDACTED"):
+        if kept not in uri:
+            problems.append(f"{logger} 502 line lost {kept}: {uri}")
 if problems:
     print("FAIL live access log: " + "; ".join(problems), file=sys.stderr)
     sys.exit(1)
