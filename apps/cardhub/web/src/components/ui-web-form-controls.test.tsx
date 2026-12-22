@@ -213,6 +213,20 @@ describe('ui-web Select', () => {
     expect(trigger).toHaveTextContent('Not specified');
     expect(trigger).toHaveFocus();
   });
+
+  it('gives the select trigger the scroll margin that clears the sticky header', () => {
+    render(
+      <Select defaultValue="any">
+        <SelectTrigger id="condition">
+          <SelectValue placeholder="Condition" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="any">Any</SelectItem>
+        </SelectContent>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveClass('scroll-mt-24');
+  });
 });
 
 function CondSelect({ id, label }: { id: string; label: string }) {
@@ -875,6 +889,91 @@ describe('ui-web Combobox', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Unsupported prefix');
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  function selectedStates() {
+    return screen
+      .getAllByRole('option')
+      .map((option) => [option.textContent, option.getAttribute('aria-selected')]);
+  }
+
+  it('marks the keyboard highlight aria-selected in navigate mode and clears it past the last option', async () => {
+    const user = userEvent.setup();
+    render(<ComboHarness mode="navigate" />);
+
+    await user.type(screen.getByRole('combobox'), 'a');
+    await screen.findByRole('listbox');
+    expect(selectedStates()).toEqual([
+      ['Alpha', 'false'],
+      ['Beta', 'false'],
+    ]);
+
+    await user.keyboard('{ArrowDown}');
+    expect(selectedStates()).toEqual([
+      ['Alpha', 'true'],
+      ['Beta', 'false'],
+    ]);
+
+    await user.keyboard('{ArrowDown}');
+    expect(selectedStates()).toEqual([
+      ['Alpha', 'false'],
+      ['Beta', 'true'],
+    ]);
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('combobox')).not.toHaveAttribute('aria-activedescendant');
+    expect(selectedStates()).toEqual([
+      ['Alpha', 'false'],
+      ['Beta', 'false'],
+    ]);
+  });
+
+  it('keeps the selected value aria-selected in select mode until the highlight moves away', async () => {
+    const user = userEvent.setup();
+    render(<ComboHarness initialValue={alpha} />);
+
+    const input = screen.getByRole('combobox');
+    await user.click(input);
+    await user.keyboard('{Control>}a{/Control}{Backspace}a');
+    await screen.findByRole('listbox');
+    expect(input).not.toHaveAttribute('aria-activedescendant');
+    expect(screen.getByRole('option', { name: 'Alpha' })).toHaveAttribute('aria-selected', 'true');
+
+    await user.keyboard('{ArrowDown}');
+    const first = input.getAttribute('aria-activedescendant');
+    expect(document.getElementById(first ?? '')).toHaveAttribute('aria-selected', 'true');
+
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('option', { name: 'Beta' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('option', { name: 'Alpha' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('option', { name: 'Alpha' })).toHaveAttribute('data-selected', 'true');
+  });
+
+  it('moves aria-selected with the pointer and clears it when the pointer leaves the listbox', async () => {
+    const user = userEvent.setup();
+    render(<ComboHarness mode="navigate" />);
+
+    await user.type(screen.getByRole('combobox'), 'a');
+    const listbox = await screen.findByRole('listbox');
+
+    await user.hover(screen.getByRole('option', { name: 'Beta' }));
+    expect(screen.getByRole('option', { name: 'Beta' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('option', { name: 'Alpha' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('combobox')).toHaveAttribute(
+      'aria-activedescendant',
+      screen.getByRole('option', { name: 'Beta' }).id,
+    );
+
+    await user.unhover(listbox);
+    expect(selectedStates()).toEqual([
+      ['Alpha', 'false'],
+      ['Beta', 'false'],
+    ]);
+  });
+
+  it('gives the combobox input the scroll margin that clears the sticky header', () => {
+    render(<ComboHarness />);
+    expect(screen.getByRole('combobox')).toHaveClass('scroll-mt-24');
   });
 });
 
