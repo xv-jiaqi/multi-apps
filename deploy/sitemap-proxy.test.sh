@@ -86,8 +86,8 @@ require_line "apex same-origin api upstream" "${apex}" $'		import cardhub_upstre
 for pair in "staging:${staging}" "apex:${apex}"; do
   name="${pair%%:*}"
   body="${pair#*:}"
-  route_line="$(grep -nF $'	handle /api/trpc/* {' <<< "${body}" | cut -d: -f1 | head -1)"
-  fallback_line="$(grep -nxF $'	handle {' <<< "${body}" | cut -d: -f1 | head -1)"
+  route_line="$(grep -nF $'	handle /api/trpc/* {' <<< "${body}" | cut -d: -f1 | awk 'NR == 1')"
+  fallback_line="$(grep -nxF $'	handle {' <<< "${body}" | cut -d: -f1 | awk 'NR == 1')"
   if [ -z "${route_line}" ] || [ -z "${fallback_line}" ] || [ "${route_line}" -ge "${fallback_line}" ]; then
     echo "FAIL ${name} same-origin route is not before the fallback handle" >&2
     failed=1
