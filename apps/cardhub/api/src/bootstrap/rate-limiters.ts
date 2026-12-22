@@ -1,7 +1,12 @@
 import { Logger } from '@nestjs/common';
 import { createHmac, randomUUID } from 'node:crypto';
 import type { Request, RequestHandler, Response } from 'express';
-import rateLimit, { ipKeyGenerator, MemoryStore, type Store } from 'express-rate-limit';
+import rateLimit, {
+  ipKeyGenerator,
+  MemoryStore,
+  type ClientRateLimitInfo,
+  type Store,
+} from 'express-rate-limit';
 import { RedisStore, type RedisReply } from 'rate-limit-redis';
 import { APP_ERROR_CODES, loginInput, requestPasswordResetInput, t } from '@repo/shared';
 
@@ -328,13 +333,29 @@ function noteRedisRateLimitError(error: unknown): void {
  * limited. The memory counter does not survive a restart and is not shared
  * across API replicas.
  */
+
+type FallbackMirror = {
+  hits: number;
+  resetTime: Date;
+  /** True after a Redis error, until this key's window ends. */
+  degraded: boolean;
+};
+
 class RedisMemoryFallbackStore implements Store {
   readonly localKeys = false;
   readonly prefix: string;
+  /**
+   * Last count seen for a key. When Redis fails, the in-process counter
+   * continues from this count instead of starting at zero, and later Redis
+   * answers are not allowed to drop below the in-process count while the
+   * window is still open. Otherwise a Redis timeout in the middle of a
+   * window splits one counter across two stores and the limit is missed.
+   */
+  private readonly mirror = new Map<string, FallbackMirror>();
 
   constructor(
     private readonly redisStore: RedisStore,
-    private readonly memoryStore: MemoryStore,
+    private readonly memoryStore: CappedMemoryStore,
     prefix: string,
   ) {
     this.prefix = prefix;
@@ -355,12 +376,7 @@ class RedisMemoryFallbackStore implements Store {
   }
 
   async increment(key: string) {
-    try {
-      return await this.redisStore.increment(key);
-    } catch (error) {
-      noteRedisRateLimitError(error);
-      return this.memoryStore.increment(key);
-    }
+    return (await this.incrementWithStatus(key)).result;
   }
 
   /**
@@ -370,11 +386,74 @@ class RedisMemoryFallbackStore implements Store {
    */
   async incrementWithStatus(key: string) {
     try {
-      return { result: await this.redisStore.increment(key), degraded: false };
+      const result = await this.redisStore.increment(key);
+      return { result: await this.reconcileRedisHit(key, result), degraded: false };
     } catch (error) {
       noteRedisRateLimitError(error);
-      return { result: await this.memoryStore.increment(key), degraded: true };
+      return { result: await this.incrementFallback(key), degraded: true };
     }
+  }
+
+  private remember(key: string, hits: number, resetTime: Date, degraded: boolean): void {
+    if (this.mirror.size >= MEMORY_FALLBACK_MAX_ENTRIES && !this.mirror.has(key)) {
+      const now = Date.now();
+      for (const [stored, entry] of this.mirror) {
+        if (entry.resetTime.getTime() <= now) this.mirror.delete(stored);
+      }
+      if (this.mirror.size >= MEMORY_FALLBACK_MAX_ENTRIES) return;
+    }
+    this.mirror.set(key, { hits, resetTime, degraded });
+  }
+
+  private liveMirror(key: string): FallbackMirror | undefined {
+    const entry = this.mirror.get(key);
+    if (!entry) return undefined;
+    if (entry.resetTime.getTime() <= Date.now()) {
+      this.mirror.delete(key);
+      return undefined;
+    }
+    return entry;
+  }
+
+  /** Put the in-process counter at hits so the next increment returns hits + 1. */
+  private seedMemory(key: string, hits: number, resetTime: Date): void {
+    const client = this.memoryStore.current.get(key) ?? this.memoryStore.previous.get(key);
+    if (client && client.resetTime.getTime() > Date.now()) {
+      if (client.totalHits < hits) client.totalHits = hits;
+      return;
+    }
+    this.memoryStore.current.set(key, { totalHits: hits, resetTime });
+  }
+
+  private async incrementFallback(key: string): Promise<ClientRateLimitInfo> {
+    const previous = this.liveMirror(key);
+    if (previous) this.seedMemory(key, previous.hits, previous.resetTime);
+    const result = await this.memoryStore.increment(key);
+    const resetTime = result.resetTime ?? new Date(Date.now() + 60_000);
+    this.remember(key, result.totalHits, resetTime, true);
+    return result;
+  }
+
+  private async reconcileRedisHit(
+    key: string,
+    result: ClientRateLimitInfo,
+  ): Promise<ClientRateLimitInfo> {
+    const previous = this.liveMirror(key);
+    const resetTime = result.resetTime ?? new Date(Date.now() + 60_000);
+    if (!previous?.degraded) {
+      this.remember(key, result.totalHits, resetTime, false);
+      return result;
+    }
+    // Redis answered again, but it may have missed the hits counted in process.
+    await this.memoryStore.increment(key);
+    const memory = await this.memoryStore.get(key);
+    if (memory && memory.totalHits > result.totalHits) {
+      const memoryReset = memory.resetTime ?? previous.resetTime;
+      this.remember(key, memory.totalHits, memoryReset, true);
+      return { totalHits: memory.totalHits, resetTime: memoryReset };
+    }
+    this.remember(key, result.totalHits, resetTime, false);
+    return result;
   }
 
   async decrement(key: string): Promise<void> {
@@ -387,6 +466,7 @@ class RedisMemoryFallbackStore implements Store {
   }
 
   async resetKey(key: string): Promise<void> {
+    this.mirror.delete(key);
     await this.memoryStore.resetKey(key);
     try {
       await this.redisStore.resetKey(key);

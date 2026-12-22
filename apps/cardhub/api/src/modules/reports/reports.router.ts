@@ -206,6 +206,7 @@ export class ReportsRouter {
           targetType: 'REPORT',
           targetId: created.id,
           scene: 4,
+          currentStatus: created.safetyStatus,
         });
         return {
           id: created.id,
