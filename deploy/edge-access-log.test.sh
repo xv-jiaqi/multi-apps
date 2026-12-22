@@ -85,15 +85,7 @@ for line in \
   $'			mode 644' \
   $'			roll_size 50MiB' \
   $'			roll_keep 9' \
-  $'			roll_keep_for 336h' \
-  $'			request>headers>Authorization delete' \
-  $'			request>headers>Proxy-Authorization delete' \
-  $'			request>headers>Cookie delete' \
-  $'			request>headers>Set-Cookie delete' \
-  $'			request>headers>X-Api-Key delete' \
-  $'			request>headers>Referer delete' \
-  $'			resp_headers>Set-Cookie delete' \
-  $'			wrap json'
+  $'			roll_keep_for 336h'
 do
   if ! grep -qxF "${line}" <<< "${global}"; then
     bad "global log block missing: ${line}"
@@ -101,6 +93,57 @@ do
     ok "global ${line}"
   fi
 done
+
+# Backlog item 21: the redaction filter lives in one snippet, and every
+# global logger (the access logger and the default logger, whose error-level
+# lines carry the full request URI of a 502) imports it.
+filter="$(site_block "${caddyfile}" '^[(]cardhub_log_filter[)] [{]')"
+if [ -z "${filter}" ]; then
+  bad "cardhub_log_filter snippet not found"
+fi
+for line in \
+  $'	wrap json' \
+  $'	request>headers>Authorization delete' \
+  $'	request>headers>Proxy-Authorization delete' \
+  $'	request>headers>Cookie delete' \
+  $'	request>headers>Set-Cookie delete' \
+  $'	request>headers>X-Api-Key delete' \
+  $'	request>headers>X-Callback-Token delete' \
+  $'	request>headers>Referer delete' \
+  $'	resp_headers>Set-Cookie delete'
+do
+  if ! grep -qxF "${line}" <<< "${filter}"; then
+    bad "cardhub_log_filter snippet missing: ${line}"
+  else
+    ok "cardhub_log_filter ${line}"
+  fi
+done
+
+loggers="$(awk '
+  /^\tlog [A-Za-z0-9_]+ \{$/ { name = $2; depth = 1; print name "\tBEGIN"; next }
+  name != "" {
+    line = $0
+    print name "\t" line
+    opens = gsub(/\{/, "{", line)
+    closes = gsub(/\}/, "}", line)
+    depth += opens - closes
+    if (depth <= 0) name = ""
+  }
+' <<< "${global}")"
+logger_names="$(cut -f1 <<< "${loggers}" | sort -u | grep -v '^$' || true)"
+for required in default cardhub_access; do
+  if ! grep -qxF "${required}" <<< "${logger_names}"; then
+    bad "global block has no log ${required}"
+  fi
+done
+while IFS= read -r name; do
+  [ -z "${name}" ] && continue
+  if grep -qxF "$(printf '%s\t\t\t\timport cardhub_log_filter' "${name}")" <<< "${loggers}"; then
+    ok "global logger ${name} imports cardhub_log_filter"
+  else
+    bad "global logger ${name} does not import cardhub_log_filter"
+  fi
+done <<< "${logger_names}"
 
 if grep -q 'request>uri query' "${caddyfile}"; then
   bad "Caddyfile still uses the case-sensitive query filter"
@@ -203,6 +246,7 @@ expected = {
     "request>headers>Cookie": {"filter": "delete"},
     "request>headers>Set-Cookie": {"filter": "delete"},
     "request>headers>X-Api-Key": {"filter": "delete"},
+    "request>headers>X-Callback-Token": {"filter": "delete"},
     "request>headers>Referer": {"filter": "delete"},
     "resp_headers>Set-Cookie": {"filter": "delete"},
 }
@@ -235,6 +279,11 @@ if "http.log.access" not in (access.get("include") or []):
     problems.append(f"include {access.get('include')}")
 if "http.log.access" not in (logs["default"].get("exclude") or []):
     problems.append(f"default exclude {logs['default'].get('exclude')}")
+# Backlog item 21: the default logger writes the error-level lines of a
+# failed request, so its encoder must redact exactly like the access log.
+for name, logger in logs.items():
+    if logger.get("encoder") != access["encoder"]:
+        problems.append(f"logger {name} encoder differs from the access log encoder")
 names = data["apps"]["http"]["servers"]["srv0"]["logs"]["logger_names"]
 for host in (
     "card-hub.app",
@@ -253,6 +302,7 @@ PY
 
   py_port=18095
   caddy_port=18094
+  dead_port=18096
   cat > "${work}/upstream.py" <<PY
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -321,12 +371,38 @@ PY
     }
   ' "${work}/global.caddy" \
     | sed "s#/data/logs/access.log#${work}/access.log#" > "${work}/Caddyfile"
+  # The redaction filter snippet sits above the global block, so the global
+  # block copy above dropped it. Snippets are resolved after the whole file is
+  # read, and an import only finds a snippet defined above it, so the copy
+  # goes in front of the global block.
+  awk '
+    $0 ~ /^\(cardhub_log_filter\) \{/ && !capture {
+      capture = 1
+      depth = 0
+    }
+    capture {
+      print
+      opens = gsub(/\{/, "{", $0)
+      closes = gsub(/\}/, "}", $0)
+      depth += opens - closes
+      if (depth <= 0) exit
+    }
+  ' "${caddyfile}" > "${work}/filter.caddy"
+  cat "${work}/Caddyfile" >> "${work}/filter.caddy"
+  mv "${work}/filter.caddy" "${work}/Caddyfile"
   cat "${work}/snippet.caddy" >> "${work}/Caddyfile"
   cat >> "${work}/Caddyfile" <<EOF
 
 :${caddy_port} {
 	import cardhub_access_log
 	reverse_proxy 127.0.0.1:${py_port}
+}
+
+# Nothing listens on port 1, so every request is a 502 and Caddy writes an
+# error-level line, with the full request URI, on its default logger.
+:${dead_port} {
+	import cardhub_access_log
+	reverse_proxy 127.0.0.1:1
 }
 EOF
   if ! "${caddy_bin}" validate --config "${work}/Caddyfile" --adapter caddyfile >"${work}/validate.out" 2>&1; then
@@ -425,7 +501,19 @@ EOF
   curl -g -sS -o /dev/null \
     "http://127.0.0.1:${caddy_port}/trpc/gap/amp?token[a&b]=GAPAMP&keep=1"
   curl -g -sS -o /dev/null \
+    -H 'X-Callback-Token: LEAKCBTOKEN200' \
     "http://127.0.0.1:${caddy_port}/internal/wechat/media-check?signature=LEAKWXSIG&timestamp=LEAKWXTS&nonce=LEAKWXNONCE&echostr=LEAKWXECHO&Signature=LEAKWXUPPER&%6Eonce=LEAKWXENC&keep=1"
+  # A 502 is logged by Caddy's default logger (stderr), not by the access
+  # logger: the callback's signed query, openid and token must not be there.
+  status502="$(curl -g -sS -o /dev/null -w '%{http_code}' \
+    -H 'X-Callback-Token: LEAKCBTOKEN502' \
+    -H 'x-callback-token: LEAKCBTOKEN502LOWER' \
+    -H 'X-Api-Key: LEAKAPIKEY502' \
+    -H 'x-api-key: LEAKAPIKEY502LOWER' \
+    "http://127.0.0.1:${dead_port}/internal/wechat/media-check/?signature=LEAK502SIG&timestamp=LEAK502TS&nonce=LEAK502NONCE&echostr=LEAK502ECHO&msg_signature=LEAK502MSGSIG&openid=LEAK502OPENID&token=LEAK502TOKEN&access_token=LEAK502AT&keep=502")"
+  if [ "${status502}" != "502" ]; then
+    bad "dead upstream probe returned ${status502}, expected 502"
+  fi
   sleep 0.3
   if [ ! -s "${work}/access.log" ]; then
     bad "live access log was not written"
@@ -491,6 +579,14 @@ needles = [
     "LEAKGAP7",
     "LEAKBADENC",
     "LEAKBADVAL",
+    "LEAK502SIG",
+    "LEAK502TS",
+    "LEAK502NONCE",
+    "LEAK502ECHO",
+    "LEAK502TOKEN",
+    "LEAKCBTOKEN",
+    "LEAKAPIKEY",
+    "LEAK502AT",
 ]
 for needle in needles:
     if needle in blob:
@@ -689,6 +785,36 @@ else:
         problems.append(f"bytes_read {line.get('bytes_read')}")
 if "Set-Cookie:" not in response_headers or "session=super-secret" not in response_headers:
     problems.append("response dropped Set-Cookie")
+
+# 502 probe (backlog item 21): Caddy's error log goes to stderr through the
+# default logger. It must show the callback URI as redacted as the access log.
+def uris_with(text, marker, key):
+    found = []
+    for raw in text.splitlines():
+        try:
+            entry = json.loads(raw)
+        except ValueError:
+            continue
+        uri = ((entry.get("request") or {}).get("uri") or "")
+        if marker in uri:
+            found.append((entry.get(key), uri))
+    return found
+
+access_502 = uris_with(blob, "keep=502", "logger")
+error_502 = uris_with(err, "keep=502", "logger")
+if len(access_502) != 1:
+    problems.append(f"expected one access-log line for the 502 probe, got {access_502}")
+if not error_502:
+    problems.append("the 502 probe left no request line on stderr; the error-log check would pass for nothing")
+for logger, uri in error_502:
+    if access_502 and uri != access_502[0][1]:
+        problems.append(f"stderr {logger} logged {uri}, the access log logged {access_502[0][1]}")
+    print("PROOF stderr " + str(logger) + " uri=" + uri)
+# openid and msg_signature are redacted once the access log redacts them
+# (CH-257 PR A adds the keys): whatever it hides, the error log must hide.
+for needle in ("LEAK502OPENID", "LEAK502MSGSIG"):
+    if needle not in blob and needle in err:
+        problems.append(f"stderr contains {needle}, which the access log hides")
 if problems:
     print("FAIL live access log: " + "; ".join(problems), file=sys.stderr)
     sys.exit(1)

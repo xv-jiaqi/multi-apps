@@ -1184,7 +1184,16 @@ not get the claim answers 200 and is not processed, even with another
 `trace_id`. A failed attempt (404, 5xx) deletes the claim so WeChat's retry is
 processed. If Redis is unreachable the callback gets 503 (fail closed) and
 WeChat retries later. Sentry events carry the request path without the query
-string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
+string, so the signed parameters (and a tRPC GET's `?input=`) never reach it.
+No Sentry event carries the request body: `request.data` is dropped from
+every event, whatever the path, so the passwords of `auth.login` and
+`auth.register` and the callback's `Encrypt` do not reach Sentry. Nor does an event
+carry a credential: `request.cookies` is dropped, the values of `authorization`,
+`proxy-authorization`, `cookie`, `set-cookie`, `x-api-key` and
+`x-callback-token` in `request.headers` become `[Redacted]` (matched by lower-cased
+name; the same list as the API request log), and the span attributes of those headers (`http.request.header.cookie.*`,
+`...authorization`, `...x_api_key`, `...x_callback_token`) are deleted from the root span and
+the child spans. URL, method and the other headers stay for debugging. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
 `timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
 Caddy part, revert the four `request>uri regexp` lines for those keys and run
@@ -1298,8 +1307,10 @@ written to the log. The response echoes the chosen id in `X-Request-Id`.
 
 Sentry events for that request carry the same value as the tag `request_id`.
 Only 5xx and tRPC `INTERNAL_SERVER_ERROR` are reported. `LOG_LEVEL` selects the
-pino level (`info` when unset or invalid). `authorization`, `cookie`,
-`set-cookie`, and request bodies are not written. `x-forwarded-for` is kept:
+pino level (`info` when unset or invalid). The credential headers
+(`authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key`,
+`x-callback-token`: one list, `apps/cardhub/api/src/common/credential-headers.ts`,
+shared with Sentry) are logged as `[Redacted]`, and request bodies are not written. `x-forwarded-for` is kept:
 rate limiting reads `req.ip` from the live request, and behind Caddy
 `remoteAddress` is only the proxy. Query names `input`, `token`, `code`,
 `access_token`, `refresh_token`, `id_token`, and `reset_token` are redacted
@@ -1383,8 +1394,14 @@ and drops rolled files after 14 days (`roll_keep_for 336h`). Rolled files
 are gzipped (`access-<timestamp>-size.log.gz` or `...-time.log.gz`). The
 active file plus nine rolled files is at most about 500 MiB before gzip.
 The log filter deletes request `Authorization`, `Proxy-Authorization`,
-`Cookie`, `Set-Cookie`, `X-Api-Key`, and `Referer`, and response
+`Cookie`, `Set-Cookie`, `X-Api-Key`, `X-Callback-Token` (the key of the
+WeChat callback's `msg_signature` in secure mode), and `Referer`, and response
 `Set-Cookie`. `Referer` is removed so a copied query cannot keep a token.
+The request headers other than `Referer` are the list in
+`apps/cardhub/api/src/common/credential-headers.ts`, which the API request log
+and Sentry use too; `credential-headers.spec.ts` fails when the two differ. A
+new authentication header goes on both. Other headers (for example
+`X-Auth-Token`) are not on the list.
 On `request>uri`, the names are the same list as
 `apps/cardhub/api/src/bootstrap/http-logger.ts`: `input`, `token`, `code`,
 `access_token`, `refresh_token`, `id_token`, and `reset_token`. Matching
@@ -1408,6 +1425,16 @@ Caddy's built-in query filter compares the name exactly, so the edge uses
 a `(?i)` regexp instead. The path stays, so
 `/trpc/auth.login,auth.login` is still visible. Other query keys, such as
 `batch`, stay. Caddy does not log request bodies.
+
+The default logger (admin and process lines, and the error-level line Caddy
+writes to stderr when a proxied request fails, for example a 502 while the
+API restarts) carries the full request URI too. The redaction filter is one
+snippet, `cardhub_log_filter`, defined above the global block, and both
+`log default` and `log cardhub_access` import it, so stderr shows the same
+redacted URI as the access log. A new global logger must import
+`cardhub_log_filter` as well; `deploy/edge-access-log.test.sh` checks that
+every global logger imports it and that the adapted default encoder equals
+the access log encoder.
 
 Known gaps, for both the API log and this edge log:
 

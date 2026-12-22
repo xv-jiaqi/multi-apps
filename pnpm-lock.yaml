@@ -330,6 +330,15 @@ importers:
       '@repo/config-ts':
         specifier: workspace:*
         version: link:../../../packages/config-ts
+      '@tanstack/react-query':
+        specifier: ^5.107.1
+        version: 5.108.4(@types/react@19.2.14)(react@19.2.5)
+      '@trpc/client':
+        specifier: ^11.28.0
+        version: 11.31.1(@trpc/server@11.31.1(@types/express@5.0.6)(@types/ws@8.18.1)(typescript@6.0.3))(typescript@6.0.3)
+      '@trpc/react-query':
+        specifier: ^11.28.0
+        version: 11.31.1(@tanstack/react-query@5.108.4(@types/react@19.2.14)(react@19.2.5))(@trpc/client@11.31.1(@trpc/server@11.31.1(@types/express@5.0.6)(@types/ws@8.18.1)(typescript@6.0.3))(typescript@6.0.3))(@trpc/server@11.31.1(@types/express@5.0.6)(@types/ws@8.18.1)(typescript@6.0.3))(react@19.2.5)(typescript@6.0.3)
       '@types/bcryptjs':
         specifier: ^3.0.0
         version: 3.0.0
