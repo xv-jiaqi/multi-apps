@@ -45,6 +45,19 @@ function closure(start: readonly string[], chunks: ReadonlyMap<string, ChunkInfo
   return order;
 }
 
+/**
+ * True when `moduleId` ends with `page`, compared segment by segment after
+ * turning Windows backslashes into forward slashes. Segment comparison keeps
+ * `other-src/pages/series-detail.tsx` from matching `src/pages/series-detail.tsx`.
+ */
+export function endsWithPathSegments(moduleId: string, page: string): boolean {
+  const moduleSegments = moduleId.replace(/\\/g, '/').split('/').filter(Boolean);
+  const pageSegments = page.replace(/\\/g, '/').split('/').filter(Boolean);
+  if (pageSegments.length === 0 || pageSegments.length > moduleSegments.length) return false;
+  const offset = moduleSegments.length - pageSegments.length;
+  return pageSegments.every((segment, index) => moduleSegments[offset + index] === segment);
+}
+
 /** Route chunk plus its static imports, minus what the entry already preloads. */
 export function routeAssets({
   chunks,
@@ -57,7 +70,9 @@ export function routeAssets({
 }): string[] {
   const entries = [...chunks.values()].filter((chunk) => chunk.isEntry).map((c) => c.fileName);
   const entryGraph = new Set(closure(entries, chunks));
-  const route = [...chunks.values()].find((chunk) => chunk.facadeModuleId?.endsWith(page));
+  const route = [...chunks.values()].find(
+    (chunk) => chunk.facadeModuleId !== null && endsWithPathSegments(chunk.facadeModuleId, page),
+  );
   if (!route) throw new Error(`early-start: no chunk for ${page}`);
   return closure([route.fileName], chunks)
     .filter((name) => !entryGraph.has(name))

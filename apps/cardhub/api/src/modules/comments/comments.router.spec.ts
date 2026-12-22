@@ -329,7 +329,7 @@ describe('CommentsRouter.delete', () => {
       userId: 'u-alice',
       content: 'hi',
     });
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     commentDelete.mockResolvedValueOnce({ id: 'cm-1' });
 
     await expect(
@@ -346,7 +346,7 @@ describe('CommentsRouter.delete', () => {
 
     expect(userFindUnique).toHaveBeenCalledWith({
       where: { id: 'u-admin' },
-      select: { role: true },
+      select: { role: true, bannedAt: true },
     });
     expect(commentDelete).toHaveBeenCalledWith({
       where: { id: '22222222-2222-4222-8222-222222222222' },
