@@ -110,7 +110,8 @@ export class ContentSecurityService {
 
   /**
    * Inspect text (and collect image URLs). `risky` is logged and thrown.
-   * The caller should create the row with `safetyStatus`, then `finalizeWrite`.
+   * The caller should create the row with `safetyStatus`, then `finalizeWrite`,
+   * and answer and notify from the status `finalizeWrite` returns.
    */
   async evaluateWrite(input: EvaluateWriteInput): Promise<EvaluateWriteResult> {
     const env = this.requireNonProductionSwitch(this.env());
@@ -200,15 +201,22 @@ export class ContentSecurityService {
     };
   }
 
+  /**
+   * Submit the row's images and return the status the row has afterwards. Submitting can move
+   * the status (every image failed: REVIEW -> UNCHECKED), so callers use the return value, not
+   * the row they created, for the response and for notification gating.
+   */
   async finalizeWrite(args: {
     decision: EvaluateWriteResult;
     actorId: string;
     targetType: ContentSafetyTargetType;
     targetId: string;
     scene: MsgSecCheckScene;
+    /** Status the row was written with. Returned as is when nothing is recomputed. */
+    currentStatus: ContentSafetyStatus;
     /** Status the row had before this write (edits); RISKY/REVIEW is never lowered here. */
     previousStatus?: ContentSafetyStatus;
-  }): Promise<void> {
+  }): Promise<ContentSafetyStatus> {
     const env = this.requireNonProductionSwitch(this.env());
     const actor = await this.prisma.user.findUnique({
       where: { id: args.actorId },
@@ -231,7 +239,7 @@ export class ContentSecurityService {
       !args.decision.openid ||
       (!env.credentialsConfigured && env.testResult === null)
     ) {
-      return;
+      return args.currentStatus;
     }
 
     const openid = args.decision.openid;
@@ -281,7 +289,7 @@ export class ContentSecurityService {
     } finally {
       clearTimeout(timer);
     }
-    await this.recomputeTargetStatus({
+    return this.recomputeTargetStatus({
       targetType: args.targetType,
       targetId: args.targetId,
       previousStatus: args.previousStatus,
@@ -594,13 +602,14 @@ export class ContentSecurityService {
     targetType: string;
     targetId: string;
     previousStatus?: ContentSafetyStatus;
-  }): Promise<void> {
+  }): Promise<ContentSafetyStatus> {
     const checks = await this.prisma.contentSafetyCheck.findMany({
       where: { targetType: args.targetType, targetId: args.targetId },
       select: { kind: true, result: true, traceId: true, submitFailedAt: true },
     });
     const next = mergeSafetyStatus(args.previousStatus, aggregateTargetStatus(checks));
     await this.updateTargetStatus(args.targetType, args.targetId, next);
+    return next;
   }
 
   private async updateTargetStatus(
