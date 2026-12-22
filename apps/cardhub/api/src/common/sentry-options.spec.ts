@@ -159,6 +159,14 @@ describe('redactSensitiveParams and redactDeep', () => {
     );
   });
 
+  it('redacts S3 presigned URL signature and credential parameters (CH-208)', () => {
+    const url =
+      'https://minio.example/b/k?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AK%2F20261218&X-Amz-Signature=abc123&X-Amz-Security-Token=tok&keep=1';
+    expect(redactSensitiveParams(url)).toBe(
+      'https://minio.example/b/k?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=REDACTED&X-Amz-Signature=REDACTED&X-Amz-Security-Token=REDACTED&keep=1',
+    );
+  });
+
   it('leaves text that merely mentions a name alone', () => {
     const text = 'the nonce was reused; timestamp=ok? size=2 /a?tokens=1&nonces=2';
     expect(redactSensitiveParams(text)).toBe(text);

@@ -42,6 +42,7 @@ describe('createPresignedPutResult', () => {
     const parsed = createPresignedPutResult.safeParse({
       uploadUrl: 'https://oss.example/put',
       publicUrl: 'https://cdn.example/listing/u/202611/id.png',
+      expiresAt: '2026-11-18T00:10:00.000Z',
       method: 'PUT',
       headers: { 'Content-Type': 'image/png' },
       objectKey: 'listing/u/202611/id.png',

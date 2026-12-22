@@ -556,6 +556,7 @@ describe('CH-228 user-layer Retry-After and banned accounts', () => {
 describe('45-4: uploads.createPresignedPut user quota (CH-245)', () => {
   const ossKeys = [
     'OSS_ENDPOINT',
+    'OSS_REGION',
     'OSS_BUCKET',
     'OSS_ACCESS_KEY_ID',
     'OSS_ACCESS_KEY_SECRET',
