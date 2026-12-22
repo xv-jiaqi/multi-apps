@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { dictionaries } from '@repo/shared';
 import { adminDictionaries } from '@repo/shared/i18n-admin';
+import { newsAdminCopy } from '@repo/shared/i18n-news-admin';
 
 // The web build registers admin copy only from the admin route chunks
 // (lib/admin-i18n.ts via AdminGate). These checks read the source import graph
@@ -11,6 +12,9 @@ import { adminDictionaries } from '@repo/shared/i18n-admin';
 const SRC = path.resolve(__dirname);
 const ADMIN_PAGES = path.join(SRC, 'pages', 'admin');
 const ADMIN_I18N = path.join(SRC, 'lib', 'admin-i18n.ts');
+// The draft preview on the public /news/:slug page shows admin.action.edit.
+// That page's lazy chunk registers the news admin copy, which carries this key.
+const NEWS_ADMIN_I18N = path.join(SRC, 'lib', 'news-admin-copy.ts');
 const KEY_LITERAL = /['"](admin\.[A-Za-z0-9_.]*[A-Za-z0-9_])['"]/g;
 const IMPORT = /(?:from\s+|import\s*\(\s*|import\s+)['"]((?:\.{1,2}|@)\/[^'"]+)['"]/g;
 const DYNAMIC_IMPORT = /import\s*\(\s*['"]((?:\.{1,2}|@)\/[^'"]+)['"]/g;
@@ -83,11 +87,25 @@ describe('admin copy split', () => {
   it('keeps admin-only keys out of every module a non-admin page can load', () => {
     const outsideAdmin = reachable([path.join(SRC, 'main.tsx')], (target) => !isAdminPage(target));
     expect(outsideAdmin.has(path.join(SRC, 'pages', 'search.tsx'))).toBe(true);
+    // A module may use an admin-only key outside admin pages only if that
+    // module itself imports the news admin copy registrar (or is it), so the
+    // copy is registered whenever the module runs, and that copy has the key
+    // in both languages.
+    const registersNewsCopy = (file: string) =>
+      file === NEWS_ADMIN_I18N || importsOf(file, IMPORT).includes(NEWS_ADMIN_I18N);
     const adminOnly = [...outsideAdmin].flatMap((file) =>
       adminKeysIn(file)
         .filter(
           (key) =>
             hasCopy(adminDictionaries['zh-CN'], key) || hasCopy(adminDictionaries['en-US'], key),
+        )
+        .filter(
+          (key) =>
+            !(
+              registersNewsCopy(file) &&
+              hasCopy(newsAdminCopy['zh-CN'], key) &&
+              hasCopy(newsAdminCopy['en-US'], key)
+            ),
         )
         .map((key) => `${path.relative(SRC, file)}: ${key}`),
     );

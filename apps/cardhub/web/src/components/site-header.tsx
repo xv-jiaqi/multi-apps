@@ -27,6 +27,7 @@ const adminLinkClass =
 const ADMIN_LINKS = [
   { to: '/admin/catalog', key: 'nav.catalog' },
   { to: '/admin/releases', key: 'nav.releases' },
+  { to: '/admin/news', key: 'nav.adminNews' },
   { to: '/admin/users', key: 'nav.users' },
   { to: '/reports', key: 'nav.reports' },
   { to: '/admin/audit', key: 'nav.audit' },
@@ -37,6 +38,7 @@ const MAIN_LINKS = [
   { to: '/categories', key: 'nav.categories', end: false },
   { to: '/series', key: 'nav.series', end: false },
   { to: '/calendar', key: 'nav.calendar', end: false },
+  { to: '/news', key: 'nav.news', end: false },
   { to: '/forum', key: 'nav.forum', end: false },
   { to: '/trade', key: 'nav.trade', end: false },
 ] as const;
@@ -243,15 +245,16 @@ export const SiteHeader = observer(function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden w-56 shrink-0 lg:block">
+          {/* CH-214 §2-4: with News in the nav, xl+ uses the CH-218 §4 icon fallback. */}
+          <div className="ml-auto hidden w-56 shrink-0 lg:block xl:hidden">
             <HeaderSearch placement="inline" />
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 xl:ml-auto">
             <NavLink
               to="/search"
               aria-label={tt('nav.search')}
-              className={`${iconButtonClass} lg:hidden`}
+              className={`${iconButtonClass} lg:hidden xl:inline-flex`}
             >
               <Search className="size-5" aria-hidden />
             </NavLink>

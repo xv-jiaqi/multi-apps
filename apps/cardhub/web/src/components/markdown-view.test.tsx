@@ -267,3 +267,40 @@ describe('MarkdownView forum variant images (CH-223)', () => {
     }
   });
 });
+
+describe('MarkdownView news variant (CH-214 §4-2)', () => {
+  it('maps # and ## to h2, then one level each, with the card classes of the source level', () => {
+    const { container } = render(<MarkdownView variant="news" body={sampleS} />);
+    const headings = [...container.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+    expect(headings.map((node) => [node.tagName, node.textContent])).toEqual([
+      ['H2', '一级'],
+      ['H2', '价格'],
+      ['H3', '细则'],
+      ['H4', '备注'],
+      ['H5', '五级'],
+      ['H6', '六级'],
+    ]);
+    const card = render(<MarkdownView variant="card" body={sampleS} />).container;
+    const cardClasses = [...card.querySelectorAll('h3, h4, h5, h6')].map((node) => node.className);
+    expect(headings.map((node) => node.className)).toEqual(cardClasses);
+  });
+
+  it('keeps the card rules: no raw HTML, https images only, external links open a new tab', () => {
+    const { container } = render(
+      <MarkdownView
+        variant="news"
+        newTabLabel="（新标签页）"
+        body={
+          '<script>x()</script>\n\n![a](http://a.example/x.png) ![b](https://b.example/y.png) [l](https://l.example)'
+        }
+      />,
+    );
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.querySelector('img[src^="http:"]')).toBeNull();
+    expect(container.querySelector('img[src^="https:"]')).toHaveAttribute(
+      'referrerpolicy',
+      'no-referrer',
+    );
+    expect(screen.getByRole('link', { name: 'l（新标签页）' })).toHaveAttribute('target', '_blank');
+  });
+});

@@ -447,7 +447,7 @@ describe('news articles and categories (CH-214)', () => {
 
     const seen: string[] = [];
     let cursor: string | undefined = encodeNewsCursor({
-      publishedAt: new Date('2031-01-03T00:00:00.000Z'),
+      at: new Date('2031-01-03T00:00:00.000Z'),
       id: 'ffffffff-ffff-4fff-bfff-ffffffffffff',
     });
     for (let page = 0; page < 10 && cursor; page += 1) {
@@ -704,12 +704,163 @@ describe('news articles and categories (CH-214)', () => {
     });
   });
 
-  it('accepts the direction key that web infinite queries send', async () => {
-    await createArticle('d-live', { status: 'PUBLISHED' });
-    const response = await get('news.list', { limit: 50, direction: 'forward' });
-    expect(response.status).toBe(200);
-    expect(readItems(resultData(response.body)).map((row) => readString(row, 'slug'))).toContain(
-      MARK + '-d-live',
-    );
+  describe('§9 admin list, category lists, banned preview (CH-214 Web)', () => {
+    async function adminSlugs(input: unknown): Promise<{ slugs: string[]; next: unknown }> {
+      const response = await get('admin.news.list', input, adminToken);
+      expect(response.status).toBe(200);
+      const data = resultData(response.body);
+      return {
+        slugs: readItems(data)
+          .map((row) => readString(row, 'slug'))
+          .filter((slug) => slug.startsWith(MARK)),
+        next: data.nextCursor,
+      };
+    }
+
+    it('lists drafts and published rows for admins only, filtered by status', async () => {
+      await createArticle('a-draft');
+      await createArticle('a-live', { status: 'PUBLISHED' });
+      const all = await adminSlugs({ limit: 50 });
+      expect(new Set(all.slugs)).toEqual(new Set([MARK + '-a-draft', MARK + '-a-live']));
+      expect((await adminSlugs({ status: 'DRAFT', limit: 50 })).slugs).toEqual([MARK + '-a-draft']);
+      expect((await adminSlugs({ status: 'PUBLISHED', limit: 50 })).slugs).toEqual([
+        MARK + '-a-live',
+      ]);
+
+      for (const path of ['admin.news.list', 'admin.newsCategories.list']) {
+        expect((await get(path)).status).toBe(401);
+        const member = await get(path, undefined, userToken);
+        expect(member.status).toBe(403);
+        expect(errorData(member.body).code).toBe('FORBIDDEN');
+        expectNoLeak(member.body);
+      }
+    });
+
+    it('accepts the direction key that web infinite queries send', async () => {
+      await createArticle('d-live', { status: 'PUBLISHED' });
+      const admin = await adminSlugs({ limit: 50, direction: 'forward' });
+      expect(admin.slugs).toEqual([MARK + '-d-live']);
+      const pub = await get('news.list', { limit: 50, direction: 'forward' });
+      expect(pub.status).toBe(200);
+      expect(readItems(resultData(pub.body)).map((row) => readString(row, 'slug'))).toContain(
+        MARK + '-d-live',
+      );
+    });
+
+    it('pages by updatedAt desc with id as the tie-break, without repeats or gaps', async () => {
+      for (const suffix of ['u1', 'u2', 'u3', 'u4']) await createArticle(suffix);
+      const same = new Date('2031-02-01T00:00:00.000Z');
+      // An explicit updatedAt overrides @updatedAt, so ties can be staged.
+      await prisma.article.updateMany({
+        where: { slug: { in: [MARK + '-u1', MARK + '-u2', MARK + '-u3'] } },
+        data: { updatedAt: same },
+      });
+      await prisma.article.update({
+        where: { slug: MARK + '-u4' },
+        data: { updatedAt: new Date('2031-02-02T00:00:00.000Z') },
+      });
+      const rows = await prisma.article.findMany({
+        where: { slug: { startsWith: MARK } },
+        select: { id: true, slug: true, updatedAt: true },
+      });
+      const expected = [...rows]
+        .sort((a, b) => {
+          const time = b.updatedAt.getTime() - a.updatedAt.getTime();
+          if (time !== 0) return time;
+          return a.id < b.id ? 1 : -1;
+        })
+        .map((row) => row.slug);
+      expect(expected[0]).toBe(MARK + '-u4');
+
+      const seen: string[] = [];
+      let cursor: string | undefined;
+      for (let page = 0; page < 10; page += 1) {
+        const response = await get(
+          'admin.news.list',
+          { limit: 1, ...(cursor ? { cursor } : {}) },
+          adminToken,
+        );
+        expect(response.status).toBe(200);
+        const data = resultData(response.body);
+        for (const row of readItems(data)) seen.push(readString(row, 'slug'));
+        cursor = typeof data.nextCursor === 'string' ? data.nextCursor : undefined;
+        if (!cursor || seen.length >= expected.length) break;
+      }
+      expect(seen.slice(0, expected.length)).toEqual(expected);
+
+      const bad = await get('admin.news.list', { cursor: 'not+a+cursor' }, adminToken);
+      expect(bad.status).toBe(400);
+      expectNoLeak(bad.body);
+    });
+
+    it('lists categories publicly by sortOrder then slug, and with articleCount for admins', async () => {
+      for (const [suffix, sortOrder] of [
+        ['c-b', 1],
+        ['c-a', 1],
+        ['c-z', 0],
+      ] as const) {
+        const created = await post(
+          'admin.newsCategories.create',
+          { slug: MARK + '-' + suffix, name: '栏目 ' + suffix, sortOrder },
+          adminToken,
+        );
+        expect(created.status).toBe(200);
+      }
+      await createArticle('in-a', { categorySlug: MARK + '-c-a' });
+      await createArticle('in-a2', { categorySlug: MARK + '-c-a', status: 'PUBLISHED' });
+
+      const publicList = await get('news.categories.list');
+      expect(publicList.status).toBe(200);
+      const body: unknown = publicList.body;
+      if (!isRecord(body) || !isRecord(body.result) || !Array.isArray(body.result.data)) {
+        throw new Error('expected an array');
+      }
+      const mine = body.result.data.filter(
+        (row: unknown) => isRecord(row) && String(row.slug).startsWith(MARK),
+      );
+      expect(mine).toEqual([
+        { slug: MARK + '-c-z', name: '栏目 c-z', sortOrder: 0 },
+        { slug: MARK + '-c-a', name: '栏目 c-a', sortOrder: 1 },
+        { slug: MARK + '-c-b', name: '栏目 c-b', sortOrder: 1 },
+      ]);
+
+      const adminList = await get('admin.newsCategories.list', undefined, adminToken);
+      expect(adminList.status).toBe(200);
+      const adminBody: unknown = adminList.body;
+      if (
+        !isRecord(adminBody) ||
+        !isRecord(adminBody.result) ||
+        !Array.isArray(adminBody.result.data)
+      ) {
+        throw new Error('expected an array');
+      }
+      const adminMine = adminBody.result.data
+        .filter((row: unknown) => isRecord(row) && String(row.slug).startsWith(MARK))
+        .map((row: Record<string, unknown>) => [row.slug, row.articleCount]);
+      expect(adminMine).toEqual([
+        [MARK + '-c-z', 0],
+        [MARK + '-c-a', 2],
+        [MARK + '-c-b', 0],
+      ]);
+    });
+
+    it('hides a draft from a banned admin with 404, and shows it again after unban', async () => {
+      await createArticle('ban-draft');
+      const banned = await register('nwban');
+      await prisma.user.update({ where: { id: banned.id }, data: { role: 'admin' } });
+      const before = await get('news.bySlug', { slug: MARK + '-ban-draft' }, banned.token);
+      expect(before.status).toBe(200);
+
+      await prisma.user.update({ where: { id: banned.id }, data: { bannedAt: new Date() } });
+      const hidden = await get('news.bySlug', { slug: MARK + '-ban-draft' }, banned.token);
+      expect(hidden.status).toBe(404);
+      expect(errorData(hidden.body).appCode).toBe(APP_ERROR_CODES.NOT_FOUND);
+      expectNoLeak(hidden.body);
+      // admin.news.list for a banned admin is #362's adminProcedure rule, tested there.
+
+      await prisma.user.update({ where: { id: banned.id }, data: { bannedAt: null } });
+      const back = await get('news.bySlug', { slug: MARK + '-ban-draft' }, banned.token);
+      expect(back.status).toBe(200);
+    });
   });
 });

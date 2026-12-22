@@ -354,7 +354,7 @@ describe('SiteHeader search entry points', () => {
     setLg(false);
   });
 
-  it('keeps an inline w-56 search from lg, a 44px icon below lg, and no search in the drawer (CH-218 §4)', async () => {
+  it('keeps an inline w-56 search from lg to xl, the 44px icon below lg and from xl (CH-218 §4 fallback, CH-214 §2-4), and no search in the drawer', async () => {
     const user = userEvent.setup();
     const { container } = render(
       <MemoryRouter initialEntries={['/']}>
@@ -363,11 +363,11 @@ describe('SiteHeader search entry points', () => {
     );
 
     const inline = container.querySelector('div.w-56');
-    expect(inline).toHaveClass('ml-auto', 'hidden', 'lg:block', 'shrink-0');
+    expect(inline).toHaveClass('ml-auto', 'hidden', 'lg:block', 'xl:hidden', 'shrink-0');
     expect(inline).not.toHaveClass('xl:w-72');
     const icon = screen.getByRole('link', { name: '搜索' });
     expect(icon).toHaveAttribute('href', '/search');
-    expect(icon).toHaveClass('size-11', 'lg:hidden');
+    expect(icon).toHaveClass('size-11', 'lg:hidden', 'xl:inline-flex');
     expect(icon.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
 
     await user.click(screen.getByRole('button', { name: '打开导航菜单' }));
