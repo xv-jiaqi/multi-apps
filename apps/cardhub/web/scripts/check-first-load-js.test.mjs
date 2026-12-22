@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -25,6 +25,8 @@ function isolatedPages() {
     'assets/shared-bbb.js': 'export const shell = 1;',
     'assets/search-ccc.js': 'import "./shared-bbb.js"; export const searchPage = 1;',
     'assets/series-detail-ddd.js': 'import "./shared-bbb.js"; export const seriesPage = 1;',
+    'assets/en-us-eee.js': 'export const enUS = { "nav.home": "Home" };',
+    'assets/admin-fff.js': 'export const admin = { "admin.users.title": "Users" };',
   };
 }
 
@@ -87,3 +89,109 @@ try {
 }
 
 console.info('check-first-load-js isolation tests passed');
+
+for (const [label, mutate, expected] of [
+  [
+    'the entry imports the en-US copy',
+    (files) => {
+      files['assets/index-aaa.js'] = 'import "./shared-bbb.js"; import "./en-us-eee.js";';
+    },
+    'entry first-load graph must not include en-us-*.js',
+  ],
+  [
+    'the en-US copy has no chunk of its own',
+    (files) => {
+      delete files['assets/en-us-eee.js'];
+    },
+    'expected exactly one en-us-*.js chunk',
+  ],
+  [
+    'admin copy is in a shared first-load chunk',
+    (files) => {
+      files['assets/shared-bbb.js'] = 'export const d = { "admin.users.title": "Users" };';
+    },
+    'search first-load graph must not include admin.* copy',
+  ],
+]) {
+  const files = isolatedPages();
+  mutate(files);
+  const dir = writeDist(files);
+  try {
+    const failed = checkFirstLoadJs(dir);
+    assert(!failed.ok, `expected the check to fail when ${label}`);
+    assert(
+      failed.failures.some((item) => item.includes(expected)),
+      `expected "${expected}" when ${label}, got: ${failed.failures.join('; ')}`,
+    );
+    console.info(`check-first-load-js: fail-closed when ${label}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const deleteReasonFiles = isolatedPages();
+deleteReasonFiles['assets/shared-bbb.js'] =
+  'export const d = { "admin.deleteReason.label": "Reason" };';
+const deleteReasonDir = writeDist(deleteReasonFiles);
+try {
+  const passed = checkFirstLoadJs(deleteReasonDir);
+  assert(passed.ok, `admin.deleteReason.* stays shared, got: ${passed.failures.join('; ')}`);
+} finally {
+  rmSync(deleteReasonDir, { recursive: true, force: true });
+}
+
+// Backlog item 14: the 250,000 B entry limit. Run against the real build when
+// there is one (pnpm build runs the check before the tests), else a fixture.
+const realDist = path.resolve(path.dirname(scriptPath), '..', 'dist');
+const limitDir = existsSync(path.join(realDist, 'index.html'))
+  ? realDist
+  : writeDist(isolatedPages());
+try {
+  const runCli = (limit) =>
+    spawnSync(process.execPath, [scriptPath], {
+      env: {
+        ...process.env,
+        CARDHUB_WEB_DIST: limitDir,
+        ...(limit === undefined ? {} : { CARDHUB_ENTRY_FIRST_LOAD_GZIP_MAX: String(limit) }),
+      },
+      encoding: 'utf8',
+    });
+  const current = runCli(undefined);
+  assert(current.status === 0, `expected the current build to pass, got: ${current.stderr}`);
+  const measured =
+    /entry first load \(backlog 14, GNU gzip -6\): (\d+) B of (\d+) B, margin (-?\d+) B/.exec(
+      current.stdout ?? '',
+    );
+  assert(
+    measured,
+    `expected the output to print the entry first load and its margin, got: ${current.stdout}`,
+  );
+  const [, size, max, margin] = measured.map(Number);
+  assert(max === 250_000, `expected the limit to be 250,000 B, got ${max}`);
+  assert(margin === max - size, `expected margin ${max - size}, got ${margin}`);
+
+  const lowered = runCli(size - 1);
+  assert(lowered.status !== 0, 'expected the CLI to fail when the limit is below the current size');
+  assert(
+    (lowered.stderr ?? '').includes(`entry first load ${size} B`) &&
+      (lowered.stderr ?? '').includes('exceeds'),
+    `expected the failure to name the current size, got: ${lowered.stderr}`,
+  );
+
+  const atSize = runCli(size);
+  assert(
+    atSize.status === 0,
+    `expected the CLI to pass when the limit equals the current size, got: ${atSize.stderr}`,
+  );
+
+  const raised = runCli(999_999);
+  assert(
+    (raised.stdout ?? '').includes(`of 250000 B`),
+    `expected a higher override not to raise the limit, got: ${raised.stdout}`,
+  );
+  console.info(
+    `check-first-load-js: entry first load ${size} B (${limitDir === realDist ? 'real dist' : 'fixture'}); fails when the limit is ${size - 1} B`,
+  );
+} finally {
+  if (limitDir !== realDist) rmSync(limitDir, { recursive: true, force: true });
+}
