@@ -202,7 +202,7 @@ describe('ReportsRouter.resolve', () => {
 
   it('lets an admin mark a pending report as resolved', async () => {
     const { caller, userFindUnique, reportFindUnique, reportUpdate } = makeRouter();
-    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     reportFindUnique.mockResolvedValueOnce({
       id: '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5',
       status: 'PENDING',
@@ -238,7 +238,7 @@ describe('ReportsRouter.resolve', () => {
   it('returns NOT_FOUND when the report id does not exist', async () => {
     const { caller, userFindUnique, reportFindUnique, reportUpdate, reportUpdateMany } =
       makeRouter();
-    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     reportFindUnique.mockResolvedValueOnce(null);
 
     await expect(
@@ -260,7 +260,7 @@ describe('ReportsRouter.resolve', () => {
   it('marks resolved even when the reported target no longer exists', async () => {
     const { caller, userFindUnique, reportFindUnique, reportUpdate, commentFindUnique } =
       makeRouter();
-    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     reportFindUnique.mockResolvedValueOnce({
       id: '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5',
       status: 'PENDING',
@@ -320,7 +320,7 @@ describe('ReportsRouter.resolve', () => {
     'removes or closes %s targets and resolves sibling pending reports',
     async (targetType, actionMock) => {
       const router = makeRouter();
-      router.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+      router.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
       router.reportFindUnique.mockResolvedValueOnce({
         id: '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5',
         status: 'PENDING',
@@ -368,7 +368,7 @@ describe('ReportsRouter.resolve', () => {
   it('returns NOT_FOUND for REMOVE_TARGET when the target no longer exists', async () => {
     const { caller, userFindUnique, reportFindUnique, commentFindUnique, reportUpdateMany } =
       makeRouter();
-    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     reportFindUnique.mockResolvedValueOnce({
       id: '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5',
       status: 'PENDING',
@@ -395,7 +395,7 @@ describe('ReportsRouter.resolve', () => {
   it('treats already resolved reports as idempotent no-ops', async () => {
     const { caller, userFindUnique, reportFindUnique, reportUpdate, reportUpdateMany } =
       makeRouter();
-    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     reportFindUnique.mockResolvedValueOnce({
       id: '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5',
       status: 'RESOLVED',
@@ -423,7 +423,7 @@ describe('ReportsRouter.resolve', () => {
     const targetId = '2a9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5';
     const reportId = '3b9b89a4-c6f5-4a1c-9e1f-12bb89a4c6f5';
     const marked = makeRouter();
-    marked.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    marked.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     marked.reportFindUnique.mockResolvedValueOnce({
       id: reportId,
       status: 'PENDING',
@@ -472,7 +472,7 @@ describe('ReportsRouter.resolve', () => {
     expect(JSON.stringify(markedRows)).not.toContain('moderator');
 
     const self = makeRouter();
-    self.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    self.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     self.reportFindUnique.mockResolvedValueOnce({
       id: reportId,
       status: 'PENDING',
@@ -502,7 +502,7 @@ describe('ReportsRouter.resolve', () => {
     expect(self.notificationCreateMany).not.toHaveBeenCalled();
 
     const removed = makeRouter();
-    removed.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin' });
+    removed.userFindUnique.mockResolvedValueOnce({ id: 'u-admin', role: 'admin', bannedAt: null });
     removed.reportFindUnique.mockResolvedValueOnce({
       id: reportId,
       status: 'PENDING',
@@ -557,7 +557,7 @@ describe('ReportsRouter.list', () => {
 
   it('returns paginated rows for admin with cursor support + target context', async () => {
     const { caller, userFindUnique, reportFindMany, topicFindMany } = makeRouter();
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     reportFindMany.mockResolvedValueOnce([
       {
         id: 'r1',
@@ -602,7 +602,7 @@ describe('ReportsRouter.list', () => {
 
   it('adds optional cardName to listing target context', async () => {
     const { caller, userFindUnique, reportFindMany, listingFindMany, cardFindMany } = makeRouter();
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     reportFindMany.mockResolvedValueOnce([
       {
         id: 'r-listing',
@@ -646,7 +646,7 @@ describe('ReportsRouter.list', () => {
 
   it('returns series context for reports on series comments', async () => {
     const { caller, userFindUnique, reportFindMany, commentFindMany } = makeRouter();
-    userFindUnique.mockResolvedValueOnce({ role: 'admin' });
+    userFindUnique.mockResolvedValueOnce({ role: 'admin', bannedAt: null });
     reportFindMany.mockResolvedValueOnce([
       {
         id: 'r-series-comment',
