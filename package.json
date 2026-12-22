@@ -18,7 +18,7 @@
     "dev:miniapp:alipay": "pnpm --filter @cardhub/miniapp --fail-if-no-match exec pnpm run dev:alipay",
     "dev:packages": "turbo run dev --filter=./packages/*",
     "build": "turbo run build --filter=!@cardhub/native",
-    "lint": "pnpm check:tailwind-grid && pnpm check:ch305-colors && pnpm check:admin-role && eslint .",
+    "lint": "pnpm check:tailwind-grid && pnpm check:ch305-colors && pnpm test:tauri-version && pnpm check:admin-role && eslint .",
     "check:admin-role": "node --test scripts/check-admin-role-checks.test.mjs && node scripts/check-admin-role-checks.mjs",
     "check:tailwind-grid": "node scripts/check-tailwind-arbitrary-grid.mjs",
     "typecheck": "turbo run typecheck",
@@ -36,6 +36,7 @@
     "db:studio": "pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:studio",
     "prepare": "husky",
     "check:ch305-colors": "node scripts/check-ch305-hardcoded-colors.mjs",
+    "test:tauri-version": "node --test scripts/sync-tauri-version.test.mjs",
     "dev:agent-hub": "pnpm --filter @agent-hub/server --fail-if-no-match exec pnpm run dev"
   },
   "devDependencies": {

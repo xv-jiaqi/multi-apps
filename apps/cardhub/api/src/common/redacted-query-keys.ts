@@ -2,7 +2,9 @@
  * Query parameter names that must not reach a log line or a Sentry event.
  * `input` is the tRPC GET payload; `signature`, `timestamp`, `nonce` and
  * `echostr` are the WeChat callback's signed query, replayable for 300 s
- * (CH-254). The Caddy access log keeps the same list (deploy/edge/Caddyfile).
+ * (CH-254). `msg_signature` is the secure-mode signature over the encrypted
+ * body, equally replayable, and `openid` identifies a WeChat user (CH-257).
+ * The Caddy access log keeps the same list (deploy/edge/Caddyfile).
  *
  * No imports on purpose: main.ts loads Sentry's options before any other
  * module, so this file must not pull anything in.
@@ -19,4 +21,6 @@ export const REDACTED_QUERY_KEYS: readonly string[] = [
   'timestamp',
   'nonce',
   'echostr',
+  'msg_signature',
+  'openid',
 ];

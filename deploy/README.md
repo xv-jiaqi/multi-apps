@@ -40,15 +40,26 @@ Caddy publishes host ports.
    `deploy/backup.sh`, and `deploy/check-backup-log.sh` into each app env's
    `deploy/` directory. Copy `deploy/edge/` into `/opt/cardhub/edge/deploy/edge/`.
 4. Create app env files from `.env.example`:
+
    ```bash
    cp deploy/.env.example /opt/cardhub/production/production.env
    cp deploy/.env.example /opt/cardhub/staging/staging.env
    chown deploy:deploy /opt/cardhub/production/production.env /opt/cardhub/staging/staging.env
    chmod 600 /opt/cardhub/production/production.env /opt/cardhub/staging/staging.env
    ```
+
    Fill different domains, secrets, database names/passwords, and `IMAGE_TAG`
    values in each app env file. Set `ENV_NAME=prod` in `production.env` and
-   `ENV_NAME=staging` in `staging.env`. In `production.env`, also set
+   `ENV_NAME=staging` in `staging.env`.
+
+   `CORS_ORIGIN` is a comma-separated allowlist, matched exactly (CH-303). For the Tauri
+   desktop and mobile apps, append `tauri://localhost,https://tauri.localhost,http://tauri.localhost`:
+   production `https://card-hub.app,tauri://localhost,https://tauri.localhost,http://tauri.localhost`,
+   staging `https://staging.card-hub.app,tauri://localhost,https://tauri.localhost,http://tauri.localhost`.
+   Look-alike origins such as `https://tauri.localhost.evil.com` are not allowed. Changing the live
+   env file is a release step; this repository only documents it.
+
+   In `production.env`, also set
    `SENTRY_ENVIRONMENT=production` so Sentry events from both API and Web match
    production monitors while `ENV_NAME` remains `prod` for container and network
    names. Set `SENTRY_DSN` for API events and leave it empty to disable API
@@ -75,6 +86,7 @@ Caddy publishes host ports.
    empty, and keep `DATABASE_URL` on the superuser, until the cutover in
    [db/README.md](db/README.md). Do not put database passwords in GitHub
    Environments.
+
 5. Create `/opt/cardhub/edge/edge.env` with only the edge routing vars:
    ```dotenv
    ENV_NAME=prod
@@ -1149,6 +1161,8 @@ container):
 WECHAT_APP_ID=
 WECHAT_APP_SECRET=
 WECHAT_MEDIA_CHECK_CALLBACK_TOKEN=
+WECHAT_MEDIA_CHECK_CALLBACK_MODE=
+WECHAT_MEDIA_CHECK_ENCODING_AES_KEY=
 CONTENT_SECURITY_TEST_RESULT=
 ```
 
@@ -1168,8 +1182,7 @@ Besides `pass`, `review` and `risky` it accepts `text_timeout`,
 `text_errcode` and `media_submit_failed` to inject a failure (CH-254).
 
 `WECHAT_MEDIA_CHECK_CALLBACK_TOKEN` is the Token entered in the mini-program
-console's message push settings (plaintext mode, JSON format; 3-32 letters or
-digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
+console's message push settings (JSON format; 3-32 letters or digits). WeChat calls `GET /internal/wechat/media-check` once to verify the
 URL; the API checks `signature = sha1(sorted token, timestamp, nonce)` and
 echoes `echostr`. Each media-check push (`POST`) is verified the same way.
 With the token empty every callback gets 401. The `x-callback-token` header
@@ -1184,11 +1197,74 @@ not get the claim answers 200 and is not processed, even with another
 `trace_id`. A failed attempt (404, 5xx) deletes the claim so WeChat's retry is
 processed. If Redis is unreachable the callback gets 503 (fail closed) and
 WeChat retries later. Sentry events carry the request path without the query
-string, so the signed parameters (and a tRPC GET's `?input=`) never reach it. Both the API request log and the Caddy access log
+string, so the signed parameters (and a tRPC GET's `?input=`) never reach it.
+No Sentry event carries the request body: `request.data` is dropped from
+every event, whatever the path, so the passwords of `auth.login` and
+`auth.register` and the callback's `Encrypt` do not reach Sentry. Nor does an event
+carry a credential: `request.cookies` is dropped, the values of `authorization`,
+`proxy-authorization`, `cookie`, `set-cookie`, `x-api-key` and
+`x-callback-token` in `request.headers` become `[Redacted]` (matched by lower-cased
+name; the same list as the API request log), and the span attributes of those headers (`http.request.header.cookie.*`,
+`...authorization`, `...x_api_key`, `...x_callback_token`) are deleted from the root span and
+the child spans. URL, method and the other headers stay for debugging. Both the API request log and the Caddy access log
 (`deploy/edge/Caddyfile`, `cardhub_access_log`) write `signature`,
-`timestamp`, `nonce` and `echostr` as `REDACTED`. To roll back only the
-Caddy part, revert the four `request>uri regexp` lines for those keys and run
+`timestamp`, `nonce`, `echostr`, `msg_signature` (the security-mode
+signature) and `openid` as `REDACTED`; Sentry scrubs the same keys wherever
+they appear in an event. To roll back only the Caddy part, revert the six
+`request>uri regexp` lines for those keys and run
 `deploy/edge/apply-edge-config.sh`; the API keeps working either way.
+
+**Message push mode (CH-257).** The mini-program console offers three message
+encryption modes. The API supports two, chosen by `WECHAT_MEDIA_CHECK_CALLBACK_MODE`
+(never by the request):
+
+| Value                                       | Console setting          | Notes                                                                                                                        |
+| ------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `plain` (default; empty also means `plain`) | plaintext mode, **JSON** | verified with `signature`, as above                                                                                          |
+| `secure`                                    | security mode, **JSON**  | needs `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY` (the 43-character EncodingAESKey from the same console page) and `WECHAT_APP_ID` |
+
+Any other value makes the API refuse to start. The console must use **JSON**
+as the data format, never XML, and compatible mode is not supported (WeChat
+itself advises against it). `WECHAT_MEDIA_CHECK_ENCODING_AES_KEY` is a secret
+like the token and the app secret: keep it only in the env file (and
+`deploy/docker-compose.yml` lists it), never in this repository, and it is
+never logged or sent to Sentry.
+
+In `secure` mode a `POST` is checked in this order, and every failure is
+refused without touching the database:
+
+1. token, `WECHAT_APP_ID` and a valid EncodingAESKey (43 base64 characters,
+   32 bytes) are all set, else 401 `secure_not_configured`. It never falls
+   back to plain. A set but malformed key in secure mode makes the API refuse
+   to start; a missing key does not (pushes get 401).
+2. no `x-callback-token` header (also refused on staging), else 401
+   `secure_header_refused`; the query has `msg_signature`, `timestamp`,
+   `nonce` and the body a string `Encrypt`, else 401 `missing_msg_signature`.
+   The plain `signature` WeChat also sends is ignored.
+3. `msg_signature = sha1(sorted token, timestamp, nonce, Encrypt)`, compared
+   in constant time, else 401 `bad_msg_signature`.
+4. `timestamp` within 300 s, else 401 `stale_timestamp`.
+5. AES-256-CBC decryption (IV = first 16 bytes of the key, PKCS#7 with block
+   size 32) and the trailing appid equal to `WECHAT_APP_ID`, else 401
+   `decrypt_failed` / `appid_mismatch`.
+6. the decrypted JSON is a media-check push, else 400 `bad_plaintext` (no
+   parser text).
+7. `SET cardhub:wxcb:v2:<sha1(msg_signature+timestamp+nonce)> processing EX 600 NX`
+   (Redis down: 503; already claimed: 200 without processing), then the same
+   processing as plain mode. Success answers the text `success`.
+
+Rejections log only `event`, `reason` and the client IP; never `Encrypt`,
+`msg_signature`, the decrypted message or the key, and the callback's body is
+not sent to Sentry. In `plain` mode a request with `msg_signature` in the
+query or `Encrypt` in the body gets 401 and logs `mode_mismatch`, so a console
+switched to security mode ahead of the env shows up in the logs. The `GET` URL
+verification is the same in both modes (plain `signature`, `echostr` echoed);
+an encrypted `echostr` is not supported (CH-257 decision 1).
+
+Switching to security mode: deploy with `WECHAT_MEDIA_CHECK_CALLBACK_MODE=secure`,
+the key and `WECHAT_APP_ID` first, then set the console to security mode +
+JSON and submit. In the wrong order pushes only get 401 and WeChat retries;
+nothing is let through.
 
 ### Off-site OSS copy (required)
 
@@ -1298,8 +1374,10 @@ written to the log. The response echoes the chosen id in `X-Request-Id`.
 
 Sentry events for that request carry the same value as the tag `request_id`.
 Only 5xx and tRPC `INTERNAL_SERVER_ERROR` are reported. `LOG_LEVEL` selects the
-pino level (`info` when unset or invalid). `authorization`, `cookie`,
-`set-cookie`, and request bodies are not written. `x-forwarded-for` is kept:
+pino level (`info` when unset or invalid). The credential headers
+(`authorization`, `proxy-authorization`, `cookie`, `set-cookie`, `x-api-key`,
+`x-callback-token`: one list, `apps/cardhub/api/src/common/credential-headers.ts`,
+shared with Sentry) are logged as `[Redacted]`, and request bodies are not written. `x-forwarded-for` is kept:
 rate limiting reads `req.ip` from the live request, and behind Caddy
 `remoteAddress` is only the proxy. Query names `input`, `token`, `code`,
 `access_token`, `refresh_token`, `id_token`, and `reset_token` are redacted
@@ -1383,8 +1461,14 @@ and drops rolled files after 14 days (`roll_keep_for 336h`). Rolled files
 are gzipped (`access-<timestamp>-size.log.gz` or `...-time.log.gz`). The
 active file plus nine rolled files is at most about 500 MiB before gzip.
 The log filter deletes request `Authorization`, `Proxy-Authorization`,
-`Cookie`, `Set-Cookie`, `X-Api-Key`, and `Referer`, and response
+`Cookie`, `Set-Cookie`, `X-Api-Key`, `X-Callback-Token` (the key of the
+WeChat callback's `msg_signature` in secure mode), and `Referer`, and response
 `Set-Cookie`. `Referer` is removed so a copied query cannot keep a token.
+The request headers other than `Referer` are the list in
+`apps/cardhub/api/src/common/credential-headers.ts`, which the API request log
+and Sentry use too; `credential-headers.spec.ts` fails when the two differ. A
+new authentication header goes on both. Other headers (for example
+`X-Auth-Token`) are not on the list.
 On `request>uri`, the names are the same list as
 `apps/cardhub/api/src/bootstrap/http-logger.ts`: `input`, `token`, `code`,
 `access_token`, `refresh_token`, `id_token`, and `reset_token`. Matching
@@ -1408,6 +1492,16 @@ Caddy's built-in query filter compares the name exactly, so the edge uses
 a `(?i)` regexp instead. The path stays, so
 `/trpc/auth.login,auth.login` is still visible. Other query keys, such as
 `batch`, stay. Caddy does not log request bodies.
+
+The default logger (admin and process lines, and the error-level line Caddy
+writes to stderr when a proxied request fails, for example a 502 while the
+API restarts) carries the full request URI too. The redaction filter is one
+snippet, `cardhub_log_filter`, defined above the global block, and both
+`log default` and `log cardhub_access` import it, so stderr shows the same
+redacted URI as the access log. A new global logger must import
+`cardhub_log_filter` as well; `deploy/edge-access-log.test.sh` checks that
+every global logger imports it and that the adapted default encoder equals
+the access log encoder.
 
 Known gaps, for both the API log and this edge log:
 
