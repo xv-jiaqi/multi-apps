@@ -40,15 +40,26 @@ Caddy publishes host ports.
    `deploy/backup.sh`, and `deploy/check-backup-log.sh` into each app env's
    `deploy/` directory. Copy `deploy/edge/` into `/opt/cardhub/edge/deploy/edge/`.
 4. Create app env files from `.env.example`:
+
    ```bash
    cp deploy/.env.example /opt/cardhub/production/production.env
    cp deploy/.env.example /opt/cardhub/staging/staging.env
    chown deploy:deploy /opt/cardhub/production/production.env /opt/cardhub/staging/staging.env
    chmod 600 /opt/cardhub/production/production.env /opt/cardhub/staging/staging.env
    ```
+
    Fill different domains, secrets, database names/passwords, and `IMAGE_TAG`
    values in each app env file. Set `ENV_NAME=prod` in `production.env` and
-   `ENV_NAME=staging` in `staging.env`. In `production.env`, also set
+   `ENV_NAME=staging` in `staging.env`.
+
+   `CORS_ORIGIN` is a comma-separated allowlist, matched exactly (CH-303). For the Tauri
+   desktop and mobile apps, append `tauri://localhost,https://tauri.localhost,http://tauri.localhost`:
+   production `https://card-hub.app,tauri://localhost,https://tauri.localhost,http://tauri.localhost`,
+   staging `https://staging.card-hub.app,tauri://localhost,https://tauri.localhost,http://tauri.localhost`.
+   Look-alike origins such as `https://tauri.localhost.evil.com` are not allowed. Changing the live
+   env file is a release step; this repository only documents it.
+
+   In `production.env`, also set
    `SENTRY_ENVIRONMENT=production` so Sentry events from both API and Web match
    production monitors while `ENV_NAME` remains `prod` for container and network
    names. Set `SENTRY_DSN` for API events and leave it empty to disable API
@@ -75,6 +86,7 @@ Caddy publishes host ports.
    empty, and keep `DATABASE_URL` on the superuser, until the cutover in
    [db/README.md](db/README.md). Do not put database passwords in GitHub
    Environments.
+
 5. Create `/opt/cardhub/edge/edge.env` with only the edge routing vars:
    ```dotenv
    ENV_NAME=prod
