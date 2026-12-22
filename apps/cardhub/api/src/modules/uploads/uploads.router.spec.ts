@@ -11,6 +11,7 @@ const listingInput = {
 };
 
 const configuredEnv = {
+  ENV_NAME: 'test',
   OSS_ENDPOINT: 'oss-cn-hongkong.aliyuncs.com',
   OSS_REGION: 'cn-hongkong',
   OSS_BUCKET: 'cardhub-uploads',

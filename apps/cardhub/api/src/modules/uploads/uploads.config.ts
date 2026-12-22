@@ -39,15 +39,16 @@ const uploadsEnvSchema = z.object({
 
 /**
  * http is allowed only for these ENV_NAME values (after trimming). Any other
- * value, including prod, PROD, production and unknown names, requires https.
+ * value, including unset, empty, blank, prod, PROD, production and unknown
+ * names, requires https.
  */
-const HTTP_ALLOWED_ENV_NAMES: ReadonlySet<string> = new Set(['', 'staging', 'development', 'test']);
+const HTTP_ALLOWED_ENV_NAMES: ReadonlySet<string> = new Set(['staging', 'development', 'test']);
 
 export function allowsHttpUploadUrls(envName: string | undefined): boolean {
   return HTTP_ALLOWED_ENV_NAMES.has(envName?.trim() ?? '');
 }
 
-/** Unless ENV_NAME is staging, development, test or empty, both public-facing URLs must be https (CH-208). */
+/** Unless ENV_NAME is staging, development or test, both public-facing URLs must be https (CH-208). */
 const productionUploadsEnvSchema = uploadsEnvSchema.extend({
   OSS_ENDPOINT: httpsUrl,
   OSS_PUBLIC_BASE_URL: httpsUrl,
@@ -69,8 +70,8 @@ export function uploadsProductionHttpsViolations(
 
 /**
  * All six placeholders must be non-empty. A missing or blank value means
- * uploads are not configured. Unless ENV_NAME is staging, development, test
- * or empty, OSS_ENDPOINT and OSS_PUBLIC_BASE_URL must start with https://,
+ * uploads are not configured. Unless ENV_NAME is staging, development
+ * or test, OSS_ENDPOINT and OSS_PUBLIC_BASE_URL must start with https://,
  * otherwise uploads are not configured either. Callers must not put the key names in client errors.
  */
 export function readUploadsConfig(env: EnvMap): UploadsConfig | undefined {

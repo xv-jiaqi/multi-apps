@@ -19,7 +19,9 @@ describe('readUploadsConfig', () => {
   });
 
   it('trims values when all six are set', () => {
-    expect(readUploadsConfig({ ...complete, OSS_BUCKET: '  cardhub-uploads  ' })).toEqual({
+    expect(
+      readUploadsConfig({ ...complete, ENV_NAME: 'test', OSS_BUCKET: '  cardhub-uploads  ' }),
+    ).toEqual({
       endpoint: 'oss-cn-hongkong.aliyuncs.com',
       region: 'cn-hongkong',
       bucket: 'cardhub-uploads',
@@ -75,20 +77,30 @@ describe('readUploadsConfig', () => {
       OSS_ENDPOINT: 'http://127.0.0.1:9000',
       OSS_PUBLIC_BASE_URL: 'http://127.0.0.1:9000/bucket',
     };
-    for (const ENV_NAME of [undefined, '', 'staging', 'development', 'test', ' staging ']) {
+    for (const ENV_NAME of ['staging', 'development', 'test', ' staging ']) {
       expect(readUploadsConfig({ ...httpEnv, ENV_NAME })).toMatchObject({
         endpoint: 'http://127.0.0.1:9000',
       });
       expect(uploadsProductionHttpsViolations({ ...httpEnv, ENV_NAME })).toEqual([]);
     }
   });
-  it('ENV_NAME outside staging, development, test and empty requires https', () => {
+  it('ENV_NAME outside staging, development and test requires https, including unset and blank', () => {
     const httpEnv = {
       ...httpsEnv,
       OSS_ENDPOINT: 'http://127.0.0.1:9000',
       OSS_PUBLIC_BASE_URL: 'http://127.0.0.1:9000/bucket',
     };
-    for (const ENV_NAME of ['prod', 'PROD', 'Prod', 'production', 'prodx', 'prod ']) {
+    for (const ENV_NAME of [
+      undefined,
+      '',
+      '   ',
+      'prod',
+      'PROD',
+      'Prod',
+      'production',
+      'prodx',
+      'prod ',
+    ]) {
       expect(readUploadsConfig({ ...httpEnv, ENV_NAME })).toBeUndefined();
       expect(uploadsProductionHttpsViolations({ ...httpEnv, ENV_NAME })).toEqual([
         'OSS_ENDPOINT',

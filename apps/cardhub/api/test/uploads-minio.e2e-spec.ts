@@ -73,7 +73,7 @@ function keyOf(publicUrl: string): string {
 describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
   jest.setTimeout(60_000);
   let app: INestApplication;
-  const previous = new Map<OssKey, string | undefined>();
+  const previous = new Map<OssKey | 'ENV_NAME', string | undefined>();
   const logs: string[] = [];
   let unsubscribe: (() => void) | undefined;
   let member: SignedUser;
@@ -121,6 +121,10 @@ describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
       previous.set(key, process.env[key]);
       process.env[key] = values[key];
     }
+    // MinIO is served over http, which is only allowed for an explicit
+    // staging, development or test ENV_NAME.
+    previous.set('ENV_NAME', process.env.ENV_NAME);
+    process.env.ENV_NAME = 'test';
     unsubscribe = subscribeLogLines((line) => logs.push(line));
     app = await createApp({
       rateLimitPrefix: 'cardhub:rl:test:' + randomUUID() + ':',
@@ -134,7 +138,7 @@ describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
   afterAll(async () => {
     unsubscribe?.();
     await app?.close();
-    for (const key of OSS_KEYS) {
+    for (const key of [...OSS_KEYS, 'ENV_NAME'] as const) {
       const value = previous.get(key);
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
@@ -279,6 +283,7 @@ describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
       [banned, 'listing'],
       [banned, 'card'],
       [bannedAdmin, 'card'],
+      [bannedAdmin, 'series'],
     ];
     for (const [user, purpose] of cases) {
       const error = await errorOf(
@@ -336,7 +341,7 @@ describeMinio('uploads.createPresignedPut against MinIO (CH-208)', () => {
 });
 
 describe('uploads.createPresignedPut without storage env', () => {
-  const previous = new Map<OssKey, string | undefined>();
+  const previous = new Map<OssKey | 'ENV_NAME', string | undefined>();
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -377,7 +382,7 @@ describe('uploads.createPresignedPut without storage env', () => {
 });
 
 describe('uploads.createPresignedPut with a malformed OSS_ENDPOINT', () => {
-  const previous = new Map<OssKey, string | undefined>();
+  const previous = new Map<OssKey | 'ENV_NAME', string | undefined>();
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -393,6 +398,8 @@ describe('uploads.createPresignedPut with a malformed OSS_ENDPOINT', () => {
       previous.set(key, process.env[key]);
       process.env[key] = values[key];
     }
+    previous.set('ENV_NAME', process.env.ENV_NAME);
+    process.env.ENV_NAME = 'test';
     app = await createApp({ rateLimitPrefix: 'cardhub:rl:test:' + randomUUID() + ':' });
     await app.init();
     await app.listen(0);
@@ -400,8 +407,7 @@ describe('uploads.createPresignedPut with a malformed OSS_ENDPOINT', () => {
 
   afterAll(async () => {
     await app?.close();
-    for (const key of OSS_KEYS) {
-      const value = previous.get(key);
+    for (const [key, value] of previous) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }
@@ -428,5 +434,53 @@ describe('uploads.createPresignedPut with a malformed OSS_ENDPOINT', () => {
       if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = previousNodeEnv;
     }
+  });
+});
+
+describe('uploads.createPresignedPut with ENV_NAME unset', () => {
+  const previous = new Map<OssKey | 'ENV_NAME', string | undefined>();
+  let app: INestApplication;
+
+  beforeAll(async () => {
+    const values: Record<OssKey, string> = {
+      OSS_ENDPOINT: 'http://127.0.0.1:9000',
+      OSS_REGION: 'us-east-1',
+      OSS_BUCKET: BUCKET,
+      OSS_ACCESS_KEY_ID: 'probe-access-key',
+      OSS_ACCESS_KEY_SECRET: 'probe-secret-value',
+      OSS_PUBLIC_BASE_URL: 'http://127.0.0.1:9000/' + BUCKET,
+    };
+    for (const key of OSS_KEYS) {
+      previous.set(key, process.env[key]);
+      process.env[key] = values[key];
+    }
+    previous.set('ENV_NAME', process.env.ENV_NAME);
+    delete process.env.ENV_NAME;
+    app = await createApp({ rateLimitPrefix: 'cardhub:rl:test:' + randomUUID() + ':' });
+    await app.init();
+    await app.listen(0);
+  });
+
+  afterAll(async () => {
+    await app?.close();
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+
+  it('treats a missing ENV_NAME as production and refuses http storage with PRECONDITION_FAILED', async () => {
+    const user = await createSignedUser(app);
+    const error = await errorOf(
+      client(app, user.token).uploads.createPresignedPut.mutate({
+        purpose: 'listing',
+        contentType: 'image/png',
+        size: 1000,
+      }),
+    );
+    expect(error).toEqual({
+      code: 'PRECONDITION_FAILED',
+      appCode: APP_ERROR_CODES.UPLOADS_NOT_CONFIGURED,
+    });
   });
 });
