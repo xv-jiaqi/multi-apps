@@ -141,7 +141,12 @@ function renderAt(path: string) {
 
 beforeEach(() => {
   rootStore.locale.setLocale('zh-CN');
-  rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'admin',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   harness.rows = [
     row(1),
     row(2, { status: 'PUBLISHED', publishedAt: '2026-12-16T18:00:00.000Z' }),
