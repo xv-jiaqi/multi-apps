@@ -435,6 +435,8 @@ export const zhCN: Dictionary = {
   'trade.publish.cardPlaceholder': '输入卡牌名称搜索…',
   'trade.publish.cardChange': '更换',
   'trade.publish.cardNotFound': '找不到这张卡牌，请重新选择',
+  'trade.publish.cardLoadFailed': '卡牌加载失败，服务暂时没有响应',
+  'trade.publish.cardSelected': '已选择 {name}',
   'trade.publish.price': '价格（可空）',
   'trade.publish.currency': '货币',
   'trade.publish.imageUrls': '实物图链接（可选）',

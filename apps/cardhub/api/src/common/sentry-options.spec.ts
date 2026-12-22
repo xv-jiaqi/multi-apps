@@ -1,8 +1,10 @@
 import * as Sentry from '@sentry/node';
+import { CREDENTIAL_HEADERS } from './credential-headers';
 import {
   isWechatApiUrl,
   redactDeep,
   redactSensitiveParams,
+  scrubErrorEvent,
   scrubTransactionEvent,
   scrubWechatBreadcrumb,
   sentryInitOptions,
@@ -74,6 +76,42 @@ describe('scrubTransactionEvent', () => {
     expect(sent).not.toMatch(/N[123]/);
     expect(sent).toContain('http://api.test/x');
     expect(sent).toContain('"keep":1');
+  });
+});
+
+describe('request bodies (backlog item 21)', () => {
+  const request = {
+    method: 'POST',
+    url: 'http://api.test/trpc/auth.login',
+    headers: { 'user-agent': 'probe/1' },
+    data: '{"identifier":"u","password":"PASSWORD_LEAK_21"}',
+  };
+
+  it.each(['/trpc/auth.login', '/internal/wechat/media-check/', '/INTERNAL/wechat/media-check'])(
+    'drops request.data of a transaction on %s and keeps the rest of the request',
+    (path) => {
+      const event = {
+        type: 'transaction' as const,
+        request: { ...request, url: `http://api.test${path}` },
+      };
+      const sent = scrubTransactionEvent(event);
+      expect(JSON.stringify(sent)).not.toContain('PASSWORD_LEAK_21');
+      expect(sent.request).toEqual({
+        method: 'POST',
+        url: `http://api.test${path}`,
+        headers: { 'user-agent': 'probe/1' },
+      });
+    },
+  );
+
+  it('drops request.data of an error event too', () => {
+    const sent = scrubErrorEvent({ type: undefined, request });
+    expect(JSON.stringify(sent)).not.toContain('PASSWORD_LEAK_21');
+    expect(sent.request).toEqual({
+      method: 'POST',
+      url: request.url,
+      headers: { 'user-agent': 'probe/1' },
+    });
   });
 });
 
@@ -175,5 +213,138 @@ describe('Sentry events with the CH-254 options', () => {
     expect(sent).toContain('?size=2');
     expect(sent).not.toContain(SECRET);
     expect(sent).not.toContain(TOKEN);
+  });
+});
+
+describe('request credentials (backlog item 21 ⑤)', () => {
+  const JWT = 'eyJhbGciOiJub25lIn0.PAYLOAD_LEAK.SIG_LEAK';
+  const COOKIE = 'session=SESSION_LEAK; theme=THEME_LEAK';
+  const CB = 'CALLBACK_TOKEN_LEAK';
+  const request = () => ({
+    url: 'http://api.test/trpc/forum.topics.bySlug',
+    method: 'GET',
+    headers: {
+      authorization: `Bearer ${JWT}`,
+      'proxy-authorization': 'Basic PROXY_LEAK',
+      cookie: COOKIE,
+      'x-callback-token': CB,
+      'x-api-key': 'APIKEY_LEAK',
+      'x-request-id': 'keep-request-id',
+      'user-agent': 'keep-agent',
+    },
+    cookies: { session: 'SESSION_LEAK', theme: 'THEME_LEAK' },
+  });
+  const traceData = () => ({
+    'http.method': 'GET',
+    'http.request.header.authorization': '[Filtered]',
+    'http.request.header.cookie.session': '[Filtered]',
+    'http.request.header.cookie.theme': 'THEME_LEAK',
+    'http.request.header.cookie': COOKIE,
+    'http.request.header.x_callback_token': CB,
+    'http.request.header.x_api_key': 'APIKEY_LEAK',
+    'http.request.header.proxy_authorization': 'Basic PROXY_LEAK',
+    'http.response.header.set_cookie': 'session=SETCOOKIE_LEAK',
+    'http.request.header.x_request_id': 'keep-request-id',
+    'http.request.header.user_agent': 'keep-agent',
+  });
+  const LEAKS = [
+    'PAYLOAD_LEAK',
+    'SESSION_LEAK',
+    'THEME_LEAK',
+    CB,
+    'PROXY_LEAK',
+    'APIKEY_LEAK',
+    'SETCOOKIE_LEAK',
+  ];
+  const leaked = (event: unknown) => LEAKS.filter((leak) => JSON.stringify(event).includes(leak));
+
+  it('redacts credential headers, drops cookies and credential span attributes of a transaction', () => {
+    const event = {
+      type: 'transaction' as const,
+      request: request(),
+      contexts: { trace: { trace_id: 'a'.repeat(32), span_id: 'b'.repeat(16), data: traceData() } },
+      spans: [
+        {
+          span_id: 'c'.repeat(16),
+          trace_id: 'a'.repeat(32),
+          start_timestamp: 1,
+          data: traceData(),
+        },
+      ],
+    };
+    const out = scrubTransactionEvent(event);
+    expect(leaked(out)).toEqual([]);
+    expect(out.request?.headers).toMatchObject({
+      authorization: '[Redacted]',
+      cookie: '[Redacted]',
+      'x-callback-token': '[Redacted]',
+      'x-request-id': 'keep-request-id',
+      'user-agent': 'keep-agent',
+    });
+    expect(out.request).not.toHaveProperty('cookies');
+    expect(out.request).toMatchObject({
+      method: 'GET',
+      url: 'http://api.test/trpc/forum.topics.bySlug',
+    });
+    for (const data of [out.contexts?.trace?.data, out.spans?.[0]?.data]) {
+      expect(data).toMatchObject({
+        'http.method': 'GET',
+        'http.request.header.x_request_id': 'keep-request-id',
+        'http.request.header.user_agent': 'keep-agent',
+      });
+      expect(
+        Object.keys(data ?? {}).filter((key) => /authorization|cookie|callback|api_key/.test(key)),
+      ).toEqual([]);
+    }
+  });
+
+  it('does the same for an error event, whatever the case of the header name', () => {
+    const event: Sentry.ErrorEvent = {
+      type: undefined,
+      request: {
+        ...request(),
+        headers: { ...request().headers, Authorization: `Bearer ${JWT}`, 'X-Callback-Token': CB },
+      },
+      contexts: { trace: { trace_id: 'a'.repeat(32), span_id: 'b'.repeat(16), data: traceData() } },
+    };
+    const out = scrubErrorEvent(event);
+    expect(leaked(out)).toEqual([]);
+    expect(out.request?.headers).toMatchObject({ 'x-request-id': 'keep-request-id' });
+    expect(out.request).not.toHaveProperty('cookies');
+  });
+
+  it('leaves an event without a request alone', () => {
+    const event = { type: 'transaction' as const, spans: [] };
+    expect(scrubTransactionEvent(event)).toEqual(event);
+  });
+
+  it('redacts every header on the shared credential list, as a request header and as a span attribute', () => {
+    const headers = Object.fromEntries(
+      CREDENTIAL_HEADERS.map((name) => [name, `LIST_LEAK_${name}`] as const),
+    );
+    const attributes = Object.fromEntries(
+      CREDENTIAL_HEADERS.map(
+        (name) =>
+          [`http.request.header.${name.replaceAll('-', '_')}`, `LIST_LEAK_${name}`] as const,
+      ),
+    );
+    const out = scrubTransactionEvent({
+      type: 'transaction' as const,
+      request: { ...request(), headers: { ...headers, 'x-request-id': 'keep-request-id' } },
+      contexts: {
+        trace: {
+          trace_id: 'a'.repeat(32),
+          span_id: 'b'.repeat(16),
+          data: { ...attributes, 'http.request.header.x_request_id': 'keep-request-id' },
+        },
+      },
+    });
+    expect(JSON.stringify(out)).not.toContain('LIST_LEAK_');
+    expect(out.request?.headers).toMatchObject(
+      Object.fromEntries(CREDENTIAL_HEADERS.map((name) => [name, '[Redacted]'] as const)),
+    );
+    expect(out.contexts?.trace?.data).toEqual({
+      'http.request.header.x_request_id': 'keep-request-id',
+    });
   });
 });

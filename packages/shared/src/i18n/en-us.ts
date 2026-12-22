@@ -466,6 +466,8 @@ export const enUS: Dictionary = {
   'trade.publish.cardPlaceholder': 'Search by card name…',
   'trade.publish.cardChange': 'Change',
   'trade.publish.cardNotFound': "Couldn't find that card. Pick another one.",
+  'trade.publish.cardLoadFailed': "Couldn't load this card. The service isn't responding.",
+  'trade.publish.cardSelected': 'Selected {name}',
   'trade.publish.price': 'Price (optional)',
   'trade.publish.currency': 'Currency',
   'trade.publish.imageUrls': 'Photo links (optional)',
