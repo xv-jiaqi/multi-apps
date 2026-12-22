@@ -35,7 +35,10 @@
         "REDIS_PORT",
         "REDIS_PASSWORD",
         "CORS_ORIGIN",
-        "PASSWORD_PREHASH_WRITE"
+        "PASSWORD_PREHASH_WRITE",
+        "MINIO_ENDPOINT",
+        "MINIO_ROOT_USER",
+        "MINIO_ROOT_PASSWORD"
       ]
     },
     "clean": {
