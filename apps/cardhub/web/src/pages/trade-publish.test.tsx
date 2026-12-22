@@ -2,7 +2,7 @@ import { APP_ERROR_CODES } from '@repo/shared';
 import type * as Shared from '@repo/shared';
 import { Profiler, useSyncExternalStore } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   createMemoryRouter,
@@ -11,6 +11,8 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router';
+import type * as CardPickerModule from '../components/card-picker';
+import type { CardPickerItem } from '../components/card-picker';
 import { rootStore } from '../stores/root-store';
 import { SelectField, TradePublishPage } from './trade-publish';
 
@@ -258,6 +260,26 @@ vi.mock('../lib/trpc', () => ({
     },
   },
 }));
+
+/**
+ * Keeps the real CardPicker and records the onValueChange it was last rendered with, so a test can
+ * send the null that the Combobox clear button or Escape sends (CH-259 10-17).
+ */
+const pickerHarness = vi.hoisted(() => ({
+  lastOnValueChange: null as ((card: CardPickerItem | null) => void) | null,
+}));
+
+vi.mock('../components/card-picker', async (importOriginal) => {
+  const actual = await importOriginal<typeof CardPickerModule>();
+  const { createElement } = await import('react');
+  return {
+    ...actual,
+    CardPicker: (props: Parameters<typeof actual.CardPicker>[0]) => {
+      pickerHarness.lastOnValueChange = props.onValueChange;
+      return createElement(actual.CardPicker, props);
+    },
+  };
+});
 
 describe('TradePublishPage', () => {
   beforeEach(() => {
@@ -665,11 +687,13 @@ describe('TradePublishPage', () => {
       expect(document.querySelectorAll('h1')).toHaveLength(1);
     });
 
-    it('adds a visually hidden h1 between the breadcrumb and the login box when signed out', () => {
+    it('shows a visible h1 between the breadcrumb and the login box when signed out, in both languages (CH-259 2-4, 259-33)', () => {
       rootStore.session.signOut();
-      renderPage();
+      const view = renderPage();
       const heading = screen.getByRole('heading', { level: 1, name: '发布交易意向' });
-      expect(heading).toHaveClass('sr-only');
+      expect(heading).not.toHaveClass('sr-only');
+      expect(heading).toHaveClass('font-semibold', 'tracking-tight', 'text-2xl');
+      expect(heading).not.toHaveAttribute('tabindex');
       expect(document.querySelectorAll('h1')).toHaveLength(1);
       const login = screen.getByRole('link', { name: '登录后即可发布意向' });
       const breadcrumb = screen.getByRole('navigation', { name: '面包屑导航' });
@@ -679,6 +703,57 @@ describe('TradePublishPage', () => {
       expect(
         heading.compareDocumentPosition(login) & Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
+      view.unmount();
+
+      rootStore.locale.setLocale('en-US');
+      renderPage();
+      const english = screen.getByRole('heading', { level: 1, name: 'Publish a listing' });
+      expect(english).not.toHaveClass('sr-only');
+      expect(document.querySelectorAll('h1')).toHaveLength(1);
+    });
+
+    it.each([
+      ['signed in', () => undefined],
+      ['signed out', () => rootStore.session.signOut()],
+    ])(
+      'follows an in-page language switch with <html lang> and the h1 when %s (CH-259 §5, 259-31)',
+      (_state, arrange) => {
+        arrange();
+        renderPage();
+        expect(document.documentElement.lang).toBe('zh-CN');
+        act(() => rootStore.locale.setLocale('en-US'));
+        expect(document.documentElement.lang).toBe('en-US');
+        expect(
+          screen.getByRole('heading', { level: 1, name: 'Publish a listing' }),
+        ).toBeInTheDocument();
+        act(() => rootStore.locale.setLocale('zh-CN'));
+        expect(document.documentElement.lang).toBe('zh-CN');
+        expect(screen.getByRole('heading', { level: 1, name: '发布交易意向' })).toBeInTheDocument();
+      },
+    );
+  });
+
+  describe('listing type radios (CH-259 §11)', () => {
+    it('keeps a named radio group that the keyboard enters on the checked option and moves with arrows (259-32)', async () => {
+      const user = userEvent.setup();
+      render(
+        <MemoryRouter initialEntries={['/trade/new']}>
+          <TradePublishPage />
+        </MemoryRouter>,
+      );
+      const group = screen.getByRole('group', { name: '意向类型' });
+      const sell = within(group).getByRole('radio', { name: '想出（卖）' });
+      const buy = within(group).getByRole('radio', { name: '想求（买）' });
+      expect(sell).toBeChecked();
+      expect(buy).not.toBeChecked();
+
+      for (let i = 0; i < 40 && document.activeElement !== sell; i += 1) await user.tab();
+      expect(sell).toHaveFocus();
+      await user.keyboard('{ArrowRight}');
+      expect(buy).toBeChecked();
+      expect(buy).toHaveFocus();
+      await user.tab();
+      expect(screen.getByRole('combobox', { name: '卡牌' })).toHaveFocus();
     });
   });
 
@@ -928,6 +1003,11 @@ describe('TradePublishPage', () => {
         await user.click(await screen.findByRole('option', { name: /霜法师/ }));
       }
 
+      // The page also has the pick status (3-9), so the skeleton status is found by its text.
+      function loadingStatuses() {
+        return screen.queryAllByRole('status').filter((node) => node.textContent === '加载中…');
+      }
+
       it('shows the not-found alert with a usable search box and no retry for NOT_FOUND', async () => {
         const user = userEvent.setup();
         prefillHarness.setOutcome('missing-card', notFound);
@@ -984,16 +1064,16 @@ describe('TradePublishPage', () => {
       it('shows an aria-busy skeleton with a status message while the card loads', () => {
         prefillHarness.setOutcome('slow-card', { kind: 'pending' });
         renderPage('/trade/new?cardSlug=slow-card');
-        expect(screen.getByRole('status')).toHaveTextContent('加载中…');
+        expect(loadingStatuses()).toHaveLength(1);
         expect(document.querySelector('[aria-busy="true"]')).toContainElement(
-          screen.getByRole('status'),
+          loadingStatuses()[0] ?? null,
         );
         expect(screen.queryByRole('combobox', { name: '卡牌' })).not.toBeInTheDocument();
 
         prefillHarness.setOutcome('slow-card', { kind: 'ok' });
         act(() => prefillHarness.settle('slow-card'));
         expect(screen.getByRole('button', { name: '更换' })).toBeInTheDocument();
-        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+        expect(loadingStatuses()).toHaveLength(0);
       });
 
       it('keeps the error bar and search box while Retry fails again, then announces it anew', async () => {
@@ -1009,7 +1089,7 @@ describe('TradePublishPage', () => {
         expect(retrying).not.toBeDisabled();
         expect(screen.getByText(LOAD_FAILED_TEXT)).toBeInTheDocument();
         expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
-        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+        expect(loadingStatuses()).toHaveLength(0);
 
         act(() => prefillHarness.settle('broken-card'));
         const again = screen.getByRole('button', { name: '重试' });
@@ -1268,7 +1348,7 @@ describe('TradePublishPage', () => {
           for (let i = 0; i < 10; i += 1) await Promise.resolve();
           expect(router.state.location.search).toBe('');
           expect(screen.queryByRole('combobox', { name: '卡牌' })).not.toBeInTheDocument();
-          expect(screen.queryByRole('status')).not.toBeInTheDocument();
+          expect(loadingStatuses()).toHaveLength(0);
           expect(screen.getByRole('button', { name: '更换' })).toHaveAccessibleDescription(
             '霜法师',
           );
@@ -1623,6 +1703,176 @@ describe('TradePublishPage', () => {
         expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
           '极光骑士',
         );
+      });
+
+      // The prefill skeleton has its own status ("加载中…"), so the pick status is told apart by text.
+      function pickStatusTexts() {
+        return screen
+          .getAllByRole('status')
+          .map((node) => node.textContent ?? '')
+          .filter((text) => text !== '加载中…' && text !== 'Loading…');
+      }
+
+      it('announces a hand pick in a visually hidden status and clears it on Change (CH-259 3-9, 259-34)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [aurora, frost];
+        renderHistory('/trade/new');
+        expect(pickStatusTexts()).toEqual(['']);
+        const status = screen.getAllByRole('status').find((node) => node.textContent === '');
+        expect(status).toHaveClass('sr-only');
+
+        const picker = screen.getByRole('combobox', { name: '卡牌' });
+        await user.click(picker);
+        await user.keyboard('极光');
+        await screen.findByRole('option', { name: /极光骑士/ });
+        await user.keyboard('{ArrowDown}{Enter}');
+        expect(pickStatusTexts()).toEqual(['已选择 极光骑士']);
+        expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+
+        await user.click(screen.getByRole('button', { name: '更换' }));
+        expect(pickStatusTexts()).toEqual(['']);
+
+        await pickFrost(user);
+        expect(pickStatusTexts()).toEqual(['已选择 霜法师']);
+        await user.click(screen.getByRole('button', { name: '更换' }));
+        expect(pickStatusTexts()).toEqual(['']);
+        await pickFrost(user);
+        expect(pickStatusTexts()).toEqual(['已选择 霜法师']);
+      });
+
+      it('announces the pick in English (259-34)', async () => {
+        const user = userEvent.setup();
+        rootStore.locale.setLocale('en-US');
+        searchHarness.results = [frost];
+        renderHistory('/trade/new');
+        await user.type(screen.getByRole('combobox', { name: 'Card' }), '霜');
+        await user.click(await screen.findByRole('option', { name: /霜法师/ }));
+        expect(pickStatusTexts()).toEqual(['Selected 霜法师']);
+        expect(screen.getByRole('button', { name: 'Change' })).toHaveFocus();
+      });
+
+      it('empties the pick status on a language switch and announces the next pick in the new language (CH-259 3-9)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [aurora];
+        renderHistory('/trade/new');
+        const picker = screen.getByRole('combobox', { name: '卡牌' });
+        await user.click(picker);
+        await user.keyboard('极光');
+        await screen.findByRole('option', { name: /极光骑士/ });
+        await user.keyboard('{ArrowDown}{Enter}');
+        expect(pickStatusTexts()).toEqual(['已选择 极光骑士']);
+
+        act(() => rootStore.locale.setLocale('en-US'));
+        expect(pickStatusTexts()).toEqual(['']);
+        expect(screen.getByRole('button', { name: 'Change' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Change' }));
+        await user.type(screen.getByRole('combobox', { name: 'Card' }), '极光');
+        await user.click(await screen.findByRole('option', { name: /极光骑士/ }));
+        expect(pickStatusTexts()).toEqual(['Selected 极光骑士']);
+      });
+
+      it('says nothing for a prefill, a successful Retry or a hand-picked card restored by history (259-34)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        prefillHarness.setOutcome('broken-card', serverError);
+        renderHistory('/trade/new?cardSlug=aurora-knight');
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '极光骑士',
+        );
+        expect(pickStatusTexts()).toEqual(['']);
+
+        await user.click(screen.getByRole('button', { name: 'go-broken' }));
+        await user.click(await screen.findByRole('button', { name: '重试' }));
+        prefillHarness.setOutcome('broken-card', { kind: 'ok' });
+        act(() => prefillHarness.settle('broken-card'));
+        expect(screen.getByRole('button', { name: '更换' })).toHaveFocus();
+        expect(pickStatusTexts()).toEqual(['']);
+
+        await user.click(screen.getByRole('button', { name: '更换' }));
+        await pickFrost(user);
+        expect(pickStatusTexts()).toEqual(['已选择 霜法师']);
+        await user.click(screen.getByRole('button', { name: 'go-none' }));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(pickStatusTexts()).toEqual(['']);
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+        expect(pickStatusTexts()).toEqual(['']);
+      });
+
+      it('clears the card-required error when an entry gets its hand-picked card back and keeps the other field errors (CH-259 10-16, 259-35)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        renderHistory('/trade/new');
+        await pickFrost(user);
+        await user.click(screen.getByRole('button', { name: 'go-none' }));
+        await user.type(await screen.findByRole('textbox', { name: /价格/ }), 'abc');
+        await user.click(screen.getByRole('button', { name: '发布意向' }));
+        expect(await screen.findByText('请选择一张卡牌')).toHaveAttribute('id', 'trade-card-error');
+        const priceError = document.getElementById('trade-price-error')?.textContent;
+        expect(priceError).toBeTruthy();
+        expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('button', { name: '更换' })).toHaveAccessibleDescription(
+          '霜法师',
+        );
+        expect(document.querySelector('#trade-card-error')).toBeNull();
+        expect(document.getElementById('trade-price-error')?.textContent).toBe(priceError);
+        expect(screen.getByText('联系方式需要 2–200 个字')).toBeInTheDocument();
+      });
+
+      it('forgets the stored hand-picked card when the picker sends null (CH-259 10-17, 259-35)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        renderHistory('/trade/new');
+        await pickFrost(user);
+        const sendNull = pickerHarness.lastOnValueChange;
+        expect(sendNull).not.toBeNull();
+        // The Combobox clear button and Escape send null; the selected group has neither, so the
+        // callback is called directly (spec 10-17 allows this).
+        act(() => sendNull?.(null));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(pickStatusTexts()).toEqual(['']);
+
+        await user.click(screen.getByRole('button', { name: 'go-none' }));
+        await user.click(screen.getByRole('button', { name: 'history-back' }));
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '更换' })).not.toBeInTheDocument();
+        expect(screen.queryByText('霜法师')).not.toBeInTheDocument();
+      });
+
+      it('stops announcing the previous pick while the next entry is still pending (CH-259 3-9, 259-34)', async () => {
+        const user = userEvent.setup();
+        searchHarness.results = [frost];
+        const router = createMemoryRouter([{ path: '/trade/new', element: <TradePublishPage /> }], {
+          initialEntries: ['/trade/new'],
+        });
+        render(<RouterProvider router={router} />);
+        await pickFrost(user);
+        expect(pickStatusTexts()).toEqual(['已选择 霜法师']);
+
+        const previousActEnvironment: unknown = Reflect.get(globalThis, 'IS_REACT_ACT_ENVIRONMENT');
+        Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', false);
+        try {
+          const before = router.state.location.key;
+          void router.navigate('/trade/new');
+          for (let i = 0; i < 50 && router.state.location.key === before; i += 1) {
+            await Promise.resolve();
+          }
+          for (let i = 0; i < 10; i += 1) await Promise.resolve();
+          expect(screen.getByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+          expect(pickStatusTexts()).toEqual(['']);
+        } finally {
+          Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', previousActEnvironment);
+        }
+        expect(await screen.findByRole('combobox', { name: '卡牌' })).toBeInTheDocument();
+        expect(pickStatusTexts()).toEqual(['']);
       });
 
       it('uses the English copy for not found, load failed and retrying', async () => {
