@@ -149,17 +149,26 @@ beforeEach(() => {
 });
 
 describe('home news row chunk failure (CH-214 §5-4)', () => {
-  it('drops only the news block when the row chunk fails, as when news.list fails', async () => {
+  it('never shows the news block when the row chunk fails, and leaves the rest of the page alone', async () => {
     Object.assign(newsState, queryState({ items: [article(0)], nextCursor: null }));
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const seen: boolean[] = [];
+    const observer = new MutationObserver(() => {
+      seen.push(document.getElementById('home-news-title') !== null);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
     renderHome();
-    await screen.findByRole('heading', { level: 2, name: '最新资讯' });
+    await screen.findByRole('heading', { level: 1 });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByRole('heading', { name: '最新资讯' })).toBeNull();
 
     harness.failRow(new Error('Failed to fetch dynamically imported module'));
-    await vi.waitFor(() => {
-      expect(screen.queryByRole('heading', { level: 2, name: '最新资讯' })).toBeNull();
-    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    observer.disconnect();
+    expect(seen).not.toContain(true);
+    expect(screen.queryByRole('heading', { name: '最新资讯' })).toBeNull();
     expect(document.getElementById('home-news-title')).toBeNull();
+    expect(screen.queryByText(/资讯标题/)).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.queryByRole('alert')).toBeNull();
     consoleError.mockRestore();

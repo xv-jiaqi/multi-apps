@@ -147,7 +147,22 @@ beforeEach(() => {
 });
 
 describe('home news rows load as their own chunk (CH-214 §5)', () => {
-  it('shows the block title and size-holding placeholders while the rows load, then the rows', async () => {
+  function expectNoNewsBlock() {
+    expect(screen.queryByRole('heading', { name: '最新资讯' })).toBeNull();
+    expect(document.getElementById('home-news-title')).toBeNull();
+    expect(screen.queryByRole('link', { name: /资讯 →/ })).toBeNull();
+    expect(screen.queryByText(/资讯标题/)).toBeNull();
+    expect(document.querySelector('[aria-labelledby="home-news-title"]')).toBeNull();
+    expect(document.querySelector('[aria-hidden="true"] li, li > [aria-hidden="true"]')).toBeNull();
+  }
+
+  it('leaves the whole news block out, title and placeholders included, until the rows have loaded', async () => {
+    Object.assign(newsState, queryState(undefined), { isLoading: true, isPending: true });
+    renderHome();
+    await screen.findByRole('heading', { level: 1 });
+    expectNoNewsBlock();
+
+    // news.list has answered, the row chunk is still loading.
     Object.assign(
       newsState,
       queryState({
@@ -155,24 +170,17 @@ describe('home news rows load as their own chunk (CH-214 §5)', () => {
         nextCursor: null,
       }),
     );
-    renderHome();
+    harness.emit();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expectNoNewsBlock();
 
+    harness.releaseRow();
     const heading = await screen.findByRole('heading', { level: 2, name: '最新资讯' });
     const section = heading.closest('section');
     if (!section) throw new Error('section missing');
-    expect(within(section).queryByRole('heading', { level: 3 })).toBeNull();
-    expect(within(section).queryByRole('link', { name: /资讯标题/ })).toBeNull();
-    const placeholders = section.querySelectorAll('li > [aria-hidden="true"]');
-    expect(placeholders).toHaveLength(2);
-    // Same text and layout classes as the real row, so the height matches.
-    expect(placeholders[0]?.textContent).toContain('资讯标题0');
-    expect(placeholders[0]?.querySelector('.aspect-\\[2\\/1\\]')).not.toBeNull();
-    expect(placeholders[1]?.querySelector('.aspect-\\[2\\/1\\]')).toBeNull();
-
-    harness.releaseRow();
-    expect(await screen.findByRole('heading', { level: 3, name: '资讯标题0' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: '资讯标题0' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: '资讯标题1' })).toBeInTheDocument();
-    expect(section.querySelector('li > [aria-hidden="true"]')).toBeNull();
+    expect(section.querySelector('[aria-hidden="true"]')).toBeNull();
     expect(within(section).getByRole('link', { name: /资讯标题0/ })).toHaveAttribute(
       'href',
       '/news/news-0',
