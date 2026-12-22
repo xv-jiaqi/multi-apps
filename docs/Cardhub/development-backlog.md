@@ -38,7 +38,7 @@
 ### 1.2 并行开发的冲突热点
 
 - `apps/cardhub/api/prisma/schema.prisma` 和迁移目录：合并前 rebase 到最新 `main`；解决 schema 冲突后运行 `prisma migrate dev --create-only --name check`，确认没有生成多余的 diff 再删掉这个临时迁移。
-- `packages/shared/src/i18n/index.ts`：按模块分组插入新 key。
+- `packages/shared/src/i18n/zh-cn.ts` 和 `en-us.ts`：按模块分组插入新 key；只在 admin 页面用的 `admin.*` key 放 `admin.ts`（两种语言都要有，`split.test.ts` 检查）。
 - `rate-limiters.ts`、`trpc.service.ts`、`trpc.module.ts`、`apps/cardhub/web/src/app.tsx`、`site-header.tsx`：只追加自己的条目，不要顺手重排。
 
 ### 1.3 Prisma 迁移只增不删

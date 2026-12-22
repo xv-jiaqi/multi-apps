@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { Link } from 'react-router';
 import { t } from '@repo/shared';
 import { SegmentedControl } from '@repo/ui-web';
+import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { useStores } from '../stores/root-store';
 
 /** CH-205 §5 / §7: the calendar page and this link ship together. */
@@ -41,6 +42,7 @@ export const SiteFooter = observer(function SiteFooter() {
   const { locale } = useStores();
   const tt = (key: string) => t(locale.locale, key);
   const nextIsEnglish = locale.locale === 'zh-CN';
+  const nextLocale = nextIsEnglish ? 'en-US' : 'zh-CN';
   const [theme, setTheme] = useState<'system' | 'light' | 'dark'>(readThemePreference);
 
   const onTheme = (value: string) => {
@@ -75,7 +77,9 @@ export const SiteFooter = observer(function SiteFooter() {
       <button
         type="button"
         lang={nextIsEnglish ? 'en' : 'zh'}
-        onClick={() => locale.setLocale(nextIsEnglish ? 'en-US' : 'zh-CN')}
+        onClick={() => void switchLocale({ store: locale, locale: nextLocale })}
+        onPointerEnter={() => prefetchLocale(nextLocale)}
+        onFocus={() => prefetchLocale(nextLocale)}
         className="mt-4 inline-flex min-h-6 items-center rounded-md border border-neutral-300 px-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
       >
         {tt('footer.locale')}

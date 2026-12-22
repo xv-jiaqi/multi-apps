@@ -913,6 +913,31 @@ TLS connection while the JS bundle downloads (CH-240 first card). A
 `TRPC_URL` whose origin is not a plain `scheme://host[:port]` gets an empty
 file and no hint.
 
+### Same-origin API path (backlog item 19, edge side, item 34)
+
+The edge now routes `/api/trpc/*` on the web domains to the API. This PR adds
+the route to the repository only: the server `TRPC_URL` is not changed, the
+default stays the absolute API URL, and nothing is deployed by this PR.
+
+- `deploy/edge/Caddyfile`, staging web site `{$STAGING_WEB_DOMAIN}`, before the
+  fallback `handle`: `handle /api/trpc/* { uri strip_prefix /api; import cardhub_upstream staging-api:4000 }`.
+- `deploy/edge/optional/root-web.caddy`, prod web site `{$ROOT_WEB_DOMAINS}`,
+  before the fallback `handle`: the same block with
+  `import cardhub_upstream {$ENV_NAME}-api:4000`.
+- Only `/api` is stripped, so the API still receives `/trpc/...`. The route uses
+  `handle`, not `handle_path`: `handle_path` strips the whole matched prefix
+  `/api/trpc`, so the API would receive `/<procedure>` and answer 404.
+- Other `/api/...` paths (`/api/health`, `/api/internal/...`,
+  `/api/sitemap.xml`) and `/api/trpc` without a trailing slash still go to the
+  web container. `/sitemap.xml` still goes to the API.
+- The redirect site (`{$ROOT_WEB_REDIRECT_DOMAINS}`) and the API sites
+  (`{$API_DOMAIN}`, `{$STAGING_API_DOMAIN}`) do not get this route. The API
+  domain stays for the miniapp, Tauri and old tabs.
+- `cardhub_upstream` keeps the existing retry rule: GET and HEAD are retried
+  for up to 5 seconds, other methods are sent once.
+- `deploy/sitemap-proxy.test.sh` checks that both web sites have the route
+  before the fallback `handle`, and that the redirect and API sites do not.
+
 ### Sentry source maps
 
 Browser events already have a DSN (`WEB_SENTRY_DSN` in `/config.js`). Uploading
