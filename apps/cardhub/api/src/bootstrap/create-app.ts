@@ -22,6 +22,7 @@ import { TrpcService } from '../trpc/trpc.service';
 import { makeCreateContext } from '../trpc/context';
 import { userRateLimitResponseMeta } from '../trpc/user-rate-limit-headers';
 import { DEFAULT_CORS_ORIGIN } from '../modules/seo/public-web-origin';
+import { isCorsOriginAllowed, parseCorsOrigins } from './cors-origins';
 import { serverTiming } from '../common/server-timing';
 import { configureApp } from './configure-app';
 import { jsonBodyParser } from './json-body';
@@ -105,11 +106,7 @@ export async function createApp(options: CreateAppOptions = {}) {
   const prisma = app.get(PrismaService);
   const redis = app.get(RedisService);
 
-  const corsOrigin = config
-    .get<string>('CORS_ORIGIN', DEFAULT_CORS_ORIGIN)
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const corsOrigin = parseCorsOrigins(config.get<string>('CORS_ORIGIN', DEFAULT_CORS_ORIGIN));
 
   // Before helmet, CORS, and the JSON parser. Preflight ends inside CORS, and
   // a 400/413 ends inside the parser; both still need these headers.
@@ -130,7 +127,7 @@ export async function createApp(options: CreateAppOptions = {}) {
 
   app.enableCors({
     origin(origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) {
-      callback(null, origin ? corsOrigin.includes(origin) : false);
+      callback(null, isCorsOriginAllowed(corsOrigin, origin));
     },
     credentials: true,
     exposedHeaders: [REQUEST_ID_HEADER_NAME],
