@@ -99,6 +99,21 @@ const CatalogImportPage = lazy(() =>
 const CalendarPage = lazy(() =>
   import('./pages/calendar').then((m) => ({ default: m.CalendarPage })),
 );
+const NewsListPage = lazy(() =>
+  import('./pages/news-list').then((m) => ({ default: m.NewsListPage })),
+);
+const NewsDetailPage = lazy(() =>
+  import('./pages/news-detail').then((m) => ({ default: m.NewsDetailPage })),
+);
+const AdminNewsPage = lazy(() =>
+  import('./pages/admin/news').then((m) => ({ default: m.AdminNewsPage })),
+);
+const NewArticlePage = lazy(() =>
+  import('./pages/admin/news-form-page').then((m) => ({ default: m.NewArticlePage })),
+);
+const EditArticlePage = lazy(() =>
+  import('./pages/admin/news-form-page').then((m) => ({ default: m.EditArticlePage })),
+);
 const AdminReleasesPage = lazy(() =>
   import('./pages/admin/releases').then((m) => ({ default: m.AdminReleasesPage })),
 );
@@ -202,6 +217,8 @@ export const appRoutes: RouteObject[] = [
       },
       { path: '/series', element: lazyPage('/series', <SeriesListPage />) },
       { path: '/calendar', element: lazyPage('/calendar', <CalendarPage />) },
+      { path: '/news', element: lazyPage('/news', <NewsListPage />) },
+      { path: '/news/:slug', element: lazyPage('/news/:slug', <NewsDetailPage />) },
       {
         path: '/series/:seriesSlug',
         element: (
@@ -232,6 +249,12 @@ export const appRoutes: RouteObject[] = [
         element: lazyPage('/admin/releases/:id/edit', <EditReleasePage />),
       },
       { path: '/admin/releases', element: lazyPage('/admin/releases', <AdminReleasesPage />) },
+      { path: '/admin/news/new', element: lazyPage('/admin/news/new', <NewArticlePage />) },
+      {
+        path: '/admin/news/:slug/edit',
+        element: lazyPage('/admin/news/:slug/edit', <EditArticlePage />),
+      },
+      { path: '/admin/news', element: lazyPage('/admin/news', <AdminNewsPage />) },
       {
         path: '/admin/catalog/categories/new',
         element: lazyPage('/admin/catalog/categories/new', <NewCategoryPage />),

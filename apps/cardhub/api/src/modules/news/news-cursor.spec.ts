@@ -4,8 +4,8 @@ import { decodeNewsCursor, encodeNewsCursor } from './news-cursor';
 const ID = '00000000-0000-4000-8000-000000000001';
 
 describe('news cursor', () => {
-  it('round-trips publishedAt and id and fits the shared cap', () => {
-    const point = { publishedAt: new Date('2026-12-17T08:00:00.123Z'), id: ID };
+  it('round-trips the sort instant and id and fits the shared cap', () => {
+    const point = { at: new Date('2026-12-17T08:00:00.123Z'), id: ID };
     const cursor = encodeNewsCursor(point);
     expect(cursor.length).toBeLessThanOrEqual(NEWS_CURSOR_MAX);
     expect(decodeNewsCursor(cursor)).toEqual(point);
