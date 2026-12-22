@@ -21,6 +21,7 @@ import { commentHref } from '../notifications/href';
 import { notificationExcerpt } from '../notifications/plan';
 import { contentMayNotify, notifyAfterCommit, notifyContent } from '../notifications/notify';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
 import {
@@ -234,18 +235,19 @@ export class CommentsRouter {
         },
         include: { user: { select: { id: true, username: true } } },
       });
-      await contentSecurity.finalizeWrite({
+      const finalStatus = await contentSecurity.finalizeWrite({
         decision,
         actorId: input.userId,
         targetType: 'COMMENT',
         targetId: row.id,
         scene: 2,
+        currentStatus: row.safetyStatus,
       });
       const replyUserId =
         input.replyUserId && input.replyUserId !== input.userId ? input.replyUserId : null;
       const isPublic = input.parent
-        ? contentPublicForNotify(row.safetyStatus, input.parent.safetyStatus)
-        : contentPublicForNotify(row.safetyStatus);
+        ? contentPublicForNotify(finalStatus, input.parent.safetyStatus)
+        : contentPublicForNotify(finalStatus);
       if (isPublic && contentMayNotify(row.content, replyUserId, input.userId)) {
         await notifyAfterCommit(() =>
           notifyContent(prisma, {
@@ -259,7 +261,7 @@ export class CommentsRouter {
           }),
         );
       }
-      return row;
+      return { ...row, safetyStatus: finalStatus };
     }
 
     return t.router({
@@ -481,9 +483,9 @@ export class CommentsRouter {
           if (!isSelf) {
             const requester = await prisma.user.findUnique({
               where: { id: actor.sub },
-              select: { role: true },
+              select: { role: true, bannedAt: true },
             });
-            if (requester?.role !== 'admin') {
+            if (!isActiveAdmin(requester)) {
               throw new TRPCError({ code: 'FORBIDDEN', message: '没有删除权限' });
             }
           }

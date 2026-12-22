@@ -1,5 +1,5 @@
 import type { Locale } from './constants';
-import { t } from './i18n';
+import { t } from './i18n/core';
 
 /** Keys the checklist knows how to name. Anything else is shown as written. */
 export const KNOWN_CARD_ATTRIBUTE_KEYS = ['cost', 'attack', 'health', 'type'] as const;

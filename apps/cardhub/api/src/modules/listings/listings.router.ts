@@ -14,6 +14,7 @@ import {
 import { normalizeDeleteReason, writeContentDelete } from '../audit/content-delete';
 import type { TrpcContext } from '../../trpc/context';
 import { TrpcBase } from '../../trpc/trpc-base';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { PrismaService } from '../prisma/prisma.service';
 import { ContentSecurityService } from '../content-security/content-security.service';
 import {
@@ -352,15 +353,20 @@ export class ListingsRouter {
           },
           include: { user: { select: { id: true, username: true } } },
         });
-        await contentSecurity.finalizeWrite({
+        const finalStatus = await contentSecurity.finalizeWrite({
           decision,
           actorId,
           targetType: 'LISTING',
           targetId: created.id,
           scene: 4,
+          currentStatus: created.safetyStatus,
         });
         const cardsBySlug = await loadListingCards(prisma, [created.cardSlug]);
-        return mapListing(created, cardsBySlug, canReadListingPrivateFields(ctx.user));
+        return mapListing(
+          { ...created, safetyStatus: finalStatus },
+          cardsBySlug,
+          canReadListingPrivateFields(ctx.user),
+        );
       }),
 
       close: t.authedProcedure
@@ -381,9 +387,9 @@ export class ListingsRouter {
             // when ownership fails so the common case stays cheap.
             const requester = await prisma.user.findUnique({
               where: { id: actor.sub },
-              select: { role: true },
+              select: { role: true, bannedAt: true },
             });
-            if (requester?.role !== 'admin') {
+            if (!isActiveAdmin(requester)) {
               throw new TRPCError({ code: 'FORBIDDEN', message: '只能关闭自己发布的意向' });
             }
           }

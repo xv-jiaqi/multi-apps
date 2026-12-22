@@ -2,49 +2,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { dictionaries } from '@repo/shared';
+import { adminDictionaries } from '@repo/shared/i18n-admin';
 import { newsAdminCopy } from '@repo/shared/i18n-news-admin';
 
 // The web build registers admin copy only from the admin route chunks
 // (lib/admin-i18n.ts via AdminGate). These checks read the source import graph
 // so a key that would render as raw text fails here, not in a reader's browser.
-
-type AdminCopy = Record<string, Record<string, string>>;
-
-/**
- * #358 adds the admin copy split and this subpath. Until it is merged, the
- * subpath does not exist, so load it only when the package exports it. The
- * specifier is computed so the bundler does not resolve it ahead of time.
- */
-async function loadAdminDictionaries(): Promise<AdminCopy> {
-  const spec = '@repo/shared/i18n-' + 'admin';
-  const mod: unknown = await import(/* @vite-ignore */ spec).catch(() => null);
-  if (mod === null || typeof mod !== 'object' || !('adminDictionaries' in mod)) {
-    return { 'zh-CN': {}, 'en-US': {} };
-  }
-  const value: unknown = mod.adminDictionaries;
-  if (!isAdminCopy(value)) {
-    throw new Error('adminDictionaries has an unexpected shape');
-  }
-  return value;
-}
-
-function isStringRecord(value: unknown): value is Record<string, string> {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    Object.values(value).every((entry) => typeof entry === 'string')
-  );
-}
-
-function isAdminCopy(value: unknown): value is AdminCopy {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    Object.values(value).every((entry) => isStringRecord(entry))
-  );
-}
-
-const adminDictionaries = await loadAdminDictionaries();
 
 const SRC = path.resolve(__dirname);
 const ADMIN_PAGES = path.join(SRC, 'pages', 'admin');
@@ -134,15 +97,14 @@ describe('admin copy split', () => {
       adminKeysIn(file)
         .filter(
           (key) =>
-            hasCopy(adminDictionaries['zh-CN'] ?? {}, key) ||
-            hasCopy(adminDictionaries['en-US'] ?? {}, key),
+            hasCopy(adminDictionaries['zh-CN'], key) || hasCopy(adminDictionaries['en-US'], key),
         )
         .filter(
           (key) =>
             !(
               registersNewsCopy(file) &&
-              hasCopy(newsAdminCopy['zh-CN'] ?? {}, key) &&
-              hasCopy(newsAdminCopy['en-US'] ?? {}, key)
+              hasCopy(newsAdminCopy['zh-CN'], key) &&
+              hasCopy(newsAdminCopy['en-US'], key)
             ),
         )
         .map((key) => `${path.relative(SRC, file)}: ${key}`),
@@ -150,15 +112,12 @@ describe('admin copy split', () => {
     expect(adminOnly).toEqual([]);
   });
 
-  it.skipIf(!existsSync(ADMIN_I18N))(
-    'registers the admin copy from every admin page the router loads',
-    () => {
-      const pages = importsOf(path.join(SRC, 'app.tsx'), DYNAMIC_IMPORT).filter(isAdminPage);
-      expect(pages.length).toBeGreaterThan(0);
-      const unregistered = pages
-        .filter((page) => !reachable([page], () => true).has(ADMIN_I18N))
-        .map((page) => path.relative(SRC, page));
-      expect(unregistered).toEqual([]);
-    },
-  );
+  it('registers the admin copy from every admin page the router loads', () => {
+    const pages = importsOf(path.join(SRC, 'app.tsx'), DYNAMIC_IMPORT).filter(isAdminPage);
+    expect(pages.length).toBeGreaterThan(0);
+    const unregistered = pages
+      .filter((page) => !reachable([page], () => true).has(ADMIN_I18N))
+      .map((page) => path.relative(SRC, page));
+    expect(unregistered).toEqual([]);
+  });
 });

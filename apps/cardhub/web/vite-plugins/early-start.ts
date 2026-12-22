@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { transformWithOxc, type Plugin } from 'vite';
+import type { EarlyRouteAssets } from '../src/early/early-start';
 
 /**
  * CH-255 A: inlines src/early/early-start.ts as a classic <script> right after
@@ -22,6 +23,8 @@ export const CSP_HASHES_FILE = 'csp-script-hashes.txt';
 const ROUTE_PAGES = {
   seriesDetail: path.join('src', 'pages', 'series-detail.tsx'),
   search: path.join('src', 'pages', 'search.tsx'),
+  // Dynamic import in packages/shared/src/i18n/lazy.ts.
+  enUS: path.join('packages', 'shared', 'src', 'i18n', 'en-us.ts'),
 } as const;
 
 type ChunkInfo = {
@@ -45,6 +48,19 @@ function closure(start: readonly string[], chunks: ReadonlyMap<string, ChunkInfo
   return order;
 }
 
+/**
+ * True when `moduleId` ends with `page`, compared segment by segment after
+ * turning Windows backslashes into forward slashes. Segment comparison keeps
+ * `other-src/pages/series-detail.tsx` from matching `src/pages/series-detail.tsx`.
+ */
+export function endsWithPathSegments(moduleId: string, page: string): boolean {
+  const moduleSegments = moduleId.replace(/\\/g, '/').split('/').filter(Boolean);
+  const pageSegments = page.replace(/\\/g, '/').split('/').filter(Boolean);
+  if (pageSegments.length === 0 || pageSegments.length > moduleSegments.length) return false;
+  const offset = moduleSegments.length - pageSegments.length;
+  return pageSegments.every((segment, index) => moduleSegments[offset + index] === segment);
+}
+
 /** Route chunk plus its static imports, minus what the entry already preloads. */
 export function routeAssets({
   chunks,
@@ -57,7 +73,9 @@ export function routeAssets({
 }): string[] {
   const entries = [...chunks.values()].filter((chunk) => chunk.isEntry).map((c) => c.fileName);
   const entryGraph = new Set(closure(entries, chunks));
-  const route = [...chunks.values()].find((chunk) => chunk.facadeModuleId?.endsWith(page));
+  const route = [...chunks.values()].find(
+    (chunk) => chunk.facadeModuleId !== null && endsWithPathSegments(chunk.facadeModuleId, page),
+  );
   if (!route) throw new Error(`early-start: no chunk for ${page}`);
   return closure([route.fileName], chunks)
     .filter((name) => !entryGraph.has(name))
@@ -69,7 +87,7 @@ export async function earlyScriptSource({
   routes,
   buildTimeTrpcUrl,
 }: {
-  routes: { seriesDetail: readonly string[]; search: readonly string[] };
+  routes: EarlyRouteAssets;
   buildTimeTrpcUrl: string | null;
 }): Promise<string> {
   const source = readFileSync(EARLY_SOURCE, 'utf8');
@@ -148,6 +166,7 @@ export function earlyStartPlugin(): Plugin[] {
         const routes = {
           seriesDetail: routeAssets({ chunks, page: ROUTE_PAGES.seriesDetail, base }),
           search: routeAssets({ chunks, page: ROUTE_PAGES.search, base }),
+          enUS: routeAssets({ chunks, page: ROUTE_PAGES.enUS, base }),
         };
         earlyScript = await earlyScriptSource({ routes, buildTimeTrpcUrl });
       },

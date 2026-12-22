@@ -8,7 +8,7 @@ import {
 } from '@repo/stores';
 
 export const SESSION_KEY = 'cardhub:session';
-const LOCALE_KEY = 'cardhub:locale';
+export const LOCALE_KEY = 'cardhub:locale';
 
 const browserSessionDriver: SessionStorageDriver | null =
   typeof window === 'undefined'

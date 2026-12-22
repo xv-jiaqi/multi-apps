@@ -14,7 +14,7 @@ export function stubContentSecurity(
 ): ContentSecurityService {
   const stub = {
     evaluateWrite: jest.fn().mockResolvedValue(defaultDecision),
-    finalizeWrite: jest.fn().mockResolvedValue(undefined),
+    finalizeWrite: jest.fn(async (args: { currentStatus: string }) => args.currentStatus),
     handleMediaCallback: jest.fn().mockResolvedValue(undefined),
     reportMediaResultFailure: jest.fn(),
     recordMiniappVisit: jest.fn().mockResolvedValue(undefined),

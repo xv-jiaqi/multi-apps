@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { APP_NAME, t } from '@repo/shared';
 import { discardAllForumDrafts } from '../lib/forum-draft';
 import { clearNotificationCache } from '../lib/notification-cache';
+import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { clearActiveQueryClient } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
 import { HeaderSearch } from './header-search';
@@ -188,13 +189,16 @@ export const SiteHeader = observer(function SiteHeader() {
     navigate('/');
   };
 
+  const nextLocale = locale.locale === 'zh-CN' ? 'en-US' : 'zh-CN';
   const localeButton = (className: string) => (
     <button
       type="button"
       aria-label={
         locale.locale === 'zh-CN' ? tt('a11y.localeSwitchToEn') : tt('a11y.localeSwitchToZh')
       }
-      onClick={() => locale.setLocale(locale.locale === 'zh-CN' ? 'en-US' : 'zh-CN')}
+      onClick={() => void switchLocale({ store: locale, locale: nextLocale })}
+      onPointerEnter={() => prefetchLocale(nextLocale)}
+      onFocus={() => prefetchLocale(nextLocale)}
       className={className}
     >
       {locale.locale === 'zh-CN' ? tt('a11y.localeEn') : tt('a11y.localeZh')}

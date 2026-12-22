@@ -17,6 +17,7 @@ import {
 } from '@repo/shared';
 import { writeContentDelete } from '../audit/content-delete';
 import { PrismaService } from '../prisma/prisma.service';
+import { isActiveAdmin } from '../../trpc/active-admin';
 import { TrpcBase } from '../../trpc/trpc-base';
 import { decodeNewsCursor, encodeNewsCursor, type NewsCursorPoint } from './news-cursor';
 
@@ -202,7 +203,7 @@ export class NewsRouter {
       // the next call. Same rule as #362 isActiveAdmin; switch to it once #362
       // is merged into this branch.
       bySlug: t.procedure.input(articleSlugInput).query(async ({ ctx, input }) => {
-        const canPreview = ctx.user?.role === 'admin' && ctx.user.bannedAt === null;
+        const canPreview = isActiveAdmin(ctx.user);
         const row = await prisma.article.findFirst({
           where: canPreview ? { slug: input.slug } : { slug: input.slug, status: 'PUBLISHED' },
           select: articleDetailSelect,

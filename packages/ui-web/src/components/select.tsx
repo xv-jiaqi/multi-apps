@@ -22,7 +22,7 @@ export const SelectTrigger = React.forwardRef<
     ref={ref}
     className={cn(
       controlBase,
-      'justify-between gap-2 data-[placeholder]:text-muted',
+      'scroll-mt-24 justify-between gap-2 data-[placeholder]:text-muted',
       size === 'sm' && controlSm,
       className,
     )}
