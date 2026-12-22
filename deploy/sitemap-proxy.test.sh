@@ -59,6 +59,54 @@ require_line "staging headers" "${staging}" '	import cardhub_web_headers'
 require_line "staging sitemap" "${staging}" '	import cardhub_sitemap staging-api:4000'
 require_line "staging web" "${staging}" '		import cardhub_upstream staging-web:8080'
 
+# Backlog item 34: same-origin /api/trpc/* goes to the API on the two web
+# sites only. Redirect and API site blocks must not get this route.
+api_site="$(site_block "${caddyfile}" '^[{][$]API_DOMAIN[}]')"
+staging_api="$(site_block "${caddyfile}" '^[{][$]STAGING_API_DOMAIN[}]')"
+
+reject_text() {
+  local name="$1"
+  local body="$2"
+  local text="$3"
+  if grep -qF "${text}" <<< "${body}"; then
+    echo "FAIL ${name}: unexpected ${text}" >&2
+    failed=1
+    return
+  fi
+  echo "OK ${name}"
+}
+
+require_line "staging same-origin route" "${staging}" $'	handle /api/trpc/* {'
+require_line "staging same-origin strips /api" "${staging}" $'		uri strip_prefix /api'
+require_line "staging same-origin api upstream" "${staging}" $'		import cardhub_upstream staging-api:4000'
+require_line "apex same-origin route" "${apex}" $'	handle /api/trpc/* {'
+require_line "apex same-origin strips /api" "${apex}" $'		uri strip_prefix /api'
+require_line "apex same-origin api upstream" "${apex}" $'		import cardhub_upstream {$ENV_NAME}-api:4000'
+
+for pair in "staging:${staging}" "apex:${apex}"; do
+  name="${pair%%:*}"
+  body="${pair#*:}"
+  route_line="$(grep -nF $'	handle /api/trpc/* {' <<< "${body}" | cut -d: -f1 | head -1)"
+  fallback_line="$(grep -nxF $'	handle {' <<< "${body}" | cut -d: -f1 | head -1)"
+  if [ -z "${route_line}" ] || [ -z "${fallback_line}" ] || [ "${route_line}" -ge "${fallback_line}" ]; then
+    echo "FAIL ${name} same-origin route is not before the fallback handle" >&2
+    failed=1
+  else
+    echo "OK ${name} same-origin route before fallback handle"
+  fi
+done
+
+for pair in "www redirect:${redirect}" "prod api:${api_site}" "staging api:${staging_api}"; do
+  reject_text "${pair%%:*} has no same-origin route" "${pair#*:}" '/api/trpc'
+done
+
+if grep -qE '^[[:space:]]*handle_path([[:space:]]|$)' "${caddyfile}" "${root_site}"; then
+  echo "FAIL edge uses handle_path" >&2
+  failed=1
+else
+  echo "OK edge does not use handle_path"
+fi
+
 if grep -q 'cardhub_sitemap\|reverse_proxy' <<< "${redirect}"; then
   echo "FAIL www redirect proxies the sitemap instead of redirecting" >&2
   failed=1
