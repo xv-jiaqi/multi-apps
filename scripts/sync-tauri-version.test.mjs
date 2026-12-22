@@ -102,6 +102,7 @@ test('Cargo.toml dependency versions are not touched', () => {
       depsBefore,
     );
     assert.match(toml, /rust-version = "1.77"/);
+    assert.match(toml, /tauri = \{ version = "=?2/);
   });
 });
 

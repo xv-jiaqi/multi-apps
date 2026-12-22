@@ -13,7 +13,8 @@ export type ContentDeleteTargetType =
   | 'LISTING'
   | 'CARD'
   | 'SERIES'
-  | 'RELEASE';
+  | 'RELEASE'
+  | 'ARTICLE';
 
 /** Empty or whitespace-only reasons are stored as null so the audit UI can show 「未填写」. */
 export function normalizeDeleteReason(reason: string | undefined): string | null {

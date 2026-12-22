@@ -3,6 +3,7 @@ import express from 'express';
 import pinoHttp from 'pino-http';
 import request from 'supertest';
 import { z } from 'zod';
+import { CREDENTIAL_HEADERS } from '../common/credential-headers';
 import { attachLogLineReader, createHttpLoggerOptions } from './http-logger';
 
 const logLineSchema = z.looseObject({
@@ -231,6 +232,36 @@ describe('http logger', () => {
     expect(serialized).toContain('KEEP_WX');
   });
 
+  it('redacts the secure-mode msg_signature and the openid in the request URL and query (CH-257)', async () => {
+    const stream = new PassThrough();
+    const lines = listen(stream);
+    const middleware = pinoHttp(createHttpLoggerOptions(), stream);
+    const app = express();
+    app.use(middleware);
+    app.post('/internal/wechat/media-check', (_req, res) => {
+      res.status(204).end();
+    });
+
+    const response = await request(app).post(
+      '/internal/wechat/media-check?openid=LEAK_WX_OPENID&encrypt_type=aes&msg_signature=LEAK_WX_MSGSIG&timestamp=LEAK_WX_TS&nonce=LEAK_WX_NONCE&Msg_Signature=LEAK_WX_MSGUPPER&OPENID[]=LEAK_WX_OPENARR&keep=KEEP_WX',
+    );
+    expect(response.status).toBe(204);
+
+    const serialized = lines.join('\n');
+    for (const leak of [
+      'LEAK_WX_OPENID',
+      'LEAK_WX_MSGSIG',
+      'LEAK_WX_MSGUPPER',
+      'LEAK_WX_OPENARR',
+      'LEAK_WX_TS',
+      'LEAK_WX_NONCE',
+    ]) {
+      expect(serialized).not.toContain(leak);
+    }
+    expect(serialized).toContain('KEEP_WX');
+    expect(serialized).toContain('encrypt_type=aes');
+  });
+
   it('redacts unpaired brackets and a value whose key fails to decode', async () => {
     const stream = new PassThrough();
     const lines = listen(stream);
@@ -291,5 +322,40 @@ describe('http logger', () => {
     expect(serialized).toContain('token[a=%5BRedacted%5D');
     expect(serialized).toContain('"b]":"GAPAMP"');
     expect(serialized).toContain('keep=1');
+  });
+
+  it('redacts every credential header on the request line, x-api-key included', async () => {
+    const stream = new PassThrough();
+    const lines = listen(stream);
+    const middleware = pinoHttp(createHttpLoggerOptions(), stream);
+    const app = express();
+    app.use(middleware);
+    app.get('/ok', (_req, res) => {
+      res.setHeader('X-Api-Key', 'LEAK_RES_API_KEY');
+      res.status(204).end();
+    });
+
+    const headers = Object.fromEntries([
+      ...CREDENTIAL_HEADERS.map((name) => [name, `LEAK_${name.toUpperCase()}_VALUE`] as const),
+      ['x-api-key', 'LEAK_X_API_KEY_MARKER'] as const,
+      ['x-forwarded-for', '203.0.113.10'] as const,
+    ]);
+    const response = await request(app).get('/ok').set(headers);
+    expect(response.status).toBe(204);
+
+    const serialized = lines.join('\n');
+    expect(serialized).not.toContain('LEAK_');
+    expect(serialized).toContain('203.0.113.10');
+    const completion = lines.find((line) => line.includes('"statusCode":204'));
+    expect(completion).toBeDefined();
+    const logged = z
+      .object({
+        req: z.object({ headers: z.record(z.string(), z.unknown()) }).loose(),
+        res: z.object({ headers: z.record(z.string(), z.unknown()) }).loose(),
+      })
+      .loose()
+      .parse(JSON.parse(completion ?? ''));
+    expect(logged.req.headers['x-api-key']).toBe('[Redacted]');
+    expect(logged.res.headers['x-api-key']).toBe('[Redacted]');
   });
 });
