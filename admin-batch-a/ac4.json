@@ -1,0 +1,53 @@
+{
+ "requests": [
+  {
+   "t": 0.6,
+   "url": "auth.me,notifications.unreadCount,news.l"
+  },
+  {
+   "t": 36.5,
+   "url": "auth.me,series.list,series.list,categori"
+  }
+ ],
+ "frames": [
+  {
+   "label": "1-initial-active-admin",
+   "t": 2.3,
+   "adminLinks": 6,
+   "meRequests": 1
+  },
+  {
+   "label": "2-focus-after-10s",
+   "t": 13.9,
+   "adminLinks": 6,
+   "meRequests": 1
+  },
+  {
+   "label": "3-focus-after-over-30s-banned",
+   "t": 38.5,
+   "adminLinks": 0,
+   "meRequests": 2
+  }
+ ],
+ "vis": [
+  "visible",
+  "visible",
+  "visible"
+ ],
+ "log": [
+  "auth.me",
+  "notifications.unreadCount",
+  "news.list",
+  "series.list",
+  "series.list",
+  "categories.list",
+  "releases.list",
+  "auth.me",
+  "series.list",
+  "series.list",
+  "categories.list",
+  "releases.list",
+  "notifications.unreadCount",
+  "news.list"
+ ]
+}

@@ -1,0 +1,934 @@
+[
+ {
+  "case": "admin-news-success_1440_zh",
+  "table": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "已发布",
+    "publishedText": "2026年12月11日",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月11日"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "已发布",
+    "publishedText": "2026年12月14日",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月14日"
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "admin-news-loading_1440_zh",
+  "table": [
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "zh-CN",
+  "after": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "已发布",
+    "publishedText": "2026年12月11日",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月11日"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "已发布",
+    "publishedText": "2026年12月14日",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月14日"
+   }
+  ]
+ },
+ {
+  "case": "admin-news-empty_1440_zh",
+  "table": null,
+  "axe": [],
+  "sw": 1440,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "admin-news-error_1440_zh",
+  "table": [
+   {
+    "title": "公告",
+    "status": "1",
+    "publishedText": "4",
+    "time": null,
+    "srOnly": null,
+    "visibleText": "4"
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "menu-admin-success_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-banned-success_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-unknown-success_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-user-success_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-admin-loading_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1,
+  "menuAfter": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axeAfter": []
+ },
+ {
+  "case": "menu-admin-error_1440_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "admin-news-success_1440_en",
+  "table": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "Published",
+    "publishedText": "Dec 11, 2026",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 11, 2026"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "Published",
+    "publishedText": "Dec 14, 2026",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 14, 2026"
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "en-US"
+ },
+ {
+  "case": "admin-news-loading_1440_en",
+  "table": [
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "en-US",
+  "after": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "Published",
+    "publishedText": "Dec 11, 2026",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 11, 2026"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "Published",
+    "publishedText": "Dec 14, 2026",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 14, 2026"
+   }
+  ]
+ },
+ {
+  "case": "admin-news-empty_1440_en",
+  "table": null,
+  "axe": [],
+  "sw": 1440,
+  "lang": "en-US"
+ },
+ {
+  "case": "admin-news-error_1440_en",
+  "table": [
+   {
+    "title": "公告",
+    "status": "1",
+    "publishedText": "4",
+    "time": null,
+    "srOnly": null,
+    "visibleText": "4"
+   }
+  ],
+  "axe": [],
+  "sw": 1440,
+  "lang": "en-US"
+ },
+ {
+  "case": "menu-admin-success_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-banned-success_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-unknown-success_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-user-success_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-admin-loading_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1,
+  "menuAfter": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axeAfter": []
+ },
+ {
+  "case": "menu-admin-error_1440_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 1440,
+  "meCalls": 1
+ },
+ {
+  "case": "admin-news-success_375_zh",
+  "table": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "已发布",
+    "publishedText": "2026年12月11日",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月11日"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "已发布",
+    "publishedText": "2026年12月14日",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月14日"
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "admin-news-loading_375_zh",
+  "table": [
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "zh-CN",
+  "after": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "已发布",
+    "publishedText": "2026年12月11日",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月11日"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "草稿",
+    "publishedText": "未发布",
+    "time": null,
+    "srOnly": "未发布",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "已发布",
+    "publishedText": "2026年12月14日",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "2026年12月14日"
+   }
+  ]
+ },
+ {
+  "case": "admin-news-empty_375_zh",
+  "table": null,
+  "axe": [],
+  "sw": 375,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "admin-news-error_375_zh",
+  "table": [
+   {
+    "title": "公告",
+    "status": "1",
+    "publishedText": "4",
+    "time": null,
+    "srOnly": null,
+    "visibleText": "4"
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "zh-CN"
+ },
+ {
+  "case": "menu-admin-success_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-banned-success_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-unknown-success_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-user-success_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-admin-loading_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1,
+  "menuAfter": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axeAfter": []
+ },
+ {
+  "case": "menu-admin-error_375_zh",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "admin-news-success_375_en",
+  "table": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "Published",
+    "publishedText": "Dec 11, 2026",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 11, 2026"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "Published",
+    "publishedText": "Dec 14, 2026",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 14, 2026"
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "en-US"
+ },
+ {
+  "case": "admin-news-loading_375_en",
+  "table": [
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   },
+   {
+    "cells": 3,
+    "text": ""
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "en-US",
+  "after": [
+   {
+    "title": "文章 1 Article 1",
+    "status": "Published",
+    "publishedText": "Dec 11, 2026",
+    "time": "2026-12-11T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 11, 2026"
+   },
+   {
+    "title": "文章 2 Article 2",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 3 Article 3",
+    "status": "Draft",
+    "publishedText": "Not published",
+    "time": null,
+    "srOnly": "Not published",
+    "visibleText": ""
+   },
+   {
+    "title": "文章 4 Article 4",
+    "status": "Published",
+    "publishedText": "Dec 14, 2026",
+    "time": "2026-12-14T04:00:00.000Z",
+    "srOnly": null,
+    "visibleText": "Dec 14, 2026"
+   }
+  ]
+ },
+ {
+  "case": "admin-news-empty_375_en",
+  "table": null,
+  "axe": [],
+  "sw": 375,
+  "lang": "en-US"
+ },
+ {
+  "case": "admin-news-error_375_en",
+  "table": [
+   {
+    "title": "公告",
+    "status": "1",
+    "publishedText": "4",
+    "time": null,
+    "srOnly": null,
+    "visibleText": "4"
+   }
+  ],
+  "axe": [],
+  "sw": 375,
+  "lang": "en-US"
+ },
+ {
+  "case": "menu-admin-success_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-banned-success_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-unknown-success_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-user-success_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ },
+ {
+  "case": "menu-admin-loading_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1,
+  "menuAfter": {
+   "links": [
+    "/me",
+    "/notifications",
+    "/admin/catalog",
+    "/admin/releases",
+    "/admin/news",
+    "/admin/users",
+    "/reports",
+    "/admin/audit"
+   ],
+   "dividers": 1,
+   "adminHeading": true,
+   "hiddenAdminInDom": 6
+  },
+  "axeAfter": []
+ },
+ {
+  "case": "menu-admin-error_375_en",
+  "menu": {
+   "links": [
+    "/me",
+    "/notifications"
+   ],
+   "dividers": 0,
+   "adminHeading": false,
+   "hiddenAdminInDom": 0
+  },
+  "axe": [],
+  "sw": 375,
+  "meCalls": 1
+ }
+]
