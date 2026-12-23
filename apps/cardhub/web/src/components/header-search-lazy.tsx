@@ -1,15 +1,4 @@
-import {
-  Component,
-  lazy,
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ComponentType,
-  type ReactNode,
-  type RefObject,
-} from 'react';
+import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
 import { Search } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { parseCardSearchQuery, t } from '@repo/shared';
@@ -47,12 +36,14 @@ function HeaderSearchStandIn({
   query,
   onQueryChange,
   onActivate,
+  onPointerStart,
   inputRef,
 }: {
   placement: Placement;
   query: string;
   onQueryChange: (value: string) => void;
   onActivate?: () => void;
+  onPointerStart?: () => void;
   inputRef: RefObject<HTMLInputElement | null>;
 }) {
   const { locale } = useStores();
@@ -85,7 +76,10 @@ function HeaderSearchStandIn({
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
         onFocus={onActivate}
-        onPointerDown={onActivate}
+        onPointerDown={() => {
+          onPointerStart?.();
+          onActivate?.();
+        }}
         className={
           'flex w-full items-center rounded-md border border-input bg-card text-neutral-900 shadow-sm placeholder:text-muted hover:border-input-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:text-sm ' +
           (placement === 'drawer' ? 'h-10 text-base ' : 'h-8 text-sm ') +
@@ -96,25 +90,16 @@ function HeaderSearchStandIn({
   );
 }
 
-class LoadFailureBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
-  { failed: boolean }
-> {
-  override state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  override render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-
 /**
  * Loads the header search (Combobox, popover and search hints) on first use:
  * focusing or pressing the field, or pressing "/" for the inline one. The
  * first paint only renders the stand-in input.
+ *
+ * The stand-in stays mounted, as the same DOM node, until the chunk has
+ * loaded, and while a pointer press on it is still in progress. Replacing a
+ * focused input between pointerdown and mousedown drops focus to <body>, and
+ * the mousedown that follows lands on the wrapper and does not give it back.
+ * If the chunk fails, the stand-in simply stays, so nothing is replaced.
  */
 export function HeaderSearchLazy({
   placement,
@@ -124,25 +109,14 @@ export function HeaderSearchLazy({
   load?: Loader;
 }) {
   const [requested, setRequested] = useState(false);
+  const [LoadedSearch, setLoadedSearch] = useState<ComponentType<LoadedProps> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [pressing, setPressing] = useState(false);
   const [query, setQuery] = useState('');
-  // Whether the stand-in held focus when the user activated it. Focus is only
-  // handed on when the swap left it on <body>, so it is never stolen.
+  // Whether the search field held focus when the user last used it. Focus is
+  // only handed on when the swap left it on <body>, so it is never stolen.
   const wantsFocus = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [LazySearch] = useState(() =>
-    lazy(() => load().then((m) => ({ default: m.HeaderSearch }))),
-  );
-
-  // Swapping the stand-in for the loading stand-in or the fallback creates a
-  // new input; keep the focus the user had on the old one.
-  useLayoutEffect(() => {
-    const node = inputRef.current;
-    const active = document.activeElement;
-    // Only take focus back when the swap dropped it on <body>.
-    if (!requested || !wantsFocus.current || !node || (active !== null && active !== document.body))
-      return;
-    node.focus();
-  });
 
   const activate = () => {
     if (requested) return;
@@ -150,6 +124,47 @@ export function HeaderSearchLazy({
     wantsFocus.current = true;
     setRequested(true);
   };
+
+  useEffect(() => {
+    if (!requested) return;
+    let cancelled = false;
+    load().then(
+      (module) => {
+        if (!cancelled) setLoadedSearch(() => module.HeaderSearch);
+      },
+      () => {
+        if (!cancelled) setFailed(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [requested, load]);
+
+  // A press ends on pointerup or pointercancel anywhere, including outside the field.
+  useEffect(() => {
+    if (!pressing) return;
+    const end = () => setPressing(false);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    return () => {
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+    };
+  }, [pressing]);
+
+  // Remember whether the stand-in had focus, so a later swap can restore it
+  // only if the user did not move elsewhere.
+  useEffect(() => {
+    const onFocusIn = (event: FocusEvent) => {
+      if (event.target === inputRef.current) wantsFocus.current = true;
+      else if (event.target instanceof Element) wantsFocus.current = false;
+    };
+    document.addEventListener('focusin', onFocusIn);
+    return () => document.removeEventListener('focusin', onFocusIn);
+  }, []);
+
+  const showLoaded = LoadedSearch !== null && !pressing;
 
   useEffect(() => {
     if (placement !== 'inline' || requested) return;
@@ -168,27 +183,20 @@ export function HeaderSearchLazy({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [placement, requested]);
 
-  const standIn = (interactive: boolean) => (
-    <HeaderSearchStandIn
-      placement={placement}
-      query={query}
-      onQueryChange={setQuery}
-      onActivate={interactive ? activate : undefined}
-      inputRef={inputRef}
-    />
-  );
-
-  if (!requested) return standIn(true);
+  if (!showLoaded || LoadedSearch === null) {
+    return (
+      <HeaderSearchStandIn
+        placement={placement}
+        query={query}
+        onQueryChange={setQuery}
+        onActivate={failed ? undefined : activate}
+        onPointerStart={() => setPressing(true)}
+        inputRef={inputRef}
+      />
+    );
+  }
 
   return (
-    <LoadFailureBoundary fallback={standIn(false)}>
-      <Suspense fallback={standIn(true)}>
-        <LazySearch
-          placement={placement}
-          initialQuery={query}
-          autoFocusInput={wantsFocus.current}
-        />
-      </Suspense>
-    </LoadFailureBoundary>
+    <LoadedSearch placement={placement} initialQuery={query} autoFocusInput={wantsFocus.current} />
   );
 }
