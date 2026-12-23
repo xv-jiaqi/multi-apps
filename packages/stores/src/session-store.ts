@@ -24,6 +24,12 @@ export interface SessionStorageDriver {
 export class SessionStore {
   token: string | null = null;
   user: SessionUser | null = null;
+  /**
+   * Whether auth.me has returned successfully for the signed-in account since
+   * this page loaded (CH-218 §9-7). Never persisted: a reload starts from the
+   * cached session, whose bannedAt may be out of date.
+   */
+  sessionRefreshed = false;
 
   constructor(private readonly driver?: SessionStorageDriver | null) {
     makeAutoObservable<this, 'driver'>(this, { driver: false });
@@ -57,7 +63,14 @@ export class SessionStore {
     return typeof this.user?.bannedAt === 'string' && this.user.bannedAt.length > 0;
   }
 
+  /** Records that auth.me returned the current account's fresh session. */
+  markSessionRefreshed(): void {
+    this.sessionRefreshed = true;
+  }
+
   signIn(token: string, user: SessionUser): void {
+    // Another account signing in has not been checked by auth.me yet.
+    if (this.user !== null && user.id !== this.user.id) this.sessionRefreshed = false;
     this.token = token;
     this.user = user;
     this.driver?.set({ token, user });
@@ -66,6 +79,7 @@ export class SessionStore {
   signOut(): void {
     this.token = null;
     this.user = null;
+    this.sessionRefreshed = false;
     this.driver?.clear();
   }
 }

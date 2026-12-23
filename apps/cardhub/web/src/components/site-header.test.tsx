@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { rootStore } from '../stores/root-store';
@@ -41,6 +41,8 @@ import { SiteHeader } from './site-header';
 beforeEach(() => {
   rootStore.locale.setLocale('zh-CN');
   rootStore.session.signOut();
+  // Most cases look at the menu after auth.me has answered.
+  rootStore.session.markSessionRefreshed();
   unreadState.data = undefined;
   unreadQuery.mockClear();
   clearNotificationCache.mockClear();
@@ -329,6 +331,124 @@ describe('SiteHeader', () => {
     );
     expect(screen.queryByRole('button', { name: '管理' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '举报队列' })).not.toBeInTheDocument();
+  });
+});
+
+describe('SiteHeader account menu admin group (CH-218 §9)', () => {
+  const ADMIN = { id: 'admin', username: 'admin', role: 'admin' };
+
+  async function openMenu(name: string) {
+    const user = userEvent.setup();
+    const avatar = screen.getByRole('button', { name });
+    await user.click(avatar);
+    const menu = document.getElementById('account-menu');
+    if (!(menu instanceof HTMLElement)) throw new Error('头像菜单没有打开');
+    return { avatar, menu };
+  }
+
+  function adminLinks(menu: HTMLElement) {
+    return within(menu)
+      .queryAllByRole('link')
+      .filter((link) => /^\/(admin|reports)/.test(link.getAttribute('href') ?? ''));
+  }
+
+  function expectNoAdminGroup(menu: HTMLElement) {
+    expect(within(menu).queryByText('管理')).not.toBeInTheDocument();
+    expect(menu.querySelector('li[aria-hidden="true"]')).toBeNull();
+    expect(adminLinks(menu)).toHaveLength(0);
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/me', '/notifications']);
+    // Nothing hidden instead of removed: no admin link anywhere in the DOM.
+    expect(document.querySelector('a[href^="/admin"], a[href="/reports"]')).toBeNull();
+  }
+
+  it.each([
+    ['a banned admin', { ...ADMIN, bannedAt: '2026-12-20T00:00:00.000Z' }],
+    ['an admin whose bannedAt is missing', ADMIN],
+    ['an admin whose bannedAt is an empty string', { ...ADMIN, bannedAt: '' }],
+  ])('AC3: renders no admin group for %s, even after auth.me returned', async (_label, user) => {
+    rootStore.session.signIn('token', user);
+    renderAt();
+    const { menu } = await openMenu('@admin 的个人中心');
+    expectNoAdminGroup(menu);
+  });
+
+  it('AC3: renders the admin group with 6 links for an active admin after auth.me returned', async () => {
+    rootStore.session.signIn('token', { ...ADMIN, bannedAt: null });
+    renderAt();
+    const { menu } = await openMenu('@admin 的个人中心');
+    expect(within(menu).getByText('管理')).toBeInTheDocument();
+    expect(menu.querySelectorAll('li[aria-hidden="true"]')).toHaveLength(1);
+    expect(adminLinks(menu).map((link) => link.getAttribute('href'))).toEqual([
+      '/admin/catalog',
+      '/admin/releases',
+      '/admin/news',
+      '/admin/users',
+      '/reports',
+      '/admin/audit',
+    ]);
+  });
+
+  it('9-7: keeps the group out while auth.me has not returned, then shows it once it confirms an active admin', async () => {
+    rootStore.session.signOut();
+    rootStore.session.signIn('token', { ...ADMIN, bannedAt: null });
+    expect(rootStore.session.sessionRefreshed).toBe(false);
+    renderAt();
+    const { menu } = await openMenu('@admin 的个人中心');
+    expectNoAdminGroup(menu);
+
+    act(() => rootStore.session.markSessionRefreshed());
+    expect(within(menu).getByText('管理')).toBeInTheDocument();
+    expect(adminLinks(menu)).toHaveLength(6);
+  });
+
+  it('9-7: stays hidden when auth.me returns a ban for a cached active admin', async () => {
+    rootStore.session.signOut();
+    rootStore.session.signIn('token', { ...ADMIN, bannedAt: null });
+    renderAt();
+    const { menu } = await openMenu('@admin 的个人中心');
+    expectNoAdminGroup(menu);
+
+    act(() => {
+      rootStore.session.signIn('token', { ...ADMIN, bannedAt: '2026-12-23T00:00:00.000Z' });
+      rootStore.session.markSessionRefreshed();
+    });
+    expectNoAdminGroup(menu);
+  });
+
+  it('9-7: a later refresh that finds the admin banned removes the group and returns focus to the avatar', async () => {
+    rootStore.session.signIn('token', { ...ADMIN, bannedAt: null });
+    renderAt();
+    const { avatar, menu } = await openMenu('@admin 的个人中心');
+    const link = within(menu).getByRole('link', { name: '内容管理' });
+    link.focus();
+    expect(link).toHaveFocus();
+
+    act(() => {
+      rootStore.session.signIn('token', { ...ADMIN, bannedAt: '2026-12-23T00:00:00.000Z' });
+    });
+    expectNoAdminGroup(menu);
+    expect(avatar).toHaveFocus();
+    expect(avatar).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('9-7: signing in as another account hides the group until auth.me checks that account', async () => {
+    rootStore.session.signIn('token', { ...ADMIN, bannedAt: null });
+    renderAt();
+    const { menu } = await openMenu('@admin 的个人中心');
+    expect(adminLinks(menu)).toHaveLength(6);
+    act(() => {
+      rootStore.session.signIn('other', {
+        id: 'admin2',
+        username: 'admin',
+        role: 'admin',
+        bannedAt: null,
+      });
+    });
+    expectNoAdminGroup(menu);
   });
 });
 
