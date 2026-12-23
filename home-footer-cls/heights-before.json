@@ -1,0 +1,510 @@
+[
+ {
+  "case": "home-empty_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   191,
+   0
+  ],
+  "categories": null,
+  "latest": null,
+  "footer": [
+   723,
+   237
+  ],
+  "h2": [
+   "最新资讯"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-loading_1440_zh",
+  "heroLeft": [
+   181,
+   172
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1084,
+   237
+  ],
+  "h2": [
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-error_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   137,
+   108
+  ],
+  "categories": [
+   389,
+   108
+  ],
+  "latest": [
+   609,
+   108
+  ],
+  "footer": [
+   937,
+   237
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "即将发售"
+  ],
+  "status": [],
+  "alerts": 4,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-success_1440_zh",
+  "heroLeft": [
+   245,
+   172
+  ],
+  "heroAside": [
+   105,
+   452
+  ],
+  "categories": [
+   669,
+   130
+  ],
+  "latest": [
+   911,
+   474
+  ],
+  "footer": [
+   1385,
+   237
+  ],
+  "h2": [
+   "截图系列",
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-empty_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   215,
+   0
+  ],
+  "categories": null,
+  "latest": null,
+  "footer": [
+   771,
+   237
+  ],
+  "h2": [
+   "Latest news"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 0,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-loading_1440_en",
+  "heroLeft": [
+   157,
+   220
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1084,
+   237
+  ],
+  "h2": [
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-error_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   161,
+   108
+  ],
+  "categories": [
+   437,
+   108
+  ],
+  "latest": [
+   657,
+   108
+  ],
+  "footer": [
+   985,
+   237
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Coming soon"
+  ],
+  "status": [],
+  "alerts": 4,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-success_1440_en",
+  "heroLeft": [
+   221,
+   220
+  ],
+  "heroAside": [
+   105,
+   452
+  ],
+  "categories": [
+   669,
+   130
+  ],
+  "latest": [
+   911,
+   474
+  ],
+  "footer": [
+   1385,
+   237
+  ],
+  "h2": [
+   "截图系列",
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-empty_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   0
+  ],
+  "categories": null,
+  "latest": null,
+  "footer": [
+   907,
+   257
+  ],
+  "h2": [
+   "最新资讯"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-loading_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   172
+  ],
+  "categories": [
+   637,
+   208
+  ],
+  "latest": [
+   941,
+   224
+  ],
+  "footer": [
+   1165,
+   257
+  ],
+  "h2": [
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-error_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   108
+  ],
+  "categories": [
+   573,
+   108
+  ],
+  "latest": [
+   777,
+   108
+  ],
+  "footer": [
+   1089,
+   257
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "即将发售"
+  ],
+  "status": [],
+  "alerts": 4,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-success_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   301
+  ],
+  "categories": [
+   766,
+   248
+  ],
+  "latest": [
+   1110,
+   233
+  ],
+  "footer": [
+   1343,
+   257
+  ],
+  "h2": [
+   "截图系列",
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-empty_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   0
+  ],
+  "categories": null,
+  "latest": null,
+  "footer": [
+   975,
+   329
+  ],
+  "h2": [
+   "Latest news"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 0,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-loading_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   172
+  ],
+  "categories": [
+   705,
+   208
+  ],
+  "latest": [
+   1009,
+   224
+  ],
+  "footer": [
+   1233,
+   329
+  ],
+  "h2": [
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-error_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   108
+  ],
+  "categories": [
+   641,
+   108
+  ],
+  "latest": [
+   845,
+   108
+  ],
+  "footer": [
+   1157,
+   329
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Coming soon"
+  ],
+  "status": [],
+  "alerts": 4,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-success_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   301
+  ],
+  "categories": [
+   834,
+   248
+  ],
+  "latest": [
+   1178,
+   233
+  ],
+  "footer": [
+   1411,
+   329
+  ],
+  "h2": [
+   "截图系列",
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ }
+]

@@ -1,0 +1,574 @@
+[
+ {
+  "case": "home-empty_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1530,
+   237
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "最新资讯"
+  ],
+  "status": [
+   "还没有可展示的系列",
+   "还没有分类",
+   "还没有新收录的系列"
+  ],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-loading_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1084,
+   237
+  ],
+  "h2": [
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-error_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1304,
+   237
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "即将发售"
+  ],
+  "status": [
+   "主推系列加载失败重试",
+   "分类加载失败重试",
+   "最新收录加载失败重试"
+  ],
+  "alerts": 1,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-success_1440_zh",
+  "heroLeft": [
+   105,
+   172
+  ],
+  "heroAside": [
+   105,
+   452
+  ],
+  "categories": [
+   669,
+   208
+  ],
+  "latest": [
+   989,
+   474
+  ],
+  "footer": [
+   1463,
+   237
+  ],
+  "h2": [
+   "截图系列",
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 1440,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-empty_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1530,
+   237
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Latest news"
+  ],
+  "status": [
+   "No series to feature yet",
+   "No categories yet",
+   "No new series yet"
+  ],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-loading_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1084,
+   237
+  ],
+  "h2": [
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-error_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   105,
+   323
+  ],
+  "categories": [
+   540,
+   208
+  ],
+  "latest": [
+   860,
+   224
+  ],
+  "footer": [
+   1304,
+   237
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Coming soon"
+  ],
+  "status": [
+   "Couldn't load the featured series.Retry",
+   "Couldn't load categories.Retry",
+   "Couldn't load new series.Retry"
+  ],
+  "alerts": 1,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-success_1440_en",
+  "heroLeft": [
+   105,
+   220
+  ],
+  "heroAside": [
+   105,
+   452
+  ],
+  "categories": [
+   669,
+   208
+  ],
+  "latest": [
+   989,
+   474
+  ],
+  "footer": [
+   1463,
+   237
+  ],
+  "h2": [
+   "截图系列",
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 1440,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-empty_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   172
+  ],
+  "categories": [
+   637,
+   208
+  ],
+  "latest": [
+   941,
+   224
+  ],
+  "footer": [
+   1703,
+   257
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "最新资讯"
+  ],
+  "status": [
+   "还没有可展示的系列",
+   "还没有分类",
+   "还没有新收录的系列"
+  ],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-loading_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   172
+  ],
+  "categories": [
+   637,
+   208
+  ],
+  "latest": [
+   941,
+   224
+  ],
+  "footer": [
+   1165,
+   257
+  ],
+  "h2": [
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-error_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   172
+  ],
+  "categories": [
+   637,
+   208
+  ],
+  "latest": [
+   941,
+   224
+  ],
+  "footer": [
+   1369,
+   257
+  ],
+  "h2": [
+   "分类",
+   "最新收录",
+   "即将发售"
+  ],
+  "status": [
+   "主推系列加载失败重试",
+   "分类加载失败重试",
+   "最新收录加载失败重试"
+  ],
+  "alerts": 1,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-success_375_zh",
+  "heroLeft": [
+   105,
+   224
+  ],
+  "heroAside": [
+   369,
+   301
+  ],
+  "categories": [
+   766,
+   248
+  ],
+  "latest": [
+   1110,
+   233
+  ],
+  "footer": [
+   1343,
+   257
+  ],
+  "h2": [
+   "截图系列",
+   "分类",
+   "最新收录"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 2,
+  "sw": 375,
+  "lang": "zh-CN",
+  "axe": []
+ },
+ {
+  "case": "home-empty_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   172
+  ],
+  "categories": [
+   705,
+   208
+  ],
+  "latest": [
+   1009,
+   224
+  ],
+  "footer": [
+   1771,
+   329
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Latest news"
+  ],
+  "status": [
+   "No series to feature yet",
+   "No categories yet",
+   "No new series yet"
+  ],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-loading_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   172
+  ],
+  "categories": [
+   705,
+   208
+  ],
+  "latest": [
+   1009,
+   224
+  ],
+  "footer": [
+   1233,
+   329
+  ],
+  "h2": [
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-error_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   172
+  ],
+  "categories": [
+   705,
+   208
+  ],
+  "latest": [
+   1009,
+   224
+  ],
+  "footer": [
+   1437,
+   329
+  ],
+  "h2": [
+   "Categories",
+   "Newly added",
+   "Coming soon"
+  ],
+  "status": [
+   "Couldn't load the featured series.Retry",
+   "Couldn't load categories.Retry",
+   "Couldn't load new series.Retry"
+  ],
+  "alerts": 1,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ },
+ {
+  "case": "home-success_375_en",
+  "heroLeft": [
+   105,
+   292
+  ],
+  "heroAside": [
+   437,
+   301
+  ],
+  "categories": [
+   834,
+   248
+  ],
+  "latest": [
+   1178,
+   233
+  ],
+  "footer": [
+   1411,
+   329
+  ],
+  "h2": [
+   "截图系列",
+   "Categories",
+   "Newly added"
+  ],
+  "status": [],
+  "alerts": 0,
+  "latestAll": 1,
+  "sw": 375,
+  "lang": "en-US",
+  "axe": []
+ }
+]
