@@ -11,13 +11,20 @@ type Me = { id: string; username: string; role: string; bannedAt: string | null 
 
 const ADMIN_A: Me = { id: 'a1', username: 'admin_a', role: 'admin', bannedAt: null };
 const USER_B: Me = { id: 'b1', username: 'user_b', role: 'user', bannedAt: null };
+const ADMIN_C: Me = { id: 'c1', username: 'admin_c', role: 'admin', bannedAt: null };
 const ACCOUNTS: Record<string, { token: string; user: Me }> = {
   admin_a: { token: 'token-a', user: ADMIN_A },
   user_b: { token: 'token-b', user: USER_B },
+  admin_c: { token: 'token-c', user: ADMIN_C },
 };
-const BY_TOKEN: Record<string, Me> = { 'token-a': ADMIN_A, 'token-b': USER_B };
+const BY_TOKEN: Record<string, Me> = { 'token-a': ADMIN_A, 'token-b': USER_B, 'token-c': ADMIN_C };
 
-const net = { meCalls: [] as string[], holdMe: false };
+const net = {
+  meCalls: [] as string[],
+  holdMe: false,
+  gates: new Map<string, () => void>(),
+  holdTokens: new Set<string>(),
+};
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -52,6 +59,9 @@ async function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<
     } else if (proc === 'auth.me') {
       net.meCalls.push(bearer);
       if (net.holdMe) await new Promise(() => {});
+      if (net.holdTokens.has(bearer)) {
+        await new Promise<void>((resolve) => net.gates.set(bearer, resolve));
+      }
       body.push({ result: { data: BY_TOKEN[bearer] ?? null } });
     } else if (proc === 'notifications.unreadCount') {
       body.push({ result: { data: { count: 0 } } });
@@ -122,6 +132,8 @@ beforeEach(() => {
   window.localStorage.clear();
   net.meCalls = [];
   net.holdMe = false;
+  net.gates = new Map();
+  net.holdTokens = new Set();
   vi.stubGlobal('fetch', vi.fn(fakeFetch));
 });
 
@@ -169,5 +181,31 @@ describe('auth.me follows the current token when the account switches without si
     expect(rootStore.session.user?.id).toBe('b1');
     expect(avatarNames()).toEqual(['@user_b 的个人中心']);
     expect(await adminLinksInMenu('user_b')).toBe(0);
+  });
+});
+
+describe('switching accounts while the previous auth.me is still in flight', () => {
+  it('requests auth.me with C token, shows C admin entry, and ignores A late response', async () => {
+    net.holdTokens.add('token-a');
+    renderApp();
+    await loginAs('admin_a');
+    await waitFor(() => expect(net.meCalls).toContain('token-a'));
+    expect(rootStore.session.sessionRefreshed).toBe(false);
+
+    await loginAs('admin_c');
+    await settle(300);
+    expect(net.meCalls).toContain('token-c');
+    await waitFor(() => expect(rootStore.session.user?.id).toBe('c1'));
+    await waitFor(() => expect(rootStore.session.sessionRefreshed).toBe(true));
+    expect(await adminLinksInMenu('admin_c')).toBeGreaterThan(0);
+
+    await act(async () => {
+      net.gates.get('token-a')?.();
+    });
+    await settle(300);
+    expect(rootStore.session.token).toBe('token-c');
+    expect(rootStore.session.user?.id).toBe('c1');
+    expect(avatarNames()).toEqual(['@admin_c 的个人中心']);
+    expect(await adminLinksInMenu('admin_c')).toBeGreaterThan(0);
   });
 });
