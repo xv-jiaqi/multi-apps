@@ -50,14 +50,20 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export const HeaderSearch = observer(function HeaderSearch({
   placement,
   onAfterNavigate,
+  initialQuery = '',
+  autoFocusInput = false,
 }: {
   placement: 'inline' | 'drawer';
   onAfterNavigate?: () => void;
+  /** Text typed into the stand-in input before this chunk loaded. */
+  initialQuery?: string;
+  /** Focus the input on mount when the stand-in input had focus. */
+  autoFocusInput?: boolean;
 }) {
   const { locale } = useStores();
   const navigate = useNavigate();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const debouncedQuery = useDebounced(query, SEARCH_DEBOUNCE_MS).trim();
   const inputRef = useRef<HTMLInputElement>(null);
   const liveParsed = parseCardSearchQuery(query);
@@ -71,6 +77,12 @@ export const HeaderSearch = observer(function HeaderSearch({
       placeholderData: keepPreviousData,
     },
   );
+
+  useLayoutEffect(() => {
+    const active = document.activeElement;
+    if (autoFocusInput && (active === null || active === document.body)) inputRef.current?.focus();
+    // Only the mount matters: later changes must not steal focus.
+  }, []);
 
   useLayoutEffect(() => {
     const node = inputRef.current;

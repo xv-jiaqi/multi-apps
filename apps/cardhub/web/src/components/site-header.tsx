@@ -8,7 +8,7 @@ import { clearNotificationCache } from '../lib/notification-cache';
 import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { clearActiveQueryClient } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
-import { HeaderSearch } from './header-search';
+import { HeaderSearchLazy } from './header-search-lazy';
 import { NotificationBell, NotificationUnreadProvider } from './notification-unread';
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
@@ -259,7 +259,7 @@ export const SiteHeader = observer(function SiteHeader() {
 
           {/* CH-214 §2-4: with News in the nav, xl+ uses the CH-218 §4 icon fallback. */}
           <div className="ml-auto hidden w-56 shrink-0 lg:block xl:hidden">
-            <HeaderSearch placement="inline" />
+            <HeaderSearchLazy placement="inline" />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 xl:ml-auto">
