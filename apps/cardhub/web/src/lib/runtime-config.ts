@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
 const TRPC_URL_PATTERN = /^https?:\/\/[^\s"\\;']+\/trpc$/;
+/**
+ * The only same-origin value (item 19): the edge proxy on the web domain
+ * forwards /api/trpc/* to the API and strips /api.
+ */
+const TRPC_SAME_ORIGIN_PATH = '/api/trpc';
 const SENTRY_DSN_PATTERN = /^https?:\/\/[^\s"\\]+$/;
 
 function hasControlCharacter(value: string): boolean {
@@ -31,11 +36,11 @@ export const runtimeConfigSchema = z.strictObject({
       });
       return;
     }
-    if (!TRPC_URL_PATTERN.test(value)) {
+    if (!TRPC_URL_PATTERN.test(value) && value !== TRPC_SAME_ORIGIN_PATH) {
       context.addIssue({
         code: 'custom',
         message:
-          'TRPC_URL must be a full http(s) URL ending in /trpc without whitespace, quotes, backslashes, or semicolons',
+          'TRPC_URL must be a full http(s) URL ending in /trpc, or /api/trpc, without whitespace, quotes, backslashes, or semicolons',
       });
     }
   }),
