@@ -95,9 +95,14 @@ describe('admin copy split', () => {
       file === NEWS_ADMIN_I18N || importsOf(file, IMPORT).includes(NEWS_ADMIN_I18N);
     const adminOnly = [...outsideAdmin].flatMap((file) =>
       adminKeysIn(file)
-        .filter(
-          (key) =>
-            hasCopy(adminDictionaries['zh-CN'], key) || hasCopy(adminDictionaries['en-US'], key),
+        .filter((key) =>
+          // admin.news.* lives in newsAdminCopy, not in the admin dictionary.
+          [
+            adminDictionaries['zh-CN'],
+            adminDictionaries['en-US'],
+            newsAdminCopy['zh-CN'],
+            newsAdminCopy['en-US'],
+          ].some((dictionary) => hasCopy(dictionary, key)),
         )
         .filter(
           (key) =>

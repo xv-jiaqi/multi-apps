@@ -154,3 +154,57 @@ test('the CLI rejects --mode without a value', () => {
   );
   assert.equal(result.status, 1);
 });
+
+function runCli(args) {
+  return spawnSync(
+    process.execPath,
+    [path.join(here, 'check-tauri-api-url.mjs'), ...args],
+    { encoding: 'utf8', env: repoEnv() },
+  );
+}
+
+for (const mode of ['production', 'staging']) {
+  test('the CLI accepts --mode=' + mode + ' and checks that mode', () => {
+    const result = runCli(['--mode=' + mode]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, new RegExp('ok \\(' + mode + '[),]'));
+  });
+}
+
+test('the CLI rejects an unknown mode written as --mode=prod', () => {
+  const result = runCli(['--mode=prod']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /unknown mode prod/);
+});
+
+test('the CLI rejects --mode= without a value', () => {
+  const result = runCli(['--mode=']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /needs a value/);
+});
+
+for (const args of [['--modes', 'staging'], ['staging'], ['--mode', 'staging', '--verbose']]) {
+  test('the CLI rejects the unknown argument in ' + JSON.stringify(args), () => {
+    const result = runCli(args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /unknown argument/);
+  });
+}
+
+test('the CLI rejects --mode given twice', () => {
+  const result = runCli(['--mode', 'staging', '--mode=production']);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /more than once/);
+});
+
+test('--mode=staging checks the staging URL, not the production one', () => {
+  const result = spawnSync(
+    process.execPath,
+    [path.join(here, 'check-tauri-api-url.mjs'), '--mode=staging'],
+    {
+      encoding: 'utf8',
+      env: repoEnv({ VITE_TRPC_URL_TAURI: 'https://api.card-hub.app/trpc' }),
+    },
+  );
+  assert.equal(result.status, 1);
+});

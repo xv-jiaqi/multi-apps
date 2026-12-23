@@ -2,7 +2,7 @@
 /**
  * Item 29 follow-up: admin rights must go through isActiveAdmin (role === 'admin'
  * AND bannedAt === null). A banned admin who logs in again used to pass inline
- * role checks (#306, #362). This check fails lint when apps/cardhub/api compares
+ * role checks (#306, #362). This check fails lint when apps/cardhub/api or apps/cardhub/web compares
  * a role with 'admin' directly, in any spelling, outside the explicit allowlist.
  *
  * Scope: only the spellings listed below are detected.
@@ -25,7 +25,7 @@
  * branch whose condition is the literal `false` or `0`. Other dead code (constants,
  * `1 === 2`, early returns) is not detected.
  *
- *   node scripts/check-admin-role-checks.mjs            # scan apps/cardhub/api
+ *   node scripts/check-admin-role-checks.mjs            # scan apps/cardhub/api and apps/cardhub/web
  *   node scripts/check-admin-role-checks.mjs <dir>      # scan another root (tests)
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_ROOT = path.join(repoRoot, 'apps/cardhub/api');
+const DEFAULT_ROOTS = ['apps/cardhub/api', 'apps/cardhub/web'];
 const ADMIN = 'admin';
 
 /**
@@ -42,7 +42,7 @@ const ADMIN = 'admin';
  * node, plus why it does not grant admin rights to the requester. Entries that
  * match nothing fail the check, so the list cannot go stale.
  */
-export const ALLOWLIST = [
+const API_ALLOWLIST = [
   {
     file: 'src/trpc/active-admin.ts',
     text: "user?.role === 'admin'",
@@ -63,6 +63,32 @@ export const ALLOWLIST = [
     requiresSiblingCall: { name: 'isActiveAdmin', firstArgument: 'ctx.user' },
   },
 ];
+
+/** Same idea for apps/cardhub/web: comparisons that read another user's role. */
+const WEB_ALLOWLIST = [
+  {
+    file: 'src/pages/me.tsx',
+    text: "me.data.role === 'admin'",
+    reason:
+      "Shows the role badge on the signed-in user's own profile. Display only, it grants no admin rights.",
+  },
+  {
+    file: 'src/pages/admin/users.tsx',
+    text: "user.role !== 'admin'",
+    reason:
+      'Checks the listed user, not the requester: admins cannot be banned. The page itself is behind AdminGate and the API adminProcedure.',
+  },
+  {
+    file: 'src/pages/admin/users.tsx',
+    text: "user.role === 'admin'",
+    reason:
+      'Shows the role badge of a listed user. Display only, it grants no admin rights.',
+  },
+];
+
+/** Exported for tests: the api entries, kept under the old name. */
+export const ALLOWLIST = API_ALLOWLIST;
+
 
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'coverage', 'generated', '.turbo']);
 const EQUALITY = new Set([
@@ -442,11 +468,8 @@ export function checkRoot(root, allowlist = ALLOWLIST) {
   return { violations, staleAllowlist };
 }
 
-function main() {
-  const root = process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_ROOT;
-  const { violations, staleAllowlist } = checkRoot(root);
-  const prefix = root === DEFAULT_ROOT ? 'apps/cardhub/api/' : '';
-  for (const v of violations) {
+function report(prefix, result, hint) {
+  for (const v of result.violations) {
     console.error(
       prefix +
         v.file +
@@ -458,29 +481,49 @@ function main() {
         v.text +
         '` (' +
         v.description +
-        '). Use isActiveAdmin(user) from src/trpc/active-admin.ts, which also rejects banned admins.',
+        '). ' +
+        hint,
     );
   }
-  for (const entry of staleAllowlist) {
+  for (const entry of result.staleAllowlist) {
     console.error(
-      'allowlist entry no longer matches anything: ' +
+      prefix +
+        'allowlist entry no longer matches anything: ' +
         entry.file +
         ' `' +
         entry.text +
         '`. Remove or update it in scripts/check-admin-role-checks.mjs.',
     );
   }
-  if (violations.length || staleAllowlist.length) {
-    console.error(
-      'admin role check: ' +
-        violations.length +
-        ' violation(s), ' +
-        staleAllowlist.length +
-        ' stale allowlist entry(ies).',
-    );
+  return result.violations.length + result.staleAllowlist.length;
+}
+
+function main() {
+  const targets = process.argv[2]
+    ? [{ label: '', root: path.resolve(process.argv[2]), allowlist: undefined }]
+    : DEFAULT_ROOTS.map((label) => ({
+        label,
+        root: path.join(repoRoot, label),
+        allowlist: label === 'apps/cardhub/web' ? WEB_ALLOWLIST : API_ALLOWLIST,
+      }));
+  let failures = 0;
+  let allowed = 0;
+  for (const target of targets) {
+    const allowlist = target.allowlist ?? API_ALLOWLIST;
+    const result = checkRoot(target.root, allowlist);
+    const prefix = target.label ? target.label + '/' : '';
+    const hint =
+      target.label === 'apps/cardhub/web'
+        ? 'For the signed-in user, use session.isActiveAdmin, which also rejects banned admins.'
+        : 'Use isActiveAdmin(user) from src/trpc/active-admin.ts, which also rejects banned admins.';
+    failures += report(prefix, result, hint);
+    allowed += allowlist.length;
+  }
+  if (failures) {
+    console.error('admin role check: ' + failures + ' problem(s).');
     process.exit(1);
   }
-  console.log('admin role check: ok (' + ALLOWLIST.length + ' allowlisted checks).');
+  console.log('admin role check: ok (' + allowed + ' allowlisted checks).');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

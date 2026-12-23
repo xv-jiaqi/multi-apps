@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -355,3 +355,87 @@ test('violations are plain data without AST nodes', () => {
     ]);
   });
 });
+
+function withTempRepo(fn) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'admin-role-check-repo-'));
+  const skip = (src) =>
+    !src.includes(path.sep + 'node_modules') && !src.includes(path.sep + 'dist');
+  try {
+    symlinkSync(path.join(repoRoot, 'node_modules'), path.join(dir, 'node_modules'));
+    cpSync(path.join(repoRoot, 'scripts'), path.join(dir, 'scripts'), {
+      recursive: true,
+      filter: skip,
+    });
+    for (const app of ['api', 'web']) {
+      cpSync(path.join(repoRoot, 'apps/cardhub', app), path.join(dir, 'apps/cardhub', app), {
+        recursive: true,
+        filter: skip,
+      });
+    }
+    return fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('the default CLI scans web too and passes on the repository', () => {
+  withTempRepo((dir) => {
+    const clean = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts/check-admin-role-checks.mjs')],
+      { encoding: 'utf8' },
+    );
+    assert.equal(clean.status, 0, clean.stderr);
+    assert.match(clean.stdout, /ok \(6 allowlisted checks\)/);
+  });
+});
+
+test('the default CLI fails on a direct admin role check in web', () => {
+  withTempRepo((dir) => {
+    writeFileSync(
+      path.join(dir, 'apps/cardhub/web/src/zz-violation.tsx'),
+      "export const canEdit = (user: { role: string }) => user.role === 'admin';\n",
+    );
+    const dirty = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts/check-admin-role-checks.mjs')],
+      { encoding: 'utf8' },
+    );
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /apps\/cardhub\/web\/src\/zz-violation\.tsx:1:\d+/);
+    assert.match(dirty.stderr, /session\.isActiveAdmin/);
+  });
+});
+
+test('the default CLI still fails on a direct admin role check in api', () => {
+  withTempRepo((dir) => {
+    writeFileSync(
+      path.join(dir, 'apps/cardhub/api/src/zz-violation.ts'),
+      "export const canEdit = (user: { role: string }) => user.role === 'admin';\n",
+    );
+    const dirty = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts/check-admin-role-checks.mjs')],
+      { encoding: 'utf8' },
+    );
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /apps\/cardhub\/api\/src\/zz-violation\.ts:1:\d+/);
+  });
+});
+
+test('a web allowlist entry does not excuse the same text in another web file', () => {
+  withTempRepo((dir) => {
+    writeFileSync(
+      path.join(dir, 'apps/cardhub/web/src/pages/other.tsx'),
+      "export const badge = (me: { data: { role: string } }) => me.data.role === 'admin';\n",
+    );
+    const dirty = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts/check-admin-role-checks.mjs')],
+      { encoding: 'utf8' },
+    );
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /pages\/other\.tsx/);
+  });
+});
+
