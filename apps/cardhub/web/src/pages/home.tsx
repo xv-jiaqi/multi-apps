@@ -107,33 +107,15 @@ function Pulse({ className }: { className: string }) {
  * the data arrives. Heights match the skeletons: hero aspect-2/1, categories
  * min-h-52 (two h-24 rows + gap-4), latest min-h-56 (one h-56 row).
  */
-type BlockArea = 'hero' | 'categories' | 'latest';
-const blockAreaHeight: Record<BlockArea, string> = {
-  hero: 'aspect-2/1',
-  categories: 'min-h-52',
-  latest: 'min-h-56',
-};
-const blockAreaFrame =
-  'flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center';
-
-function BlockEmpty({ area, text }: { area: BlockArea; text: string }) {
-  return (
-    <div className={`${blockAreaHeight[area]} ${blockAreaFrame}`}>
-      <p role="status" className="text-sm text-neutral-600">
-        {text}
-      </p>
-    </div>
-  );
-}
-
 function BlockError({
-  area,
+  frameClassName,
   title,
   tt,
   retrying,
   retry,
 }: {
-  area: BlockArea;
+  /** Frame classes; omitted by the upcoming block, which keeps the default alert box (CH-262 §6). */
+  frameClassName?: string;
   title: string;
   tt: Translate;
   retrying: boolean;
@@ -141,8 +123,7 @@ function BlockError({
 }) {
   return (
     <ErrorBox
-      role="status"
-      className={`${blockAreaHeight[area]} ${blockAreaFrame}`}
+      {...(frameClassName ? { role: 'status' as const, className: frameClassName } : {})}
       title={title}
       retryLabel={tt('state.retry')}
       retryingLabel={tt('state.retrying')}
@@ -203,7 +184,7 @@ function HomeHero({
   if (heroView === 'error') {
     aside = (
       <BlockError
-        area="hero"
+        frameClassName="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
         title={tt('home.hero.loadFailed')}
         tt={tt}
         retrying={heroQuery.isFetching}
@@ -253,7 +234,13 @@ function HomeHero({
       </Link>
     );
   } else {
-    aside = <BlockEmpty area="hero" text={tt('home.hero.empty')} />;
+    aside = (
+      <div className="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+        <p role="status" className="text-sm text-neutral-600">
+          {tt('home.hero.empty')}
+        </p>
+      </div>
+    );
   }
 
   return (
@@ -314,7 +301,7 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
         ) : null}
         {view === 'error' ? (
           <BlockError
-            area="categories"
+            frameClassName="min-h-52 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
             title={tt('home.categories.loadFailed')}
             tt={tt}
             retrying={query.isFetching}
@@ -323,32 +310,37 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
             }}
           />
         ) : null}
-        {view === 'ready' && items.length === 0 ? (
-          <BlockEmpty area="categories" text={tt('home.categories.empty')} />
-        ) : null}
-        {view === 'ready' && items.length > 0 ? (
-          <ul className="grid grid-cols-2 gap-4 lg:min-h-52 lg:grid-cols-4">
-            {visible.map((category) => (
-              <li key={category.slug} className="min-w-0">
-                <Link
-                  to={`/categories/${category.slug}`}
-                  className="block rounded-2xl border border-card/60 bg-card/70 p-5 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                >
-                  <h3 className="min-w-0 text-lg font-semibold text-neutral-900 wrap-anywhere">
-                    {category.name}
-                  </h3>
-                  {category.description ? (
-                    <p className="mt-2 hidden text-sm text-neutral-600 lg:line-clamp-2">
-                      {category.description}
+        {view === 'ready' ? (
+          items.length === 0 ? (
+            <div className="min-h-52 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+              <p role="status" className="text-sm text-neutral-600">
+                {tt('home.categories.empty')}
+              </p>
+            </div>
+          ) : (
+            <ul className="grid grid-cols-2 gap-4 lg:min-h-52 lg:grid-cols-4">
+              {visible.map((category) => (
+                <li key={category.slug} className="min-w-0">
+                  <Link
+                    to={`/categories/${category.slug}`}
+                    className="block rounded-2xl border border-card/60 bg-card/70 p-5 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                  >
+                    <h3 className="min-w-0 text-lg font-semibold text-neutral-900 wrap-anywhere">
+                      {category.name}
+                    </h3>
+                    {category.description ? (
+                      <p className="mt-2 hidden text-sm text-neutral-600 lg:line-clamp-2">
+                        {category.description}
+                      </p>
+                    ) : null}
+                    <p className="mt-3 text-sm text-neutral-600">
+                      {tt('category.seriesCount', { count: category.seriesCount })}
                     </p>
-                  ) : null}
-                  <p className="mt-3 text-sm text-neutral-600">
-                    {tt('category.seriesCount', { count: category.seriesCount })}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )
         ) : null}
       </div>
     </section>
@@ -377,7 +369,6 @@ function HomeLatest({
       ? pickHomeHero(filtered ? seriesFromRow(filtered) : undefined, newest, today)
       : null;
   const cards = view === 'ready' ? latestExcludingHero(newest, pick?.series.slug) : [];
-  const empty = view === 'ready' && cards.length < 1;
 
   return (
     <section aria-labelledby="home-latest-title" className="space-y-4">
@@ -401,7 +392,7 @@ function HomeLatest({
         ) : null}
         {view === 'error' ? (
           <BlockError
-            area="latest"
+            frameClassName="min-h-56 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
             title={tt('home.latest.loadFailed')}
             tt={tt}
             retrying={latestQuery.isFetching}
@@ -410,8 +401,14 @@ function HomeLatest({
             }}
           />
         ) : null}
-        {empty ? <BlockEmpty area="latest" text={tt('home.latest.empty')} /> : null}
-        {view === 'ready' && !empty ? (
+        {view === 'ready' && cards.length < 1 ? (
+          <div className="min-h-56 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+            <p role="status" className="text-sm text-neutral-600">
+              {tt('home.latest.empty')}
+            </p>
+          </div>
+        ) : null}
+        {view === 'ready' && cards.length >= 1 ? (
           <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-4">
             {cards.map((series) => (
               <li key={series.slug} className="w-64 shrink-0 snap-start md:w-auto">
@@ -469,11 +466,9 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
       />
       <div id="home-upcoming-panel" ref={panelRef} tabIndex={-1} className={recoveryClass}>
         {view === 'error' ? (
-          <ErrorBox
+          <BlockError
             title={tt('home.upcoming.loadFailed')}
-            retryLabel={tt('state.retry')}
-            retryingLabel={tt('state.retrying')}
-            retryClassName={dataErrorRetryClassName}
+            tt={tt}
             retrying={query.isFetching}
             retry={() => {
               void query.refetch();
