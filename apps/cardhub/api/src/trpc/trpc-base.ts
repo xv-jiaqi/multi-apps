@@ -10,6 +10,7 @@ import {
 } from '@repo/shared';
 import type { WriteRateLimitName } from '../bootstrap/rate-limiters';
 import type { TrpcContext } from './context';
+import { isActiveAdmin } from './active-admin';
 import type { UserRateLimitCause } from './user-rate-limit-headers';
 
 const ADMIN_CATALOG_ERROR_CODE_SET = new Set<string>(ADMIN_CATALOG_ERROR_CODES);
@@ -298,6 +299,15 @@ function sanitizeAdminCatalogError(cause: unknown): AdminCatalogErrorDetails | u
   return Object.keys(details).length > 0 ? details : undefined;
 }
 
+/** Signed-in account with an active ban (CH-209). Shared by activeUserProcedure and adminProcedure. */
+function userBanned(): TRPCError {
+  return new TRPCError({
+    code: 'FORBIDDEN',
+    message: '账号已被封禁',
+    cause: { appCode: APP_ERROR_CODES.USER_BANNED },
+  });
+}
+
 /** Bearer token missing, revoked, or no longer matching tokenVersion. */
 function sessionRejected(): TRPCError {
   return new TRPCError({
@@ -390,6 +400,10 @@ export class TrpcBase {
         cause: { appCode: APP_ERROR_CODES.FORBIDDEN },
       });
     }
+    // Item 29: the same session row that carries the role carries bannedAt.
+    if (!isActiveAdmin(ctx.user)) {
+      throw userBanned();
+    }
     return next({
       ctx: {
         ...ctx,
@@ -405,11 +419,7 @@ export class TrpcBase {
       throw sessionRejected();
     }
     if (ctx.user.bannedAt) {
-      throw new TRPCError({
-        code: 'FORBIDDEN',
-        message: '账号已被封禁',
-        cause: { appCode: APP_ERROR_CODES.USER_BANNED },
-      });
+      throw userBanned();
     }
     return next({ ctx: { ...ctx, user: ctx.user } });
   }) as unknown as TrpcProcedure;

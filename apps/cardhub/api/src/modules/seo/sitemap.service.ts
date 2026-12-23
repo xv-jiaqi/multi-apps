@@ -48,7 +48,7 @@ async function loadRows(
 }
 
 function toUrls(
-  prefix: '/series' | '/cards' | '/forum',
+  prefix: '/series' | '/cards' | '/forum' | '/news',
   rows: readonly SitemapRow[],
 ): SitemapUrl[] {
   return rows.map((row) => ({
@@ -70,7 +70,7 @@ export class SitemapService {
       publicWebOrigin: configString(this.config, 'PUBLIC_WEB_ORIGIN'),
       corsOrigin: configString(this.config, 'CORS_ORIGIN'),
     });
-    const [series, cards, topics] = await Promise.all([
+    const [series, cards, topics, articles] = await Promise.all([
       loadRows((cursor) =>
         this.prisma.series.findMany({
           select: { id: true, slug: true, updatedAt: true },
@@ -97,11 +97,22 @@ export class SitemapService {
           ...(cursor === undefined ? {} : { cursor: { id: cursor }, skip: 1 }),
         }),
       ),
+      loadRows((cursor) =>
+        this.prisma.article.findMany({
+          select: { id: true, slug: true, updatedAt: true },
+          // CH-214: drafts stay out, same rule as news.list and news.bySlug.
+          where: { status: 'PUBLISHED' },
+          orderBy: { id: 'asc' },
+          take: SITEMAP_PAGE_SIZE,
+          ...(cursor === undefined ? {} : { cursor: { id: cursor }, skip: 1 }),
+        }),
+      ),
     ]);
     return renderSitemap(origin, [
       ...toUrls('/series', series),
       ...toUrls('/cards', cards),
       ...toUrls('/forum', topics),
+      ...toUrls('/news', articles),
     ]);
   }
 }

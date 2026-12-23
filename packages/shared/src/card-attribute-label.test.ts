@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cardAttributeLabel, cardAttributeLabels } from './card-attribute-label';
+// The barrel, as the API and the miniapp import it: every locale is registered.
+import { cardAttributeLabel, cardAttributeLabels } from './index';
 
 describe('card attribute labels', () => {
   it('names the known keys in both locales and leaves unknown keys unchanged', () => {

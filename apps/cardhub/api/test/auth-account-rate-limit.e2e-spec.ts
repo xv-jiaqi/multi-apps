@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import net from 'node:net';
 import { APP_ERROR_CODES } from '@repo/shared';
 import request from 'supertest';
 import { createApp } from '../src/bootstrap/create-app';
@@ -290,6 +291,57 @@ describe('auth account rate limit', () => {
     }
   });
 
+  it('still returns 429 on the attempt after the limit when Redis stalls mid-window', async () => {
+    const upstreamPort = Number(process.env.REDIS_PORT ?? '6379');
+    const sockets = new Set<net.Socket>();
+    let delayMs = 0;
+    const proxy = net.createServer((client) => {
+      const upstream = net.connect(upstreamPort, '127.0.0.1');
+      sockets.add(client);
+      sockets.add(upstream);
+      client.on('error', () => undefined);
+      upstream.on('error', () => undefined);
+      client.on('data', (chunk) => upstream.write(chunk));
+      upstream.on('data', (chunk) => {
+        const wait = delayMs;
+        if (wait === 0) client.write(chunk);
+        else setTimeout(() => client.write(chunk), wait);
+      });
+      client.on('close', () => upstream.destroy());
+      upstream.on('close', () => client.destroy());
+    });
+    await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+    const address = proxy.address();
+    if (!address || typeof address === 'string') throw new Error('proxy did not bind');
+    const previousPort = process.env.REDIS_PORT;
+    process.env.REDIS_PORT = String(address.port);
+    const prefix = `cardhub:rl:test:${randomUUID()}:`;
+    let app: INestApplication | undefined;
+    try {
+      app = await createApp({ rateLimitPrefix: prefix });
+      await app.init();
+      await app.listen(0);
+      const email = `stall.${randomUUID().slice(0, 8)}@cardhub.test`;
+      for (let attempt = 0; attempt < LOGIN_LIMIT; attempt += 1) {
+        // Hold Redis replies past the 200ms command timeout for one attempt, so
+        // that attempt is counted by the in-process fallback. Later attempts
+        // are answered by Redis again.
+        delayMs = attempt === 5 ? 400 : 0;
+        const response = await postLogin(app, email, clientIp(attempt + 1));
+        expect(response.status).not.toBe(429);
+      }
+      delayMs = 400;
+      const blocked = await postLogin(app, email, clientIp(LOGIN_LIMIT + 1));
+      expect(blocked.status).toBe(429);
+      expect(blocked.body).toEqual(LOGIN_BLOCKED);
+    } finally {
+      await close(app);
+      if (previousPort === undefined) delete process.env.REDIS_PORT;
+      else process.env.REDIS_PORT = previousPort;
+      for (const socket of sockets) socket.destroy();
+      await new Promise<void>((resolve) => proxy.close(() => resolve()));
+    }
+  });
   it('counts the tRPC batch login body used by the web client', async () => {
     const app = await createApp({
       rateLimitOverrides: { authMutation: { limit: 2, windowMs: 60_000 } },

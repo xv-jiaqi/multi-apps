@@ -546,7 +546,12 @@ describe('ForumDetailPage replies pagination', () => {
   });
 
   it('removes a deleted reply from an already loaded pagination page', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'admin-1', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'admin-1',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -564,7 +569,12 @@ describe('ForumDetailPage replies pagination', () => {
   });
 
   it('can load more replies after deleting the current reply cursor', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'admin-1', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'admin-1',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -580,7 +590,12 @@ describe('ForumDetailPage replies pagination', () => {
   });
 
   it('keeps refetched pages after deleting the cursor reply and posting a reply', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'admin-1', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'admin-1',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -904,6 +919,7 @@ describe('ForumDetailPage CH-103 topic controls', () => {
       id: 'admin-id',
       username: 'admin',
       role: 'admin',
+      bannedAt: null,
     });
     setPinnedMutate.mockImplementation((_input, handlers) => {
       setPinnedIsPending = true;
@@ -945,7 +961,12 @@ describe('ForumDetailPage CH-103 topic controls', () => {
   });
 
   it('tabs the admin reply reason before delete and cancel, and keeps it after Esc clears it', async () => {
-    rootStore.session.signIn('jwt.token', { id: 'admin-1', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('jwt.token', {
+      id: 'admin-1',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     deleteReplyMutate.mockImplementation((input, handlers) => {
       handlers.onError?.({ data: { code: 'INTERNAL_SERVER_ERROR' } }, input);
     });

@@ -42,6 +42,7 @@ export function buildPresignedPutResult(input: {
   publicBaseUrl: string;
   objectKey: string;
   contentType: UploadContentType;
+  expiresAt: Date;
 }): CreatePresignedPutResult {
   return {
     uploadUrl: input.uploadUrl,
@@ -49,5 +50,6 @@ export function buildPresignedPutResult(input: {
     method: 'PUT',
     headers: { 'Content-Type': input.contentType },
     objectKey: input.objectKey,
+    expiresAt: input.expiresAt.toISOString(),
   };
 }

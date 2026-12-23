@@ -171,6 +171,7 @@ describe('AuthRouter.register', () => {
       email: 'alice@cardhub.test',
       username: 'alice',
       role: 'user',
+      bannedAt: null,
     });
 
     const createCall = userMock.create.mock.calls[0]?.[0];

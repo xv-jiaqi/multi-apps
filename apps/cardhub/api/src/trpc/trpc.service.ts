@@ -17,6 +17,7 @@ import { NotificationsRouter } from '../modules/notifications/notifications.rout
 import { ReleasesRouter } from '../modules/releases/releases.router';
 import { UploadsRouter } from '../modules/uploads/uploads.router';
 import { ContentSecurityRouter } from '../modules/content-security/content-security.router';
+import { NewsRouter } from '../modules/news/news.router';
 
 @Injectable()
 export class TrpcService {
@@ -41,6 +42,7 @@ export class TrpcService {
     private readonly releases: ReleasesRouter,
     private readonly uploads: UploadsRouter,
     private readonly contentSecurity: ContentSecurityRouter,
+    private readonly news: NewsRouter,
   ) {
     this.appRouter = this.t.router({
       health: this.health.build(),
@@ -56,13 +58,18 @@ export class TrpcService {
       users: this.users.build(),
       admin: this.t.mergeRouters(
         this.admin.build(),
-        this.t.router({ releases: this.releases.buildAdmin() }),
+        this.t.router({
+          releases: this.releases.buildAdmin(),
+          news: this.news.buildAdmin(),
+          newsCategories: this.news.buildAdminCategories(),
+        }),
       ),
       collection: this.collection.build(),
       notifications: this.notifications.build(),
       releases: this.releases.build(),
       uploads: this.uploads.build(),
       contentSecurity: this.contentSecurity.build(),
+      news: this.news.build(),
     });
   }
 }

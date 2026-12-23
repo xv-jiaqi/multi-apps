@@ -100,7 +100,12 @@ function entry(partial: Record<string, unknown>) {
 
 beforeEach(() => {
   rootStore.locale.setLocale('zh-CN');
-  rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'admin',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   list.items = [];
   list.isLoading = false;
   list.isPending = false;

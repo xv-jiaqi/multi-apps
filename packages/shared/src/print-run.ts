@@ -1,5 +1,5 @@
 import type { Locale } from './constants';
-import { t } from './i18n';
+import { t } from './i18n/core';
 
 /**
  * Print-run sentence from CH-213 §2.

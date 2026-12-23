@@ -1,9 +1,19 @@
-import { useRef, type FocusEvent, type ReactNode } from 'react';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type ReactNode,
+} from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link } from 'react-router';
 import { Button } from '@repo/ui-web';
 import { t, type Locale } from '@repo/shared';
 import { Artwork } from '../components/artwork';
+import type { NewsListItem } from '../lib/news';
 import { dataErrorRetryClassName, ErrorBox } from '../components/error-box';
 import { PageMeta } from '../components/page-meta';
 import { PageShell } from '../components/page-shell';
@@ -446,6 +456,90 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
   );
 }
 
+// CH-214 §5 home block: NewsRow (and the date/artwork code only it needs) loads
+// after the home entry, so it stays out of the first-load JS.
+const loadNewsRow = () => import('../components/news-row');
+const NewsRow = lazy(() => loadNewsRow().then((m) => ({ default: m.NewsRow })));
+
+type NewsRowChunk = 'loading' | 'ready' | 'failed';
+
+/**
+ * Starts loading the NewsRow chunk when the home page mounts, alongside the
+ * news.list request, and reports whether it has arrived.
+ */
+function useNewsRowChunk(): NewsRowChunk {
+  const [chunk, setChunk] = useState<NewsRowChunk>('loading');
+  useEffect(() => {
+    let active = true;
+    loadNewsRow().then(
+      () => {
+        if (active) setChunk('ready');
+      },
+      () => {
+        if (active) setChunk('failed');
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+  return chunk;
+}
+
+/**
+ * The home news block is secondary (CH-214 §5-4): if its chunk fails to load,
+ * drop the whole block instead of letting the route error boundary replace
+ * the home page.
+ */
+class HomeNewsBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  override render(): ReactNode {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+/**
+ * CH-214 §5: a secondary block. Only rendered once news.list has returned at
+ * least one published article and the NewsRow chunk has loaded; while either
+ * is loading, on NOT_FOUND, and on any other error it stays out of the DOM,
+ * with no title and no placeholder (§5-3, §5-4).
+ */
+function HomeNews({ tt, locale }: { tt: Translate; locale: Locale }) {
+  const query = trpc.news.list.useQuery({ limit: 3 }, { retry: false });
+  const chunk = useNewsRowChunk();
+  const items = query.data?.items.slice(0, 3) ?? [];
+  // Error first, then loading: both, like an empty list, leave the block out.
+  if (query.isError) return null;
+  if (query.isPending) return null;
+  if (items.length === 0) return null;
+  if (chunk !== 'ready') return null;
+  return (
+    <HomeNewsBoundary>
+      <Suspense fallback={null}>
+        <section aria-labelledby="home-news-title" className="space-y-4">
+          <SectionTitle
+            id="home-news-title"
+            title={tt('home.news.title')}
+            action={{ to: '/news', label: tt('home.news.all') }}
+          />
+          <ul className="divide-y divide-neutral-200">
+            {items.map((item: NewsListItem) => (
+              <li key={item.id}>
+                <NewsRow item={item} locale={locale} titleLevel="h3" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Suspense>
+    </HomeNewsBoundary>
+  );
+}
+
 export const HomePage = observer(function HomePage() {
   const { locale } = useStores();
   const tt: Translate = (key, vars) => t(locale.locale, key, vars);
@@ -476,6 +570,7 @@ export const HomePage = observer(function HomePage() {
         <HomeCategories tt={tt} query={categoriesQuery} />
         <HomeLatest tt={tt} today={today} heroQuery={heroQuery} latestQuery={latestQuery} />
         <HomeUpcoming tt={tt} query={releasesQuery} />
+        <HomeNews tt={tt} locale={locale.locale} />
       </div>
     </PageShell>
   );

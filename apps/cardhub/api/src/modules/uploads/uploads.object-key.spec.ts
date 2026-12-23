@@ -31,6 +31,7 @@ describe('buildPresignedPutResult', () => {
         publicBaseUrl: 'https://cdn.example.com/media/',
         objectKey: 'series/u1/202611/id.png',
         contentType: 'image/png',
+        expiresAt: new Date('2026-11-18T00:10:00.000Z'),
       }),
     ).toEqual({
       uploadUrl: 'https://oss.example/put',
@@ -38,6 +39,7 @@ describe('buildPresignedPutResult', () => {
       method: 'PUT',
       headers: { 'Content-Type': 'image/png' },
       objectKey: 'series/u1/202611/id.png',
+      expiresAt: '2026-11-18T00:10:00.000Z',
     });
     expect(publicUrlFor('https://cdn.example.com', 'listing/u/202611/id.jpg')).toBe(
       'https://cdn.example.com/listing/u/202611/id.jpg',

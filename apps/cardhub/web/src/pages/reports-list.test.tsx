@@ -111,7 +111,12 @@ function renderPage() {
 }
 
 beforeEach(() => {
-  rootStore.session.signIn('token', { id: 'admin-id', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'admin-id',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   invalidateReports.mockReset();
   mutateResolve.mockReset();
   queryState.items = [];

@@ -15,7 +15,16 @@ const zodEsmEntry = path.join(path.dirname(require.resolve('zod/package.json')),
 // Point the web bundler at the TypeScript sources so unused CJS barrel
 // re-exports (admin schemas, catalog-import, …) can be tree-shaken. The API
 // still consumes the CJS `dist` build.
+const sharedNewsAdminCopy = path.resolve(
+  __dirname,
+  '../../../packages/shared/src/i18n/news-admin.ts',
+);
 const sharedSrcEntry = path.resolve(__dirname, '../../../packages/shared/src/index.ts');
+// The app (dev and build) gets the web barrel: zh-CN copy bundled, en-US loaded
+// on demand, admin copy registered by the admin route chunks. Unit tests keep
+// the full barrel so every locale is there synchronously.
+const sharedWebEntry = path.resolve(__dirname, '../../../packages/shared/src/web.ts');
+const sharedAdminCopy = path.resolve(__dirname, '../../../packages/shared/src/i18n/admin.ts');
 
 const enableVisualizer = process.env.BUNDLE_VISUALIZE === '1';
 
@@ -52,7 +61,12 @@ export default defineConfig({
     alias: [
       { find: '@', replacement: path.resolve(__dirname, 'src') },
       { find: /^zod$/, replacement: zodEsmEntry },
-      { find: /^@repo\/shared$/, replacement: sharedSrcEntry },
+      {
+        find: /^@repo\/shared$/,
+        replacement: process.env.VITEST ? sharedSrcEntry : sharedWebEntry,
+      },
+      { find: /^@repo\/shared\/i18n-admin$/, replacement: sharedAdminCopy },
+      { find: /^@repo\/shared\/i18n-news-admin$/, replacement: sharedNewsAdminCopy },
     ],
   },
   server: {

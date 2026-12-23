@@ -2,6 +2,7 @@ import { observer } from 'mobx-react-lite';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { t } from '@repo/shared';
+import '../../lib/admin-i18n';
 import { useStores } from '../../stores/root-store';
 
 const AdminAccessContext = createContext<(() => void) | null>(null);
@@ -28,7 +29,10 @@ export const AdminGate = observer(function AdminGate({ children }: { children: R
     );
   }
 
-  if (!session.isAdmin || revoked) {
+  // Item 29 / #362: a banned admin has no admin rights, same as a non-admin.
+  const activeAdmin = session.isActiveAdmin;
+
+  if (!activeAdmin || revoked) {
     return (
       <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
         {tt('admin.adminOnly')}

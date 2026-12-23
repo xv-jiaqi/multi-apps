@@ -55,9 +55,14 @@ function renderAt(path = '/') {
 }
 
 describe('SiteHeader account menu (CH-218 §5)', () => {
-  it('shows only an avatar, and opens an admin section with separator, heading and 5 items', async () => {
+  it('shows only an avatar, and opens an admin section with separator, heading and 6 items', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt();
 
     expect(screen.queryByText('@admin')).not.toBeInTheDocument();
@@ -89,6 +94,7 @@ describe('SiteHeader account menu (CH-218 §5)', () => {
       ['通知', '/notifications'],
       ['内容管理', '/admin/catalog'],
       ['发售条目', '/admin/releases'],
+      ['资讯管理', '/admin/news'],
       ['用户管理', '/admin/users'],
       ['举报队列', '/reports'],
       ['操作审计', '/admin/audit'],
@@ -115,7 +121,12 @@ describe('SiteHeader account menu (CH-218 §5)', () => {
 
   it('marks the current page and rings the avatar inside the account area', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt('/reports');
     const avatar = screen.getByRole('button', { name: '@admin 的个人中心' });
     expect(avatar).toHaveClass('ring-2', 'ring-brand-500');
@@ -125,7 +136,7 @@ describe('SiteHeader account menu (CH-218 §5)', () => {
 });
 
 describe('SiteHeader collapsing row (CH-218 §3 §4 §6)', () => {
-  it('keeps one nowrap row, xl-only desktop nav with 6 links and a 44px search icon', () => {
+  it('keeps one nowrap row, xl-only desktop nav with 7 links and a 44px search icon at every width (CH-214 §2-4)', () => {
     rootStore.session.signIn('token', { id: 'user', username: 'ada', role: 'user' });
     renderAt();
     const nav = screen.getAllByRole('navigation')[0] as HTMLElement;
@@ -135,20 +146,26 @@ describe('SiteHeader collapsing row (CH-218 §3 §4 §6)', () => {
       within(nav)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['首页', '分类', '系列', '发售日历', '论坛', '交易']);
+    ).toEqual(['首页', '分类', '系列', '发售日历', '资讯', '论坛', '交易']);
     for (const link of within(nav).getAllByRole('link')) {
       expect(link).toHaveClass('whitespace-nowrap', 'shrink-0');
     }
     const search = screen.getByRole('link', { name: '搜索' });
     expect(search).toHaveAttribute('href', '/search');
-    expect(search).toHaveClass('size-11', 'lg:hidden');
+    expect(search).toHaveClass('size-11', 'lg:hidden', 'xl:inline-flex');
+    expect(search.parentElement).toHaveClass('ml-auto', 'lg:ml-0', 'xl:ml-auto');
     expect(screen.getByRole('link', { name: '首页' })).toHaveClass('text-neutral-900');
     expect(screen.getByRole('link', { name: '分类' })).toHaveClass('text-neutral-600');
   });
 
   it('hamburger lists the main nav then locale and logout, and Esc returns focus', async () => {
     const user = userEvent.setup();
-    rootStore.session.signIn('token', { id: 'admin', username: 'admin', role: 'admin' });
+    rootStore.session.signIn('token', {
+      id: 'admin',
+      username: 'admin',
+      role: 'admin',
+      bannedAt: null,
+    });
     renderAt('/series');
     const toggle = screen.getByRole('button', { name: '打开导航菜单' });
     expect(toggle).toHaveClass('size-11', 'xl:hidden');
@@ -163,7 +180,7 @@ describe('SiteHeader collapsing row (CH-218 §3 §4 §6)', () => {
       within(drawer)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['首页', '分类', '系列', '发售日历', '论坛', '交易']);
+    ).toEqual(['首页', '分类', '系列', '发售日历', '资讯', '论坛', '交易']);
     expect(within(drawer).getByRole('link', { name: '系列' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -191,7 +208,7 @@ describe('SiteHeader collapsing row (CH-218 §3 §4 §6)', () => {
       within(drawer)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['首页', '分类', '系列', '发售日历', '论坛', '交易', '注册']);
+    ).toEqual(['首页', '分类', '系列', '发售日历', '资讯', '论坛', '交易', '注册']);
     await user.click(within(drawer).getByRole('link', { name: '论坛' }));
     expect(document.getElementById('mobile-nav')).toBeNull();
   });
@@ -312,5 +329,27 @@ describe('SiteHeader', () => {
     );
     expect(screen.queryByRole('button', { name: '管理' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: '举报队列' })).not.toBeInTheDocument();
+  });
+});
+
+describe('SiteHeader News entry (CH-214 §2)', () => {
+  it('marks 资讯 as the current page on /news and on an article', () => {
+    for (const path of ['/news', '/news/some-article']) {
+      const { unmount } = renderAt(path);
+      const nav = screen.getAllByRole('navigation')[0] as HTMLElement;
+      expect(within(nav).getByRole('link', { name: '资讯' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      expect(within(nav).getByRole('link', { name: '资讯' })).toHaveAttribute('href', '/news');
+      unmount();
+    }
+  });
+
+  it('shows News in English', () => {
+    rootStore.locale.setLocale('en-US');
+    renderAt('/news');
+    const nav = screen.getAllByRole('navigation')[0] as HTMLElement;
+    expect(within(nav).getByRole('link', { name: 'News' })).toHaveAttribute('aria-current', 'page');
   });
 });

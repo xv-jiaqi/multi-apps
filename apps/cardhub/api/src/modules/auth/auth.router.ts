@@ -134,7 +134,15 @@ export class AuthRouter {
         const token = auth.sign({ sub: user.id, username: user.username, ver: user.tokenVersion });
         return {
           token,
-          user: { id: user.id, email: user.email, username: user.username, role: user.role },
+          user: {
+            id: user.id,
+            email: user.email,
+            username: user.username,
+            role: user.role,
+            // A new account is never banned. Clients store this user as the
+            // session, and admin checks require bannedAt to be present.
+            bannedAt: null,
+          },
         };
       }),
 

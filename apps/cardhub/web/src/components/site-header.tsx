@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { APP_NAME, t } from '@repo/shared';
 import { discardAllForumDrafts } from '../lib/forum-draft';
 import { clearNotificationCache } from '../lib/notification-cache';
+import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { clearActiveQueryClient } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
 import { HeaderSearch } from './header-search';
@@ -26,6 +27,7 @@ const adminLinkClass =
 const ADMIN_LINKS = [
   { to: '/admin/catalog', key: 'nav.catalog' },
   { to: '/admin/releases', key: 'nav.releases' },
+  { to: '/admin/news', key: 'nav.adminNews' },
   { to: '/admin/users', key: 'nav.users' },
   { to: '/reports', key: 'nav.reports' },
   { to: '/admin/audit', key: 'nav.audit' },
@@ -36,6 +38,7 @@ const MAIN_LINKS = [
   { to: '/categories', key: 'nav.categories', end: false },
   { to: '/series', key: 'nav.series', end: false },
   { to: '/calendar', key: 'nav.calendar', end: false },
+  { to: '/news', key: 'nav.news', end: false },
   { to: '/forum', key: 'nav.forum', end: false },
   { to: '/trade', key: 'nav.trade', end: false },
 ] as const;
@@ -186,13 +189,16 @@ export const SiteHeader = observer(function SiteHeader() {
     navigate('/');
   };
 
+  const nextLocale = locale.locale === 'zh-CN' ? 'en-US' : 'zh-CN';
   const localeButton = (className: string) => (
     <button
       type="button"
       aria-label={
         locale.locale === 'zh-CN' ? tt('a11y.localeSwitchToEn') : tt('a11y.localeSwitchToZh')
       }
-      onClick={() => locale.setLocale(locale.locale === 'zh-CN' ? 'en-US' : 'zh-CN')}
+      onClick={() => void switchLocale({ store: locale, locale: nextLocale })}
+      onPointerEnter={() => prefetchLocale(nextLocale)}
+      onFocus={() => prefetchLocale(nextLocale)}
       className={className}
     >
       {locale.locale === 'zh-CN' ? tt('a11y.localeEn') : tt('a11y.localeZh')}
@@ -239,15 +245,16 @@ export const SiteHeader = observer(function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden w-56 shrink-0 lg:block">
+          {/* CH-214 §2-4: with News in the nav, xl+ uses the CH-218 §4 icon fallback. */}
+          <div className="ml-auto hidden w-56 shrink-0 lg:block xl:hidden">
             <HeaderSearch placement="inline" />
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 xl:ml-auto">
             <NavLink
               to="/search"
               aria-label={tt('nav.search')}
-              className={`${iconButtonClass} lg:hidden`}
+              className={`${iconButtonClass} lg:hidden xl:inline-flex`}
             >
               <Search className="size-5" aria-hidden />
             </NavLink>

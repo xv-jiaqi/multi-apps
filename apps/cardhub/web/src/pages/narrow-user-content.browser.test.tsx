@@ -180,7 +180,12 @@ function expectPageFits() {
 
 beforeEach(async () => {
   rootStore.locale.setLocale('zh-CN');
-  rootStore.session.signIn('token', { id: 'u-admin', username: 'admin', role: 'admin' });
+  rootStore.session.signIn('token', {
+    id: 'u-admin',
+    username: 'admin',
+    role: 'admin',
+    bannedAt: null,
+  });
   await commands.setViewport(375, 1400);
 });
 
