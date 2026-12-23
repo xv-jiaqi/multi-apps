@@ -1,0 +1,46 @@
+{
+  "switchAtoB": {
+    "before": {
+      "avatar": "@admin_a 的个人中心",
+      "stored": "admin_a",
+      "loginLink": false,
+      "adminLinks": 6
+    },
+    "after": {
+      "avatar": "@user_b 的个人中心",
+      "stored": "user_b",
+      "loginLink": false,
+      "adminLinks": 0
+    },
+    "msToSync": 3,
+    "noReload": true
+  },
+  "switchBtoC": {
+    "after": {
+      "avatar": "@admin_c 的个人中心",
+      "stored": "admin_c",
+      "loginLink": false
+    },
+    "adminLinks": 6,
+    "msToSync": 4,
+    "noReload": true
+  },
+  "raceLateA": {
+    "after": {
+      "avatar": "@admin_c 的个人中心",
+      "stored": "admin_c",
+      "loginLink": false
+    },
+    "adminLinks": 6,
+    "msToSync": 4
+  },
+  "logout": {
+    "after": {
+      "avatar": null,
+      "stored": null,
+      "loginLink": true
+    },
+    "msToSync": 2,
+    "noReload": true
+  }
+}
