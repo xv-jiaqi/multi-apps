@@ -1,0 +1,86 @@
+[
+ {
+  "file": "focus_trade-nocard_1440_zh.png",
+  "w": 1440,
+  "lang": "zh",
+  "target": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "before": {
+   "active": "<button data-moderation-focus=\"listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card\" type=\"button\" aria-label=\"关闭这条意向\" clas",
+   "keyboard": true
+  },
+  "activeIsBody": false,
+  "activeIsCard": true,
+  "activeId": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "activeTag": "ARTICLE",
+  "closeButtonsInCard": 0,
+  "cardTabIndex": "-1",
+  "focusVisible": true,
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+  "outline": "none 1px",
+  "sw": 1440,
+  "writes": 0
+ },
+ {
+  "file": "focus_trade-nocard_1440_en.png",
+  "w": 1440,
+  "lang": "en",
+  "target": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "before": {
+   "active": "<button data-moderation-focus=\"listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card\" type=\"button\" aria-label=\"Close this l",
+   "keyboard": true
+  },
+  "activeIsBody": false,
+  "activeIsCard": true,
+  "activeId": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "activeTag": "ARTICLE",
+  "closeButtonsInCard": 0,
+  "cardTabIndex": "-1",
+  "focusVisible": true,
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+  "outline": "none 1px",
+  "sw": 1440,
+  "writes": 0
+ },
+ {
+  "file": "focus_trade-nocard_375_zh.png",
+  "w": 375,
+  "lang": "zh",
+  "target": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "before": {
+   "active": "<button data-moderation-focus=\"listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card\" type=\"button\" aria-label=\"关闭这条意向\" clas",
+   "keyboard": true
+  },
+  "activeIsBody": false,
+  "activeIsCard": true,
+  "activeId": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "activeTag": "ARTICLE",
+  "closeButtonsInCard": 0,
+  "cardTabIndex": "-1",
+  "focusVisible": true,
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+  "outline": "none 1px",
+  "sw": 375,
+  "writes": 0
+ },
+ {
+  "file": "focus_trade-nocard_375_en.png",
+  "w": 375,
+  "lang": "en",
+  "target": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "before": {
+   "active": "<button data-moderation-focus=\"listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card\" type=\"button\" aria-label=\"Close this l",
+   "keyboard": true
+  },
+  "activeIsBody": false,
+  "activeIsCard": true,
+  "activeId": "listing-2c2227a0-5863-4f54-ad41-0f51590d6920-card",
+  "activeTag": "ARTICLE",
+  "closeButtonsInCard": 0,
+  "cardTabIndex": "-1",
+  "focusVisible": true,
+  "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+  "outline": "none 1px",
+  "sw": 375,
+  "writes": 0
+ }
+]
