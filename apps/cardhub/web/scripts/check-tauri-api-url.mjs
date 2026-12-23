@@ -103,10 +103,45 @@ function readOptional(file) {
   }
 }
 
+/**
+ * Reads --mode <value> or --mode=<value>. No --mode means production.
+ * Any other argument, a repeated --mode, or --mode without a value is an
+ * error, so a misspelled flag cannot silently fall back to production.
+ */
+export function parseModeArgs(args) {
+  let mode;
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    let value;
+    if (arg === '--mode') {
+      value = args[i + 1];
+      i += 1;
+      if (value === undefined || value.startsWith('--')) {
+        return { error: '--mode needs a value' };
+      }
+    } else if (arg.startsWith('--mode=')) {
+      value = arg.slice('--mode='.length);
+      if (value === '') {
+        return { error: '--mode= needs a value' };
+      }
+    } else {
+      return { error: 'unknown argument ' + arg };
+    }
+    if (mode !== undefined) {
+      return { error: '--mode given more than once' };
+    }
+    mode = value;
+  }
+  return { mode: mode ?? 'production' };
+}
+
 function main() {
-  const args = process.argv.slice(2);
-  const modeIndex = args.indexOf('--mode');
-  const mode = modeIndex >= 0 ? args[modeIndex + 1] : 'production';
+  const parsed = parseModeArgs(process.argv.slice(2));
+  if (parsed.error !== undefined) {
+    console.error('tauri api url check: ' + parsed.error);
+    process.exit(1);
+  }
+  const mode = parsed.mode;
   if (!Object.hasOwn(EXPECTED_TAURI_TRPC_URL, mode ?? '')) {
     console.error(
       'tauri api url check: unknown mode ' +
