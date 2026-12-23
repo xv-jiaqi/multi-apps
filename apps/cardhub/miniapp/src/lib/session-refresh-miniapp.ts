@@ -34,11 +34,32 @@ export async function refreshMiniappSession(): Promise<void> {
     rootStore.session.markSessionRefreshed();
     refreshedToken = token;
   } catch {
-    failedSinceLastShow = true;
-    failedSinceLastNetwork = true;
+    // A failure of a request for a token that is no longer current says
+    // nothing about the new token.
+    if (rootStore.session.token === token) {
+      failedSinceLastShow = true;
+      failedSinceLastNetwork = true;
+    }
   } finally {
     inFlight = false;
+    // The token changed while this request was out (for example signing in on
+    // the login page), so the new token still needs its own auth.me.
+    const current = rootStore.session.token;
+    if (current && current !== token && refreshedToken !== current) {
+      void refreshMiniappSession();
+    }
   }
+}
+
+/**
+ * H5: Taro derives isConnected from navigator.connection, which can still say
+ * "4g" while the browser is offline, so going offline arrives as
+ * isConnected: true. navigator.onLine tells the two apart there. Mini-program
+ * runtimes have no navigator.onLine and report isConnected correctly.
+ */
+function isOnline(result: { isConnected: boolean }): boolean {
+  if (!result.isConnected) return false;
+  return typeof navigator === 'undefined' || navigator.onLine !== false;
 }
 
 /**
@@ -62,7 +83,7 @@ export function watchMiniappNetworkForSession(): void {
   if (watchingNetwork || typeof Taro.onNetworkStatusChange !== 'function') return;
   watchingNetwork = true;
   Taro.onNetworkStatusChange((result) => {
-    if (!result.isConnected || !failedSinceLastNetwork) return;
+    if (!isOnline(result) || !failedSinceLastNetwork) return;
     failedSinceLastNetwork = false;
     void refreshMiniappSession();
   });

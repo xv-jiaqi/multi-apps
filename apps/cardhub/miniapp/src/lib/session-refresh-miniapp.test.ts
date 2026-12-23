@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const taro = vi.hoisted(() => ({
   network: null as null | ((result: { isConnected: boolean }) => void),
@@ -134,5 +134,93 @@ describe('signing in after launch', () => {
     await pending;
     expect(rootStore.session.user?.id).toBe('u2');
     expect(rootStore.session.sessionRefreshed).toBe(false);
+  });
+});
+
+describe('H5 network recovery asks auth.me once (CH-261 4-5)', () => {
+  const setOnLine = (value: boolean | undefined) => {
+    Object.defineProperty(navigator, 'onLine', { value, configurable: true });
+  };
+
+  afterEach(() => {
+    setOnLine(undefined);
+  });
+
+  it('H5: going offline is not a recovery, so only coming back online asks once', async () => {
+    watchMiniappNetworkForSession();
+    me.mockRejectedValue(new Error('offline'));
+    await refreshMiniappSession();
+    expect(me).toHaveBeenCalledTimes(1);
+
+    // H5 reports isConnected from navigator.connection, which still says 4g while offline.
+    setOnLine(false);
+    taro.network?.({ isConnected: true });
+    await flush();
+    expect(me).toHaveBeenCalledTimes(1);
+
+    setOnLine(true);
+    taro.network?.({ isConnected: true });
+    await flush();
+    expect(me).toHaveBeenCalledTimes(2);
+  });
+
+  it('mini program: a disconnected event does not ask, a connected event asks once', async () => {
+    watchMiniappNetworkForSession();
+    me.mockRejectedValue(new Error('offline'));
+    await refreshMiniappSession();
+
+    taro.network?.({ isConnected: false });
+    await flush();
+    expect(me).toHaveBeenCalledTimes(1);
+
+    taro.network?.({ isConnected: true });
+    await flush();
+    expect(me).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('token changes while auth.me is in flight', () => {
+  it('drops the old answer and asks once for the new token after signing in', async () => {
+    let resolveOld: (value: typeof ADMIN) => void = () => {};
+    me.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveOld = resolve;
+        }),
+    );
+    const pending = refreshMiniappSession();
+    expect(me).toHaveBeenCalledTimes(1);
+
+    rootStore.session.signIn('token-new-admin', { id: 'adm2', username: 'adm2', role: 'admin' });
+    const { refreshMiniappSessionAfterSignIn } = await import('./session-refresh-miniapp');
+    refreshMiniappSessionAfterSignIn();
+
+    me.mockResolvedValue({ id: 'adm2', username: 'adm2', role: 'admin', bannedAt: null });
+    resolveOld(ADMIN);
+    await pending;
+    await flush();
+    await flush();
+
+    expect(me).toHaveBeenCalledTimes(2);
+    expect(rootStore.session.token).toBe('token-new-admin');
+    expect(rootStore.session.user?.id).toBe('adm2');
+    expect(rootStore.session.isActiveAdmin && rootStore.session.sessionRefreshed).toBe(true);
+  });
+
+  it('does not ask again when the user signed out while auth.me was in flight', async () => {
+    let resolveOld: (value: typeof ADMIN) => void = () => {};
+    me.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveOld = resolve;
+        }),
+    );
+    const pending = refreshMiniappSession();
+    rootStore.session.signOut();
+    resolveOld(ADMIN);
+    await pending;
+    await flush();
+    expect(me).toHaveBeenCalledTimes(1);
+    expect(rootStore.session.isAuthenticated).toBe(false);
   });
 });
