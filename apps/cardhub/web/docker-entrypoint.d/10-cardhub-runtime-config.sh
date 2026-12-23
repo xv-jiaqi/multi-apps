@@ -11,6 +11,18 @@ SENTRY_ENVIRONMENT_VALUE=${SENTRY_ENVIRONMENT:-}
 GIT_SHA_VALUE=${GIT_SHA:-}
 PUBLIC_WEB_ORIGIN_VALUE=${PUBLIC_WEB_ORIGIN:-}
 
+# TRPC_URL is either an absolute http(s) URL ending in /trpc (the API on its
+# own domain, the default deployment) or exactly the same-origin path
+# /api/trpc (item 19: the edge proxy on the web domain forwards /api/trpc/*
+# to the API and strips /api). No other path is accepted: not /trpc, not
+# upper case, dot segments, or repeated slashes.
+is_valid_trpc_url() {
+  if printf '%s' "$1" | grep -Eq '^https?://[^[:space:]"\\;'"'"']+/trpc$'; then
+    return 0
+  fi
+  [ "$1" = "/api/trpc" ]
+}
+
 reject_control_chars() {
   name=$1
   value=$2
@@ -60,7 +72,7 @@ validate_written_config() {
     exit 1
   fi
   written_trpc=$(sed -n 's/^[[:space:]]*TRPC_URL: "\(.*\)".*/\1/p' "$CONFIG_FILE")
-  if ! printf '%s' "$written_trpc" | grep -Eq '^https?://[^[:space:]"\\;'"'"']+/trpc$'; then
+  if ! is_valid_trpc_url "$written_trpc"; then
     echo "ERROR: config.js field TRPC_URL has an invalid format." >&2
     exit 1
   fi
@@ -68,8 +80,8 @@ validate_written_config() {
 
 reject_control_chars "TRPC_URL" "$TRPC_URL_VALUE"
 
-if ! printf '%s' "$TRPC_URL_VALUE" | grep -Eq '^https?://[^[:space:]"\\;'"'"']+/trpc$'; then
-  echo "ERROR: TRPC_URL must be set to a full http(s) URL ending in /trpc without whitespace, quotes, backslashes, or semicolons (for example: https://api.card-hub.app/trpc)." >&2
+if ! is_valid_trpc_url "$TRPC_URL_VALUE"; then
+  echo "ERROR: TRPC_URL must be set to a full http(s) URL ending in /trpc, or to the same-origin path /api/trpc, without whitespace, quotes, backslashes, or semicolons (for example: https://api.card-hub.app/trpc)." >&2
   exit 1
 fi
 
@@ -145,7 +157,7 @@ if [ "$meta_count" != 1 ]; then
   exit 1
 fi
 meta_trpc_url=""
-if printf '%s' "$TRPC_URL_VALUE" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~-]+)*/trpc$'; then
+if [ "$TRPC_URL_VALUE" = "/api/trpc" ] || printf '%s' "$TRPC_URL_VALUE" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~-]+)*/trpc$'; then
   meta_trpc_url=$TRPC_URL_VALUE
 else
   echo "WARNING: TRPC_URL is not a plain URL; index.html gets an empty cardhub-trpc-url meta, so the series page skips its early request." >&2
@@ -194,8 +206,13 @@ if [ -z "$headers_file" ]; then
 fi
 
 if [ -n "$headers_file" ]; then
-  api_origin=$(printf '%s' "$TRPC_URL_VALUE" | sed 's#/trpc$##')
-  connect_src="'self' ${api_origin}"
+  # A same-origin API path is covered by 'self'.
+  if [ "$TRPC_URL_VALUE" = "/api/trpc" ]; then
+    connect_src="'self'"
+  else
+    api_origin=$(printf '%s' "$TRPC_URL_VALUE" | sed 's#/trpc$##')
+    connect_src="'self' ${api_origin}"
+  fi
   if [ -n "$SENTRY_DSN_VALUE" ]; then
     sentry_origin=$(printf '%s' "$SENTRY_DSN_VALUE" | sed -E 's#^(https?)://([^@/]+@)?([^/]+).*#\1://\3#')
     connect_src="${connect_src} ${sentry_origin}"
@@ -213,7 +230,8 @@ EOF
   # Anything other than a plain scheme://host[:port] gets no hint.
   preconnect_file=${CARDHUB_PRECONNECT_HEADERS_FILE:-$(dirname "$headers_file")/api-preconnect.inc}
   preconnect_origin=$(printf '%s' "$TRPC_URL_VALUE" | sed -E 's#^(https?://[^/]+).*#\1#')
-  if printf '%s' "$preconnect_origin" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$'; then
+  # Same-origin API requests reuse the page connection; no preconnect hint.
+  if ! [ "$TRPC_URL_VALUE" = "/api/trpc" ] && printf '%s' "$preconnect_origin" | grep -Eq '^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$'; then
     printf 'add_header Link "<%s>; rel=preconnect; crossorigin" always;\n' "$preconnect_origin" > "$preconnect_file"
   else
     : > "$preconnect_file"
