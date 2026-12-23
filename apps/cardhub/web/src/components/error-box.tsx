@@ -18,6 +18,8 @@ export function ErrorBox({
   retryClassName = tradeListRetryClassName,
   retryRef,
   headingClassName = 'font-medium',
+  role = 'alert',
+  className,
 }: {
   title: string;
   retryLabel?: string;
@@ -29,13 +31,17 @@ export function ErrorBox({
   retryRef?: Ref<HTMLButtonElement>;
   /** Card detail passes the page-title size (CH-206 §1). */
   headingClassName?: string;
+  /** Home blocks pass 'status' (CH-262 §8-2, §9); everywhere else stays alert (G-2). */
+  role?: 'alert' | 'status';
+  /** Replaces the default rounded-lg p-6 when the caller owns the frame (CH-262 §3). */
+  className?: string;
 }) {
   const Heading = headingAs;
   const showRetry = retry != null && retryLabel != null && retryingLabel != null;
   return (
     <div
-      role="alert"
-      className="rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger"
+      role={role}
+      className={`border border-danger-border bg-danger-soft text-sm text-danger ${className ?? 'rounded-lg p-6'}`}
     >
       <Heading className={headingClassName}>{title}</Heading>
       {showRetry ? (

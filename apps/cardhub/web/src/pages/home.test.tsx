@@ -284,14 +284,20 @@ describe('home hero', () => {
     const hero = screen.getByRole('heading', { level: 2, name: '刚收录' }).closest('a');
     expect(hero).toHaveTextContent('最新收录');
     expect(hero).not.toHaveTextContent('最近发售');
-    expect(screen.queryByRole('heading', { name: '最新收录' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /^全部系列/ })).not.toBeInTheDocument();
+    // CH-262 §4: an empty latest block keeps its heading and shows the empty copy.
+    expect(screen.getByRole('heading', { name: '最新收录' })).toBeInTheDocument();
+    expect(screen.getByText('还没有新收录的系列')).toBeInTheDocument();
   });
 
-  it('keeps the hero copy when the catalog is empty', () => {
+  it('keeps the hero copy and shows the empty areas when the catalog is empty', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: '欢迎来到 Cardhub' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+    // CH-262 §2-§4: hero, categories and latest keep same-height areas with one sentence.
+    expect(screen.getByText('还没有可展示的系列')).toHaveAttribute('role', 'status');
+    expect(screen.getByRole('heading', { name: '分类' })).toBeInTheDocument();
+    expect(screen.getByText('还没有分类')).toHaveAttribute('role', 'status');
+    expect(screen.getByRole('heading', { name: '最新收录' })).toBeInTheDocument();
+    expect(screen.getByText('还没有新收录的系列')).toHaveAttribute('role', 'status');
     expect(screen.getByRole('link', { name: '浏览全部系列' })).toHaveAttribute('href', '/series');
     expect(screen.getByRole('link', { name: '搜索卡牌' })).toHaveAttribute('href', '/search');
   });
@@ -303,8 +309,12 @@ describe('home hero', () => {
     });
     renderHome();
 
-    const alert = screen.getByRole('alert');
+    // CH-262 §8-2: home blocks announce errors as status.
+    const alert = screen
+      .getAllByRole('status')
+      .find((node) => node.textContent?.includes('主推系列加载失败'));
     expect(alert).toHaveTextContent('主推系列加载失败');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(document.body.textContent).not.toContain(INJECTED);
     expect(screen.getByRole('link', { name: '浏览全部系列' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /构筑对战/ })).toBeInTheDocument();
@@ -334,9 +344,11 @@ describe('home sections', () => {
     expect(grid).toHaveClass('grid-cols-2', 'lg:grid-cols-4');
   });
 
-  it('omits the category block when the list is empty', () => {
+  it('keeps the category block with its empty copy when the list is empty', () => {
     renderHome();
-    expect(screen.queryByRole('heading', { name: '分类' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '分类' })).toBeInTheDocument();
+    expect(screen.getByText('还没有分类')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /全部分类/ })).not.toBeInTheDocument();
   });
 
   it('scrolls the newest series on small screens and links to every series', () => {
@@ -444,7 +456,7 @@ describe('home states', () => {
     };
     renderHome();
 
-    expect(screen.getByRole('alert')).toHaveTextContent('分类加载失败');
+    expect(screen.getByRole('status')).toHaveTextContent('分类加载失败');
     expect(document.body.textContent).not.toContain(INJECTED);
     expect(screen.getByRole('heading', { level: 2, name: '已经发售' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '即将发售' })).not.toBeInTheDocument();

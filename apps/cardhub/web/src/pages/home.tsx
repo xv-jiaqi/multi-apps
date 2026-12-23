@@ -101,12 +101,21 @@ function Pulse({ className }: { className: string }) {
   );
 }
 
+/**
+ * CH-262 §3: the hero, categories and latest blocks keep one content area of the
+ * same height while loading, empty and failed, so the footer does not jump when
+ * the data arrives. Heights match the skeletons: hero aspect-2/1, categories
+ * min-h-52 (two h-24 rows + gap-4), latest min-h-56 (one h-56 row).
+ */
 function BlockError({
+  frameClassName,
   title,
   tt,
   retrying,
   retry,
 }: {
+  /** Frame classes; omitted by the upcoming block, which keeps the default alert box (CH-262 §6). */
+  frameClassName?: string;
   title: string;
   tt: Translate;
   retrying: boolean;
@@ -114,6 +123,7 @@ function BlockError({
 }) {
   return (
     <ErrorBox
+      {...(frameClassName ? { role: 'status' as const, className: frameClassName } : {})}
       title={title}
       retryLabel={tt('state.retry')}
       retryingLabel={tt('state.retrying')}
@@ -174,6 +184,7 @@ function HomeHero({
   if (heroView === 'error') {
     aside = (
       <BlockError
+        frameClassName="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
         title={tt('home.hero.loadFailed')}
         tt={tt}
         retrying={heroQuery.isFetching}
@@ -223,11 +234,17 @@ function HomeHero({
       </Link>
     );
   } else {
-    aside = null;
+    aside = (
+      <div className="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+        <p role="status" className="text-sm text-neutral-600">
+          {tt('home.hero.empty')}
+        </p>
+      </div>
+    );
   }
 
   return (
-    <section className="grid gap-10 lg:grid-cols-5 lg:items-center">
+    <section className="grid gap-10 lg:grid-cols-5 lg:items-start">
       <div className="space-y-6 lg:col-span-2">
         <h1 className="text-4xl font-bold tracking-tight text-neutral-900 md:text-5xl">
           {tt('welcome.title')}
@@ -258,7 +275,6 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusOnRecovery(view, panelRef);
   const items = query.data?.items ?? [];
-  if (view === 'ready' && items.length === 0) return null;
   const visible = items.slice(0, 8);
 
   return (
@@ -285,6 +301,7 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
         ) : null}
         {view === 'error' ? (
           <BlockError
+            frameClassName="min-h-52 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
             title={tt('home.categories.loadFailed')}
             tt={tt}
             retrying={query.isFetching}
@@ -294,28 +311,36 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
           />
         ) : null}
         {view === 'ready' ? (
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {visible.map((category) => (
-              <li key={category.slug} className="min-w-0">
-                <Link
-                  to={`/categories/${category.slug}`}
-                  className="block rounded-2xl border border-card/60 bg-card/70 p-5 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-                >
-                  <h3 className="min-w-0 text-lg font-semibold text-neutral-900 wrap-anywhere">
-                    {category.name}
-                  </h3>
-                  {category.description ? (
-                    <p className="mt-2 hidden text-sm text-neutral-600 lg:line-clamp-2">
-                      {category.description}
+          items.length === 0 ? (
+            <div className="min-h-52 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+              <p role="status" className="text-sm text-neutral-600">
+                {tt('home.categories.empty')}
+              </p>
+            </div>
+          ) : (
+            <ul className="grid grid-cols-2 gap-4 lg:min-h-52 lg:grid-cols-4">
+              {visible.map((category) => (
+                <li key={category.slug} className="min-w-0">
+                  <Link
+                    to={`/categories/${category.slug}`}
+                    className="block rounded-2xl border border-card/60 bg-card/70 p-5 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                  >
+                    <h3 className="min-w-0 text-lg font-semibold text-neutral-900 wrap-anywhere">
+                      {category.name}
+                    </h3>
+                    {category.description ? (
+                      <p className="mt-2 hidden text-sm text-neutral-600 lg:line-clamp-2">
+                        {category.description}
+                      </p>
+                    ) : null}
+                    <p className="mt-3 text-sm text-neutral-600">
+                      {tt('category.seriesCount', { count: category.seriesCount })}
                     </p>
-                  ) : null}
-                  <p className="mt-3 text-sm text-neutral-600">
-                    {tt('category.seriesCount', { count: category.seriesCount })}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )
         ) : null}
       </div>
     </section>
@@ -344,7 +369,6 @@ function HomeLatest({
       ? pickHomeHero(filtered ? seriesFromRow(filtered) : undefined, newest, today)
       : null;
   const cards = view === 'ready' ? latestExcludingHero(newest, pick?.series.slug) : [];
-  if (view === 'ready' && cards.length < 1) return null;
 
   return (
     <section aria-labelledby="home-latest-title" className="space-y-4">
@@ -368,6 +392,7 @@ function HomeLatest({
         ) : null}
         {view === 'error' ? (
           <BlockError
+            frameClassName="min-h-56 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
             title={tt('home.latest.loadFailed')}
             tt={tt}
             retrying={latestQuery.isFetching}
@@ -376,7 +401,14 @@ function HomeLatest({
             }}
           />
         ) : null}
-        {view === 'ready' ? (
+        {view === 'ready' && cards.length < 1 ? (
+          <div className="min-h-56 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
+            <p role="status" className="text-sm text-neutral-600">
+              {tt('home.latest.empty')}
+            </p>
+          </div>
+        ) : null}
+        {view === 'ready' && cards.length >= 1 ? (
           <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-4">
             {cards.map((series) => (
               <li key={series.slug} className="w-64 shrink-0 snap-start md:w-auto">
