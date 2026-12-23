@@ -102,6 +102,7 @@ export const enUS: Dictionary = {
   'home.categories.loadFailed': "Couldn't load categories.",
   'home.latest.loadFailed': "Couldn't load new series.",
   'home.upcoming.loadFailed': "Couldn't load upcoming releases.",
+  'home.upcoming.empty': 'No upcoming releases in the next year',
   'footer.nav': 'Footer',
   'footer.unofficial': 'Cardhub is an unofficial fan site, not affiliated with any card publisher.',
   'footer.locale': '中文',
