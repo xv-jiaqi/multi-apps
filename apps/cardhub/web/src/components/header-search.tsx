@@ -13,7 +13,10 @@ import { trpc } from '../lib/trpc';
 import { useDebounced } from '../lib/use-debounced';
 import { useStores } from '../stores/root-store';
 import { visibleSearchEntry } from '../lib/header-slash-shortcut';
-import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
+import {
+  isSearchShortcutEnabled,
+  useSearchShortcutEnabled,
+} from '../lib/search-shortcut-preference';
 import { CardNumberSubsetLine } from './card-number-subset';
 import { CardThumb } from './card-thumb';
 import { SearchParseHint, SyntaxExamples } from './search-syntax';
@@ -98,8 +101,10 @@ export const HeaderSearch = observer(function HeaderSearch({
   }, [placement, locale.locale, shortcutEnabled]);
 
   useEffect(() => {
-    if (placement !== 'inline' || !shortcutEnabled) return;
+    if (placement !== 'inline') return;
     const onKeyDown = (event: KeyboardEvent) => {
+      // CH-265 §3 v1.1: read the switch first; when off, "/" does nothing.
+      if (!isSearchShortcutEnabled()) return;
       if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
       }
@@ -114,7 +119,7 @@ export const HeaderSearch = observer(function HeaderSearch({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [placement, shortcutEnabled]);
+  }, [placement]);
 
   const finish = (next: string) => {
     navigate(next);

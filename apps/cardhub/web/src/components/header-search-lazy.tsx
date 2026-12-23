@@ -4,7 +4,10 @@ import { useNavigate } from 'react-router';
 import { parseCardSearchQuery, t } from '@repo/shared';
 import { useStores } from '../stores/root-store';
 import { visibleSearchEntry } from '../lib/header-slash-shortcut';
-import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
+import {
+  isSearchShortcutEnabled,
+  useSearchShortcutEnabled,
+} from '../lib/search-shortcut-preference';
 
 type Placement = 'inline' | 'drawer';
 
@@ -173,8 +176,10 @@ export function HeaderSearchLazy({
   const showLoaded = LoadedSearch !== null && !pressing;
 
   useEffect(() => {
-    if (placement !== 'inline' || requested || !shortcutEnabled) return;
+    if (placement !== 'inline' || requested) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      // CH-265 §3 v1.1: read the switch first; when off, "/" does nothing.
+      if (!isSearchShortcutEnabled()) return;
       if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
       }
@@ -191,7 +196,7 @@ export function HeaderSearchLazy({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [placement, requested, shortcutEnabled]);
+  }, [placement, requested]);
 
   if (!showLoaded || LoadedSearch === null) {
     return (

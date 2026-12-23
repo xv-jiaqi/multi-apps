@@ -239,3 +239,80 @@ describe.each(locales)('CH-265 search shortcut toggle (%s)', (locale) => {
     expect(toggle(locale)).toHaveFocus();
   });
 });
+
+// CH-265 §8-9 v1.1: with the toggle off, "/" is not prevented, focus and route stay,
+// and the header search chunk is not requested. The chunk request is observed at the
+// module layer: the lazy loader imports './header-search'.
+const chunkLoads = vi.hoisted(() => ({ count: 0 }));
+vi.mock('./header-search', async (importOriginal) => {
+  chunkLoads.count += 1;
+  return importOriginal();
+});
+
+const headerSearchRequested = () =>
+  performance
+    .getEntriesByType('resource')
+    .some((entry) => /header-search(\.tsx|-[\w-]+\.js)/.test(entry.name));
+
+describe.each(locales)('CH-265 §8-9 v1.1 "/" while the toggle is off (%s)', (locale) => {
+  beforeEach(() => {
+    rootStore.locale.setLocale(locale);
+    window.localStorage.setItem(KEY, 'off');
+  });
+
+  for (const width of [1440, 1100, 375]) {
+    it(
+      String(width) + ': off keeps default, focus and route, and loads no header search chunk',
+      async () => {
+        await commands.setViewport(width, 800);
+        renderApp('/');
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        const loadsBefore = chunkLoads.count;
+        performance.clearResourceTimings();
+        const before = document.activeElement;
+        expect(await pressSlash()).toBe(false);
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        expect(path()).toBe('/');
+        expect(document.activeElement).toBe(before);
+        expect(chunkLoads.count).toBe(loadsBefore);
+        expect(headerSearchRequested()).toBe(false);
+        if (width === 1100) expect(inlineInput()).not.toHaveAttribute('aria-keyshortcuts');
+        else expect(icon()).not.toHaveAttribute('aria-keyshortcuts');
+      },
+    );
+  }
+
+  it('1100: off does nothing after the inline chunk was loaded by a click', async () => {
+    await commands.setViewport(1100, 800);
+    renderApp('/');
+    const box = inlineInput();
+    if (!box) throw new Error('inline missing');
+    await userEvent.click(box);
+    await waitFor(() => expect(chunkLoads.count).toBeGreaterThan(0));
+    (document.activeElement as HTMLElement | null)?.blur();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const before = document.activeElement;
+    expect(await pressSlash()).toBe(false);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(path()).toBe('/');
+    expect(document.activeElement).toBe(before);
+    expect(inlineInput()).not.toHaveAttribute('aria-keyshortcuts');
+  });
+
+  it('1440: on, "/" from the icon still goes to /search (control)', async () => {
+    window.localStorage.removeItem(KEY);
+    await commands.setViewport(1440, 800);
+    renderApp('/');
+    await userEvent.keyboard('/');
+    await waitFor(() => expect(path()).toBe('/search'));
+  });
+
+  it('1100: on, "/" loads the header search chunk and focuses the inline box (control)', async () => {
+    window.localStorage.removeItem(KEY);
+    await commands.setViewport(1100, 800);
+    renderApp('/');
+    await userEvent.keyboard('/');
+    await waitFor(() => expect(inlineInput()).toHaveFocus());
+    expect(chunkLoads.count).toBeGreaterThan(0);
+  });
+});

@@ -190,8 +190,9 @@ function useHeaderSearchShortcut() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!isSlashShortcut(event)) return;
+      // CH-265 §3 v1.1: read the switch first; when off, "/" does nothing.
       if (!isSearchShortcutEnabled()) return;
+      if (!isSlashShortcut(event)) return;
       if (visibleSearchEntry() !== 'icon') return;
       event.preventDefault();
       if (pathnameRef.current === '/search') {
