@@ -11,7 +11,9 @@ export const AuthBootstrap = observer(function AuthBootstrap() {
   const me = trpc.auth.me.useQuery(undefined, {
     enabled: !!token,
     retry: false,
-    staleTime: 5 * 60_000,
+    // Same as the global default: a ban or unban shows up within about 30 s,
+    // on the next window focus or remount after the data goes stale.
+    staleTime: 30_000,
   });
   const refetchMe = me.refetch;
 
@@ -44,6 +46,7 @@ export const AuthBootstrap = observer(function AuthBootstrap() {
       // switch; its user is not the one who signed in with the new token.
       if (switchedAt !== null && session.user && me.data.id !== session.user.id) return;
       session.signIn(token, me.data);
+      session.markSessionRefreshed();
     }
   }, [me.data, session, token, freshForToken, switchedAt]);
 
