@@ -1,0 +1,246 @@
+[
+ {
+  "case": "upcoming",
+  "w": 1440,
+  "lang": "zh",
+  "errorH": 108,
+  "emptyH": 108,
+  "footerBefore": 1683.203125,
+  "footerAfter": 1683.203125,
+  "focus": {
+   "tag": "P",
+   "text": "未来一年没有即将发售的条目",
+   "role": "status",
+   "ring": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "axe": [],
+  "overflow": false
+ },
+ {
+  "case": "upcoming-success",
+  "w": 1440,
+  "lang": "zh",
+  "block": 1,
+  "axe": []
+ },
+ {
+  "case": "slash",
+  "w": 1440,
+  "lang": "zh",
+  "focused": true,
+  "ks": "/",
+  "chunks": 0,
+  "afterType": "/search?q=ex",
+  "back": {
+   "path": "blank",
+   "onIcon": false,
+   "active": "<body></body>"
+  },
+  "axe": []
+ },
+ {
+  "case": "upcoming",
+  "w": 1440,
+  "lang": "en",
+  "errorH": 108,
+  "emptyH": 108,
+  "footerBefore": 1304.203125,
+  "footerAfter": 1304.203125,
+  "focus": {
+   "tag": "P",
+   "text": "No upcoming releases in the next year",
+   "role": "status",
+   "ring": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "axe": [],
+  "overflow": false
+ },
+ {
+  "case": "upcoming-success",
+  "w": 1440,
+  "lang": "en",
+  "block": 1,
+  "axe": []
+ },
+ {
+  "case": "slash",
+  "w": 1440,
+  "lang": "en",
+  "focused": true,
+  "ks": "/",
+  "chunks": 0,
+  "afterType": "/search?q=ex",
+  "back": {
+   "path": "blank",
+   "onIcon": false,
+   "active": "<body></body>"
+  },
+  "axe": []
+ },
+ {
+  "case": "upcoming",
+  "w": 375,
+  "lang": "zh",
+  "errorH": 108,
+  "emptyH": 108,
+  "footerBefore": 1506.5,
+  "footerAfter": 1506.5,
+  "focus": {
+   "tag": "P",
+   "text": "未来一年没有即将发售的条目",
+   "role": "status",
+   "ring": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "axe": [],
+  "overflow": false
+ },
+ {
+  "case": "upcoming-success",
+  "w": 375,
+  "lang": "zh",
+  "block": 1,
+  "axe": []
+ },
+ {
+  "case": "slash",
+  "w": 375,
+  "lang": "zh",
+  "focused": true,
+  "ks": "/",
+  "chunks": 0,
+  "afterType": "/search?q=ex",
+  "back": {
+   "path": "blank",
+   "onIcon": false,
+   "active": "<body></body>"
+  },
+  "axe": []
+ },
+ {
+  "case": "upcoming",
+  "w": 375,
+  "lang": "en",
+  "errorH": 108,
+  "emptyH": 108,
+  "footerBefore": 1614.5,
+  "footerAfter": 1614.5,
+  "focus": {
+   "tag": "P",
+   "text": "No upcoming releases in the next year",
+   "role": "status",
+   "ring": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(59, 130, 246) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+  },
+  "axe": [],
+  "overflow": false
+ },
+ {
+  "case": "upcoming-success",
+  "w": 375,
+  "lang": "en",
+  "block": 1,
+  "axe": []
+ },
+ {
+  "case": "slash",
+  "w": 375,
+  "lang": "en",
+  "focused": true,
+  "ks": "/",
+  "chunks": 0,
+  "afterType": "/search?q=ex",
+  "back": {
+   "path": "blank",
+   "onIcon": false,
+   "active": "<body></body>"
+  },
+  "axe": []
+ },
+ {
+  "case": "slash-1100",
+  "lang": "zh",
+  "st": {
+   "path": "/",
+   "inline": true
+  },
+  "axe": []
+ },
+ {
+  "case": "slash-1100",
+  "lang": "en",
+  "st": {
+   "path": "/",
+   "inline": true
+  },
+  "axe": []
+ },
+ {
+  "case": "upcoming",
+  "w": 1100,
+  "lang": "zh",
+  "errorH": 108,
+  "emptyH": 108,
+  "focus": "未来一年没有即将发售的条目",
+  "axe": []
+ },
+ {
+  "case": "upcoming",
+  "w": 1100,
+  "lang": "en",
+  "errorH": 108,
+  "emptyH": 108,
+  "focus": "No upcoming releases in the next year",
+  "axe": []
+ },
+ {
+  "case": "upcoming-data",
+  "w": 1440,
+  "lang": "zh",
+  "items": 3,
+  "axe": []
+ },
+ {
+  "case": "upcoming-loading",
+  "w": 1440,
+  "lang": "zh",
+  "block": 0
+ },
+ {
+  "case": "upcoming-data",
+  "w": 1440,
+  "lang": "en",
+  "items": 3,
+  "axe": []
+ },
+ {
+  "case": "upcoming-loading",
+  "w": 1440,
+  "lang": "en",
+  "block": 0
+ },
+ {
+  "case": "upcoming-data",
+  "w": 375,
+  "lang": "zh",
+  "items": 3,
+  "axe": []
+ },
+ {
+  "case": "upcoming-loading",
+  "w": 375,
+  "lang": "zh",
+  "block": 0
+ },
+ {
+  "case": "upcoming-data",
+  "w": 375,
+  "lang": "en",
+  "items": 3,
+  "axe": []
+ },
+ {
+  "case": "upcoming-loading",
+  "w": 375,
+  "lang": "en",
+  "block": 0
+ }
+]
