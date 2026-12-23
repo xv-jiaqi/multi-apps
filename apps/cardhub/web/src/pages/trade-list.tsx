@@ -623,7 +623,7 @@ export const TradeListPage = observer(function TradeListPage() {
                       data-moderation-focus-within=""
                       aria-labelledby={titleId}
                       tabIndex={-1}
-                      className="rounded-2xl border border-card/60 bg-card/70 p-4 shadow-sm backdrop-blur focus:outline-none sm:p-5"
+                      className="rounded-2xl border border-card/60 bg-card/70 p-4 shadow-sm backdrop-blur focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:p-5"
                     >
                       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
                         {listing.card ? (

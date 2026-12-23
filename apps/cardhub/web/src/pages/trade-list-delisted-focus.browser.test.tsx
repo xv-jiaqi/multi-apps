@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
-import { commands } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import type * as TrpcModule from '../lib/trpc';
@@ -140,5 +140,47 @@ describe.each([
     expect(card).not.toBeNull();
     expect(document.activeElement).not.toBe(document.body);
     expect(document.activeElement).toBe(card);
+  });
+
+  it('shows a focus ring on the listing card when keyboard focus moves to it', async () => {
+    rootStore.locale.setLocale(locale);
+    render(
+      <MemoryRouter initialEntries={['/trade']}>
+        <Routes>
+          <Route path="/trade" element={<TradeListPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const button = await screen.findByRole('button', { name: close });
+    for (let i = 0; i < 60 && document.activeElement !== button; i += 1) {
+      await userEvent.keyboard('{Tab}');
+    }
+    expect(document.activeElement).toBe(button);
+
+    act(() => {
+      rootStore.session.signIn('tok', {
+        id: 'adm',
+        username: 'adm',
+        role: 'admin',
+        bannedAt: '2026-12-01T00:00:00.000Z',
+      });
+    });
+
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: close })).not.toBeInTheDocument(),
+    );
+    const card = document.getElementById('listing-l3-card');
+    if (!card) throw new Error('listing card is missing');
+    expect(document.activeElement).toBe(card);
+    expect(card.matches(':focus-visible')).toBe(true);
+    const shadow = getComputedStyle(card).boxShadow;
+    expect(shadow).not.toBe('none');
+    // The ring is a 2px spread layer; the card's own shadow-sm has no spread.
+    const ring = shadow
+      .split(/,(?![^(]*\))/)
+      .map((layer) => layer.trim())
+      .find((layer) => / 0px 0px 0px 2px$/.test(layer));
+    expect(ring).toBeDefined();
+    expect(ring).not.toMatch(/^rgba\(0, 0, 0, 0\)/);
   });
 });
