@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { focusManager } from '@tanstack/react-query';
+import { focusManager, onlineManager } from '@tanstack/react-query';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { appRoutes } from '../app';
 import { TrpcProvider } from '../lib/trpc';
@@ -105,6 +105,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   focusManager.setFocused(undefined);
+  onlineManager.setOnline(true);
   rootStore.session.signOut();
 });
 
@@ -192,5 +193,50 @@ describe('auth.me staleTime (需求池第 36 条 b)', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+const settle = (ms = 150) => new Promise((r) => setTimeout(r, ms));
+async function failThenSucceedOn(trigger: () => Promise<void>) {
+  net.failMe = true;
+  rootStore.session.signIn('token', ACTIVE_ADMIN);
+  renderApp();
+  await waitFor(() => expect(net.meCalls).toBe(1));
+  await settle();
+  const menu = await openAccountMenu();
+  expect(adminLinkCount(menu)).toBe(0);
+  net.failMe = false;
+  await trigger();
+  await waitFor(() => expect(net.meCalls).toBe(2));
+  await waitFor(() => expect(adminLinkCount(menu)).toBe(6));
+}
+describe('auth.me refetches after a failure (CH-218 §9-7 v1.4)', () => {
+  it('refetches once when the window regains focus, then shows the admin group', async () => {
+    await failThenSucceedOn(async () => {
+      await act(async () => {
+        focusManager.setFocused(false);
+        focusManager.setFocused(true);
+      });
+    });
+  });
+  it('refetches once when the network comes back (offline then online), then shows the admin group', async () => {
+    await failThenSucceedOn(async () => {
+      await act(async () => {
+        window.dispatchEvent(new Event('offline'));
+      });
+      await settle(50);
+      expect(net.meCalls).toBe(1);
+      await act(async () => {
+        window.dispatchEvent(new Event('online'));
+      });
+    });
+  });
+  it('does not poll after a failure', async () => {
+    net.failMe = true;
+    rootStore.session.signIn('token', ACTIVE_ADMIN);
+    renderApp();
+    await waitFor(() => expect(net.meCalls).toBe(1));
+    await settle(3000);
+    expect(net.meCalls).toBe(1);
   });
 });
