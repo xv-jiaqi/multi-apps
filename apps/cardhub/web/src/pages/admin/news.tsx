@@ -303,11 +303,13 @@ const ArticlesSection = observer(function ArticlesSection({
                       : tt('admin.news.status.draft')}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 tabular-nums text-neutral-800">
-                    {item.publishedAt ? (
+                    {item.status === 'PUBLISHED' && item.publishedAt ? (
                       <time dateTime={item.publishedAt}>
                         {formatNewsDate(locale.locale, item.publishedAt)}
                       </time>
-                    ) : null}
+                    ) : (
+                      <span className="sr-only">{tt('admin.news.notPublished')}</span>
+                    )}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 tabular-nums text-neutral-800">
                     <time dateTime={item.updatedAt}>
