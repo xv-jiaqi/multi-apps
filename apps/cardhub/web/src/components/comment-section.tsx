@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { Link, useLocation } from 'react-router';
+import { useModerationFocusFallback } from '../lib/moderation-focus';
 import { Button } from '@repo/ui-web';
 import {
   APP_ERROR_CODES,
@@ -170,6 +171,10 @@ function CommentListSkeleton({ label }: { label: string }) {
 export const CommentSection = observer(function CommentSection({ target }: CommentSectionProps) {
   const commentTarget = target;
   const { locale, session } = useStores();
+  // Admin moderation controls follow CH-261 2-2: active admin, and only after
+  // auth.me returned for this page load (only hidden -> shown).
+  const canModerate = session.isActiveAdmin && session.sessionRefreshed;
+  useModerationFocusFallback(canModerate);
   const presentError = useAppMutationError();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
 
@@ -429,7 +434,7 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
       }
 
       const ownerId = ownerOf(variables.id);
-      const keepReason = session.isAdmin && ownerId !== undefined && session.user?.id !== ownerId;
+      const keepReason = canModerate && ownerId !== undefined && session.user?.id !== ownerId;
       setDeleteError({
         id: variables.id,
         message:
@@ -930,9 +935,9 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
               replyCount > 0
                 ? tt('comment.confirmDeleteWithReplies', { count: replyCount })
                 : tt('card.detail.confirmDeleteComment');
-            const canDelete = session.user?.id === comment.user.id || session.isAdmin;
-            const showDeleteReason = session.isAdmin && session.user?.id !== comment.user.id;
-            const isConfirming = confirmingId === comment.id;
+            const canDelete = session.user?.id === comment.user.id || canModerate;
+            const showDeleteReason = canModerate && session.user?.id !== comment.user.id;
+            const isConfirming = confirmingId === comment.id && canDelete;
             const isDeleting =
               deleteComment.isPending && deleteComment.variables?.id === comment.id;
             const replyKey = `${comment.id}:${comment.id}`;
@@ -996,6 +1001,7 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
                             aria-label={tt('card.detail.commentDeleteAria', {
                               user: comment.user.username,
                             })}
+                            data-moderation-focus={`comment-${comment.id}`}
                             onClick={() => {
                               setDeleteError(null);
                               setStatusMessage('');
@@ -1020,6 +1026,7 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
                 {isConfirming ? (
                   <div
                     role="group"
+                    data-moderation-focus={`comment-${comment.id}`}
                     aria-label={confirmPrompt}
                     className={
                       showDeleteReason
@@ -1085,9 +1092,9 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
                     className="mt-3 space-y-3 border-l-2 border-neutral-200 pl-3 sm:pl-4"
                   >
                     {replies.map((reply) => {
-                      const replyCanDelete = session.user?.id === reply.user.id || session.isAdmin;
-                      const replyShowReason = session.isAdmin && session.user?.id !== reply.user.id;
-                      const replyConfirming = confirmingId === reply.id;
+                      const replyCanDelete = session.user?.id === reply.user.id || canModerate;
+                      const replyShowReason = canModerate && session.user?.id !== reply.user.id;
+                      const replyConfirming = confirmingId === reply.id && replyCanDelete;
                       const replyDeleting =
                         deleteComment.isPending && deleteComment.variables?.id === reply.id;
                       const replyOpener = `${comment.id}:${reply.id}`;
@@ -1128,6 +1135,7 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
                                           aria-label={tt('card.detail.commentDeleteAria', {
                                             user: reply.user.username,
                                           })}
+                                          data-moderation-focus={`reply-${reply.id}`}
                                           onClick={() => {
                                             setDeleteError(null);
                                             setStatusMessage('');
@@ -1174,6 +1182,7 @@ export const CommentSection = observer(function CommentSection({ target }: Comme
                           {replyConfirming ? (
                             <div
                               role="group"
+                              data-moderation-focus={`reply-${reply.id}`}
                               aria-label={tt('comment.reply.confirmDelete')}
                               className={
                                 replyShowReason

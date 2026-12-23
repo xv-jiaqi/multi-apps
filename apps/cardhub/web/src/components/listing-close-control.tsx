@@ -8,12 +8,15 @@ import { useStores } from '../stores/root-store';
 export const ListingCloseControl = observer(function ListingCloseControl({
   listingId,
   confirming,
+  focusFallbackId,
   showReason = false,
   onConfirmingChange,
   onClosed,
 }: {
   listingId: string;
   confirming: boolean;
+  /** CH-261 7-3: element that receives focus if this control disappears. */
+  focusFallbackId?: string;
   showReason?: boolean;
   onConfirmingChange: (open: boolean) => void;
   onClosed?: (listingId: string) => void;
@@ -66,6 +69,7 @@ export const ListingCloseControl = observer(function ListingCloseControl({
       {confirming ? null : (
         <button
           ref={triggerRef}
+          data-moderation-focus={focusFallbackId}
           type="button"
           aria-label={tt('trade.closeAria')}
           onClick={() => {
@@ -81,6 +85,7 @@ export const ListingCloseControl = observer(function ListingCloseControl({
       {confirming ? (
         <div
           role="group"
+          data-moderation-focus={focusFallbackId}
           aria-label={tt('trade.confirmClose')}
           aria-busy={close.isPending || undefined}
           onKeyDown={(event) => {

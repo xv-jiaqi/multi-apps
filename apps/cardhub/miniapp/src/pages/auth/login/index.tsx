@@ -10,6 +10,7 @@ import { mutationErrorMessage } from '../../../lib/load-error';
 import { nextNoticeId, type Notice } from '../../../lib/notice';
 import { useStores } from '../../../stores/root-store';
 import './index.scss';
+import { refreshMiniappSessionAfterSignIn } from '../../../lib/session-refresh-miniapp';
 
 export default observer(function LoginPage() {
   const { locale, session } = useStores();
@@ -40,6 +41,7 @@ export default observer(function LoginPage() {
     try {
       const { token, user } = await trpc.auth.login.mutate(parsed.data);
       session.signIn(token, { id: user.id, username: user.username, role: user.role });
+      refreshMiniappSessionAfterSignIn();
       void Taro.showToast({ title: tt('miniapp.toast.loginOk'), icon: 'success' });
       leaveAuthPage();
     } catch (err) {

@@ -6,6 +6,11 @@ import { applyTabBarLabels } from './lib/apply-tab-bar-labels';
 import { isWebEnv } from './lib/env';
 import { bindHtmlLang } from './lib/html-lang';
 import { miniappVisit } from './lib/miniapp-visit';
+import {
+  refreshMiniappSession,
+  retryMiniappSessionOnShow,
+  watchMiniappNetworkForSession,
+} from './lib/session-refresh-miniapp';
 import './app.scss';
 
 /**
@@ -47,9 +52,12 @@ function App({ children }: PropsWithChildren) {
   );
   Taro.useLaunch(() => {
     void miniappVisit.reportVisit();
+    watchMiniappNetworkForSession();
+    void refreshMiniappSession();
   });
   Taro.useDidShow(() => {
     applyTabBarLabels();
+    retryMiniappSessionOnShow();
     void miniappVisit.reportVisit();
   });
   return <StoreProvider value={rootStore}>{children}</StoreProvider>;

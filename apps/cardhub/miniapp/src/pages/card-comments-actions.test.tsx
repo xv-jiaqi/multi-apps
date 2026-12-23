@@ -1,3 +1,6 @@
+vi.mock('../lib/session-refresh-miniapp', () => ({
+  refreshMiniappSessionAfterSignIn: () => undefined,
+}));
 // @vitest-environment jsdom
 /**
  * Card-comment delete confirmation, listReplies load-more guard, report
@@ -62,6 +65,8 @@ const stores = vi.hoisted(() => ({
     token: 'session-token',
     isAuthenticated: true,
     isAdmin: false,
+    isActiveAdmin: false,
+    sessionRefreshed: true,
     user: { id: 'u1', username: 'alice', role: 'user' } as {
       id: string;
       username: string;
@@ -180,6 +185,7 @@ beforeEach(() => {
   stores.session.token = 'session-token';
   stores.session.isAuthenticated = true;
   stores.session.isAdmin = false;
+  stores.session.isActiveAdmin = false;
   stores.session.user = { id: 'u1', username: 'alice', role: 'user' };
   api.cardBySlug.mockResolvedValue(card);
   api.listForCard.mockResolvedValue([other, mine]);
@@ -334,6 +340,7 @@ describe('delete confirmation', () => {
 
   it("lets an admin delete someone else's comment after confirming", async () => {
     stores.session.isAdmin = true;
+    stores.session.isActiveAdmin = true;
     const { container } = await mountList([other]);
     const deleteButtons = Array.from(container.querySelectorAll('.card-comment__action')).filter(
       (el) => el.textContent === '删除',
@@ -978,5 +985,85 @@ describe('blocked copy on card comment and report (CH-253 §11)', () => {
     });
     await waitFor(() => expect(container.textContent).toContain(newCopy));
     expect(container.textContent).not.toContain('请修改后再试');
+  });
+});
+
+// CH-261 3-9: delete buttons on other people's comments follow isActiveAdmin,
+// and only after auth.me returned since launch.
+describe('card comments admin delete by active admin (CH-261 3-9)', () => {
+  type S = {
+    isActiveAdmin: boolean;
+    sessionRefreshed: boolean;
+    user: { id: string; username: string; role: string; bannedAt?: string | null };
+  };
+  const cases: Array<[string, Partial<S>, boolean]> = [
+    [
+      'banned admin',
+      {
+        isActiveAdmin: false,
+        sessionRefreshed: true,
+        user: { id: 'adm', username: 'adm', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' },
+      },
+      false,
+    ],
+    [
+      'admin without bannedAt',
+      {
+        isActiveAdmin: false,
+        sessionRefreshed: true,
+        user: { id: 'adm', username: 'adm', role: 'admin' },
+      },
+      false,
+    ],
+    [
+      'active admin before auth.me returned',
+      {
+        isActiveAdmin: true,
+        sessionRefreshed: false,
+        user: { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      },
+      false,
+    ],
+    [
+      'active admin after auth.me returned',
+      {
+        isActiveAdmin: true,
+        sessionRefreshed: true,
+        user: { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      },
+      true,
+    ],
+    [
+      'normal user',
+      {
+        isActiveAdmin: false,
+        sessionRefreshed: true,
+        user: { id: 'u9', username: 'u9', role: 'user', bannedAt: null },
+      },
+      false,
+    ],
+  ];
+  const deleteCount = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('.card-comment__action')).filter(
+      (el) => el.textContent === '删除',
+    ).length;
+  for (const [name, patch, shown] of cases) {
+    it(`${name}: delete on other people's comments and replies is ${shown ? 'shown' : 'hidden'}`, async () => {
+      Object.assign(stores.session, patch);
+      const { container } = await mountList([other]);
+      // other's comment + its preview replies belong to other people
+      if (shown) expect(deleteCount(container)).toBeGreaterThan(0);
+      else expect(deleteCount(container)).toBe(0);
+    });
+  }
+
+  it("keeps delete on the viewer's own comment for a banned admin", async () => {
+    Object.assign(stores.session, {
+      isActiveAdmin: false,
+      sessionRefreshed: true,
+      user: { id: 'u1', username: 'alice', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' },
+    });
+    const { container } = await mountList([mine]);
+    expect(deleteCount(container)).toBe(1);
   });
 });

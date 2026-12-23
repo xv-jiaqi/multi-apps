@@ -702,3 +702,52 @@ describe('TradeListPage contact and login return path (CH-250)', () => {
     expect(screen.getByLabelText('from')).toHaveTextContent('/trade?kind=SELL&sort=price_asc');
   });
 });
+
+// Backlog item 38: moderation controls follow CH-218 §9 (isActiveAdmin, and only
+// after auth.me returned for this page load).
+describe('TradeListPage admin close by active admin (item 38)', () => {
+  beforeEach(() => {
+    rootStore.session.signOut();
+    rootStore.locale.setLocale('zh-CN');
+  });
+  const cases: Array<
+    [
+      string,
+      { id: string; username: string; role?: string; bannedAt?: string | null },
+      boolean,
+      boolean,
+    ]
+  > = [
+    [
+      'banned admin',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' },
+      true,
+      false,
+    ],
+    ['admin without bannedAt', { id: 'adm', username: 'adm', role: 'admin' }, true, false],
+    [
+      'active admin before auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      false,
+      false,
+    ],
+    [
+      'active admin after auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      true,
+      true,
+    ],
+    ['normal user', { id: 'u3', username: 'charlie', role: 'user', bannedAt: null }, true, false],
+  ];
+  for (const [name, user, refreshed, shown] of cases) {
+    it(`${name}: close on someone else's listing is ${shown ? 'shown' : 'hidden'}`, () => {
+      listHarness.items = [listingWithPhoto([])];
+      rootStore.session.signIn('jwt.token', user);
+      if (refreshed) rootStore.session.markSessionRefreshed();
+      renderTrade();
+      const close = screen.queryByRole('button', { name: '关闭这条意向' });
+      if (shown) expect(close).toBeInTheDocument();
+      else expect(close).not.toBeInTheDocument();
+    });
+  }
+});

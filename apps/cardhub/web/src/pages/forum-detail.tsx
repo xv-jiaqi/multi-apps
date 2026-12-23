@@ -1,4 +1,5 @@
 import { observer } from 'mobx-react-lite';
+import { useModerationFocusFallback } from '../lib/moderation-focus';
 import {
   memo,
   useCallback,
@@ -72,6 +73,10 @@ function fetchNextPageFailed(result: { isError?: boolean }): boolean {
 export const ForumDetailPage = observer(function ForumDetailPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const { locale, session } = useStores();
+  // Admin moderation controls follow CH-261 2-2: active admin, and only after
+  // auth.me returned for this page load (only hidden -> shown).
+  const canModerate = session.isActiveAdmin && session.sessionRefreshed;
+  useModerationFocusFallback(canModerate);
   const navigate = useNavigate();
   const location = useLocation();
   const presentError = useAppMutationError();
@@ -328,8 +333,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
         return;
       }
       const topic = topicQuery.data;
-      const keepReason =
-        session.isAdmin && topic !== undefined && session.user?.id !== topic.author.id;
+      const keepReason = canModerate && topic !== undefined && session.user?.id !== topic.author.id;
       setDeleteError({
         kind: 'topic',
         message:
@@ -379,8 +383,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
         return;
       }
       const reply = visibleReplies.find((item) => item.id === variables.id);
-      const keepReason =
-        session.isAdmin && reply !== undefined && session.user?.id !== reply.author.id;
+      const keepReason = canModerate && reply !== undefined && session.user?.id !== reply.author.id;
       setDeleteError({
         kind: 'reply',
         id: variables.id,
@@ -726,7 +729,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
     );
   }
   const isOwner = session.user?.id === topic.author.id;
-  const canDeleteTopic = isOwner || session.isAdmin;
+  const canDeleteTopic = isOwner || canModerate;
   const editableUntilTime = new Date(topic.editableUntil).toLocaleTimeString(locale.locale, {
     hour: '2-digit',
     minute: '2-digit',
@@ -820,6 +823,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                       {/* CH-221: the page's only h1. Classes are CardTitle's merged output so
                           it looks the same; CardTitle itself stays h3 for other pages. */}
                       <h1
+                        id="forum-topic-title"
                         ref={titleRef}
                         tabIndex={-1}
                         className="font-semibold tracking-tight min-w-0 wrap-anywhere text-2xl"
@@ -828,7 +832,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                       </h1>
                       {topic.safetyStatus === 'review' ? <ReviewTag /> : null}
                     </div>
-                    {confirmingDelete?.kind !== 'topic' ? (
+                    {confirmingDelete?.kind !== 'topic' || !canDeleteTopic ? (
                       <div className="flex items-center gap-2">
                         {!isOwner ? trigger : null}
                         {showEditAction ? (
@@ -842,9 +846,10 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                             {tt('forum.detail.edit')}
                           </Link>
                         ) : null}
-                        {session.isAdmin ? (
+                        {canModerate ? (
                           <button
                             ref={pinButtonRef}
+                            data-moderation-focus="forum-topic-title"
                             type="button"
                             onClick={() => {
                               clearTopicFeedback();
@@ -865,6 +870,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                         {canDeleteTopic ? (
                           <button
                             ref={topicDeleteButtonRef}
+                            data-moderation-focus="forum-topic-title"
                             type="button"
                             onClick={() => {
                               clearTopicFeedback();
@@ -923,15 +929,16 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                 {topicError}
               </p>
             ) : null}
-            {confirmingDelete?.kind === 'topic' ? (
+            {confirmingDelete?.kind === 'topic' && canDeleteTopic ? (
               <DeleteConfirmGroup
+                focusFallbackId="forum-topic-title"
                 label={tt('forum.detail.confirmDelete')}
                 dangerLabel={
                   deletingTopic ? tt('forum.detail.deleting') : tt('forum.detail.delete')
                 }
                 cancelLabel={tt('forum.detail.deleteCancel')}
                 disabled={deletingTopic}
-                showReason={session.isAdmin && session.user?.id !== topic.author.id}
+                showReason={canModerate && session.user?.id !== topic.author.id}
                 cancelRef={cancelDeleteButtonRef}
                 onConfirm={(reason) =>
                   deleteTopic.mutate(reason ? { id: topic.id, reason } : { id: topic.id })
@@ -995,7 +1002,7 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
           ) : (
             <ul className="space-y-3">
               {visibleReplies.map((reply, replyIndex) => {
-                const canDelete = session.user?.id === reply.author.id || session.isAdmin;
+                const canDelete = session.user?.id === reply.author.id || canModerate;
                 const confirmingThisReply =
                   confirmingDelete?.kind === 'reply' && confirmingDelete.id === reply.id;
                 return (
@@ -1007,9 +1014,9 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                     highlighted={highlightedReplyId === reply.id}
                     canDelete={canDelete}
                     showReport={session.user?.id !== reply.author.id}
-                    confirming={confirmingThisReply}
+                    confirming={confirmingThisReply && canDelete}
                     deleting={Boolean(deleteReply.isPending) && confirmingThisReply}
-                    showReason={session.isAdmin && session.user?.id !== reply.author.id}
+                    showReason={canModerate && session.user?.id !== reply.author.id}
                     errorMessage={
                       deleteError?.kind === 'reply' && deleteError.id === reply.id
                         ? deleteError.message
@@ -1244,6 +1251,7 @@ const ForumReplyItem = memo(function ForumReplyItem({
                     type="button"
                     onClick={() => onAskDelete(reply.id)}
                     aria-label={deleteAriaLabel}
+                    data-moderation-focus={`reply-${reply.id}`}
                     className="inline-flex min-h-6 items-center rounded px-1 text-danger hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:no-underline"
                   >
                     {deleteLabel}
@@ -1260,6 +1268,7 @@ const ForumReplyItem = memo(function ForumReplyItem({
       </div>
       {confirming ? (
         <DeleteConfirmGroup
+          focusFallbackId={`reply-${reply.id}`}
           label={confirmLabel}
           dangerLabel={deleting ? deletingLabel : deleteLabel}
           cancelLabel={cancelLabel}
@@ -1288,6 +1297,7 @@ function DeleteConfirmGroup({
   cancelLabel,
   disabled,
   showReason = false,
+  focusFallbackId,
   cancelRef,
   onConfirm,
   onCancel,
@@ -1297,6 +1307,8 @@ function DeleteConfirmGroup({
   cancelLabel: string;
   disabled: boolean;
   showReason?: boolean;
+  /** CH-261 7-3: element that receives focus if this group disappears. */
+  focusFallbackId?: string;
   cancelRef: RefObject<HTMLButtonElement | null>;
   onConfirm: (reason?: string) => void;
   onCancel: () => void;
@@ -1308,6 +1320,7 @@ function DeleteConfirmGroup({
     <div
       role="group"
       aria-label={label}
+      data-moderation-focus={focusFallbackId}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
           event.stopPropagation();
