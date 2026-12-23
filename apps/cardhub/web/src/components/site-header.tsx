@@ -18,6 +18,10 @@ import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { clearActiveQueryClient } from '../lib/trpc';
 import { useStores } from '../stores/root-store';
 import { HeaderSearchLazy } from './header-search-lazy';
+import {
+  isSearchShortcutEnabled,
+  useSearchShortcutEnabled,
+} from '../lib/search-shortcut-preference';
 import { NotificationBell, NotificationUnreadProvider } from './notification-unread';
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
@@ -186,6 +190,8 @@ function useHeaderSearchShortcut() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      // CH-265 §3 v1.1: read the switch first; when off, "/" does nothing.
+      if (!isSearchShortcutEnabled()) return;
       if (!isSlashShortcut(event)) return;
       if (visibleSearchEntry() !== 'icon') return;
       event.preventDefault();
@@ -223,6 +229,7 @@ export const SiteHeader = observer(function SiteHeader() {
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const shortcutEnabled = useSearchShortcutEnabled();
   useHeaderSearchShortcut();
 
   const closeMenu = () => setMenuOpen(false);
@@ -323,7 +330,7 @@ export const SiteHeader = observer(function SiteHeader() {
               to="/search"
               data-header-search-icon
               aria-label={tt('nav.search')}
-              aria-keyshortcuts="/"
+              aria-keyshortcuts={shortcutEnabled ? '/' : undefined}
               className={`${iconButtonClass} lg:hidden xl:inline-flex`}
             >
               <Search className="size-5" aria-hidden />

@@ -1,4 +1,5 @@
 import { observer } from 'mobx-react-lite';
+import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
 import {
   useEffect,
   useId,
@@ -204,6 +205,7 @@ export const SearchPage = observer(function SearchPage() {
   const resultsView = queryFallback(results);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shortcutInputRef = useRef<HTMLInputElement>(null);
+  const shortcutEnabled = useSearchShortcutEnabled();
   // CH-264 §4-1..3: "/" asked for the search box; focus it once it is mounted,
   // never the route placeholder, and without scrolling.
   useLayoutEffect(() => {
@@ -214,13 +216,14 @@ export const SearchPage = observer(function SearchPage() {
     const update = () => {
       const input = shortcutInputRef.current;
       if (!input) return;
-      if (visibleSearchEntry() === 'icon') input.setAttribute('aria-keyshortcuts', '/');
+      if (shortcutEnabled && visibleSearchEntry() === 'icon')
+        input.setAttribute('aria-keyshortcuts', '/');
       else input.removeAttribute('aria-keyshortcuts');
     };
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
-  }, []);
+  }, [shortcutEnabled]);
   const retryRef = useRef<HTMLButtonElement>(null);
   const pageFocus = useRef(false);
   const retryWasBusy = useRef(false);

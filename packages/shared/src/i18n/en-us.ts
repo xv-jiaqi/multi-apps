@@ -104,6 +104,7 @@ export const enUS: Dictionary = {
   'home.upcoming.loadFailed': "Couldn't load upcoming releases.",
   'home.upcoming.empty': 'No upcoming releases in the next year',
   'footer.nav': 'Footer',
+  'footer.searchShortcut': 'Press / to open search',
   'footer.unofficial': 'Cardhub is an unofficial fan site, not affiliated with any card publisher.',
   'footer.locale': '中文',
   'footer.theme.legend': 'Appearance',
@@ -289,6 +290,7 @@ export const enUS: Dictionary = {
   'search.viewAllFor': 'See all results for “{query}”',
   'search.syntaxLabel': 'Try:',
   'search.trySyntax': 'Search for “{example}”',
+  'search.shortcutHint': 'Press / to open search. You can turn this off in the footer.',
   'search.syntaxHelp':
     'r: rarity, s: series, c: card number, y: release year, OR for either, - to exclude. Type a numeric card number like 025 or 25-07 directly. Use c: for a letter card number.',
   'search.unsupportedPrefix':

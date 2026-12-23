@@ -94,6 +94,7 @@ export const zhCN: Dictionary = {
   'home.upcoming.loadFailed': '即将发售加载失败',
   'home.upcoming.empty': '未来一年没有即将发售的条目',
   'footer.nav': '页脚',
+  'footer.searchShortcut': '按 / 打开搜索',
   'footer.unofficial': 'Cardhub 是非官方资料站，与卡牌发行商无关。',
   'footer.locale': 'English',
   'footer.theme.legend': '外观',
@@ -269,6 +270,7 @@ export const zhCN: Dictionary = {
   'search.viewAllFor': '查看「{query}」的全部结果',
   'search.syntaxLabel': '试试：',
   'search.trySyntax': '用「{example}」搜索',
+  'search.shortcutHint': '按 / 可打开搜索，可在页脚关闭。',
   'search.syntaxHelp':
     'r: 稀有度，s: 系列，c: 卡号，y: 发售年，OR 表示或者，- 表示排除。像 025、25-07 这样的数字卡号可以直接输入，字母卡号请用 c:。',
   'search.unsupportedPrefix':

@@ -5,6 +5,10 @@ import { t } from '@repo/shared';
 import { SegmentedControl } from '@repo/ui-web';
 import { prefetchLocale, switchLocale } from '../lib/switch-locale';
 import { useStores } from '../stores/root-store';
+import {
+  setSearchShortcutEnabled,
+  useSearchShortcutEnabled,
+} from '../lib/search-shortcut-preference';
 
 /** CH-205 §5 / §7: the calendar page and this link ship together. */
 export const FOOTER_LINKS: ReadonlyArray<{ href: string; labelKey: string }> = [
@@ -40,6 +44,7 @@ function writeThemePreference(value: 'system' | 'light' | 'dark') {
 }
 
 export const SiteFooter = observer(function SiteFooter() {
+  const shortcutEnabled = useSearchShortcutEnabled();
   const { locale } = useStores();
   const tt = (key: string) => t(locale.locale, key);
   const nextIsEnglish = locale.locale === 'zh-CN';
@@ -73,6 +78,17 @@ export const SiteFooter = observer(function SiteFooter() {
           { value: 'dark', label: tt('footer.theme.dark') },
         ]}
       />
+      <div className="mt-4">
+        <label className="inline-flex min-h-6 items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            checked={shortcutEnabled}
+            onChange={(event) => setSearchShortcutEnabled(event.target.checked)}
+          />
+          {tt('footer.searchShortcut')}
+        </label>
+      </div>
       <p className="mt-4">{tt('footer.unofficial')}</p>
       <p className="mt-2">{tt('trade.list.disclaimer')}</p>
       <button

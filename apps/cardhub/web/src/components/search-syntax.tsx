@@ -2,6 +2,7 @@ import { observer } from 'mobx-react-lite';
 import { Info } from 'lucide-react';
 import { cardSearchHint, t, type CardSearchParseResult } from '@repo/shared';
 import { useStores } from '../stores/root-store';
+import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
 
 function valueAfterColon(token: string): string {
   const colon = token.indexOf(':');
@@ -28,6 +29,7 @@ export const SyntaxExamples = observer(function SyntaxExamples({
 }) {
   const { locale } = useStores();
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
+  const shortcutEnabled = useSearchShortcutEnabled();
 
   return (
     <div id={id} className="space-y-1">
@@ -49,6 +51,9 @@ export const SyntaxExamples = observer(function SyntaxExamples({
         ))}
       </p>
       <p className="text-xs text-neutral-600">{tt('search.syntaxHelp')}</p>
+      {!compact && shortcutEnabled ? (
+        <p className="text-xs text-neutral-600">{tt('search.shortcutHint')}</p>
+      ) : null}
     </div>
   );
 });
