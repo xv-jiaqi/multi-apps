@@ -1,0 +1,130 @@
+[
+ {
+  "file": "before_trade-admin_1440_zh.png",
+  "name": "before",
+  "w": 1440,
+  "lang": "zh",
+  "axe": [
+   "label-content-name-mismatch (20)"
+  ],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 1440,
+  "closeButtons": 20,
+  "sample": {
+   "text": "关闭意向",
+   "aria": "关闭这条意向"
+  }
+ },
+ {
+  "file": "before_trade-admin_1440_en.png",
+  "name": "before",
+  "w": 1440,
+  "lang": "en",
+  "axe": [
+   "label-content-name-mismatch (20)"
+  ],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 1440,
+  "closeButtons": 20,
+  "sample": {
+   "text": "Close listing",
+   "aria": "Close this listing"
+  }
+ },
+ {
+  "file": "before_trade-admin_375_zh.png",
+  "name": "before",
+  "w": 375,
+  "lang": "zh",
+  "axe": [
+   "label-content-name-mismatch (20)"
+  ],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 375,
+  "closeButtons": 20,
+  "sample": {
+   "text": "关闭意向",
+   "aria": "关闭这条意向"
+  }
+ },
+ {
+  "file": "before_trade-admin_375_en.png",
+  "name": "before",
+  "w": 375,
+  "lang": "en",
+  "axe": [
+   "label-content-name-mismatch (20)"
+  ],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 375,
+  "closeButtons": 20,
+  "sample": {
+   "text": "Close listing",
+   "aria": "Close this listing"
+  }
+ },
+ {
+  "file": "after_trade-admin_1440_zh.png",
+  "name": "after",
+  "w": 1440,
+  "lang": "zh",
+  "axe": [],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 1440,
+  "closeButtons": 20,
+  "sample": {
+   "text": "关闭意向",
+   "aria": "关闭意向：关闭这条意向"
+  }
+ },
+ {
+  "file": "after_trade-admin_1440_en.png",
+  "name": "after",
+  "w": 1440,
+  "lang": "en",
+  "axe": [],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 1440,
+  "closeButtons": 20,
+  "sample": {
+   "text": "Close listing",
+   "aria": "Close listing: Close this listing"
+  }
+ },
+ {
+  "file": "after_trade-admin_375_zh.png",
+  "name": "after",
+  "w": 375,
+  "lang": "zh",
+  "axe": [],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 375,
+  "closeButtons": 20,
+  "sample": {
+   "text": "关闭意向",
+   "aria": "关闭意向：关闭这条意向"
+  }
+ },
+ {
+  "file": "after_trade-admin_375_en.png",
+  "name": "after",
+  "w": 375,
+  "lang": "en",
+  "axe": [],
+  "writes": 0,
+  "url": "/trade",
+  "sw": 375,
+  "closeButtons": 20,
+  "sample": {
+   "text": "Close listing",
+   "aria": "Close listing: Close this listing"
+  }
+ }
+]
