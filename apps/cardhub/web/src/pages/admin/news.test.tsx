@@ -205,6 +205,42 @@ describe('/admin/news (CH-214 §6)', () => {
     await waitFor(() => expect(harness.listInputs.at(-1)).toEqual({ limit: 50, status: 'DRAFT' }));
   });
 
+  it('CH-214 §6-3 v3: leaves 发布日期 blank with sr-only 未发布 for drafts, even drafts that were published before', () => {
+    harness.rows = [
+      row(1),
+      row(2, { status: 'PUBLISHED', publishedAt: '2026-12-16T18:00:00.000Z' }),
+      row(3, { status: 'DRAFT', publishedAt: '2026-12-15T18:00:00.000Z' }),
+    ];
+    renderAt('/admin/news');
+    const table = screen.getAllByRole('table')[0] as HTMLElement;
+    const cellOf = (title: string) => {
+      const tr = within(table).getByRole('link', { name: title }).closest('tr') as HTMLElement;
+      return tr.querySelectorAll('td')[3] as HTMLElement;
+    };
+    const published = cellOf('标题2');
+    expect(published.querySelector('time')).toHaveAttribute('datetime', '2026-12-16T18:00:00.000Z');
+    expect(published).toHaveTextContent('2026年12月17日');
+    for (const title of ['标题1', '标题3']) {
+      const cell = cellOf(title);
+      expect(cell.querySelector('time')).toBeNull();
+      expect(cell.textContent).toBe('未发布');
+      const sr = within(cell).getByText('未发布');
+      expect(sr).toHaveClass('sr-only');
+      expect(cell.textContent?.replace('未发布', '').trim()).toBe('');
+    }
+  });
+
+  it('CH-214 §6-3 v3: reads Not published in English for a draft taken offline', () => {
+    rootStore.locale.setLocale('en-US');
+    harness.rows = [row(3, { status: 'DRAFT', publishedAt: '2026-12-15T18:00:00.000Z' })];
+    renderAt('/admin/news');
+    const table = screen.getAllByRole('table')[0] as HTMLElement;
+    const tr = within(table).getByRole('link', { name: '标题3' }).closest('tr') as HTMLElement;
+    const cell = tr.querySelectorAll('td')[3] as HTMLElement;
+    expect(cell.textContent).toBe('Not published');
+    expect(within(cell).getByText('Not published')).toHaveClass('sr-only');
+  });
+
   it('214-9: publishes in place, announces it, and keeps focus on the button', async () => {
     const user = userEvent.setup();
     harness.update.mockResolvedValue({

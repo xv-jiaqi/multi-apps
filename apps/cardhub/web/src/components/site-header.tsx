@@ -62,6 +62,18 @@ function AccountMenu({
   const inAccountArea =
     pathname === '/me' || pathname === '/reports' || pathname.startsWith('/admin');
 
+  // CH-218 §9-11: when a refresh removes the admin group while focus is on one
+  // of its links, that link leaves the DOM and focus would drop to <body>.
+  // Hand it back to the avatar button instead.
+  const adminShown = useRef(isAdmin);
+  useEffect(() => {
+    const removed = adminShown.current && !isAdmin;
+    adminShown.current = isAdmin;
+    if (removed && open && document.activeElement === document.body) {
+      buttonRef.current?.focus();
+    }
+  }, [isAdmin, open]);
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -267,7 +279,7 @@ export const SiteHeader = observer(function SiteHeader() {
                 <AccountMenu
                   tt={tt}
                   username={session.user?.username ?? ''}
-                  isAdmin={session.isAdmin}
+                  isAdmin={session.isActiveAdmin && session.sessionRefreshed}
                 />
                 <button
                   type="button"
