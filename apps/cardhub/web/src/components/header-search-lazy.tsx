@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { parseCardSearchQuery, t } from '@repo/shared';
 import { useStores } from '../stores/root-store';
+import { visibleSearchEntry } from '../lib/header-slash-shortcut';
 
 type Placement = 'inline' | 'drawer';
 
@@ -172,8 +173,12 @@ export function HeaderSearchLazy({
       if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
       }
+      if (event.isComposing || event.repeat) return;
       if (isEditableTarget(event.target)) return;
-      if (!window.matchMedia('(min-width: 1024px)').matches) return;
+      if (document.querySelector('[aria-modal="true"]') !== null) return;
+      // CH-264 §2-4: only the visible entry answers "/"; at xl and up the
+      // inline box is hidden and the icon entry handles it instead.
+      if (visibleSearchEntry() !== 'inline') return;
       event.preventDefault();
       inputRef.current?.focus();
       wantsFocus.current = true;

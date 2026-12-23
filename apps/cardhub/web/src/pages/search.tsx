@@ -10,6 +10,7 @@ import {
   type RefObject,
 } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { takeSearchPageFocus, visibleSearchEntry } from '../lib/header-slash-shortcut';
 import { keepPreviousData } from '@tanstack/react-query';
 import type { inferRouterOutputs } from '@trpc/server';
 import { Search } from 'lucide-react';
@@ -202,6 +203,24 @@ export const SearchPage = observer(function SearchPage() {
   );
   const resultsView = queryFallback(results);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const shortcutInputRef = useRef<HTMLInputElement>(null);
+  // CH-264 §4-1..3: "/" asked for the search box; focus it once it is mounted,
+  // never the route placeholder, and without scrolling.
+  useLayoutEffect(() => {
+    if (takeSearchPageFocus()) shortcutInputRef.current?.focus({ preventScroll: true });
+  }, []);
+  // CH-264 §5: the page search box names the "/" shortcut while the icon entry shows.
+  useEffect(() => {
+    const update = () => {
+      const input = shortcutInputRef.current;
+      if (!input) return;
+      if (visibleSearchEntry() === 'icon') input.setAttribute('aria-keyshortcuts', '/');
+      else input.removeAttribute('aria-keyshortcuts');
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
   const retryRef = useRef<HTMLButtonElement>(null);
   const pageFocus = useRef(false);
   const retryWasBusy = useRef(false);
@@ -308,6 +327,8 @@ export const SearchPage = observer(function SearchPage() {
               aria-hidden
             />
             <Input
+              ref={shortcutInputRef}
+              data-search-page-input
               type="search"
               value={visibleQuery}
               onChange={(event) => setQuery(event.target.value)}

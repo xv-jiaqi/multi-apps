@@ -1,8 +1,17 @@
 import { observer } from 'mobx-react-lite';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { APP_NAME, t } from '@repo/shared';
+import {
+  SEARCH_INLINE_ATTR,
+  isSlashShortcut,
+  noteLocation,
+  requestSearchPageFocus,
+  searchIconLink,
+  searchPageInput,
+  visibleSearchEntry,
+} from '../lib/header-slash-shortcut';
 import { discardAllForumDrafts } from '../lib/forum-draft';
 import { clearNotificationCache } from '../lib/notification-cache';
 import { prefetchLocale, switchLocale } from '../lib/switch-locale';
@@ -164,6 +173,49 @@ const iconButtonClass =
 const pillClass =
   'shrink-0 whitespace-nowrap rounded-full border border-neutral-200 px-3 py-1 text-xs text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 
+/**
+ * CH-264: "/" for the icon entry, and the focus return of §4-4. The inline
+ * entry keeps its own "/" listeners in header-search-lazy and header-search.
+ */
+function useHeaderSearchShortcut() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const pathnameRef = useRef(location.pathname);
+  pathnameRef.current = location.pathname;
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!isSlashShortcut(event)) return;
+      if (visibleSearchEntry() !== 'icon') return;
+      event.preventDefault();
+      if (pathnameRef.current === '/search') {
+        searchPageInput()?.focus({ preventScroll: true });
+        return;
+      }
+      requestSearchPageFocus();
+      navigate('/search');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
+
+  useLayoutEffect(() => {
+    const leftSearch = noteLocation({
+      key: location.key,
+      pathname: location.pathname,
+      pop: navigationType === 'POP',
+    });
+    if (!leftSearch) return;
+    const entry =
+      visibleSearchEntry() === 'icon'
+        ? searchIconLink()
+        : document.querySelector<HTMLElement>(`[${SEARCH_INLINE_ATTR}] input`);
+    const active = document.activeElement;
+    if (active == null || active === document.body) entry?.focus({ preventScroll: true });
+  }, [location.key, location.pathname, navigationType]);
+}
+
 export const SiteHeader = observer(function SiteHeader() {
   const { locale, session } = useStores();
   const navigate = useNavigate();
@@ -171,6 +223,7 @@ export const SiteHeader = observer(function SiteHeader() {
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useHeaderSearchShortcut();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -258,14 +311,19 @@ export const SiteHeader = observer(function SiteHeader() {
           </nav>
 
           {/* CH-214 §2-4: with News in the nav, xl+ uses the CH-218 §4 icon fallback. */}
-          <div className="ml-auto hidden w-56 shrink-0 lg:block xl:hidden">
+          <div
+            data-header-search-inline
+            className="ml-auto hidden w-56 shrink-0 lg:block xl:hidden"
+          >
             <HeaderSearchLazy placement="inline" />
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0 xl:ml-auto">
             <NavLink
               to="/search"
+              data-header-search-icon
               aria-label={tt('nav.search')}
+              aria-keyshortcuts="/"
               className={`${iconButtonClass} lg:hidden xl:inline-flex`}
             >
               <Search className="size-5" aria-hidden />

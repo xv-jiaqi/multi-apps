@@ -92,6 +92,7 @@ export const zhCN: Dictionary = {
   'home.categories.loadFailed': '分类加载失败',
   'home.latest.loadFailed': '最新收录加载失败',
   'home.upcoming.loadFailed': '即将发售加载失败',
+  'home.upcoming.empty': '未来一年没有即将发售的条目',
   'footer.nav': '页脚',
   'footer.unofficial': 'Cardhub 是非官方资料站，与卡牌发行商无关。',
   'footer.locale': 'English',

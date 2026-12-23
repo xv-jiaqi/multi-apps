@@ -3,6 +3,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
@@ -451,11 +452,45 @@ function HomeLatest({
 function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
   const view = queryFallback(query);
   const panelRef = useRef<HTMLDivElement>(null);
+  const emptyRef = useRef<HTMLParagraphElement>(null);
   useFocusOnRecovery(view, panelRef);
   const absent = query.data?.absent === true;
   const items = query.data && !query.data.absent ? query.data.items.slice(0, 3) : [];
-  if (view === 'loading' || absent) return null;
-  if (view === 'ready' && items.length === 0) return null;
+  // CH-263 §3: only this mount counts. Once the block has shown its error and a
+  // retry then succeeds with nothing to list, the block stays as an empty state
+  // until it unmounts, even if a later request fails again.
+  const showedError = useRef(false);
+  const keptEmpty = useRef(false);
+  if (view === 'error' && !keptEmpty.current) showedError.current = true;
+  const nothingToList = view === 'ready' && (absent || items.length === 0);
+  if (nothingToList && showedError.current) keptEmpty.current = true;
+  const showEmpty = keptEmpty.current && !(!absent && items.length > 0);
+
+  const previousEmpty = useRef(false);
+  useLayoutEffect(() => {
+    const entered = showEmpty && !previousEmpty.current;
+    const left = !showEmpty && previousEmpty.current;
+    const emptyText = emptyRef.current;
+    previousEmpty.current = showEmpty;
+    const active = document.activeElement;
+    if (entered) {
+      // CH-263 §4-1: same rule as useFocusOnRecovery, aimed at the empty text.
+      const lost = active == null || active === document.body;
+      const ancestor = active != null && emptyText != null && active.contains(emptyText);
+      if (lost || ancestor) emptyText?.focus({ preventScroll: true });
+      return;
+    }
+    // CH-263 §3: leaving the empty state for a list moves focus on only if it
+    // was on the empty text, which has just been removed.
+    if (left && (active == null || active === document.body)) {
+      panelRef.current?.focus({ preventScroll: true });
+    }
+  }, [showEmpty]);
+
+  if (!showEmpty) {
+    if (view === 'loading' || absent) return null;
+    if (view === 'ready' && items.length === 0) return null;
+  }
 
   return (
     <section aria-labelledby="home-upcoming-title" className="space-y-4">
@@ -465,7 +500,18 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
         action={{ to: '/calendar', label: tt('home.upcoming.all') }}
       />
       <div id="home-upcoming-panel" ref={panelRef} tabIndex={-1} className={recoveryClass}>
-        {view === 'error' ? (
+        {showEmpty ? (
+          <div className="min-h-27 flex flex-col items-center justify-center rounded-lg border border-neutral-200 p-6 text-center">
+            <p
+              ref={emptyRef}
+              role="status"
+              tabIndex={-1}
+              className={`text-sm text-neutral-600 ${recoveryClass}`}
+            >
+              {tt('home.upcoming.empty')}
+            </p>
+          </div>
+        ) : view === 'error' ? (
           <BlockError
             title={tt('home.upcoming.loadFailed')}
             tt={tt}

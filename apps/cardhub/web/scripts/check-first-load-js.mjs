@@ -19,7 +19,7 @@ const SERIES_GZIP_MAX = 320_000;
 // Backlog item 14: entry first load (every chunk index.html loads, including
 // rolldown-runtime) measured per file with GNU gzip -6, the acceptance metric
 // (AC8-5). A PR that pushes it over must bring it back down; the limit stays.
-export const ENTRY_FIRST_LOAD_GZIP_MAX = 250_000;
+export const ENTRY_FIRST_LOAD_GZIP_MAX = 240_000;
 
 // Backlog item 14 (i18n split): the en-US copy is its own chunk and the admin
 // copy ships with the admin route chunks. A barrel re-export or a static
@@ -255,7 +255,7 @@ export function checkFirstLoadJs(distDir) {
 
   if (entryGzip > entryMax) {
     failures.push(
-      `entry first load ${entryGzip} B (GNU gzip -6, ${entryFiles.map((item) => item.name).join(' + ')}) exceeds the 250,000 B limit in force, ${entryMax} B`,
+      `entry first load ${entryGzip} B (GNU gzip -6, ${entryFiles.map((item) => item.name).join(' + ')}) exceeds the ${ENTRY_FIRST_LOAD_GZIP_MAX.toLocaleString('en-US')} B limit in force, ${entryMax} B`,
     );
   }
 

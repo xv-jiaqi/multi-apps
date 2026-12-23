@@ -140,7 +140,7 @@ try {
   rmSync(deleteReasonDir, { recursive: true, force: true });
 }
 
-// Backlog item 14: the 250,000 B entry limit. Run against the real build when
+// Backlog item 14: the 240,000 B entry limit. Run against the real build when
 // there is one (pnpm build runs the check before the tests), else a fixture.
 const realDist = path.resolve(path.dirname(scriptPath), '..', 'dist');
 const limitDir = existsSync(path.join(realDist, 'index.html'))
@@ -167,7 +167,7 @@ try {
     `expected the output to print the entry first load and its margin, got: ${current.stdout}`,
   );
   const [, size, max, margin] = measured.map(Number);
-  assert(max === 250_000, `expected the limit to be 250,000 B, got ${max}`);
+  assert(max === 240_000, `expected the limit to be 240,000 B, got ${max}`);
   assert(margin === max - size, `expected margin ${max - size}, got ${margin}`);
 
   const lowered = runCli(size - 1);
@@ -186,7 +186,7 @@ try {
 
   const raised = runCli(999_999);
   assert(
-    (raised.stdout ?? '').includes(`of 250000 B`),
+    (raised.stdout ?? '').includes(`of 240000 B`),
     `expected a higher override not to raise the limit, got: ${raised.stdout}`,
   );
   console.info(
