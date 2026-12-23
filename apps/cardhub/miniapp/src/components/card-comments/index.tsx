@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { observer } from 'mobx-react-lite';
 import { Text, View } from '@tarojs/components';
 import { t, type Locale } from '@repo/shared';
 import { FocusableButton } from '@repo/ui-mini';
@@ -96,7 +97,7 @@ export function CardCommentsList({ comments, hiddenIds, onHide, onNotice }: Card
   );
 }
 
-function CommentThread({
+const CommentThread = observer(function CommentThread({
   comment,
   hiddenIds,
   onHide,
@@ -136,7 +137,10 @@ function CommentThread({
   const replies = [...preview, ...loaded];
   const remaining = Math.max(0, comment.replyCount - comment.replies.length - extra.length);
 
-  const canDeleteComment = session.user?.id === comment.user.id || session.isAdmin;
+  // CH-261 3-9: admin delete buttons only for an active admin, and only after
+  // auth.me returned since launch.
+  const canModerate = session.isActiveAdmin && session.sessionRefreshed;
+  const canDeleteComment = session.user?.id === comment.user.id || canModerate;
   const showReportComment = session.user?.id !== comment.user.id;
 
   const loadMore = async () => {
@@ -292,7 +296,7 @@ function CommentThread({
           </FocusableButton>
         ) : null}
       </View>
-      {confirm && confirm.id === comment.id && confirm.kind === 'comment' ? (
+      {confirm && confirm.id === comment.id && confirm.kind === 'comment' && canDeleteComment ? (
         <ConfirmBar
           locale={locale.locale}
           pending={deleting.pending}
@@ -314,7 +318,7 @@ function CommentThread({
       {replies.length > 0 ? (
         <View className="card-comment__replies">
           {replies.map((reply) => {
-            const canDeleteReply = session.user?.id === reply.user.id || session.isAdmin;
+            const canDeleteReply = session.user?.id === reply.user.id || canModerate;
             const showReportReply = session.user?.id !== reply.user.id;
             const safety =
               'safetyStatus' in reply
@@ -363,7 +367,10 @@ function CommentThread({
                     </FocusableButton>
                   ) : null}
                 </View>
-                {confirm && confirm.id === reply.id && confirm.kind === 'reply' ? (
+                {confirm &&
+                confirm.id === reply.id &&
+                confirm.kind === 'reply' &&
+                canDeleteReply ? (
                   <ConfirmBar
                     locale={locale.locale}
                     pending={deleting.pending}
@@ -404,7 +411,7 @@ function CommentThread({
       ) : null}
     </View>
   );
-}
+});
 
 function ConfirmBar({
   locale,

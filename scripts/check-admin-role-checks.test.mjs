@@ -350,6 +350,7 @@ test('violations are plain data without AST nodes', () => {
       'column',
       'description',
       'file',
+      'kind',
       'line',
       'text',
     ]);
@@ -363,6 +364,10 @@ function withTempRepo(fn) {
   try {
     symlinkSync(path.join(repoRoot, 'node_modules'), path.join(dir, 'node_modules'));
     cpSync(path.join(repoRoot, 'scripts'), path.join(dir, 'scripts'), {
+      recursive: true,
+      filter: skip,
+    });
+    cpSync(path.join(repoRoot, 'packages/stores'), path.join(dir, 'packages/stores'), {
       recursive: true,
       filter: skip,
     });
@@ -386,7 +391,7 @@ test('the default CLI scans web too and passes on the repository', () => {
       { encoding: 'utf8' },
     );
     assert.equal(clean.status, 0, clean.stderr);
-    assert.match(clean.stdout, /ok \(6 allowlisted checks\)/);
+    assert.match(clean.stdout, /ok \(7 allowlisted checks\)/);
   });
 });
 
@@ -439,3 +444,42 @@ test('a web allowlist entry does not excuse the same text in another web file', 
   });
 });
 
+function runCli(args) {
+  return spawnSync(process.execPath, args, { encoding: 'utf8' });
+}
+
+test('the default CLI fails when packages/stores gets a session.isAdmin display check (AC3)', () => {
+  withTempRepo((dir) => {
+    writeFileSync(
+      path.join(dir, 'packages/stores/src/zz-sample.ts'),
+      'export const showAdminActions = (session: { isAdmin: boolean }) => session.isAdmin;\n',
+    );
+    const dirty = runCli([path.join(dir, 'scripts/check-admin-role-checks.mjs')]);
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /packages\/stores\/src\/zz-sample\.ts:1:\d+/);
+    assert.match(dirty.stderr, /session\.isAdmin/);
+  });
+});
+
+test('the default CLI fails on a new session.isAdmin use in web', () => {
+  withTempRepo((dir) => {
+    writeFileSync(
+      path.join(dir, 'apps/cardhub/web/src/zz-isadmin.tsx'),
+      'export const show = (session: { isAdmin: boolean }) => (session.isAdmin ? 1 : 0);\n',
+    );
+    const dirty = runCli([path.join(dir, 'scripts/check-admin-role-checks.mjs')]);
+    assert.equal(dirty.status, 1);
+    assert.match(dirty.stderr, /zz-isadmin\.tsx:1:\d+/);
+  });
+});
+
+test('a web directory argument uses the web allowlist (AC3)', () => {
+  const clean = runCli([script, path.join(repoRoot, 'apps/cardhub/web')]);
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.match(clean.stdout, /ok \(3 allowlisted checks\)/);
+});
+
+test('a stores directory argument passes on the repository stores', () => {
+  const clean = runCli([script, path.join(repoRoot, 'packages/stores')]);
+  assert.equal(clean.status, 0, clean.stderr);
+});

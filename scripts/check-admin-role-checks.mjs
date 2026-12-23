@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_ROOTS = ['apps/cardhub/api', 'apps/cardhub/web'];
+const DEFAULT_ROOTS = ['apps/cardhub/api', 'apps/cardhub/web', 'packages/stores'];
 const ADMIN = 'admin';
 
 /**
@@ -83,6 +83,40 @@ const WEB_ALLOWLIST = [
     text: "user.role === 'admin'",
     reason:
       'Shows the role badge of a listed user. Display only, it grants no admin rights.',
+  },
+];
+
+/**
+ * packages/stores: isAdmin itself compares the role, and isActiveAdmin
+ * combines it with bannedAt === null.
+ */
+const STORES_ALLOWLIST = [
+  {
+    file: 'src/session-store.ts',
+    text: "this.user?.role === 'admin'",
+    reason:
+      'SessionStore.isAdmin and isActiveAdmin themselves: the role comparison lives here, and callers that grant rights use isActiveAdmin.',
+    count: 2,
+  },
+];
+
+/**
+ * Uses of session.isAdmin that stay on purpose. Each entry names one file and
+ * the source text of one use. Entries that match nothing fail the check.
+ */
+const IS_ADMIN_USE_ALLOWLIST = [
+  {
+    file: 'apps/cardhub/web/src/components/admin/use-unsaved-changes.tsx',
+    text: 'session.isAdmin',
+    reason:
+      'Only detects losing the admin role to skip the unsaved-changes prompt on the forced redirect. Admin pages are behind AdminGate, which uses isActiveAdmin.',
+    count: 4,
+  },
+  {
+    file: 'apps/cardhub/web/src/components/admin/use-unsaved-changes.test.tsx',
+    text: 'session.isAdmin',
+    reason: 'Test double of use-unsaved-changes that mirrors the hook.',
+    count: 4,
   },
 ];
 
@@ -267,6 +301,44 @@ function normalize(text) {
   return text.replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Uses of the isAdmin session getter: session.isAdmin, session['isAdmin'],
+ * const { isAdmin } = session. It ignores bannedAt, so code that decides admin
+ * rights or admin-only display from it lets a banned admin through.
+ */
+export function findIsAdminUses(fileName, sourceText) {
+  const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const sourceFile = ts.createSourceFile(fileName, sourceText, ts.ScriptTarget.Latest, true, kind);
+  const found = [];
+  const add = (node) => {
+    const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+    found.push({
+      line: line + 1,
+      column: character + 1,
+      text: normalize(node.getText(sourceFile)),
+      description: 'reads session.isAdmin, which ignores bannedAt',
+      start: node.getStart(sourceFile),
+      kind: 'isAdmin',
+    });
+  };
+  const visit = (node) => {
+    if (ts.isPropertyAccessExpression(node) && node.name.text === 'isAdmin') add(node);
+    else if (ts.isElementAccessExpression(node) && stringValue(node.argumentExpression) === 'isAdmin') add(node);
+    else if (ts.isVariableDeclaration(node) && ts.isObjectBindingPattern(node.name) && node.initializer) {
+      const fromSession = /(^|\.)session$/.test(normalize(node.initializer.getText(sourceFile)));
+      if (fromSession) {
+        for (const element of node.name.elements) {
+          const source = element.propertyName ?? element.name;
+          if (ts.isIdentifier(source) && source.text === 'isAdmin') add(element);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return found;
+}
+
 /** Scans one source text. Returns violations with 1-based line and column. */
 export function findRoleChecks(fileName, sourceText) {
   const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
@@ -418,16 +490,16 @@ function findNodeAt(sourceFile, start, text) {
 
 /** Drops internal fields so a violation is plain data (file, line, column, text, description). */
 function plain(relative, hit, description = hit.description) {
-  return { file: relative, line: hit.line, column: hit.column, text: hit.text, description };
+  return { file: relative, line: hit.line, column: hit.column, text: hit.text, description, kind: hit.kind ?? 'role' };
 }
 
-export function checkRoot(root, allowlist = ALLOWLIST) {
+export function checkRoot(root, allowlist = ALLOWLIST, { isAdminUses = false, prefix = '' } = {}) {
   const violations = [];
   const used = new Set();
   for (const file of listFiles(root)) {
     const relative = path.relative(root, file).split(path.sep).join('/');
     const sourceText = readFileSync(file, 'utf8');
-    const hits = findRoleChecks(file, sourceText);
+    const hits = [...findRoleChecks(file, sourceText), ...(isAdminUses ? findIsAdminUses(file, sourceText) : [])];
     const sourceFile = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true);
     // An entry covers at most `count` (default 1) matching nodes in its file, so a
     // second copy of the same comparison in that file is still reported.
@@ -498,26 +570,90 @@ function report(prefix, result, hint) {
   return result.violations.length + result.staleAllowlist.length;
 }
 
+function exists(p) {
+  try {
+    return statSync(p).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Which allowlist a directory argument gets. A stores root has
+ * src/session-store.ts, an api root has src/trpc/active-admin.ts, a web root
+ * has src/components/site-header.tsx or is named web.
+ */
+function kindOfRoot(root) {
+  if (exists(path.join(root, 'src/session-store.ts'))) return 'stores';
+  if (exists(path.join(root, 'src/trpc/active-admin.ts'))) return 'api';
+  if (exists(path.join(root, 'src/components/site-header.tsx')) || path.basename(root) === 'web') {
+    return 'web';
+  }
+  return 'api';
+}
+
 function main() {
   const targets = process.argv[2]
-    ? [{ label: '', root: path.resolve(process.argv[2]), allowlist: undefined }]
-    : DEFAULT_ROOTS.map((label) => ({
-        label,
-        root: path.join(repoRoot, label),
-        allowlist: label === 'apps/cardhub/web' ? WEB_ALLOWLIST : API_ALLOWLIST,
-      }));
+    ? (() => {
+        const root = path.resolve(process.argv[2]);
+        const kind = kindOfRoot(root);
+        const allowlist = kind === 'web' ? WEB_ALLOWLIST : kind === 'stores' ? STORES_ALLOWLIST : API_ALLOWLIST;
+        return [{ label: '', kind, root, allowlist }];
+      })()
+    : DEFAULT_ROOTS.map((label) => {
+        const kind = label === 'apps/cardhub/web' ? 'web' : label === 'packages/stores' ? 'stores' : 'api';
+        const allowlist = kind === 'web' ? WEB_ALLOWLIST : kind === 'stores' ? STORES_ALLOWLIST : API_ALLOWLIST;
+        return { label, kind, root: path.join(repoRoot, label), allowlist };
+      });
   let failures = 0;
   let allowed = 0;
+  const isAdminUsed = new Set();
   for (const target of targets) {
-    const allowlist = target.allowlist ?? API_ALLOWLIST;
-    const result = checkRoot(target.root, allowlist);
+    const allowlist = target.allowlist;
     const prefix = target.label ? target.label + '/' : '';
+    const result = checkRoot(target.root, allowlist, {
+      isAdminUses: target.kind !== 'api',
+      prefix,
+    });
+    // session.isAdmin uses are matched against one allowlist keyed by repo-relative path.
+    const kept = [];
+    const budget = new Map();
+    for (const v of result.violations) {
+      if (v.kind !== 'isAdmin') {
+        kept.push(v);
+        continue;
+      }
+      const key = prefix + v.file;
+      const index = IS_ADMIN_USE_ALLOWLIST.findIndex(
+        (entry) =>
+          (entry.file === key || (!prefix && entry.file.endsWith('/' + key))) && entry.text === v.text,
+      );
+      if (index < 0) {
+        kept.push(v);
+        continue;
+      }
+      isAdminUsed.add(index);
+      const left = budget.has(index) ? budget.get(index) : (IS_ADMIN_USE_ALLOWLIST[index].count ?? 1);
+      if (left > 0) budget.set(index, left - 1);
+      else kept.push(v);
+    }
+    result.violations = kept;
     const hint =
-      target.label === 'apps/cardhub/web'
-        ? 'For the signed-in user, use session.isActiveAdmin, which also rejects banned admins.'
-        : 'Use isActiveAdmin(user) from src/trpc/active-admin.ts, which also rejects banned admins.';
+      target.kind === 'api'
+        ? 'Use isActiveAdmin(user) from src/trpc/active-admin.ts, which also rejects banned admins.'
+        : 'For the signed-in user, use session.isActiveAdmin, which also rejects banned admins.';
     failures += report(prefix, result, hint);
     allowed += allowlist.length;
+  }
+  if (!process.argv[2]) {
+    IS_ADMIN_USE_ALLOWLIST.forEach((entry, index) => {
+      if (!isAdminUsed.has(index)) {
+        failures += 1;
+        console.error(
+          'allowlist entry no longer matches anything: ' + entry.file + ' `' + entry.text + '`. Remove or update it in scripts/check-admin-role-checks.mjs.',
+        );
+      }
+    });
   }
   if (failures) {
     console.error('admin role check: ' + failures + ' problem(s).');

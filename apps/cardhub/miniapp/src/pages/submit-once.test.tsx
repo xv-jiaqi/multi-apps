@@ -1,3 +1,6 @@
+vi.mock('../lib/session-refresh-miniapp', () => ({
+  refreshMiniappSessionAfterSignIn: () => undefined,
+}));
 // @vitest-environment jsdom
 /**
  * Page-level double-submit guard (CH-301 follow-up): login, register and the

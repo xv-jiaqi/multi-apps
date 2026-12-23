@@ -624,6 +624,7 @@ describe('CommentSection (authenticated)', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const adminRender = renderShell();
     expect(screen.getByRole('button', { name: '删除 @alice 的评论' })).toBeInTheDocument();
     adminRender.unmount();
@@ -728,6 +729,7 @@ describe('CommentSection (authenticated)', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const user = userEvent.setup();
     queryState.data = [
       {
@@ -1186,6 +1188,7 @@ describe('CommentSection replies', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     renderShell();
     expect(screen.getByRole('button', { name: '删除 @bob 的评论' })).toHaveClass(
       'text-xs',
@@ -1452,6 +1455,7 @@ describe('CommentSection replies', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const user = userEvent.setup();
     renderShell();
     await user.click(screen.getByRole('button', { name: '删除 @cara 的评论' }));
@@ -1511,5 +1515,102 @@ describe('CommentSection surfaces (CH-206 v1.4 §9)', () => {
     expectSolidWhite(item);
     expect(item).toHaveClass('border-neutral-200');
     expectSolidWhite(screen.getByLabelText(/撰写评论/).closest('form'));
+  });
+});
+
+// Backlog item 38: moderation controls follow CH-218 §9 (isActiveAdmin, and only
+// after auth.me returned for this page load).
+describe('CommentSection admin moderation by active admin (item 38)', () => {
+  const cases: Array<
+    [
+      string,
+      { id: string; username: string; role?: string; bannedAt?: string | null } | null,
+      boolean,
+      boolean,
+    ]
+  > = [
+    [
+      'banned admin',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' },
+      true,
+      false,
+    ],
+    ['admin without bannedAt', { id: 'adm', username: 'adm', role: 'admin' }, true, false],
+    [
+      'active admin before auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      false,
+      false,
+    ],
+    [
+      'active admin after auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      true,
+      true,
+    ],
+    ['normal user', { id: 'u3', username: 'charlie', role: 'user', bannedAt: null }, true, false],
+  ];
+  for (const [name, user, refreshed, shown] of cases) {
+    it(`${name}: delete on someone else's comment is ${shown ? 'shown' : 'hidden'}`, () => {
+      queryState.data = [
+        {
+          id: 'cm-1',
+          content: 'own comment',
+          createdAt: '2026-05-01T00:00:00Z',
+          user: { id: 'u1', username: 'alice' },
+        },
+      ];
+      if (user) rootStore.session.signIn('jwt.token', user);
+      if (refreshed) rootStore.session.markSessionRefreshed();
+      renderShell();
+      const button = screen.queryByRole('button', { name: '删除 @alice 的评论' });
+      if (shown) expect(button).toBeInTheDocument();
+      else expect(button).not.toBeInTheDocument();
+    });
+  }
+});
+
+// CH-261 4-4 and 7-3.
+describe('CommentSection moderation lost while confirming (CH-261 4-4, 7-3)', () => {
+  const admin = { id: 'u2', username: 'bob', role: 'admin', bannedAt: null };
+  const banned = { id: 'u2', username: 'bob', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' };
+  it("drops the open delete confirmation on someone else's comment when the admin is banned", async () => {
+    rootStore.session.signIn('jwt.token', admin);
+    rootStore.session.markSessionRefreshed();
+    const user = userEvent.setup();
+    queryState.data = [
+      {
+        id: 'cm-1',
+        content: 'own comment',
+        createdAt: '2026-05-01T00:00:00Z',
+        user: { id: 'u1', username: 'alice' },
+      },
+    ];
+    renderShell();
+    await user.click(screen.getByRole('button', { name: '删除 @alice 的评论' }));
+    expect(screen.getByLabelText('删除原因（选填，只有管理员能看到）')).toBeInTheDocument();
+    act(() => rootStore.session.signIn('jwt.token', banned));
+    expect(screen.queryByRole('button', { name: '删除' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('删除原因（选填，只有管理员能看到）')).not.toBeInTheDocument();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.activeElement).toBe(document.getElementById('comment-cm-1'));
+  });
+
+  it('moves focus from the delete button to the comment when the admin is banned', async () => {
+    rootStore.session.signIn('jwt.token', admin);
+    rootStore.session.markSessionRefreshed();
+    queryState.data = [
+      {
+        id: 'cm-1',
+        content: 'own comment',
+        createdAt: '2026-05-01T00:00:00Z',
+        user: { id: 'u1', username: 'alice' },
+      },
+    ];
+    renderShell();
+    screen.getByRole('button', { name: '删除 @alice 的评论' }).focus();
+    act(() => rootStore.session.signIn('jwt.token', banned));
+    expect(screen.queryByRole('button', { name: '删除 @alice 的评论' })).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(document.getElementById('comment-cm-1'));
   });
 });

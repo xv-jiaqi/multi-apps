@@ -552,6 +552,7 @@ describe('ForumDetailPage replies pagination', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -575,6 +576,7 @@ describe('ForumDetailPage replies pagination', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -596,6 +598,7 @@ describe('ForumDetailPage replies pagination', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     const user = userEvent.setup({ delay: null });
     renderPage();
 
@@ -921,6 +924,7 @@ describe('ForumDetailPage CH-103 topic controls', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     setPinnedMutate.mockImplementation((_input, handlers) => {
       setPinnedIsPending = true;
       void handlers.onSuccess?.({ pinned: true });
@@ -967,6 +971,7 @@ describe('ForumDetailPage CH-103 topic controls', () => {
       role: 'admin',
       bannedAt: null,
     });
+    rootStore.session.markSessionRefreshed();
     deleteReplyMutate.mockImplementation((input, handlers) => {
       handlers.onError?.({ data: { code: 'INTERNAL_SERVER_ERROR' } }, input);
     });
@@ -1270,4 +1275,48 @@ describe('ForumDetailPage author safety status (CH-253)', () => {
     expect(screen.queryByText(/请修改后再试/)).not.toBeInTheDocument();
     expect(screen.getByLabelText('撰写回帖')).toHaveValue('blocked reply text');
   });
+});
+
+// Backlog item 38: moderation controls follow CH-218 §9 (isActiveAdmin, and only
+// after auth.me returned for this page load).
+describe('ForumDetailPage admin moderation by active admin (item 38)', () => {
+  const cases: Array<
+    [
+      string,
+      { id: string; username: string; role?: string; bannedAt?: string | null },
+      boolean,
+      boolean,
+    ]
+  > = [
+    [
+      'banned admin',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: '2026-12-01T00:00:00.000Z' },
+      true,
+      false,
+    ],
+    ['admin without bannedAt', { id: 'adm', username: 'adm', role: 'admin' }, true, false],
+    [
+      'active admin before auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      false,
+      false,
+    ],
+    [
+      'active admin after auth.me returned',
+      { id: 'adm', username: 'adm', role: 'admin', bannedAt: null },
+      true,
+      true,
+    ],
+    ['normal user', { id: 'u3', username: 'charlie', role: 'user', bannedAt: null }, true, false],
+  ];
+  for (const [name, user, refreshed, shown] of cases) {
+    it(`${name}: pin is ${shown ? 'shown' : 'hidden'}`, () => {
+      rootStore.session.signIn('jwt.token', user);
+      if (refreshed) rootStore.session.markSessionRefreshed();
+      renderPage();
+      const pin = screen.queryByRole('button', { name: '置顶' });
+      if (shown) expect(pin).toBeInTheDocument();
+      else expect(pin).not.toBeInTheDocument();
+    });
+  }
 });

@@ -1,3 +1,6 @@
+vi.mock('../lib/session-refresh-miniapp', () => ({
+  refreshMiniappSessionAfterSignIn: () => undefined,
+}));
 // @vitest-environment jsdom
 /**
  * CH-256 B / CH-249 scope 1: every mini-program write entry (forum topic,

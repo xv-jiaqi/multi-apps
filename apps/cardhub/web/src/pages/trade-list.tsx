@@ -1,5 +1,6 @@
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useModerationFocusFallback } from '../lib/moderation-focus';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import {
   Button,
@@ -80,6 +81,10 @@ function formatPrice(price: string | null, currency: string, fallback: string, l
 
 export const TradeListPage = observer(function TradeListPage() {
   const { locale, session } = useStores();
+  // Admin moderation controls follow CH-261 2-2: active admin, and only after
+  // auth.me returned for this page load (only hidden -> shown).
+  const canModerate = session.isActiveAdmin && session.sessionRefreshed;
+  useModerationFocusFallback(canModerate);
   const tt = (key: string, vars?: Record<string, string | number>) => t(locale.locale, key, vars);
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
@@ -602,7 +607,7 @@ export const TradeListPage = observer(function TradeListPage() {
             <ul className="space-y-3">
               {items.map((listing) => {
                 const isMine = session.isAuthenticated && listing.seller?.id === session.user?.id;
-                const canClose = isMine || session.isAdmin;
+                const canClose = isMine || canModerate;
                 const facets = [
                   listing.condition ? tt(`trade.condition.${listing.condition}`) : null,
                   listing.language ? tt(`trade.language.${listing.language}`) : null,
@@ -614,8 +619,11 @@ export const TradeListPage = observer(function TradeListPage() {
                 return (
                   <li key={listing.id}>
                     <article
+                      id={`listing-${listing.id}-card`}
+                      data-moderation-focus-within=""
                       aria-labelledby={titleId}
-                      className="rounded-2xl border border-card/60 bg-card/70 p-4 shadow-sm backdrop-blur sm:p-5"
+                      tabIndex={-1}
+                      className="rounded-2xl border border-card/60 bg-card/70 p-4 shadow-sm backdrop-blur focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:p-5"
                     >
                       <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
                         {listing.card ? (
@@ -642,6 +650,7 @@ export const TradeListPage = observer(function TradeListPage() {
                             {listing.card ? (
                               <h2 id={titleId} className="min-w-0 truncate text-base font-semibold">
                                 <Link
+                                  id={`listing-${listing.id}-title-link`}
                                   to={`/cards/${listing.card.slug}`}
                                   className="text-neutral-900 hover:underline"
                                 >
@@ -725,7 +734,12 @@ export const TradeListPage = observer(function TradeListPage() {
                             {canClose ? (
                               <ListingCloseControl
                                 listingId={listing.id}
-                                showReason={session.isAdmin && !isMine}
+                                focusFallbackId={
+                                  listing.card
+                                    ? `listing-${listing.id}-title-link`
+                                    : `listing-${listing.id}-card`
+                                }
+                                showReason={canModerate && !isMine}
                                 confirming={confirmingId === listing.id}
                                 onConfirmingChange={(open) =>
                                   setConfirmingId((current) =>

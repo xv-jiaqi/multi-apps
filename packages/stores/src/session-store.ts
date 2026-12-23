@@ -76,6 +76,25 @@ export class SessionStore {
     this.driver?.set({ token, user });
   }
 
+  /**
+   * Re-reads the stored session after another tab changed it (item 39).
+   * Returns 'signedOut' when storage holds no session, 'changed' when the
+   * stored token differs from this tab's (then auth.me must run again), and
+   * 'same' otherwise.
+   */
+  syncFromStorage(removed = false): 'signedOut' | 'changed' | 'same' {
+    const cached = removed ? null : (this.driver?.get() ?? null);
+    if (!cached) {
+      if (!this.isAuthenticated) return 'same';
+      this.signOut();
+      return 'signedOut';
+    }
+    if (cached.token === this.token) return 'same';
+    this.signIn(cached.token, cached.user);
+    this.sessionRefreshed = false;
+    return 'changed';
+  }
+
   signOut(): void {
     this.token = null;
     this.user = null;
