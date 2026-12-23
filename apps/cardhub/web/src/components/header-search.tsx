@@ -13,6 +13,7 @@ import { trpc } from '../lib/trpc';
 import { useDebounced } from '../lib/use-debounced';
 import { useStores } from '../stores/root-store';
 import { visibleSearchEntry } from '../lib/header-slash-shortcut';
+import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
 import { CardNumberSubsetLine } from './card-number-subset';
 import { CardThumb } from './card-thumb';
 import { SearchParseHint, SyntaxExamples } from './search-syntax';
@@ -67,6 +68,7 @@ export const HeaderSearch = observer(function HeaderSearch({
   const [query, setQuery] = useState(initialQuery);
   const debouncedQuery = useDebounced(query, SEARCH_DEBOUNCE_MS).trim();
   const inputRef = useRef<HTMLInputElement>(null);
+  const shortcutEnabled = useSearchShortcutEnabled();
   const liveParsed = parseCardSearchQuery(query);
   const canRequest = shouldRequestCardSearchQuery(debouncedQuery);
   const waiting = query.trim() !== debouncedQuery && shouldRequestCardSearchQuery(query);
@@ -81,7 +83,9 @@ export const HeaderSearch = observer(function HeaderSearch({
 
   useLayoutEffect(() => {
     const active = document.activeElement;
-    if (autoFocusInput && (active === null || active === document.body)) inputRef.current?.focus();
+    if (autoFocusInput && (active === null || active === document.body)) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
     // Only the mount matters: later changes must not steal focus.
   }, []);
 
@@ -89,11 +93,12 @@ export const HeaderSearch = observer(function HeaderSearch({
     const node = inputRef.current;
     if (!node) return;
     node.setAttribute('aria-label', t(locale.locale, 'search.headerLabel'));
-    if (placement === 'inline') node.setAttribute('aria-keyshortcuts', '/');
-  }, [placement, locale.locale]);
+    if (placement === 'inline' && shortcutEnabled) node.setAttribute('aria-keyshortcuts', '/');
+    else node.removeAttribute('aria-keyshortcuts');
+  }, [placement, locale.locale, shortcutEnabled]);
 
   useEffect(() => {
-    if (placement !== 'inline') return;
+    if (placement !== 'inline' || !shortcutEnabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
@@ -109,7 +114,7 @@ export const HeaderSearch = observer(function HeaderSearch({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [placement]);
+  }, [placement, shortcutEnabled]);
 
   const finish = (next: string) => {
     navigate(next);
@@ -160,6 +165,7 @@ export const HeaderSearch = observer(function HeaderSearch({
       size={placement === 'drawer' ? 'default' : 'sm'}
       align="end"
       contentClassName={placement === 'drawer' ? undefined : 'min-w-80'}
+      inputClassName={placement === 'inline' ? 'scroll-mt-0' : undefined}
       inputValue={query}
       onInputValueChange={setQuery}
       groups={groups}

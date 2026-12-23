@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { parseCardSearchQuery, t } from '@repo/shared';
 import { useStores } from '../stores/root-store';
 import { visibleSearchEntry } from '../lib/header-slash-shortcut';
+import { useSearchShortcutEnabled } from '../lib/search-shortcut-preference';
 
 type Placement = 'inline' | 'drawer';
 
@@ -39,8 +40,10 @@ function HeaderSearchStandIn({
   onActivate,
   onPointerStart,
   inputRef,
+  shortcutEnabled,
 }: {
   placement: Placement;
+  shortcutEnabled: boolean;
   query: string;
   onQueryChange: (value: string) => void;
   onActivate?: () => void;
@@ -72,7 +75,7 @@ function HeaderSearchStandIn({
         aria-autocomplete="list"
         aria-expanded={false}
         aria-label={t(locale.locale, 'search.headerLabel')}
-        aria-keyshortcuts={placement === 'inline' ? '/' : undefined}
+        aria-keyshortcuts={placement === 'inline' && shortcutEnabled ? '/' : undefined}
         placeholder={t(locale.locale, 'search.placeholder')}
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
@@ -84,7 +87,8 @@ function HeaderSearchStandIn({
         className={
           'flex w-full items-center rounded-md border border-input bg-card text-neutral-900 shadow-sm placeholder:text-muted hover:border-input-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:text-sm ' +
           (placement === 'drawer' ? 'h-10 text-base ' : 'h-8 text-sm ') +
-          'scroll-mt-24 pl-9 pr-9'
+          (placement === 'inline' ? '' : 'scroll-mt-24 ') +
+          'pl-9 pr-9'
         }
       />
     </form>
@@ -118,6 +122,7 @@ export function HeaderSearchLazy({
   // only handed on when the swap left it on <body>, so it is never stolen.
   const wantsFocus = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const shortcutEnabled = useSearchShortcutEnabled();
 
   const activate = () => {
     if (requested) return;
@@ -168,7 +173,7 @@ export function HeaderSearchLazy({
   const showLoaded = LoadedSearch !== null && !pressing;
 
   useEffect(() => {
-    if (placement !== 'inline' || requested) return;
+    if (placement !== 'inline' || requested || !shortcutEnabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return;
@@ -186,7 +191,7 @@ export function HeaderSearchLazy({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [placement, requested]);
+  }, [placement, requested, shortcutEnabled]);
 
   if (!showLoaded || LoadedSearch === null) {
     return (
@@ -197,6 +202,7 @@ export function HeaderSearchLazy({
         onActivate={failed ? undefined : activate}
         onPointerStart={() => setPressing(true)}
         inputRef={inputRef}
+        shortcutEnabled={shortcutEnabled}
       />
     );
   }

@@ -45,6 +45,8 @@ export interface ComboboxProps<T> {
   autoFocus?: boolean;
   disabled?: boolean;
   contentClassName?: string;
+  /** Extra classes for the text input, merged after the defaults. */
+  inputClassName?: string;
   align?: 'start' | 'end';
   emptyQueryContent?: React.ReactNode;
   hint?: React.ReactNode;
@@ -96,6 +98,7 @@ export function Combobox<T>({
   autoFocus,
   disabled,
   contentClassName,
+  inputClassName,
   align = 'start',
   emptyQueryContent,
   hint,
@@ -352,7 +355,12 @@ export function Combobox<T>({
               setFocused(false);
               setActiveIndex(-1);
             }}
-            className={cn(controlBase, size === 'sm' && 'h-8 text-sm', 'scroll-mt-24 pl-9 pr-9')}
+            className={cn(
+              controlBase,
+              size === 'sm' && 'h-8 text-sm',
+              'scroll-mt-24 pl-9 pr-9',
+              inputClassName,
+            )}
           />
           <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center">
             {status === 'loading' ? (

@@ -56,7 +56,7 @@ type ReleasesQuery = ReturnType<typeof useReleasesList>;
 
 const recoveryClass = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 const sectionLinkClass =
-  'inline-flex min-h-6 items-center text-sm text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
+  'inline-flex min-h-6 scroll-mt-20 items-center text-sm text-link hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 const cardLinkClass =
   'group block overflow-hidden rounded-2xl border border-card/60 bg-card/70 shadow-sm transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 
@@ -110,6 +110,7 @@ function Pulse({ className }: { className: string }) {
  */
 function BlockError({
   frameClassName,
+  frame,
   title,
   tt,
   retrying,
@@ -117,6 +118,8 @@ function BlockError({
 }: {
   /** Frame classes; omitted by the upcoming block, which keeps the default alert box (CH-262 §6). */
   frameClassName?: string;
+  /** Passed to ErrorBox; false inside the two-segment hero error frame (CH-262 §3-2). */
+  frame?: boolean;
   title: string;
   tt: Translate;
   retrying: boolean;
@@ -125,6 +128,7 @@ function BlockError({
   return (
     <ErrorBox
       {...(frameClassName ? { role: 'status' as const, className: frameClassName } : {})}
+      {...(frame === undefined ? {} : { frame })}
       title={title}
       retryLabel={tt('state.retry')}
       retryingLabel={tt('state.retrying')}
@@ -184,20 +188,25 @@ function HomeHero({
   let aside: ReactNode;
   if (heroView === 'error') {
     aside = (
-      <BlockError
-        frameClassName="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center"
-        title={tt('home.hero.loadFailed')}
-        tt={tt}
-        retrying={heroQuery.isFetching}
-        retry={() => {
-          void heroQuery.refetch();
-        }}
-      />
+      <div className="overflow-hidden rounded-2xl border border-danger-border bg-danger-soft">
+        <div aria-hidden className="aspect-2/1" />
+        <BlockError
+          frameClassName="h-52 flex flex-col items-center justify-center gap-3 p-6 text-center"
+          frame={false}
+          title={tt('home.hero.loadFailed')}
+          tt={tt}
+          retrying={heroQuery.isFetching}
+          retry={() => {
+            void heroQuery.refetch();
+          }}
+        />
+      </div>
     );
   } else if (heroView === 'loading' || waitingForFallback) {
     aside = (
-      <div aria-busy="true">
+      <div aria-busy="true" className="overflow-hidden rounded-2xl border border-transparent">
         <Pulse className="aspect-2/1" />
+        <div aria-hidden className="h-52" />
         <LoadingCopy label={tt('a11y.loading')} />
       </div>
     );
@@ -216,7 +225,7 @@ function HomeHero({
             className="w-full"
           />
         </div>
-        <div className="space-y-2 p-5">
+        <div className="min-h-52 space-y-2 p-5">
           <p className="text-sm text-neutral-600">
             {pick.kind === 'recent' && series.releaseDate
               ? tt('home.hero.recent', {
@@ -224,7 +233,7 @@ function HomeHero({
                 })
               : tt('home.hero.latest')}
           </p>
-          <h2 className="text-2xl font-semibold text-neutral-900">{series.title}</h2>
+          <h2 className="line-clamp-2 text-2xl font-semibold text-neutral-900">{series.title}</h2>
           {series.description ? (
             <p className="line-clamp-2 text-sm text-neutral-600">{series.description}</p>
           ) : null}
@@ -236,10 +245,13 @@ function HomeHero({
     );
   } else {
     aside = (
-      <div className="aspect-2/1 flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center">
-        <p role="status" className="text-sm text-neutral-600">
-          {tt('home.hero.empty')}
-        </p>
+      <div className="overflow-hidden rounded-2xl border border-transparent">
+        <div aria-hidden className="aspect-2/1" />
+        <div className="flex h-52 flex-col items-center justify-center gap-3 p-6 text-center">
+          <p role="status" className="text-sm text-neutral-600">
+            {tt('home.hero.empty')}
+          </p>
+        </div>
       </div>
     );
   }

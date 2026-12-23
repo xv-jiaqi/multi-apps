@@ -20,6 +20,7 @@ export function ErrorBox({
   headingClassName = 'font-medium',
   role = 'alert',
   className,
+  frame = true,
 }: {
   title: string;
   retryLabel?: string;
@@ -35,13 +36,18 @@ export function ErrorBox({
   role?: 'alert' | 'status';
   /** Replaces the default rounded-lg p-6 when the caller owns the frame (CH-262 §3). */
   className?: string;
+  /**
+   * false when a wrapper draws the frame: the hero error frame is two segments
+   * (CH-262 §3-2), so this box keeps only the text colours.
+   */
+  frame?: boolean;
 }) {
   const Heading = headingAs;
   const showRetry = retry != null && retryLabel != null && retryingLabel != null;
   return (
     <div
       role={role}
-      className={`border border-danger-border bg-danger-soft text-sm text-danger ${className ?? 'rounded-lg p-6'}`}
+      className={`${frame ? 'border border-danger-border bg-danger-soft ' : ''}text-sm text-danger ${className ?? 'rounded-lg p-6'}`}
     >
       <Heading className={headingClassName}>{title}</Heading>
       {showRetry ? (
