@@ -101,12 +101,39 @@ function Pulse({ className }: { className: string }) {
   );
 }
 
+/**
+ * CH-262 §3: the hero, categories and latest blocks keep one content area of the
+ * same height while loading, empty and failed, so the footer does not jump when
+ * the data arrives. Heights match the skeletons: hero aspect-2/1, categories
+ * min-h-52 (two h-24 rows + gap-4), latest min-h-56 (one h-56 row).
+ */
+type BlockArea = 'hero' | 'categories' | 'latest';
+const blockAreaHeight: Record<BlockArea, string> = {
+  hero: 'aspect-2/1',
+  categories: 'min-h-52',
+  latest: 'min-h-56',
+};
+const blockAreaFrame =
+  'flex flex-col items-center justify-center gap-3 rounded-2xl p-6 text-center';
+
+function BlockEmpty({ area, text }: { area: BlockArea; text: string }) {
+  return (
+    <div className={`${blockAreaHeight[area]} ${blockAreaFrame}`}>
+      <p role="status" className="text-sm text-neutral-600">
+        {text}
+      </p>
+    </div>
+  );
+}
+
 function BlockError({
+  area,
   title,
   tt,
   retrying,
   retry,
 }: {
+  area: BlockArea;
   title: string;
   tt: Translate;
   retrying: boolean;
@@ -114,6 +141,8 @@ function BlockError({
 }) {
   return (
     <ErrorBox
+      role="status"
+      className={`${blockAreaHeight[area]} ${blockAreaFrame}`}
       title={title}
       retryLabel={tt('state.retry')}
       retryingLabel={tt('state.retrying')}
@@ -174,6 +203,7 @@ function HomeHero({
   if (heroView === 'error') {
     aside = (
       <BlockError
+        area="hero"
         title={tt('home.hero.loadFailed')}
         tt={tt}
         retrying={heroQuery.isFetching}
@@ -223,11 +253,11 @@ function HomeHero({
       </Link>
     );
   } else {
-    aside = null;
+    aside = <BlockEmpty area="hero" text={tt('home.hero.empty')} />;
   }
 
   return (
-    <section className="grid gap-10 lg:grid-cols-5 lg:items-center">
+    <section className="grid gap-10 lg:grid-cols-5 lg:items-start">
       <div className="space-y-6 lg:col-span-2">
         <h1 className="text-4xl font-bold tracking-tight text-neutral-900 md:text-5xl">
           {tt('welcome.title')}
@@ -258,7 +288,6 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusOnRecovery(view, panelRef);
   const items = query.data?.items ?? [];
-  if (view === 'ready' && items.length === 0) return null;
   const visible = items.slice(0, 8);
 
   return (
@@ -285,6 +314,7 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
         ) : null}
         {view === 'error' ? (
           <BlockError
+            area="categories"
             title={tt('home.categories.loadFailed')}
             tt={tt}
             retrying={query.isFetching}
@@ -293,8 +323,11 @@ function HomeCategories({ tt, query }: { tt: Translate; query: CategoryQuery }) 
             }}
           />
         ) : null}
-        {view === 'ready' ? (
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {view === 'ready' && items.length === 0 ? (
+          <BlockEmpty area="categories" text={tt('home.categories.empty')} />
+        ) : null}
+        {view === 'ready' && items.length > 0 ? (
+          <ul className="grid grid-cols-2 gap-4 lg:min-h-52 lg:grid-cols-4">
             {visible.map((category) => (
               <li key={category.slug} className="min-w-0">
                 <Link
@@ -344,7 +377,7 @@ function HomeLatest({
       ? pickHomeHero(filtered ? seriesFromRow(filtered) : undefined, newest, today)
       : null;
   const cards = view === 'ready' ? latestExcludingHero(newest, pick?.series.slug) : [];
-  if (view === 'ready' && cards.length < 1) return null;
+  const empty = view === 'ready' && cards.length < 1;
 
   return (
     <section aria-labelledby="home-latest-title" className="space-y-4">
@@ -368,6 +401,7 @@ function HomeLatest({
         ) : null}
         {view === 'error' ? (
           <BlockError
+            area="latest"
             title={tt('home.latest.loadFailed')}
             tt={tt}
             retrying={latestQuery.isFetching}
@@ -376,7 +410,8 @@ function HomeLatest({
             }}
           />
         ) : null}
-        {view === 'ready' ? (
+        {empty ? <BlockEmpty area="latest" text={tt('home.latest.empty')} /> : null}
+        {view === 'ready' && !empty ? (
           <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 lg:grid-cols-4">
             {cards.map((series) => (
               <li key={series.slug} className="w-64 shrink-0 snap-start md:w-auto">
@@ -434,9 +469,11 @@ function HomeUpcoming({ tt, query }: { tt: Translate; query: ReleasesQuery }) {
       />
       <div id="home-upcoming-panel" ref={panelRef} tabIndex={-1} className={recoveryClass}>
         {view === 'error' ? (
-          <BlockError
+          <ErrorBox
             title={tt('home.upcoming.loadFailed')}
-            tt={tt}
+            retryLabel={tt('state.retry')}
+            retryingLabel={tt('state.retrying')}
+            retryClassName={dataErrorRetryClassName}
             retrying={query.isFetching}
             retry={() => {
               void query.refetch();
