@@ -1,0 +1,669 @@
+{
+ "note": "axe-core, tags wcag2a/wcag2aa/wcag21aa/wcag22aa/best-practice, all impacts",
+ "results": {
+  "t-blocked-detail-text_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-text_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-text_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-text_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-text_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-text_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-text_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-text_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-image_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-image_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-image_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-image_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-image_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-image_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-image_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-image_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-both_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-both_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-both_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-both_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-both_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-both_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-both_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-both_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-none_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-none_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-none_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-none_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-none_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-none_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-none_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-none_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-absent_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-absent_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-absent_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-detail-absent_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-absent_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-absent_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-absent_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-edit-absent_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-confirm_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-confirm_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-confirm_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-confirm_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-confirm-cancel_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-confirm-cancel_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-confirm-cancel_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-confirm-cancel_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-delete-failed_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-delete-failed_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-delete-failed_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-delete-failed_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-delete-success_1440_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-delete-success_1440_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-delete-success_375_zh.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-delete-success_375_en.png": {
+   "violations": [],
+   "passes": 43
+  },
+  "t-blocked-banned_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-banned_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-banned_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-banned_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-edit-confirm_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-edit-confirm_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-edit-confirm_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "t-blocked-edit-confirm_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-image_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-image_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-image_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-image_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-text_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-text_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-text_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-text_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-none_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-none_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-none_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-none_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-hash_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-hash_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-hash_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-hash_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-confirm_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-confirm_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-confirm_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-confirm_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-deleted_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-deleted_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-deleted_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "r-placeholder-deleted_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "s-loading_1440_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 38
+  },
+  "s-loading_1440_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 38
+  },
+  "s-loading_375_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 38
+  },
+  "s-loading_375_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 38
+  },
+  "s-notfound-other_1440_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-other_1440_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-other_375_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-other_375_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-anon_1440_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-anon_1440_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-anon_375_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-anon_375_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-admin_1440_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-admin_1440_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-admin_375_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-notfound-admin_375_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-error-500_1440_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-error-500_1440_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-error-500_375_zh.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "s-error-500_375_en.png": {
+   "violations": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "nodes": [
+      [
+       "html"
+      ]
+     ]
+    }
+   ],
+   "passes": 40
+  },
+  "p-pass-detail_1440_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "p-pass-detail_1440_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "p-pass-detail_375_zh.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "p-pass-detail_375_en.png": {
+   "violations": [],
+   "passes": 44
+  },
+  "p-pass-me_1440_zh.png": {
+   "violations": [],
+   "passes": 46
+  },
+  "p-pass-me_1440_en.png": {
+   "violations": [],
+   "passes": 46
+  },
+  "p-pass-me_375_zh.png": {
+   "violations": [],
+   "passes": 46
+  },
+  "p-pass-me_375_en.png": {
+   "violations": [],
+   "passes": 46
+  }
+ }
+}
