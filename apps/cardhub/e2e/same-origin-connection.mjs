@@ -22,6 +22,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { evaluateResults, parseRuns } from './same-origin-verdict.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../../..');
@@ -35,7 +36,12 @@ const API_PORT = Number(process.env.PROOF_API_PORT ?? 4101);
 const WORK = process.env.PROOF_WORK ?? '/tmp/cardhub-same-origin-proof';
 const OUT = process.env.PROOF_OUT ?? path.join(WORK, 'out');
 const SERIES = process.env.PROOF_SERIES ?? 'celestial-dawn';
-const RUNS = Number(process.env.PROOF_RUNS ?? 3);
+const parsedRuns = parseRuns(process.env.PROOF_RUNS);
+if (!parsedRuns.ok) {
+  console.error('PROOF FAILED: ' + parsedRuns.reason);
+  process.exit(1);
+}
+const RUNS = parsedRuns.runs;
 
 function caddyBin() {
   if (process.env.CADDY_BIN) return process.env.CADDY_BIN;
@@ -254,70 +260,14 @@ async function main() {
     await browser.close();
   }
 
-  const lines = [];
-  const failures = [];
-  for (const r of results) {
-    if (r.error !== undefined) {
-      lines.push(r.label.padEnd(16) + ' RUN FAILED: ' + r.error);
-      failures.push(r.label + ' (run failed: ' + r.error + ')');
-      continue;
-    }
-    const d = r.document;
-    const b = r.firstCardBatch;
-    lines.push(
-      r.label.padEnd(16) +
-        ' doc ' +
-        new URL(d.url).host +
-        ' conn=' +
-        d.connectionId +
-        ' ' +
-        d.protocol +
-        ' | batch ' +
-        new URL(b.url).host +
-        new URL(b.url).pathname +
-        ' conn=' +
-        b.connectionId +
-        ' reused=' +
-        b.connectionReused +
-        ' ' +
-        b.protocol +
-        ' | same connection: ' +
-        (r.sameConnection ? 'YES' : 'NO'),
-    );
-  }
-  const same = results.filter((r) => r.label.startsWith('same-origin'));
-  const cross = results.filter((r) => r.label.startsWith('cross-origin'));
-  for (const r of same) {
-    if (r.error === undefined && !r.sameConnection) {
-      failures.push(
-        r.label +
-          ' (same-origin: document conn=' +
-          r.document.connectionId +
-          ', first card batch conn=' +
-          r.firstCardBatch.connectionId +
-          ', expected the same connection)',
-      );
-    }
-  }
-  for (const r of cross) {
-    if (r.error === undefined && r.sameConnection) {
-      failures.push(
-        r.label +
-          ' (control: document conn=' +
-          r.document.connectionId +
-          ', first card batch conn=' +
-          r.firstCardBatch.connectionId +
-          ', expected different connections)',
-      );
-    }
-  }
-  const ok = failures.length === 0;
-  for (const f of failures) lines.push('MISMATCH ' + f);
-  lines.push(ok ? 'PROOF PASSED' : 'PROOF FAILED');
+  const verdict = evaluateResults(results, RUNS);
+  const lines = [...verdict.lines];
+  for (const f of verdict.failures) lines.push('MISMATCH ' + f);
+  lines.push(verdict.ok ? 'PROOF PASSED' : 'PROOF FAILED');
   writeFileSync(path.join(OUT, 'connections.json'), JSON.stringify(results, null, 2) + '\n');
   writeFileSync(path.join(OUT, 'connections.txt'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
-  if (!ok) process.exitCode = 1;
+  if (!verdict.ok) process.exitCode = 1;
 }
 
 main()
