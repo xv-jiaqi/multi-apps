@@ -346,6 +346,9 @@ jobs:
           pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:migrate:deploy
           pnpm --filter @cardhub/api --fail-if-no-match exec pnpm run db:seed
 
+      - name: Unit test the same-origin verdict
+        run: node --test apps/cardhub/e2e/same-origin-verdict.test.mjs
+
       - name: Same-origin connection check
         env:
           CADDY_BIN: /usr/local/bin/caddy
@@ -358,7 +361,7 @@ jobs:
         with:
           name: same-origin-connections
           path: same-origin-proof/
-          if-no-files-found: warn
+          if-no-files-found: error
 
   audit:
     name: pnpm audit (high+)
