@@ -39,7 +39,7 @@ jobs:
       - run: pnpm exec turbo run build --filter=@cardhub/web...
       - run: pnpm --filter @cardhub/native --fail-if-no-match exec tauri build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cardhub-desktop-${{ matrix.os }}
           path: apps/cardhub/native/src-tauri/target/release/bundle/**
