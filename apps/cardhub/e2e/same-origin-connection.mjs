@@ -236,15 +236,32 @@ async function main() {
   const results = [];
   try {
     for (let i = 1; i <= RUNS; i += 1) {
-      results.push(await measure(browser, 'same-origin-' + i, 'https://web.test:' + HTTPS_PORT));
-      results.push(await measure(browser, 'cross-origin-' + i, 'https://webx.test:' + HTTPS_PORT));
+      for (const [label, origin] of [
+        ['same-origin-' + i, 'https://web.test:' + HTTPS_PORT],
+        ['cross-origin-' + i, 'https://webx.test:' + HTTPS_PORT],
+      ]) {
+        try {
+          results.push(await measure(browser, label, origin));
+        } catch (error) {
+          // A run that never shows cards (for example the /api/trpc/* route is
+          // gone and the batch gets index.html) is a failed run, named here.
+          const message = error instanceof Error ? error.message.split('\n')[0] : String(error);
+          results.push({ label, error: message, sameConnection: null });
+        }
+      }
     }
   } finally {
     await browser.close();
   }
 
   const lines = [];
+  const failures = [];
   for (const r of results) {
+    if (r.error !== undefined) {
+      lines.push(r.label.padEnd(16) + ' RUN FAILED: ' + r.error);
+      failures.push(r.label + ' (run failed: ' + r.error + ')');
+      continue;
+    }
     const d = r.document;
     const b = r.firstCardBatch;
     lines.push(
@@ -270,7 +287,32 @@ async function main() {
   }
   const same = results.filter((r) => r.label.startsWith('same-origin'));
   const cross = results.filter((r) => r.label.startsWith('cross-origin'));
-  const ok = same.every((r) => r.sameConnection) && cross.every((r) => !r.sameConnection);
+  for (const r of same) {
+    if (r.error === undefined && !r.sameConnection) {
+      failures.push(
+        r.label +
+          ' (same-origin: document conn=' +
+          r.document.connectionId +
+          ', first card batch conn=' +
+          r.firstCardBatch.connectionId +
+          ', expected the same connection)',
+      );
+    }
+  }
+  for (const r of cross) {
+    if (r.error === undefined && r.sameConnection) {
+      failures.push(
+        r.label +
+          ' (control: document conn=' +
+          r.document.connectionId +
+          ', first card batch conn=' +
+          r.firstCardBatch.connectionId +
+          ', expected different connections)',
+      );
+    }
+  }
+  const ok = failures.length === 0;
+  for (const f of failures) lines.push('MISMATCH ' + f);
   lines.push(ok ? 'PROOF PASSED' : 'PROOF FAILED');
   writeFileSync(path.join(OUT, 'connections.json'), JSON.stringify(results, null, 2) + '\n');
   writeFileSync(path.join(OUT, 'connections.txt'), lines.join('\n') + '\n');

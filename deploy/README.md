@@ -987,6 +987,7 @@ absolute API URL; nothing changes until the env is switched.
   and web, a migrated and seeded database, and `CADDY_BIN`) puts Caddy with
   TLS and HTTP/2 in front of both, uses the `/api/trpc/*` route above, and
   compares CDP `connectionId`s.
+- CI: the `same-origin` job in `.github/workflows/ci.yml` (`Same-origin connection check`) runs this proof on every pull request and push to main, and uploads `connections.json` as the `same-origin-connections` artifact (backlog item 27 iii, batch F).
 
 ### Same-origin API path (backlog item 19, edge side, item 34)
 
