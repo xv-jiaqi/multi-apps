@@ -227,6 +227,14 @@ jobs:
       - name: User-flow smoke
         run: pnpm --filter @cardhub/e2e --fail-if-no-match exec pnpm run test:e2e
 
+      - name: Upload locale-fallback screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: locale-load-failure-screenshots
+          path: apps/cardhub/e2e/test-results/**/screenshots/*.png
+          if-no-files-found: error
+
   deploy-scripts:
     name: Deploy script tests
     runs-on: ubuntu-latest
