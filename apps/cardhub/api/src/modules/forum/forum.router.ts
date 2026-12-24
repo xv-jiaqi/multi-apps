@@ -14,6 +14,7 @@ import {
   topicListInput,
   topicSetPinnedInput,
   topicUpdateInput,
+  type ContentSurface,
 } from '@repo/shared';
 import { aroundPageSkip } from '../../common/around-page';
 import { normalizeDeleteReason, writeContentDelete } from '../audit/content-delete';
@@ -35,6 +36,63 @@ import {
   toSafetyStatusDto,
   type ContentSafetyStatusName,
 } from '../content-security/visibility';
+
+/**
+ * CH-266 §8-3: both NOT_FOUND exits of bySlug (missing slug, and a topic the
+ * viewer may not see, including someone else's blocked topic) throw from this
+ * one place, so even a development stack trace names the same line.
+ */
+function throwTopicNotFound(): never {
+  throw new TRPCError({ code: 'NOT_FOUND', message: '话题不存在' });
+}
+
+export type BlockedReason = 'text' | 'image' | 'text_and_image' | null;
+
+/**
+ * CH-266 §8-1: the reason is the distinct `kind` of the target's risky check
+ * rows. Call only after the row was already judged blocked for this viewer.
+ */
+async function loadBlockedReasons(
+  prisma: PrismaService,
+  targetType: 'TOPIC' | 'REPLY',
+  targetIds: string[],
+): Promise<Map<string, BlockedReason>> {
+  const reasons = new Map<string, BlockedReason>();
+  if (targetIds.length === 0) return reasons;
+  const checks = await prisma.contentSafetyCheck.findMany({
+    where: { targetType, targetId: { in: targetIds }, result: 'risky' },
+    select: { targetId: true, kind: true },
+    distinct: ['targetId', 'kind'],
+  });
+  const kinds = new Map<string, Set<string>>();
+  for (const check of checks) {
+    if (!check.targetId) continue;
+    const set = kinds.get(check.targetId) ?? new Set<string>();
+    set.add(check.kind);
+    kinds.set(check.targetId, set);
+  }
+  for (const id of targetIds) {
+    const set = kinds.get(id);
+    const text = set?.has('TEXT') ?? false;
+    const image = set?.has('IMAGE') ?? false;
+    reasons.set(id, text && image ? 'text_and_image' : text ? 'text' : image ? 'image' : null);
+  }
+  return reasons;
+}
+
+/**
+ * CH-266 §8: on web, a signed-in viewer also gets their own RISKY replies.
+ * Miniapp keeps the unchanged public filter (§8-2).
+ */
+function replyListSafetyWhere(args: {
+  surface: ContentSurface;
+  viewerId?: string | null;
+}): Prisma.ReplyWhereInput {
+  const base = publicSafetyWhere(args);
+  const viewerId = args.viewerId ?? undefined;
+  if (args.surface !== 'web' || !viewerId) return base;
+  return { OR: [base, { safetyStatus: 'RISKY', userId: viewerId }] };
+}
 
 // 5-minute window matches plan §M6 + handoff doc. Stored as ms so we can
 // reuse it from tests without re-parsing strings.
@@ -131,6 +189,47 @@ function mapBlockedTopicDetail(topic: TopicSummaryPayload) {
   };
 }
 
+/**
+ * CH-266 §8: reply DTOs for a list page. The viewer's own RISKY reply (only
+ * reachable on web, see replyListSafetyWhere) becomes a placeholder:
+ * `safetyStatus: 'blocked'`, `body: ''`, plus `blockedReason`. Every other
+ * row keeps exactly the previous shape.
+ */
+async function mapReplyItems(
+  prisma: PrismaService,
+  rows: ReplyWithAuthor[],
+  args: { surface: ContentSurface; viewerId?: string | null },
+) {
+  const viewerId = args.viewerId ?? undefined;
+  const isOwnBlocked = (r: ReplyWithAuthor) =>
+    args.surface === 'web' &&
+    typeof viewerId === 'string' &&
+    viewerId.length > 0 &&
+    r.userId === viewerId &&
+    r.safetyStatus === 'RISKY';
+  const blockedIds = rows.filter(isOwnBlocked).map((r) => r.id);
+  const reasons = await loadBlockedReasons(prisma, 'REPLY', blockedIds);
+  return rows.map((r) => {
+    if (isOwnBlocked(r)) {
+      return {
+        id: r.id,
+        body: '',
+        createdAt: r.createdAt.toISOString(),
+        author: r.user,
+        safetyStatus: blockedSafetyStatus(),
+        blockedReason: reasons.get(r.id) ?? null,
+      };
+    }
+    return {
+      id: r.id,
+      body: r.body,
+      createdAt: r.createdAt.toISOString(),
+      author: r.user,
+      safetyStatus: toSafetyStatusDto(r.safetyStatus),
+    };
+  });
+}
+
 function mapTopicDetail(topic: TopicSummaryPayload) {
   return {
     ...mapTopicListItem(topic),
@@ -185,8 +284,22 @@ export class ForumRouter {
             _count: { select: { replies: true } },
           },
         });
-        if (!topic) throw new TRPCError({ code: 'NOT_FOUND', message: '话题不存在' });
         const surface = resolveContentSurface(input.surface, ctx.surfaceHeader);
+        // CH-266 §8-3: a missing slug and a topic this viewer may not see
+        // (someone else's blocked topic included) leave through this single
+        // statement, so the responses match byte for byte, dev stacks included.
+        if (
+          !topic ||
+          resolveSafetyView({
+            scope: 'public',
+            surface,
+            status: topic.safetyStatus,
+            authorId: topic.userId,
+            viewerId: ctx.user?.sub,
+          }).kind === 'hidden'
+        ) {
+          throwTopicNotFound();
+        }
         const view = resolveSafetyView({
           scope: 'public',
           surface,
@@ -194,16 +307,19 @@ export class ForumRouter {
           authorId: topic.userId,
           viewerId: ctx.user?.sub,
         });
-        if (view.kind === 'hidden') {
-          throw new TRPCError({ code: 'NOT_FOUND', message: '话题不存在' });
-        }
+        // Unreachable after the guard above; keeps the narrowing explicit.
+        if (view.kind === 'hidden') throwTopicNotFound();
         const editableUntil = new Date(topic.createdAt.getTime() + EDIT_WINDOW_MS);
         if (view.kind === 'blocked') {
           // The author's own RISKY topic: same shape, status only. Title,
           // excerpt, body and replies are withheld, so no original text
           // leaves the server even for the author.
+          // CH-266 §8-3: the reason is looked up only now, after this
+          // viewer was judged to be the author of a blocked topic.
+          const reasons = await loadBlockedReasons(prisma, 'TOPIC', [topic.id]);
           return {
             ...mapBlockedTopicDetail(topic),
+            blockedReason: reasons.get(topic.id) ?? null,
             editableUntil: editableUntil.toISOString(),
             serverNow: new Date().toISOString(),
             replies: [],
@@ -212,7 +328,7 @@ export class ForumRouter {
         }
         // Inline the first page of replies so /forum/:slug renders in
         // a single roundtrip; further pages stream via replies.list.
-        const replySafety = publicSafetyWhere({ surface, viewerId: ctx.user?.sub });
+        const replySafety = replyListSafetyWhere({ surface, viewerId: ctx.user?.sub });
         const initialReplies = await prisma.reply.findMany({
           where: { topicId: topic.id, AND: [replySafety] },
           orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
@@ -226,13 +342,10 @@ export class ForumRouter {
           safetyStatus: authorSafetyStatus(view.safetyStatus),
           editableUntil: editableUntil.toISOString(),
           serverNow: new Date().toISOString(),
-          replies: sliced.map((r: ReplyWithAuthor) => ({
-            id: r.id,
-            body: r.body,
-            createdAt: r.createdAt.toISOString(),
-            author: r.user,
-            safetyStatus: toSafetyStatusDto(r.safetyStatus),
-          })),
+          replies: await mapReplyItems(prisma, sliced, {
+            surface,
+            viewerId: ctx.user?.sub,
+          }),
           replyNextCursor: hasMore ? sliced[sliced.length - 1]!.id : null,
         };
       }),
@@ -431,18 +544,12 @@ export class ForumRouter {
         ) {
           return emptyPage;
         }
-        const safety = publicSafetyWhere({ surface, viewerId: ctx.user?.sub });
-        const mapPage = (rows: ReplyWithAuthor[]) => {
+        const safety = replyListSafetyWhere({ surface, viewerId: ctx.user?.sub });
+        const mapPage = async (rows: ReplyWithAuthor[]) => {
           const hasMore = rows.length > input.limit;
           const sliced = hasMore ? rows.slice(0, input.limit) : rows;
           return {
-            items: sliced.map((r: ReplyWithAuthor) => ({
-              id: r.id,
-              body: r.body,
-              createdAt: r.createdAt.toISOString(),
-              author: r.user,
-              safetyStatus: toSafetyStatusDto(r.safetyStatus),
-            })),
+            items: await mapReplyItems(prisma, sliced, { surface, viewerId: ctx.user?.sub }),
             nextCursor: hasMore ? (sliced.at(-1)?.id ?? null) : null,
           };
         };
@@ -474,7 +581,7 @@ export class ForumRouter {
             take: input.limit + 1,
             include,
           });
-          return mapPage(rows);
+          return await mapPage(rows);
         }
 
         const items = await prisma.reply.findMany({
@@ -484,7 +591,7 @@ export class ForumRouter {
           ...(input.cursor ? { cursor: { id: input.cursor }, skip: 1 } : {}),
           include,
         });
-        return mapPage(items);
+        return await mapPage(items);
       }),
 
       create: replyCreateProcedure.input(replyCreateInput).mutation(async ({ ctx, input }) => {
