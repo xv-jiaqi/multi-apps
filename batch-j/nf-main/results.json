@@ -1,0 +1,2091 @@
+[
+ {
+  "file": "fd-blocked-other_1440_zh.png",
+  "name": "fd-blocked-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-other_1440_en.png",
+  "name": "fd-blocked-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-other_375_zh.png",
+  "name": "fd-blocked-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-other_375_en.png",
+  "name": "fd-blocked-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-other_1440_zh.png",
+  "name": "fd-missing-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-other_1440_en.png",
+  "name": "fd-missing-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-other_375_zh.png",
+  "name": "fd-missing-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-other_375_en.png",
+  "name": "fd-missing-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-anon_1440_zh.png",
+  "name": "fd-blocked-anon",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-anon_1440_en.png",
+  "name": "fd-blocked-anon",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-anon_375_zh.png",
+  "name": "fd-blocked-anon",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-anon_375_en.png",
+  "name": "fd-blocked-anon",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-anon_1440_zh.png",
+  "name": "fd-missing-anon",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-anon_1440_en.png",
+  "name": "fd-missing-anon",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-anon_375_zh.png",
+  "name": "fd-missing-anon",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-anon_375_en.png",
+  "name": "fd-missing-anon",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-admin_1440_zh.png",
+  "name": "fd-blocked-admin",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-admin_1440_en.png",
+  "name": "fd-blocked-admin",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-admin_375_zh.png",
+  "name": "fd-blocked-admin",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-blocked-admin_375_en.png",
+  "name": "fd-blocked-admin",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-admin_1440_zh.png",
+  "name": "fd-missing-admin",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-admin_1440_en.png",
+  "name": "fd-missing-admin",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-admin_375_zh.png",
+  "name": "fd-missing-admin",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-missing-admin_375_en.png",
+  "name": "fd-missing-admin",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-other_1440_zh.png",
+  "name": "fe-blocked-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-other_1440_en.png",
+  "name": "fe-blocked-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-other_375_zh.png",
+  "name": "fe-blocked-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-other_375_en.png",
+  "name": "fe-blocked-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-other_1440_zh.png",
+  "name": "fe-missing-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-other_1440_en.png",
+  "name": "fe-missing-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-other_375_zh.png",
+  "name": "fe-missing-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-other_375_en.png",
+  "name": "fe-missing-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-anon_1440_zh.png",
+  "name": "fe-blocked-anon",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "登录"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">登录</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">登录</h1><p class=\"text-sm text-neutral-600\">欢迎回来</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">邮箱或用户名</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">密码</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">登录</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">还没有账户？立即注册</a></p></form></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-blocked-anon_1440_en.png",
+  "name": "fe-blocked-anon",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Sign in"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Sign in</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">Sign in</h1><p class=\"text-sm text-neutral-600\">Welcome back</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Email or username</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Password</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">Sign in</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">New here? Create an account</a></p></form></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-blocked-anon_375_zh.png",
+  "name": "fe-blocked-anon",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "登录"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">登录</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">登录</h1><p class=\"text-sm text-neutral-600\">欢迎回来</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">邮箱或用户名</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">密码</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">登录</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">还没有账户？立即注册</a></p></form></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-blocked-anon_375_en.png",
+  "name": "fe-blocked-anon",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Sign in"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Sign in</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">Sign in</h1><p class=\"text-sm text-neutral-600\">Welcome back</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Email or username</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Password</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">Sign in</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">New here? Create an account</a></p></form></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-missing-anon_1440_zh.png",
+  "name": "fe-missing-anon",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "登录"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">登录</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">登录</h1><p class=\"text-sm text-neutral-600\">欢迎回来</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">邮箱或用户名</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">密码</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">登录</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">还没有账户？立即注册</a></p></form></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-missing-anon_1440_en.png",
+  "name": "fe-missing-anon",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Sign in"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Sign in</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">Sign in</h1><p class=\"text-sm text-neutral-600\">Welcome back</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Email or username</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Password</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">Sign in</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">New here? Create an account</a></p></form></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-missing-anon_375_zh.png",
+  "name": "fe-missing-anon",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "登录"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">登录</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">登录</h1><p class=\"text-sm text-neutral-600\">欢迎回来</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">邮箱或用户名</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">密码</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">登录</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">还没有账户？立即注册</a></p></form></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-missing-anon_375_en.png",
+  "name": "fe-missing-anon",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Sign in"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"mx-auto max-w-md space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Sign in</span></li></ol></nav><div class=\"rounded-lg border text-neutral-900 shadow-sm border-card/60 bg-card/80 backdrop-blur\"><div class=\"flex flex-col space-y-1.5 p-6\"><h1 class=\"font-semibold tracking-tight text-2xl\">Sign in</h1><p class=\"text-sm text-neutral-600\">Welcome back</p></div><div class=\"p-6 pt-0\"><form class=\"space-y-4\"><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Email or username</span><input autocomplete=\"username\" required=\"\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"text\" value=\"\"></label><label class=\"block space-y-1 text-sm\"><span class=\"text-xs font-medium uppercase tracking-widest text-muted\">Password</span><input autocomplete=\"current-password\" required=\"\" minlength=\"8\" class=\"w-full rounded-md border border-input hover:border-input-hover bg-card px-3 py-2 text-base text-neutral-900 shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-danger-line\" type=\"password\" value=\"\"></label><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2 w-full\" type=\"submit\">Sign in</button><p class=\"text-center text-xs text-muted\"><a class=\"text-link hover:underline\" href=\"/register\" data-discover=\"true\">New here? Create an account</a></p></form></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET forum.topics.bySlug"
+  ],
+  "axe": []
+ },
+ {
+  "file": "fe-blocked-admin_1440_zh.png",
+  "name": "fe-blocked-admin",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-admin_1440_en.png",
+  "name": "fe-blocked-admin",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-admin_375_zh.png",
+  "name": "fe-blocked-admin",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-blocked-admin_375_en.png",
+  "name": "fe-blocked-admin",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-admin_1440_zh.png",
+  "name": "fe-missing-admin",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-admin_1440_en.png",
+  "name": "fe-missing-admin",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-admin_375_zh.png",
+  "name": "fe-missing-admin",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>内容不存在</p></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-missing-admin_375_en.png",
+  "name": "fe-missing-admin",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\"><p>Not found</p></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-error-other_1440_zh.png",
+  "name": "fd-error-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">出了点问题，请稍后再试</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-error-other_1440_en.png",
+  "name": "fd-error-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Something went wrong. Try again later.</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-error-other_375_zh.png",
+  "name": "fd-error-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">出了点问题，请稍后再试</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fd-error-other_375_en.png",
+  "name": "fd-error-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p role=\"status\" tabindex=\"-1\" class=\"sr-only\"></p><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Something went wrong. Try again later.</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-error-other_1440_zh.png",
+  "name": "fe-error-other",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p>加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-error-other_1440_en.png",
+  "name": "fe-error-other",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p>Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-error-other_375_zh.png",
+  "name": "fe-error-other",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">社区论坛</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑</span></li></ol></nav><div class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p>加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "fe-error-other_375_en.png",
+  "name": "fe-error-other",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/forum\" data-discover=\"true\">Community forum</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>SLUG</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit</span></li></ol></nav><div class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p>Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,forum.topics.bySlug",
+   "GET forum.topics.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "series-missing_1440_zh.png",
+  "name": "series-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/series\" data-discover=\"true\">系列</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me,series.bySlug,cards.listBySeries",
+   "GET notifications.unreadCount"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "series-missing_1440_en.png",
+  "name": "series-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/series\" data-discover=\"true\">Series</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me,series.bySlug,cards.listBySeries",
+   "GET notifications.unreadCount"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "series-missing_375_zh.png",
+  "name": "series-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/series\" data-discover=\"true\">系列</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me,series.bySlug,cards.listBySeries",
+   "GET notifications.unreadCount"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "series-missing_375_en.png",
+  "name": "series-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-4\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/series\" data-discover=\"true\">Series</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me,series.bySlug,cards.listBySeries",
+   "GET notifications.unreadCount"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "category-missing_1440_zh.png",
+  "name": "category-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">分类</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,categories.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "category-missing_1440_en.png",
+  "name": "category-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Categories</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,categories.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "category-missing_375_zh.png",
+  "name": "category-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">分类</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">内容不存在</p></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,categories.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "category-missing_375_en.png",
+  "name": "category-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Categories</span></li></ol></nav><p class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600\">Not found</p></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,categories.bySlug"
+  ],
+  "axe": [
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": [
+     [
+      "html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "admin-series-edit-missing_1440_zh.png",
+  "name": "admin-series-edit-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "编辑系列"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑系列</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑系列</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.categories.list",
+   "GET admin.series.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-edit-missing_1440_en.png",
+  "name": "admin-series-edit-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Edit series"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit series</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit series</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.categories.list",
+   "GET admin.series.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-edit-missing_375_zh.png",
+  "name": "admin-series-edit-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "编辑系列"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑系列</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑系列</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.categories.list",
+   "GET admin.series.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-edit-missing_375_en.png",
+  "name": "admin-series-edit-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Edit series"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit series</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit series</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.categories.list",
+   "GET admin.series.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-detail-missing_1440_zh.png",
+  "name": "admin-series-detail-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "series-missing-x 的卡牌"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><div class=\"space-y-1\"><h1 id=\"admin-series-detail-title\" tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">SLUG 的卡牌</h1><p class=\"flex flex-wrap items-center gap-2 text-sm text-neutral-600\"><span class=\"font-mono\">SLUG</span></p></div><div class=\"flex flex-wrap items-center gap-2\"><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-neutral-300 bg-card hover:bg-neutral-100 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/edit\" data-discover=\"true\">编辑系列</a><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/cards/new\" data-discover=\"true\">新建卡牌</a></div></header><section class=\"space-y-4\" aria-labelledby=\"subset-heading\"><h2 id=\"subset-heading\" class=\"text-lg font-semibold text-neutral-900\">子集</h2><p class=\"text-sm text-danger\" role=\"alert\">加载失败</p><form class=\"max-w-2xl space-y-4 rounded-xl border border-neutral-200 bg-card p-4\"><h3 class=\"text-base font-semibold text-neutral-900\">新建子集</h3><div class=\"space-y-1\"><label for=\"subset-slug\" class=\"text-sm font-medium text-neutral-800\">slug</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line font-mono\" autocomplete=\"off\" id=\"subset-slug\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"space-y-1\"><label for=\"subset-name\" class=\"text-sm font-medium text-neutral-800\">名称</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" id=\"subset-name\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><fieldset class=\"\"><legend class=\"sr-only\">子集</legend><div class=\"inline-flex h-10 items-center gap-1 rounded-md bg-neutral-100 p-1\"><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"BASE\" checked=\"\" name=\"subset-kind\">基础</label><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"INSERT\" name=\"subset-kind\">特殊</label></div></fieldset><div class=\"space-y-1\"><label for=\"subset-sort\" class=\"text-sm font-medium text-neutral-800\">排序</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" inputmode=\"numeric\" id=\"subset-sort\" type=\"number\" value=\"0\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"flex gap-2\"><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" type=\"submit\">保存修改</button></div></form></section><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.series.list",
+   "admin.subsets.list",
+   "cards.listBySeries"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.subsets.list,admin.series.list,cards.listBySeries",
+   "GET admin.subsets.list,admin.series.list,cards.listBySeries"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-detail-missing_1440_en.png",
+  "name": "admin-series-detail-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Cards in series-missing-x"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><div class=\"space-y-1\"><h1 id=\"admin-series-detail-title\" tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Cards in SLUG</h1><p class=\"flex flex-wrap items-center gap-2 text-sm text-neutral-600\"><span class=\"font-mono\">SLUG</span></p></div><div class=\"flex flex-wrap items-center gap-2\"><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-neutral-300 bg-card hover:bg-neutral-100 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/edit\" data-discover=\"true\">Edit series</a><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/cards/new\" data-discover=\"true\">New card</a></div></header><section class=\"space-y-4\" aria-labelledby=\"subset-heading\"><h2 id=\"subset-heading\" class=\"text-lg font-semibold text-neutral-900\">Subsets</h2><p class=\"text-sm text-danger\" role=\"alert\">Failed to load</p><form class=\"max-w-2xl space-y-4 rounded-xl border border-neutral-200 bg-card p-4\"><h3 class=\"text-base font-semibold text-neutral-900\">New subset</h3><div class=\"space-y-1\"><label for=\"subset-slug\" class=\"text-sm font-medium text-neutral-800\">Slug</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line font-mono\" autocomplete=\"off\" id=\"subset-slug\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"space-y-1\"><label for=\"subset-name\" class=\"text-sm font-medium text-neutral-800\">Name</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" id=\"subset-name\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><fieldset class=\"\"><legend class=\"sr-only\">Subsets</legend><div class=\"inline-flex h-10 items-center gap-1 rounded-md bg-neutral-100 p-1\"><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"BASE\" checked=\"\" name=\"subset-kind\">Base</label><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"INSERT\" name=\"subset-kind\">Insert</label></div></fieldset><div class=\"space-y-1\"><label for=\"subset-sort\" class=\"text-sm font-medium text-neutral-800\">Sort order</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" inputmode=\"numeric\" id=\"subset-sort\" type=\"number\" value=\"0\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"flex gap-2\"><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" type=\"submit\">Save changes</button></div></form></section><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.series.list",
+   "admin.subsets.list",
+   "cards.listBySeries"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.subsets.list,admin.series.list,cards.listBySeries",
+   "GET admin.subsets.list,admin.series.list,cards.listBySeries"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-detail-missing_375_zh.png",
+  "name": "admin-series-detail-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "series-missing-x 的卡牌"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><div class=\"space-y-1\"><h1 id=\"admin-series-detail-title\" tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">SLUG 的卡牌</h1><p class=\"flex flex-wrap items-center gap-2 text-sm text-neutral-600\"><span class=\"font-mono\">SLUG</span></p></div><div class=\"flex flex-wrap items-center gap-2\"><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-neutral-300 bg-card hover:bg-neutral-100 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/edit\" data-discover=\"true\">编辑系列</a><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/cards/new\" data-discover=\"true\">新建卡牌</a></div></header><section class=\"space-y-4\" aria-labelledby=\"subset-heading\"><h2 id=\"subset-heading\" class=\"text-lg font-semibold text-neutral-900\">子集</h2><p class=\"text-sm text-danger\" role=\"alert\">加载失败</p><form class=\"max-w-2xl space-y-4 rounded-xl border border-neutral-200 bg-card p-4\"><h3 class=\"text-base font-semibold text-neutral-900\">新建子集</h3><div class=\"space-y-1\"><label for=\"subset-slug\" class=\"text-sm font-medium text-neutral-800\">slug</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line font-mono\" autocomplete=\"off\" id=\"subset-slug\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"space-y-1\"><label for=\"subset-name\" class=\"text-sm font-medium text-neutral-800\">名称</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" id=\"subset-name\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><fieldset class=\"\"><legend class=\"sr-only\">子集</legend><div class=\"inline-flex h-10 items-center gap-1 rounded-md bg-neutral-100 p-1\"><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"BASE\" checked=\"\" name=\"subset-kind\">基础</label><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"INSERT\" name=\"subset-kind\">特殊</label></div></fieldset><div class=\"space-y-1\"><label for=\"subset-sort\" class=\"text-sm font-medium text-neutral-800\">排序</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" inputmode=\"numeric\" id=\"subset-sort\" type=\"number\" value=\"0\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"flex gap-2\"><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" type=\"submit\">保存修改</button></div></form></section><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.series.list",
+   "admin.subsets.list",
+   "cards.listBySeries"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.subsets.list,admin.series.list,cards.listBySeries",
+   "GET admin.subsets.list,admin.series.list,cards.listBySeries"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-series-detail-missing_375_en.png",
+  "name": "admin-series-detail-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Cards in series-missing-x"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">SLUG</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><div class=\"space-y-1\"><h1 id=\"admin-series-detail-title\" tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Cards in SLUG</h1><p class=\"flex flex-wrap items-center gap-2 text-sm text-neutral-600\"><span class=\"font-mono\">SLUG</span></p></div><div class=\"flex flex-wrap items-center gap-2\"><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-neutral-300 bg-card hover:bg-neutral-100 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/edit\" data-discover=\"true\">Edit series</a><a class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" href=\"/admin/catalog/series/SLUG/cards/new\" data-discover=\"true\">New card</a></div></header><section class=\"space-y-4\" aria-labelledby=\"subset-heading\"><h2 id=\"subset-heading\" class=\"text-lg font-semibold text-neutral-900\">Subsets</h2><p class=\"text-sm text-danger\" role=\"alert\">Failed to load</p><form class=\"max-w-2xl space-y-4 rounded-xl border border-neutral-200 bg-card p-4\"><h3 class=\"text-base font-semibold text-neutral-900\">New subset</h3><div class=\"space-y-1\"><label for=\"subset-slug\" class=\"text-sm font-medium text-neutral-800\">Slug</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line font-mono\" autocomplete=\"off\" id=\"subset-slug\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"space-y-1\"><label for=\"subset-name\" class=\"text-sm font-medium text-neutral-800\">Name</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" id=\"subset-name\" value=\"\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><fieldset class=\"\"><legend class=\"sr-only\">Subsets</legend><div class=\"inline-flex h-10 items-center gap-1 rounded-md bg-neutral-100 p-1\"><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"BASE\" checked=\"\" name=\"subset-kind\">Base</label><label class=\"relative inline-flex h-8 cursor-pointer items-center rounded-sm px-3 text-sm font-medium text-neutral-700 transition-colors hover:bg-card/70 has-[:checked]:bg-brand-600 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 has-[:focus-visible]:ring-offset-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\"><input class=\"sr-only\" type=\"radio\" value=\"INSERT\" name=\"subset-kind\">Insert</label></div></fieldset><div class=\"space-y-1\"><label for=\"subset-sort\" class=\"text-sm font-medium text-neutral-800\">Sort order</label><input class=\"flex h-10 w-full items-center rounded-md border border-input hover:border-input-hover bg-card px-3 text-base text-neutral-900 shadow-sm placeholder:text-muted sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger-line aria-invalid:focus-visible:ring-danger-line\" inputmode=\"numeric\" id=\"subset-sort\" type=\"number\" value=\"0\"><div class=\"flex items-start justify-between gap-3\"><div class=\"min-w-0 space-y-1\"></div></div></div><div class=\"flex gap-2\"><button class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-brand-600 text-white hover:bg-brand-700 h-10 px-4 py-2\" type=\"submit\">Save changes</button></div></form></section><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.series.list",
+   "admin.subsets.list",
+   "cards.listBySeries"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.subsets.list,admin.series.list,cards.listBySeries",
+   "GET admin.subsets.list,admin.series.list,cards.listBySeries"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-category-edit-missing_1440_zh.png",
+  "name": "admin-category-edit-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "编辑品类"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog/categories\" data-discover=\"true\">品类</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑品类</span></li></ol></nav><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑品类</h1><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600\">内容不存在</div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.categories.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-category-edit-missing_1440_en.png",
+  "name": "admin-category-edit-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Edit category"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog/categories\" data-discover=\"true\">Categories</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit category</span></li></ol></nav><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit category</h1><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600\">Not found</div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.categories.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-category-edit-missing_375_zh.png",
+  "name": "admin-category-edit-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "编辑品类"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog/categories\" data-discover=\"true\">品类</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑品类</span></li></ol></nav><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑品类</h1><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600\">内容不存在</div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.categories.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-category-edit-missing_375_en.png",
+  "name": "admin-category-edit-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Edit category"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog/categories\" data-discover=\"true\">Categories</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit category</span></li></ol></nav><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit category</h1><div class=\"rounded-lg border border-dashed border-neutral-300 p-8 text-center text-sm text-neutral-600\">Not found</div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.categories.list"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-card-edit-missing_1440_zh.png",
+  "name": "admin-card-edit-missing",
+  "w": 1440,
+  "lang": "zh",
+  "h1": [
+   "编辑卡牌"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑卡牌</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑卡牌</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.cards.get",
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.cards.get",
+   "GET admin.series.list,admin.cards.get"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-card-edit-missing_1440_en.png",
+  "name": "admin-card-edit-missing",
+  "w": 1440,
+  "lang": "en",
+  "h1": [
+   "Edit card"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit card</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit card</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "unmocked": [
+   "admin.cards.get",
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.cards.get",
+   "GET admin.series.list,admin.cards.get"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-card-edit-missing_375_zh.png",
+  "name": "admin-card-edit-missing",
+  "w": 375,
+  "lang": "zh",
+  "h1": [
+   "编辑卡牌"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"面包屑导航\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">首页</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>管理</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">内容管理</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">编辑卡牌</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">编辑卡牌</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">加载失败</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">重试</button></div></div></main>",
+  "lang_attr": "zh-CN",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.cards.get",
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.cards.get",
+   "GET admin.series.list",
+   "GET admin.cards.get"
+  ],
+  "axe": []
+ },
+ {
+  "file": "admin-card-edit-missing_375_en.png",
+  "name": "admin-card-edit-missing",
+  "w": 375,
+  "lang": "en",
+  "h1": [
+   "Edit card"
+  ],
+  "mainNoSlug": "<main id=\"main\" tabindex=\"-1\" class=\"app-safe-x app-safe-bottom relative mx-auto w-full max-w-6xl py-10 focus:outline-none\"><div class=\"space-y-6\"><nav aria-label=\"Breadcrumb\" class=\"text-sm text-neutral-600\"><ol class=\"flex flex-wrap items-center gap-1.5\"><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/\" data-discover=\"true\">Home</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span>Admin</span><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><a class=\"inline-flex min-h-6 items-center rounded-sm hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2\" href=\"/admin/catalog\" data-discover=\"true\">Catalog</a><span aria-hidden=\"true\" class=\"text-neutral-300\">/</span></li><li class=\"flex min-w-0 items-center gap-1.5\"><span aria-current=\"page\" class=\"min-w-0 wrap-anywhere text-neutral-900\">Edit card</span></li></ol></nav><header class=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between\"><h1 tabindex=\"-1\" class=\"text-2xl font-bold tracking-tight text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Edit card</h1></header><div role=\"alert\" class=\"rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger\"><p class=\"font-medium\">Failed to load</p><button type=\"button\" class=\"mt-3 rounded-md border border-danger-border-strong bg-card px-3 py-1 text-xs font-medium text-danger hover:bg-danger-soft-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500\">Retry</button></div></div></main>",
+  "lang_attr": "en-US",
+  "scrollWidth": 375,
+  "innerWidth": 375,
+  "unmocked": [
+   "admin.cards.get",
+   "admin.series.list"
+  ],
+  "leakedWrites": [],
+  "calls": [
+   "GET auth.me",
+   "GET notifications.unreadCount,admin.series.list,admin.cards.get",
+   "GET admin.series.list,admin.cards.get"
+  ],
+  "axe": []
+ }
+]
