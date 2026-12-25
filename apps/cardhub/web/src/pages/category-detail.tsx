@@ -54,9 +54,9 @@ export const CategoryDetailPage = observer(function CategoryDetailPage() {
             </ul>
           </div>
         ) : notFound ? (
-          <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
+          <h1 className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
             {tt('state.notFound')}
-          </p>
+          </h1>
         ) : view === 'error' || !query.data ? (
           <ErrorBox
             title={tt('state.error')}

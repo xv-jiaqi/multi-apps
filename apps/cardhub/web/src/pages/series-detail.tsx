@@ -159,9 +159,9 @@ export const SeriesDetailPage = observer(function SeriesDetailPage() {
               { label: seriesSlug },
             ]}
           />
-          <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
+          <h1 className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
             {tt('state.notFound')}
-          </p>
+          </h1>
         </div>
       </PageShell>
     );

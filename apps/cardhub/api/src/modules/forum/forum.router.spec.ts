@@ -45,6 +45,7 @@ function makeRouter() {
       findUnique: replyFindUnique,
       create: replyCreate,
       delete: replyDelete,
+      groupBy: jest.fn().mockResolvedValue([]),
     },
     user: { findUnique: userFindUnique, findMany: jest.fn().mockResolvedValue([]) },
     notification: {

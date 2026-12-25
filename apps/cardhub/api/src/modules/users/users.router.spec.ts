@@ -16,7 +16,10 @@ function makeRouter() {
     user: { findUnique: userFindUnique },
     listing: { count: listingCount },
     topic: { count: topicCount, findMany: topicFindMany },
-    reply: { count: replyCount },
+    reply: {
+      count: replyCount,
+      groupBy: jest.fn().mockResolvedValue([{ topicId: 't1', _count: { _all: 4 } }]),
+    },
     comment: { count: commentCount, findMany: commentFindMany },
   } as unknown as PrismaService;
 

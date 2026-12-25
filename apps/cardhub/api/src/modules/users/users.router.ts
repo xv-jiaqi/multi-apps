@@ -7,6 +7,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import {
   authorSafetyStatus,
   blockedSafetyStatus,
+  countVisibleReplies,
   ownerSafetyWhere,
   resolveContentSurface,
   resolveSafetyView,
@@ -182,8 +183,20 @@ export class UsersRouter {
         const hasMore = items.length > input.limit;
         const sliced = hasMore ? items.slice(0, input.limit) : items;
         const visibility = { viewerId: ctx.user.sub, surface };
+        // Batch J item 48: same rule as the topic page and the forum list.
+        const visibleReplies = await countVisibleReplies(
+          prisma,
+          sliced.map((topic) => topic.id),
+          { surface, viewerId: ctx.user.sub },
+        );
         return {
-          items: sliced.flatMap((topic: MyTopicRow) => mapMyTopic(topic, visibility)),
+          items: sliced.flatMap((topic: MyTopicRow) =>
+            mapMyTopic(topic, visibility).map((row) =>
+              row.safetyStatus === 'blocked'
+                ? row
+                : { ...row, replyCount: visibleReplies.get(topic.id) ?? 0 },
+            ),
+          ),
           nextCursor: hasMore ? sliced[sliced.length - 1]!.id : null,
         };
       }),
