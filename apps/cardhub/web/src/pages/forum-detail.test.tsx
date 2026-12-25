@@ -26,7 +26,8 @@ interface ReplyFixture {
   body: string;
   createdAt: string;
   author: { id: string; username: string };
-  safetyStatus: 'pass' | 'review' | 'risky' | 'unchecked';
+  safetyStatus: 'pass' | 'review' | 'risky' | 'unchecked' | 'blocked';
+  blockedReason?: 'text' | 'image' | 'text_and_image' | null;
 }
 
 function makeReply(index: number): ReplyFixture {
@@ -1176,9 +1177,9 @@ describe('ForumDetailPage author safety status (CH-253)', () => {
       '未发布的话题',
     ]);
     expect(screen.getByText('未发布的话题')).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('只有你能看到这条提示。改写内容后，可以发布新话题。')).toHaveClass(
-      'text-muted',
-    );
+    expect(
+      screen.getByText('只有你能看到这条提示。删除这个话题，或者改写后发布新话题。'),
+    ).toHaveClass('text-muted');
     expect(screen.getByRole('link', { name: '发布新话题' })).toHaveAttribute('href', '/forum/new');
     expect(document.title).toBe('未发布的话题 · Cardhub');
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
@@ -1187,7 +1188,9 @@ describe('ForumDetailPage author safety status (CH-253)', () => {
     expect(text).not.toContain('LEAK-TITLE');
     expect(text).not.toContain('LEAK-BODY');
     expect(screen.queryByLabelText('撰写回帖')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /举报|删除|置顶/ })).not.toBeInTheDocument();
+    // CH-266 §3-3 adds the author's own 删除 button to the blocked notice.
+    expect(screen.queryByRole('button', { name: /举报|置顶/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '删除' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /编辑/ })).not.toBeInTheDocument();
     expect(screen.queryByText('没能直接跳到这条回复，它在下面的评论里。')).not.toBeInTheDocument();
   });
@@ -1319,4 +1322,229 @@ describe('ForumDetailPage admin moderation by active admin (item 38)', () => {
       else expect(pin).not.toBeInTheDocument();
     });
   }
+});
+
+describe('ForumDetailPage author blocked state (CH-266)', () => {
+  const topicId = '00000000-0000-0000-0000-000000000001';
+  const blockedReplyId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+  function makeBlockedTopic(blockedReason?: 'text' | 'image' | 'text_and_image' | null) {
+    if (!topicState.data) throw new Error('fixture missing');
+    topicState.data = {
+      ...topicState.data,
+      safetyStatus: 'blocked',
+      title: 'LEAK-TITLE',
+      body: 'LEAK-BODY',
+      replies: [],
+      replyCount: 0,
+      replyNextCursor: null,
+      ...(blockedReason === undefined ? {} : { blockedReason }),
+    };
+    rootStore.session.signIn('jwt.token', { id: 'author-1', username: 'author' });
+  }
+
+  function withOwnBlockedReply(blockedReason: 'text' | 'image' | 'text_and_image' | null) {
+    const blocked: ReplyFixture = {
+      id: blockedReplyId,
+      body: '',
+      createdAt: '2026-05-01T00:02:30.000Z',
+      author: { id: 'author-1', username: 'author' },
+      safetyStatus: 'blocked',
+      blockedReason,
+    };
+    if (!topicState.data) throw new Error('fixture missing');
+    const list = [...replies.slice(0, 2), blocked, ...replies.slice(2, 19)];
+    topicState.data = { ...topicState.data, replies: list, replyNextCursor: null };
+    availableReplies = list;
+    rootStore.session.signIn('jwt.token', { id: 'author-1', username: 'author' });
+  }
+
+  it.each([
+    ['text', '原因：文字内容未通过审核。'],
+    ['image', '原因：图片未通过审核。'],
+    ['text_and_image', '原因：文字内容和图片未通过审核。'],
+  ] as const)(
+    'shows the %s reason line between the heading and the hint (§3-2)',
+    (reason, text) => {
+      rootStore.locale.setLocale('zh-CN');
+      makeBlockedTopic(reason);
+      renderPage();
+      const line = screen.getByText(text);
+      expect(line.tagName).toBe('P');
+      expect(line).toHaveClass('text-sm', 'text-muted', 'wrap-anywhere');
+      const heading = screen.getByRole('heading', { level: 1 });
+      const hint = screen.getByText('只有你能看到这条提示。删除这个话题，或者改写后发布新话题。');
+      expect(heading.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(line.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    },
+  );
+
+  it.each([null, undefined] as const)(
+    'omits the reason line when blockedReason is %s (§3-2)',
+    (reason) => {
+      rootStore.locale.setLocale('zh-CN');
+      makeBlockedTopic(reason);
+      renderPage();
+      expect(screen.queryByText(/^原因：/)).not.toBeInTheDocument();
+    },
+  );
+
+  it('uses the English reason copy', () => {
+    rootStore.locale.setLocale('en-US');
+    makeBlockedTopic('text_and_image');
+    renderPage();
+    expect(
+      screen.getByText("Reason: the text and an image didn't pass review."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Only you can see this. Delete this topic, or rewrite it and post a new topic.',
+      ),
+    ).toBeInTheDocument();
+    rootStore.locale.setLocale('zh-CN');
+  });
+
+  it('puts 删除 before 发布新话题 in one action row, and only 删除 when banned (§3-3)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    makeBlockedTopic('text');
+    const { unmount } = renderPage();
+    const del = screen.getByRole('button', { name: '删除' });
+    const link = screen.getByRole('link', { name: '发布新话题' });
+    expect(del.parentElement).toBe(link.parentElement);
+    expect(del.parentElement).toHaveClass('flex', 'flex-wrap', 'items-center', 'gap-3');
+    expect(del.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(del).toHaveClass('min-h-6', 'border-danger-border', 'text-danger');
+    unmount();
+
+    rootStore.session.signIn('jwt.token', {
+      id: 'author-1',
+      username: 'author',
+      bannedAt: '2026-12-01T00:00:00.000Z',
+    });
+    renderPage();
+    expect(screen.getByRole('button', { name: '删除' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '发布新话题' })).not.toBeInTheDocument();
+  });
+
+  it('confirms in place, focuses 取消, Esc cancels and returns focus to 删除 (§3-4, §9)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    makeBlockedTopic('text');
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: '删除' }));
+    const group = screen.getByRole('group', { name: '确认删除该话题？此操作不可撤销。' });
+    expect(within(group).getByRole('button', { name: '取消' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByRole('group', { name: '确认删除该话题？此操作不可撤销。' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '删除' })).toHaveFocus();
+    expect(deleteTopicMutate).not.toHaveBeenCalled();
+  });
+
+  it('deletes the topic and lands on /forum with the deleted notice (§3-4)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    makeBlockedTopic('text');
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: '删除' }));
+    const group = screen.getByRole('group', { name: '确认删除该话题？此操作不可撤销。' });
+    await user.click(within(group).getByRole('button', { name: '删除' }));
+    expect(deleteTopicMutate).toHaveBeenCalledWith({ id: topicId }, expect.anything());
+    expect(await screen.findByText('forum notice: topicDeleted')).toBeInTheDocument();
+  });
+
+  it('treats NOT_FOUND on delete as deleted (§3-4)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    makeBlockedTopic('text');
+    deleteTopicMutate.mockImplementation((_input, handlers) =>
+      handlers.onError?.({ data: { code: 'NOT_FOUND' } }),
+    );
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: '删除' }));
+    await user.click(
+      within(screen.getByRole('group', { name: '确认删除该话题？此操作不可撤销。' })).getByRole(
+        'button',
+        { name: '删除' },
+      ),
+    );
+    expect(await screen.findByText('forum notice: topicDeleted')).toBeInTheDocument();
+  });
+
+  it('shows a role=alert error under the confirm group when delete fails (§3-4)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    makeBlockedTopic('text');
+    deleteTopicMutate.mockImplementation((_input, handlers) =>
+      handlers.onError?.({ data: { code: 'INTERNAL_SERVER_ERROR' } }),
+    );
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: '删除' }));
+    await user.click(
+      within(screen.getByRole('group', { name: '确认删除该话题？此操作不可撤销。' })).getByRole(
+        'button',
+        { name: '删除' },
+      ),
+    );
+    const alert = await screen.findByRole('alert', { name: '' }).catch(() => null);
+    const error = screen.getByText('删除失败，请重试');
+    expect(alert ?? error).toHaveAttribute('role', 'alert');
+    const group = screen.getByRole('group', { name: '确认删除该话题？此操作不可撤销。' });
+    expect(group.compareDocumentPosition(error) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('renders the author own blocked reply as a placeholder in its original row (§4)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    withOwnBlockedReply('image');
+    renderPage();
+    const row = document.getElementById('reply-' + blockedReplyId);
+    if (!row) throw new Error('placeholder missing');
+    expect(row.tagName).toBe('LI');
+    expect(row).toHaveAttribute('tabindex', '-1');
+    expect(row).toHaveClass('scroll-mt-20');
+    const status = within(row).getByText('这条回帖未通过审核，没有发布。');
+    expect(status).toHaveClass('text-sm', 'text-danger', 'wrap-anywhere');
+    expect(within(row).getByText('原因：图片未通过审核。')).toHaveClass('mt-1', 'text-muted');
+    expect(within(row).getByText('只有你能看到。')).toHaveClass('mt-1', 'text-muted');
+    expect(within(row).getByText('@author')).toBeInTheDocument();
+    const del = within(row).getByRole('button', { name: '删除这条未发布的回帖' });
+    expect(del).toHaveTextContent('删除');
+    expect(within(row).queryByRole('button', { name: /举报/ })).not.toBeInTheDocument();
+    expect(row.querySelector('[role="alert"], [role="status"]')).toBeNull();
+    const rows = screen.getAllByRole('listitem').filter((item) => item.id.startsWith('reply-'));
+    expect(rows.indexOf(row)).toBe(2);
+  });
+
+  it('omits the reply reason line when it is null (§4-3)', () => {
+    rootStore.locale.setLocale('zh-CN');
+    withOwnBlockedReply(null);
+    renderPage();
+    const row = document.getElementById('reply-' + blockedReplyId);
+    if (!row) throw new Error('placeholder missing');
+    expect(within(row).queryByText(/^原因：/)).not.toBeInTheDocument();
+    expect(within(row).getByText('只有你能看到。')).toBeInTheDocument();
+  });
+
+  it('deletes the placeholder through the reply delete flow (§4-4)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    withOwnBlockedReply('image');
+    const user = userEvent.setup();
+    renderPage();
+    const row = document.getElementById('reply-' + blockedReplyId);
+    if (!row) throw new Error('placeholder missing');
+    await user.click(within(row).getByRole('button', { name: '删除这条未发布的回帖' }));
+    const group = within(row).getByRole('group', { name: '确认删除该回帖？此操作不可撤销。' });
+    await user.click(within(group).getByRole('button', { name: '删除' }));
+    expect(deleteReplyMutate).toHaveBeenCalledWith({ id: blockedReplyId }, expect.anything());
+    await waitFor(() => expect(document.getElementById('reply-' + blockedReplyId)).toBeNull());
+  });
+
+  it('scrolls to and focuses the placeholder for #reply-<id> without the missing hint (§4-6)', async () => {
+    rootStore.locale.setLocale('zh-CN');
+    withOwnBlockedReply('image');
+    renderPage('/forum/test-topic#reply-' + blockedReplyId);
+    await waitFor(() => expect(document.getElementById('reply-' + blockedReplyId)).toHaveFocus());
+    expect(screen.queryByText('这条回复可能已被删除或折叠。')).not.toBeInTheDocument();
+  });
 });

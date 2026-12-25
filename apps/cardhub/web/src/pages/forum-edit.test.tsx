@@ -60,6 +60,9 @@ vi.mock('../lib/trpc', () => ({
         bySlug: {
           useQuery: () => topicState,
         },
+        delete: {
+          useMutation: () => ({ mutate: vi.fn(), isPending: false }),
+        },
         update: {
           useMutation: ({
             onSuccess,

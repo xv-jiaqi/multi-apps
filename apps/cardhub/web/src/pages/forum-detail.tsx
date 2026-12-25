@@ -15,8 +15,8 @@ import {
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Pin } from 'lucide-react';
 import { Button, Card, CardContent, CardHeader } from '@repo/ui-web';
-import { appErrorMessage, fieldErrorMessage, replyBodySchema, t } from '@repo/shared';
-import { DeleteReasonField } from '../components/delete-reason-field';
+import { appErrorMessage, fieldErrorMessage, replyBodySchema, t, type Locale } from '@repo/shared';
+import { DeleteConfirmGroup } from '../components/delete-confirm-group';
 import { PageShell } from '../components/page-shell';
 import { Breadcrumbs } from '../components/breadcrumbs';
 import { MarkdownView } from '../components/markdown-view';
@@ -27,7 +27,7 @@ import { useAppMutationError } from '../lib/app-mutation-error';
 import { BannedNotice } from '../components/banned-notice';
 import { HashTargetNotice } from '../components/hash-target-notice';
 import { ForumSessionNotice, useForumSessionNoticeHere } from '../components/forum-session-notice';
-import { BlockedTopicNotice } from '../components/blocked-topic-notice';
+import { BlockedReasonLineObserved, BlockedTopicNotice } from '../components/blocked-topic-notice';
 import { ReviewTag } from '../components/review-tag';
 import { discardForumDraft, saveReplyDraft, peekReplyDraft } from '../lib/forum-draft';
 import { isSessionInvalidError, subscribeSessionExpired } from '../lib/session-expiry';
@@ -38,15 +38,14 @@ import {
   revealElement,
 } from '../lib/hash-target';
 import { describedBy } from '../lib/aria';
+import type { inferRouterOutputs } from '@trpc/server';
+import type { AppRouter } from '@repo/trpc-contract';
 import { trpc } from '../lib/trpc';
 
-interface TopicReply {
-  id: string;
-  body: string;
-  createdAt: string;
-  author: { id: string; username: string };
-  safetyStatus: 'pass' | 'review' | 'risky' | 'unchecked';
-}
+type RouterOutputs = inferRouterOutputs<AppRouter>;
+
+/** Reply DTO as the API returns it (CH-266 adds the author's 'blocked' placeholder). */
+type TopicReply = RouterOutputs['forum']['replies']['list']['items'][number];
 
 type ConfirmingDelete = { kind: 'topic' } | { kind: 'reply'; id: string };
 type DeleteFocusTarget = { kind: 'topic' } | { kind: 'reply'; id: string };
@@ -724,7 +723,11 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
   if (topic.safetyStatus === 'blocked') {
     return (
       <PageShell>
-        <BlockedTopicNotice showSessionNotice />
+        <BlockedTopicNotice
+          topicId={topic.id}
+          blockedReason={'blockedReason' in topic ? topic.blockedReason : null}
+          showSessionNotice
+        />
       </PageShell>
     );
   }
@@ -1022,9 +1025,13 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
                         ? deleteError.message
                         : null
                     }
-                    deleteAriaLabel={tt('forum.detail.deleteReplyAria', {
-                      user: reply.author.username,
-                    })}
+                    deleteAriaLabel={
+                      reply.safetyStatus === 'blocked'
+                        ? tt('forum.blocked.reply.deleteAria')
+                        : tt('forum.detail.deleteReplyAria', {
+                            user: reply.author.username,
+                          })
+                    }
                     deleteLabel={tt('forum.detail.delete')}
                     confirmLabel={tt('forum.detail.confirmDeleteReply')}
                     deletingLabel={tt('forum.detail.deleting')}
@@ -1163,6 +1170,21 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
   );
 });
 
+function BlockedReplyBody({ reply, locale }: { reply: TopicReply; locale: Locale }) {
+  return (
+    <div className="mt-2 min-w-0">
+      <p className="text-sm text-danger wrap-anywhere">{t(locale, 'forum.blocked.reply.status')}</p>
+      <BlockedReasonLineObserved
+        reason={'blockedReason' in reply ? reply.blockedReason : null}
+        className="mt-1 text-sm text-muted wrap-anywhere"
+      />
+      <p className="mt-1 text-sm text-muted wrap-anywhere">
+        {t(locale, 'forum.blocked.reply.onlyYou')}
+      </p>
+    </div>
+  );
+}
+
 const ForumReplyItem = memo(function ForumReplyItem({
   reply,
   locale,
@@ -1187,7 +1209,7 @@ const ForumReplyItem = memo(function ForumReplyItem({
   onCancelDelete,
 }: {
   reply: TopicReply;
-  locale: string;
+  locale: Locale;
   /** CH-220 §2-5: prepended to every table region label in this reply. */
   tableRegionPrefix: string;
   highlighted: boolean;
@@ -1209,6 +1231,8 @@ const ForumReplyItem = memo(function ForumReplyItem({
   onConfirmDelete: (replyId: string, reason?: string) => void;
   onCancelDelete: (replyId: string) => void;
 }) {
+  // CH-266 §4: the author's own blocked reply, rendered as a placeholder.
+  const blocked = reply.safetyStatus === 'blocked';
   return (
     <li
       ref={(node) => {
@@ -1238,7 +1262,7 @@ const ForumReplyItem = memo(function ForumReplyItem({
                 <time dateTime={reply.createdAt} className="whitespace-nowrap">
                   {new Date(reply.createdAt).toLocaleString(locale)}
                 </time>
-                {showReport ? trigger : null}
+                {showReport && !blocked ? trigger : null}
                 {canDelete && !confirming ? (
                   <button
                     ref={(node) => {
@@ -1263,9 +1287,13 @@ const ForumReplyItem = memo(function ForumReplyItem({
           </>
         )}
       </ReportButton>
-      <div className="mt-2 min-w-0">
-        <MarkdownView body={reply.body} tableRegionPrefix={tableRegionPrefix} />
-      </div>
+      {blocked ? (
+        <BlockedReplyBody reply={reply} locale={locale} />
+      ) : (
+        <div className="mt-2 min-w-0">
+          <MarkdownView body={reply.body} tableRegionPrefix={tableRegionPrefix} />
+        </div>
+      )}
       {confirming ? (
         <DeleteConfirmGroup
           focusFallbackId={`reply-${reply.id}`}
@@ -1290,85 +1318,3 @@ const ForumReplyItem = memo(function ForumReplyItem({
     </li>
   );
 });
-
-function DeleteConfirmGroup({
-  label,
-  dangerLabel,
-  cancelLabel,
-  disabled,
-  showReason = false,
-  focusFallbackId,
-  cancelRef,
-  onConfirm,
-  onCancel,
-}: {
-  label: string;
-  dangerLabel: string;
-  cancelLabel: string;
-  disabled: boolean;
-  showReason?: boolean;
-  /** CH-261 7-3: element that receives focus if this group disappears. */
-  focusFallbackId?: string;
-  cancelRef: RefObject<HTMLButtonElement | null>;
-  onConfirm: (reason?: string) => void;
-  onCancel: () => void;
-}) {
-  const { locale } = useStores();
-  const promptId = useId();
-  const [reason, setReason] = useState('');
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      data-moderation-focus={focusFallbackId}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          event.stopPropagation();
-          if (!disabled) {
-            onCancel();
-          }
-        }
-      }}
-      className={
-        showReason
-          ? 'mt-2 flex flex-col gap-2 rounded-md border border-danger-border bg-danger-soft px-3 py-1.5 text-xs'
-          : 'mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 rounded-md border border-danger-border bg-danger-soft px-3 py-1.5 text-xs'
-      }
-    >
-      <span id={promptId} className={showReason ? 'text-danger' : 'mr-auto text-danger'}>
-        {label}
-      </span>
-      {showReason ? (
-        <DeleteReasonField
-          locale={locale.locale}
-          value={reason}
-          readOnly={disabled}
-          onChange={setReason}
-        />
-      ) : null}
-      <div className={showReason ? 'flex justify-end gap-3' : 'contents'}>
-        <button
-          type="button"
-          aria-describedby={promptId}
-          disabled={disabled}
-          onClick={() => {
-            const trimmed = reason.trim();
-            onConfirm(showReason && trimmed ? trimmed : undefined);
-          }}
-          className="inline-flex min-h-6 items-center rounded px-1 font-semibold text-danger hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-50"
-        >
-          {dangerLabel}
-        </button>
-        <button
-          ref={cancelRef}
-          type="button"
-          disabled={disabled}
-          onClick={onCancel}
-          className="inline-flex min-h-6 items-center rounded px-1 text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {cancelLabel}
-        </button>
-      </div>
-    </div>
-  );
-}

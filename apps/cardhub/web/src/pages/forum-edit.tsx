@@ -210,7 +210,10 @@ export const ForumEditPage = observer(function ForumEditPage() {
   if (topic?.safetyStatus === 'blocked') {
     return (
       <PageShell>
-        <BlockedTopicNotice />
+        <BlockedTopicNotice
+          topicId={topic.id}
+          blockedReason={'blockedReason' in topic ? topic.blockedReason : null}
+        />
       </PageShell>
     );
   }

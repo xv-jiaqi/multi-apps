@@ -285,10 +285,10 @@ describe('CH-253 content safety copy', () => {
     expect(t('zh-CN', 'content.blocked')).toBe('内容未通过审核，没有发布。');
     expect(t('en-US', 'content.blocked')).toBe("This didn't pass review and wasn't published.");
     expect(t('zh-CN', 'forum.blocked.hint')).toBe(
-      '只有你能看到这条提示。改写内容后，可以发布新话题。',
+      '只有你能看到这条提示。删除这个话题，或者改写后发布新话题。',
     );
     expect(t('en-US', 'forum.blocked.hint')).toBe(
-      'Only you can see this. Rewrite your text and post a new topic.',
+      'Only you can see this. Delete this topic, or rewrite it and post a new topic.',
     );
     expect(t('zh-CN', 'forum.blocked.crumb')).toBe('未发布的话题');
     expect(t('en-US', 'forum.blocked.crumb')).toBe('Unpublished topic');

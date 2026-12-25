@@ -784,7 +784,11 @@ describe('author-only safety view', () => {
       const riskyData = resultData(risky.body);
       if (!isRecord(reviewData) || !isRecord(riskyData)) throw new Error('expected topics');
       expect(riskyData.safetyStatus).toBe('blocked');
-      expect(keysOf(riskyData)).toEqual(keysOf(reviewData));
+      // CH-266 §8: the blocked response adds the optional blockedReason field.
+      expect(keysOf(riskyData).filter((key) => key !== 'blockedReason')).toEqual(
+        keysOf(reviewData),
+      );
+      expect(keysOf(riskyData)).toContain('blockedReason');
     });
   });
 
