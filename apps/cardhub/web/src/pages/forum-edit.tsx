@@ -239,7 +239,7 @@ export const ForumEditPage = observer(function ForumEditPage() {
                 : 'rounded-lg border border-danger-border bg-danger-soft p-6 text-sm text-danger'
             }
           >
-            <p>{isNotFound ? tt('state.notFound') : tt('state.error')}</p>
+            <h1>{isNotFound ? tt('state.notFound') : tt('state.error')}</h1>
             {!isNotFound ? (
               <button
                 type="button"

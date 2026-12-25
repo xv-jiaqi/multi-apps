@@ -708,11 +708,11 @@ export const ForumDetailPage = observer(function ForumDetailPage() {
             ]}
           />
           <ForumSessionNotice ref={sessionNoticeRef} />
-          <p className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
+          <h1 className="rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-600">
             {isNotFound
               ? tt('state.notFound')
               : appErrorMessage(locale.locale, topicQuery.error?.data?.appCode)}
-          </p>
+          </h1>
         </div>
       </PageShell>
     );

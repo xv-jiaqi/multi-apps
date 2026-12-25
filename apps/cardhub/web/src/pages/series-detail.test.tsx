@@ -210,6 +210,9 @@ describe('series detail server errors', () => {
 
     expect(screen.getByText('内容不存在')).toBeInTheDocument();
     expect(screen.getByText('内容不存在')).toHaveClass('border-dashed');
+    // Backlog item 50 (CH-266 §12-2, §12-3 v1.1): the not-found text is the h1.
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: '内容不存在' })).toBeInTheDocument();
     expect(screen.queryAllByRole('alert')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: '重试' })).not.toBeInTheDocument();
     expect(document.body.textContent).not.toContain(SERVER_TEXT);

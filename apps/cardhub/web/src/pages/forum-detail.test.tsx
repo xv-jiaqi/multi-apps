@@ -1241,6 +1241,12 @@ describe('ForumDetailPage author safety status (CH-253)', () => {
 
     expect(screen.getByText('内容不存在')).toBeInTheDocument();
     expect(screen.queryByText(blockedTitle)).not.toBeInTheDocument();
+
+    // CH-266 §12 v1.1: the not-found text is the page's only h1.
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent('内容不存在');
+    expect(headings[0]).toHaveClass('border-dashed');
   });
 
   it('tags an author review topic next to the only h1 (253-11, 253-12)', () => {

@@ -31,7 +31,9 @@ import {
   contentPublicForNotify,
   mergeSafetyStatus,
   resolveSafetyView,
+  countVisibleReplies,
   publicSafetyWhere,
+  replyListSafetyWhere,
   resolveContentSurface,
   toSafetyStatusDto,
   type ContentSafetyStatusName,
@@ -78,20 +80,6 @@ async function loadBlockedReasons(
     reasons.set(id, text && image ? 'text_and_image' : text ? 'text' : image ? 'image' : null);
   }
   return reasons;
-}
-
-/**
- * CH-266 §8: on web, a signed-in viewer also gets their own RISKY replies.
- * Miniapp keeps the unchanged public filter (§8-2).
- */
-function replyListSafetyWhere(args: {
-  surface: ContentSurface;
-  viewerId?: string | null;
-}): Prisma.ReplyWhereInput {
-  const base = publicSafetyWhere(args);
-  const viewerId = args.viewerId ?? undefined;
-  if (args.surface !== 'web' || !viewerId) return base;
-  return { OR: [base, { safetyStatus: 'RISKY', userId: viewerId }] };
 }
 
 // 5-minute window matches plan §M6 + handoff doc. Stored as ms so we can
@@ -270,8 +258,17 @@ export class ForumRouter {
         });
         const hasMore = items.length > input.limit;
         const sliced = hasMore ? items.slice(0, input.limit) : items;
+        // Batch J item 48: count only the replies this viewer can see in the list.
+        const visibleReplies = await countVisibleReplies(
+          prisma,
+          sliced.map((topic) => topic.id),
+          { surface, viewerId: ctx.user?.sub },
+        );
         return {
-          items: sliced.map(mapTopicListItem),
+          items: sliced.map((topic) => ({
+            ...mapTopicListItem(topic),
+            replyCount: visibleReplies.get(topic.id) ?? 0,
+          })),
           nextCursor: hasMore ? sliced[sliced.length - 1]!.id : null,
         };
       }),
@@ -337,8 +334,13 @@ export class ForumRouter {
         });
         const hasMore = initialReplies.length > 20;
         const sliced = hasMore ? initialReplies.slice(0, 20) : initialReplies;
+        const visibleReplies = await countVisibleReplies(prisma, [topic.id], {
+          surface,
+          viewerId: ctx.user?.sub,
+        });
         return {
           ...mapTopicDetail(topic),
+          replyCount: visibleReplies.get(topic.id) ?? 0,
           safetyStatus: authorSafetyStatus(view.safetyStatus),
           editableUntil: editableUntil.toISOString(),
           serverNow: new Date().toISOString(),
@@ -449,7 +451,14 @@ export class ForumRouter {
             }),
           );
         }
-        return mapTopicDetail({ ...updated, safetyStatus: finalStatus });
+        const visibleReplies = await countVisibleReplies(prisma, [updated.id], {
+          surface: resolveContentSurface(undefined, ctx.surfaceHeader),
+          viewerId: ctx.user?.sub,
+        });
+        return {
+          ...mapTopicDetail({ ...updated, safetyStatus: finalStatus }),
+          replyCount: visibleReplies.get(updated.id) ?? 0,
+        };
       }),
 
       setPinned: t.authedProcedure.input(topicSetPinnedInput).mutation(async ({ ctx, input }) => {
@@ -474,7 +483,11 @@ export class ForumRouter {
             _count: { select: { replies: true } },
           },
         });
-        return mapTopicDetail(updated);
+        const visibleReplies = await countVisibleReplies(prisma, [updated.id], {
+          surface: resolveContentSurface(undefined, ctx.surfaceHeader),
+          viewerId: ctx.user?.sub,
+        });
+        return { ...mapTopicDetail(updated), replyCount: visibleReplies.get(updated.id) ?? 0 };
       }),
 
       delete: t.authedProcedure

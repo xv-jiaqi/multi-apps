@@ -274,3 +274,45 @@ export function mergeSafetyStatus(
   if (previous === 'REVIEW') return 'REVIEW';
   return next;
 }
+
+/**
+ * CH-266 §8: on web, a signed-in viewer also gets their own RISKY replies.
+ * Miniapp keeps the unchanged public filter (§8-2).
+ */
+export function replyListSafetyWhere(args: {
+  surface: ContentSurface;
+  viewerId?: string | null;
+}): Prisma.ReplyWhereInput {
+  const base = publicSafetyWhere(args);
+  const viewerId = args.viewerId ?? undefined;
+  if (args.surface !== 'web' || !viewerId) return base;
+  return { OR: [base, { safetyStatus: 'RISKY', userId: viewerId }] };
+}
+
+/**
+ * Batch J item 48: replyCount is the number of replies this viewer can see in
+ * the reply list. One groupBy for any number of topics (no per-topic query).
+ */
+export async function countVisibleReplies(
+  prisma: {
+    reply: {
+      groupBy(args: {
+        by: ['topicId'];
+        where: Prisma.ReplyWhereInput;
+        _count: { _all: true };
+      }): Promise<Array<{ topicId: string; _count: { _all: number } }>>;
+    };
+  },
+  topicIds: string[],
+  args: { surface: ContentSurface; viewerId?: string | null },
+): Promise<Map<string, number>> {
+  const counts = new Map<string, number>();
+  if (topicIds.length === 0) return counts;
+  const rows = await prisma.reply.groupBy({
+    by: ['topicId'],
+    where: { topicId: { in: topicIds }, AND: [replyListSafetyWhere(args)] },
+    _count: { _all: true },
+  });
+  for (const row of rows) counts.set(row.topicId, row._count._all);
+  return counts;
+}
